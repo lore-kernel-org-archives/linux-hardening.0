@@ -1,73 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.11
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1795908299;
-	b=aKl/Z7zbwHqkxYq9CxnAdOuR0AZ02ZQKPZ1y+Zmswxy/SKty1FopXZOr2mPuD+3XZ/7K
-	 oddIg8HrdS8gT3JWhnFGeqr6rN7Qafhtc3F/L548hkVWsOJCRe1Z01lvb1Erk1pY8f0tC
-	 VWyS9W6eMY83ZQLmqFlJBo+24tkRg/g8aEOYVn46ZhXWHwIF7PXuEbDxGN+jc8DNbZpm3
-	 h6e5gptKmcgksQGgtSEcmp/skIHkZQnkDMiuKZ1drPD7quKoNXx1k7jEBKR6VGulu13YT
-	 lGPSTBeyDFcX1N9se0SLzcgKtq+/emK3sF9Hh8l5Z6Ig6xnXEYUreZwT7WM5X/SVb0w==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795908299;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-Zoho-Virus-Status:X-Zoho-AV-Stamp:
-	 X-ZohoMailClient;
-	bh=pT05qZu4c5PmJ1fCDzY7GmwCgAz8YFUG8iTgWOX5So8=;
-	b=yDNih3dKql0s4zDwkn88r6x0mdIKZbh5IPV22HZeDz2yGEYn5kE+a044J1co1qfslCta
-	 h2jGnD+/vVtozO5MFM27B2QZXeQ7l159F4sgl1tBcGtsbdcNZ1oAA3pbevs6tmx/HXERH
-	 cMQLSRIxx/KPvWllVuC6dvv1mh9c6vgfRYLZPRcewXq4dxlaAac8jGYsxgzF2G3w3aeyz
-	 zSw+MDLkz+87ETmjNPJPNmP/eReI8kofT95q9tL9xY21KSuu/z6etmj8kNl1YZ8vuLC+h
-	 ZhxzC5od+Nk5lKNMqpp7mIE7Etv/I7qM2BMdX50ll6YD1PnZmd60tPUbA24L6q+sUjQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=collabora.com;
-	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=QLlRGYAk;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.11
-Received: from sender6-op-o11.zoho.com (sender6-op-o11.zoho.com [165.173.180.11])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.53
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1795929674;
+	b=ypzkw9YAHUB/WcOZnYxlzE7UEc+IEsCnpT8hFjVrgiEYk0MkmoNSycq9UcnZSScPzbYD
+	 bhNurKj19bD98JfhFZsTdXywfYh+hgdSJAYv1/qDq4IlzHQsoPXn3M/tBUB+WszX/yjdS
+	 bXqDv+KIMpsWOj5PB2HmTZ9Ojmb5aq+NdpEGgLBFqLc4kUJ57zawL6Sle85C9hb54ooBZ
+	 L4Z1wEtjITYLUifcg/yyE2QG/s37DwzdMGfF4D3Pp+51b/6IRF2+NKhaoKxE6IunAoStJ
+	 8RTSrBaxgKQPiY+BXUHehkBRCZqo1FN4VhljxH3OH6z1x8JnW+NwjLeVpaWghWcV+RQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795929674;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:In-Reply-To:References:Message-ID:
+	 MIME-Version:Content-Type:Content-Disposition:User-Agent;
+	bh=tuNPLna514MnNfWgIFPRzLfVh4jUy8r2ecqNbLBJ4VY=;
+	b=gOnyNTGrHHcX/0Hc3PghIyFIcSbM1PUBieUaUUWWHpb4JTondCBlAk+YimzkkD7j1CHT
+	 RBtvWgIg3MLcNdAJgy6ODuvj5fT7K+rKlOaFfA1dJjQjFF228pwgH+44Qk74NoDhX2jxL
+	 kzn8aiDnEGcmSY/k5RwM4b2iRcCqd9WoF2lh5HNH55KT+34AdbMKL4kGXVXuBULAU/e8M
+	 +hm1IX+rjC0sd1CYe9Vbo3L5VF9Kt9Bd2G0DFy0sNv0hM1uhwwei7w9+DxxFFBV6IQzRA
+	 KewYqb6slTpbdFGKDS1VgrkHCbytSKJVCbSnmkNRCYfZepFMJugw45cUH2JjmAb43CA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=chrisdown.name;
+	spf=pass smtp.mailfrom=chrisdown.name;
+	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=FibQnQEk;
+	arc=none smtp.remote-ip=74.125.224.53
+Received: from mail-yx1-f53.google.com (mail-yx1-f53.google.com [74.125.224.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49FDE606A321;
-	Sat, 28 Nov 2026 23:24:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 49FDE606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7BCC606A329
+	for <linux-hardening@vger.kernel.org>; Sun, 29 Nov 2026 05:21:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D7BCC606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=QLlRGYAk
-ARC-Seal: i=1; a=rsa-sha256; t=1795908287; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=ICeFHNVff9b/n5cfYJI2VKo4bd98WqZIismcyL5fNlTvfz3EQGBMcg95X+g4E0eFrd7aVCCjKuPi8b3FV92UGm40P3h51U1rMT4d8yaBPDcUnTbMPKvomZ7GO7YSRzZoO84kfoY2OSOrEjgVdjSjna0lOC0Mcz9aXH3jI/h3kS0=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1795908287; h=Content-Type:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=pT05qZu4c5PmJ1fCDzY7GmwCgAz8YFUG8iTgWOX5So8=; 
-	b=Qx8ODawUl3rruUxxw9fkQAT3VVQotrEmvSBnWN/qmfJIX8Pf5IN/MnHugkn6yXrpJiYOXACKjTSGGZTtYuvdDp6AuiaQGk3D0KQmRcFqazOLcIRIr/893bsnwQEIM8bJo30JnQwnzaH/PkudRteH9/SAkPtxi6cOhJJDi4EYCSc=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=collabora.com;
-	spf=pass  smtp.mailfrom=sebastian.reichel@collabora.com;
-	dmarc=pass header.from=<sebastian.reichel@collabora.com>
-DKIM-Signature: a=rsa-sha256; b=QLlRGYAkRPVeJ2Teqj8/LuJbBwAlPbupHVfth1a7APFFD2gO20x8xDA2wUPOUGOGMZv/Ky2eGVbbiNV98dpkrgUbOs4Rqnc2bp4Z8cavn8/rk9cJNdLV2NCxM4dM71H8U0f2KyF7i4NPVv8VIbppv2h/EsfklE4rqLSF1wUJgzk=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=pT05qZu4c5PmJ1fCDzY7GmwCgAz8YFUG8iTgWOX5So8=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1795908283778407.4641568365389;
-	Sat, 28 Nov 2026 15:24:43 -0800 (PST)
-Received: by venus (Postfix, from userid 1000)
-	id F0BBA18004A; Sun, 29 Nov 2026 00:24:37 +0100 (CET)
-Date: Sun, 29 Nov 2026 00:24:37 +0100
-From: Sebastian Reichel <sebastian.reichel@collabora.com>
-To: Vladyslav Tymoshchuk <tvlad744@gmail.com>
-Cc: Bjorn Andersson <andersson@kernel.org>, 
-	Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
-	Heikki Krogerus <heikki.krogerus@linux.intel.com>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
-	Krzysztof Kozlowski <krzk@kernel.org>, Dmitry Baryshkov <lumag@kernel.org>, 
-	Casey Connolly <casey.connolly@linaro.org>, Johan Hovold <johan@kernel.org>, 
-	Jishnu Prakash <jishnu.prakash@oss.qualcomm.com>, Kamal Wadhwa <kamal.wadhwa@oss.qualcomm.com>, 
-	Joonhoe Kim <26rote@gmail.com>, Daniel J Blueman <daniel@quora.org>, 
-	Neil Armstrong <neil.armstrong@linaro.org>, Kees Cook <kees@kernel.org>, 
-	"Gustavo A . R . Silva" <gustavoars@kernel.org>, linux-arm-msm@vger.kernel.org, linux-usb@vger.kernel.org, 
-	linux-pm@vger.kernel.org, linux-hardening@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [RFC PATCH 4/4] power: supply: qcom_battmgr: Allow charger
- changes to wake up the system
-Message-ID: <awtiN7wnFvkrRPrF@venus>
-References: <20261022164151.592-1-tvlad744@gmail.com>
- <20261022173225.58-1-tvlad744@gmail.com>
+	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=FibQnQEk
+Received: by mail-yx1-f53.google.com with SMTP id 956f58d0204a3-67990a45e02so9462299d50.3
+        for <linux-hardening@vger.kernel.org>; Sat, 28 Nov 2026 21:21:13 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=chrisdown.name; s=google; t=1795929673; x=1796534473; darn=vger.kernel.org;
+        h=user-agent:content-disposition:content-type:mime-version:message-id
+         :references:in-reply-to:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=tuNPLna514MnNfWgIFPRzLfVh4jUy8r2ecqNbLBJ4VY=;
+        b=FibQnQEkNEonUi65mrYY8qRucGC8zP+2oI20MOtNlBklBOSeh8IeaTW2HS746jbG24
+         MkBlsHNK9JeZ+sM0rZ7Bkzso7jHN07UGADrv0sW0b19mrnDOu46hoBPkMwz/a/ImdEFv
+         t2+ItWOdISxnySSARHGcqGYvwreVaJuuSLdVo=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795929673; x=1796534473;
+        h=user-agent:content-disposition:content-type:mime-version:message-id
+         :references:in-reply-to:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=tuNPLna514MnNfWgIFPRzLfVh4jUy8r2ecqNbLBJ4VY=;
+        b=Ja7FB5rNrNbbaB3qyIBPYjZMHC+L4SNFp97c9+tzU2HgRB7UWqB3rW6LBF7Y8CCmX4
+         fb3lWD2zGaXlX0nmEntIOxYT5onVa/6kmiG3t0yeV3n8YkTsSpAiUiKkwHHPGK2SpxOX
+         xtwib+JHNf/ZDZvjy9QlEPQfYbTcdME+no9XcbD+ESDetu/C1c+JniHXEHGjblGIE6WO
+         GiIU7OWR8rA1f51533JXljI6Qgs1yE9Kb97uUErTGsncuKteBZ03ygvDja2G7V+nxlnf
+         qJKAlBkknhtux4AqCO+RXNVitVSRNy2PwvCdf88R0eiiQ4KWknTGQ3sUBQ6skI772GzQ
+         rXiw==
+X-Forwarded-Encrypted: i=1; AL+hErHlj4ZX85bHibK+mvqj/bwf6RhM+UThH//1HS8UeT2Ks6zG8tvOlg7aCk44UANxeud2xjPLYozSMaloWVk0cfU=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8V54xKOMrs87isPTDlx5W19vyuAg0sk4RtZOfvwPCZkPCPWqGK
+	88lU75kKmNGyXIRAl5EXXAKkuzBMrDajKJgl13RGCSXYhVuvCbGJXkqD+ytOdYj1MOM=
+X-Gm-Gg: AZFdTZegtJPkGFlSWYpyihfO9GZZ2JF6ZCFqt/6wifZh0RDMlDLmjZXhnyL9ELHpky8
+	1U4T/54PDnE8XX4z35UnHp9NaHXLOFSXeoRSlwGR5n4bZcXt/iELc2a3eiOh7xaaf+boLKi/fEF
+	mlAw35xqqn+Z8sZnhNiJp24vTqo/LfjddhCMd7Z4rjJ8K2lhICgYJahB+kpffqgj0xowUd6U9Qi
+	iyqtgWKlfsX7+zgkcgH7LyimkqwK844Os6YbqZBOLlR9WNXcHqGMUXmqmHXdrbIg9i5X5JaXjh+
+	ANNlavBBPNjAvlx6rQHRO+rtwcY6/rHNJRM4RVdZM7YYu+pGHfWw6H1a96BZUWTuRsxKDb0zEg9
+	22aYHmyrayPQol7r2SqBigzOzMm8kCt+Ou8uJPzO9RAqB8FAXnEOEbzCO4Joki2pkMrS+yp16C+
+	nE36RMK/3HkZHQubqp5e+4tPNk27RUFnnzmHtDfEd+Sub/hxJlDuPWSMrqY08sOEABzrl6rGq7D
+	Xded3GgJLtHUbLlToP66DwwS1vWyz8Wuh2y3wdY3PJ5vLVdNqkUeLuKMT7xVniCJcMqnK5hD3o+
+	BN8Bw7SxtZFTLM3E/ghP+W20DwyK7TSe/QNxTRtQLn0MqDIR4kZ0HrgQo7bbpaAmzjWTBcVrBa8
+	1fngYKn7AlpMCPtKsCAwkI9FXAN8DA+cbpWVXdokFsCCUNBB0BMiXIP0hGINmF7RQC8H0qwcAzO
+	OGg6jIcEv26HJJlnaizJQ/kW9aBN97zN0uGBnF+eNXrmmCLqzSlWPoVrMw2BPxpOetxlC01E/i4
+	MSokkVw2W4M2v/ddJqRqJM=
+X-Received: by 2002:a05:690e:810:20b0:67d:b995:a5b9 with SMTP id 956f58d0204a3-67df442229cmr8870772d50.49.1795929673056;
+        Sat, 28 Nov 2026 21:21:13 -0800 (PST)
+Received: from [172.20.0.2] (c-73-207-185-9.hsd1.ga.comcast.net. [73.207.185.9])
+        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-67df31fa545sm13546379d50.2.2026.11.28.21.21.10
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 28 Nov 2026 21:21:11 -0800 (PST)
+Date: Sat, 28 Nov 2026 21:21:09 -0800
+From: Chris Down <chris@chrisdown.name>
+To: Harry Yoo <harry@kernel.org>
+Cc: Marco Elver <elver@google.com>, Vlastimil Babka <vbabka@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>, Hao Li <hao.li@linux.dev>,
+	Christoph Lameter <cl@gentwo.org>, David Rientjes <rientjes@google.com>,
+	Roman Gushchin <roman.gushchin@linux.dev>, Kees Cook <kees@kernel.org>,
+	GONG Ruiqi <gongruiqi@huaweicloud.com>, Jonathan Corbet <corbet@lwn.net>,
+	linux-mm@kvack.org, linux-hardening@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, kernel-team@meta.com
+Subject: Re: [PATCH v3 0/6] mm/slab: Support selecting slab hardening features
+	at boot
+In-Reply-To: <avdbfEfQHpF9Ez-e@thinkstation>
+References: <cover.1794506262.git.chris@chrisdown.name>
+	<CANpmjNP0cWB_670hYj7p+Dd=do1qEu4XHeW+c7sTv-MXi0UBTg@mail.gmail.com>
+	<avdQEBP70kK8W7d0@thinkstation> <avdbfEfQHpF9Ez-e@thinkstation>
+Message-ID: <awu2RTwwB194e532@chrisdown.name>
 X-Mailing-List: linux-hardening@vger.kernel.org
 List-Id: <linux-hardening.vger.kernel.org>
 List-Post: <mailto:linux-hardening@vger.kernel.org>
@@ -77,130 +105,33 @@ List-Unsubscribe: <mailto:linux-hardening+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hardening+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="innzxkcjf3hmrany"
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261022173225.58-1-tvlad744@gmail.com>
-X-Zoho-Virus-Status: 1
-X-Zoho-AV-Stamp: zmail-av-0.2.28.1.5.5/295.886.39
-X-ZohoMailClient: External
+User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
 
+Hi Harry,
 
---innzxkcjf3hmrany
-Content-Type: text/plain; protected-headers=v1; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-Subject: Re: [RFC PATCH 4/4] power: supply: qcom_battmgr: Allow charger
- changes to wake up the system
-MIME-Version: 1.0
+Harry Yoo writes:
+>> I'd rather mirror hardened_usercopy= instead of mitigations=off.
+>>
+>> slab_hardening=on (turn on all slab hardening features)
+>> slab_hardening=off (turn off all slab hardening features)
+>> (Otherwise it is determined by CONFIG_*.)
+>
+>Should have been CONFIG_*_DEFAULT_ON.
 
-Hi,
+Sure, I'd like v4 to take "on" and "off" for the buckets and partitions,
+with one SLAB_HARDENING_DEFAULT_ON for the default, like
+HARDENED_USERCOPY_DEFAULT_ON.
 
-On Thu, Oct 22, 2026 at 08:32:24PM +0300, Vladyslav Tymoshchuk wrote:
-> The battery manager notifies about changes of the battery state, many
-> of which arrive while the system is asleep, and about changes of the
-> USB and wireless charger properties, a charger being plugged in or out
-> for one. Only the latter can be worth a wakeup, to show the new
-> charging state for example.
->=20
-> Make the device wakeup capable, and set a wakeup filter that lets
-> pmic_glink report only the charger notifications as wakeup events.
-> Leave wakeup disabled, so that nothing changes by default: whether a
-> charger change should wake up the system is up to user space, through
-> power/wakeup.
->=20
-> Signed-off-by: Vladyslav Tymoshchuk <tvlad744@gmail.com>
-> ---
+>> I hope we don't reach this point, but more fine-grained control should
+>> be achivable if it is indeed required.
 
-Looks ok to me. Obviously depends on the other patches in this
-series and cannot be applied by me. You might have a better chance
-to get a review of the other patches, if you send this series
-without RFC tag. Please trim down the super long AI commit messages
-to the relevant information when resending.
+Marco's list syntax also gives us [no]buckets and [no]partition without
+any extra parameters, so v4 will have them too. The buckets only cost
+about 1 MiB by your numbers and the partitions about 18 MiB, so a
+memory-conscious host can keep the buckets with slab_hardening=nopartition.
 
-Greetings,
+Thanks!
 
--- Sebastian
-
-> I used an AI assistant (Claude) for the analysis and to draft this
-> patch and its description; I reviewed the result. The testing is
-> described in the cover letter.
->=20
->  drivers/power/supply/qcom_battmgr.c | 19 +++++++++++++++++++
->  1 file changed, 19 insertions(+)
->=20
-> diff --git a/drivers/power/supply/qcom_battmgr.c b/drivers/power/supply/q=
-com_battmgr.c
-> index 636d6f6acecc..7a783a3a320d 100644
-> --- a/drivers/power/supply/qcom_battmgr.c
-> +++ b/drivers/power/supply/qcom_battmgr.c
-> @@ -10,6 +10,7 @@
->  #include <linux/mutex.h>
->  #include <linux/nvmem-consumer.h>
->  #include <linux/of_device.h>
-> +#include <linux/pm_wakeup.h>
->  #include <linux/power_supply.h>
->  #include <linux/property.h>
->  #include <linux/soc/qcom/pdr.h>
-> @@ -1596,6 +1597,20 @@ static void qcom_battmgr_sm8350_callback(struct qc=
-om_battmgr *battmgr,
->  	complete(&battmgr->ack);
->  }
-> =20
-> +static bool qcom_battmgr_is_charger_notification(const void *data, size_=
-t len, void *priv)
-> +{
-> +	const struct qcom_battmgr_message *msg =3D data;
-> +	unsigned int notification;
-> +
-> +	if (le32_to_cpu(msg->hdr.opcode) !=3D BATTMGR_NOTIFICATION ||
-> +	    len !=3D sizeof(msg->hdr) + sizeof(msg->notification))
-> +		return false;
-> +
-> +	notification =3D le32_to_cpu(msg->notification) & 0xff;
-> +
-> +	return notification =3D=3D NOTIF_USB_PROPERTY || notification =3D=3D NO=
-TIF_WLS_PROPERTY;
-> +}
-> +
->  static void qcom_battmgr_callback(const void *data, size_t len, void *pr=
-iv)
->  {
->  	const struct pmic_glink_hdr *hdr =3D data;
-> @@ -1750,6 +1765,10 @@ static int qcom_battmgr_probe(struct auxiliary_dev=
-ice *adev,
->  	if (IS_ERR(battmgr->client))
->  		return PTR_ERR(battmgr->client);
-> =20
-> +	device_set_wakeup_capable(dev, true);
-> +	pmic_glink_client_set_wakeup_filter(battmgr->client,
-> +					    qcom_battmgr_is_charger_notification);
-> +
->  	pmic_glink_client_register(battmgr->client);
-> =20
->  	return 0;
-> --=20
-> 2.43.0
->=20
-
---innzxkcjf3hmrany
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQIzBAABCgAdFiEE72YNB0Y/i3JqeVQT2O7X88g7+poFAmsLYrIACgkQ2O7X88g7
-+prbZQ/+ODdf+SjS/bc2LZgB5tQX8+4vx0D3O0FwFVXeLPgRAq50V1IL1VSi0A9c
-xvNk+8IRQmhP2te9P6jbOQfb9eIDF1wWWNvK5wUMnA6pi+JCzzLpUD3zFtyK1IDv
-VT0Ta3hS47GKOtd3ve3MwnH8iBQYPhzZAW3f+4kaYIt+W6qMl/WrO5zxfYhci2JU
-aI7ISE60KCDwI2PqPd1+dB9I4D+JvcFahphazYdmIXHiSy0y/Rjxj1q9NEkCBpp1
-hQ0YzDA7eLN8oTwFepg9wKdsqfZx4hr1/4Zh/h5TElOIKVv+/ECkBTc85RpitOP3
-ScjR/tOzQOevknzh3nPqoz7RJhVAq92cMTA8sOfdp7VBEkmgOmhbrYlQ6RYkHIzV
-oRdkSvU26oPq23m4Rt7WjhbKx6u6G3/KUkhihbXwN9MuHlFT4HJm7iCPM//bCtfm
-F6bMydQGVNUDWBvDYc9Ec1QQaWFNi1Z4au6U9A7ZSVD73NkV1a0bs8oAHovF0fUo
-vJ1CLKgo3VTXDZLSJZ7CHZ9hsNYPAE0+UsPD/oR7y2INNVgc4OQmStlgoSgA+1uK
-kxQXHJxC/B04ijCv8TFtJBNtHO3mhhLqaZX+wZcQry1NscBIb8HIuLR6PiIZ5M7b
-2k1p5XWhmHUkYvEqFdAbTlKYg6AVD99Ca3mSqZXMAjWeyzuUEjc=
-=OtAx
------END PGP SIGNATURE-----
-
---innzxkcjf3hmrany--
+Chris
