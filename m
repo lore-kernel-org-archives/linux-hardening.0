@@ -1,54 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795950230;
-	b=n26Cv46n87ywecS7taRv8rhUr8sFlGKwxbK3QqIDZvcnIBLvPERYK/Ey3D7zLr/0Pw3J
-	 fUpRziKFriHMq/aDnVjj5O+By35M6LiM50/DEVHPuwrK0TKyD8wSodhyNEfph8XG+ViPA
-	 fHJjDv8Fb7fj8Wap/gYVp7vF0IY2xZm4m5Arq0vU6474clgk1Bs1U/6FoEygPRAEzXpHs
-	 qxqr4wGietnfjy4vIvt4mZWCPoe7iaUpcFPCNT/9KgDYJBDE/szQGWod4bJp/Hto3t7JR
-	 rv6DceyQ5bUSfKDW6/qzMuZcouN8M9VZki1iWRDP2J42/zK+nBeoY3+OYav0tgOBCHw==
+	t=1795952219;
+	b=vNzp65HVb5byvAvdpeNhV0Ic8/y1w3pQHotqIM1diyLuPHYlnDi3AgKpi4SIs50GV+DM
+	 FmA2myFmBTTa0RYnPsLSwfQD6dwZvbILajimtmKK4Ca1UguQ205qx/zq1WH2pA2zyAOT4
+	 uPpfe/dR3UGTBgKgJj/6P8oKa5j1JbMB8WLTz3dlV6XEejIAyI08UiVSsbiRrpNsjQ+Wa
+	 eWgdjlbVcWhwWGZHXU9vEGVDvp6wWX0T0Nqi5ULCmPojlldR9FS6xNdEjWGr1HDWs0/yF
+	 MzihMql8FOF/1CQrKq1y192zE5KMsd2MMp0jfzJCraYNGlwFJmzCII2gkVxeb+6nrHQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795950230;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=b4L6CkyrEmpLkapu1rilKx3rLni41kTtMNt9LUbY1k8=;
-	b=Oo/pZdU5eH3JSNkfKUXVzncolsZhK8/nviasYHUr0SWE6jvtBFpRp5pMcsirSGq0NO8h
-	 yVAvivXqi3p5oLAgYNeSrZSxK982f8EMovB+bx62RED5diMp15KaUUAJfgQ74Pmd6mu5B
-	 JaDojYU6+HYf/6zQMK50OEpuOorg4OUqJKGHPW9bzVZMlhU3IT9HqtS/mQ6Uu9CipxNUh
-	 +r0VQkWIx8XA6DBQMkf1K1fHJ4XnlU85uTQqGbRhJs6nMfgk+tMvKOafxp81kLNJ6Rgc4
-	 AoMFZom9NxTAWJErJnLFxnvpS+1btaZ2yHLKhYhUocbuWHZ6YeaFZPfhnyX1o6vkfGA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795952219;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
+	bh=Up52CMH6/hGgI+D6aYI89f0C8Pa2k+oiKGw23/udMKg=;
+	b=x+W65B5CKsT+92/xgnkoSHCoqfUh16/WWLj/By5uFT15GPai6UUrO+HyHAoL7xKNwjnu
+	 R7QI8onWbcVgpwv/L1a6Lu7iGhVjHaWSuZ8uoyFXrg+TQ2Ylv3noYGQePKlFK5CB3Rq/A
+	 NJ5uXc46a36COpEzZ2k++qRxfuC9uuHKp5Nfvt4mDixug10f4XTPR1Y5Hnck2SJA4f2ia
+	 XtgwECq2qbLq+DJgwvoE+lCEInV6xTJNtTM57uGAFMbxEzOv3DYFH5nSEHYVez0mOAiKb
+	 8tx66tmvrDCPPO8kpdVjfAbFC9cdmYFZXCpdObMw0488aLMflxgT2h819cG0PYQEHFA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mJFILKpk;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=none header.from=tomeuvizoso.net;
+	spf=pass smtp.mailfrom=tomeuvizoso.net;
+	dkim=pass header.d=tomeuvizoso-net.20260707.gappssmtp.com header.i=@tomeuvizoso-net.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=fXLpfC97;
+	arc=none smtp.remote-ip=209.85.221.54
+Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5885F606A31C;
-	Sun, 29 Nov 2026 11:03:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A36E606A329
+	for <linux-hardening@vger.kernel.org>; Sun, 29 Nov 2026 11:36:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7A36E606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=tomeuvizoso.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tomeuvizoso.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mJFILKpk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5987F1F00897;
-	Sun, 29 Nov 2026 11:03:48 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795950229;
-	bh=b4L6CkyrEmpLkapu1rilKx3rLni41kTtMNt9LUbY1k8=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=mJFILKpktHi2Qbhzk6V0Md7++0vdobtBsc2k0ziHWqGyzMwt4tBdm8rYfHZa0efKc
-	 Z0BNwzmXbqN87N+Bll/UxFSn1T4wre6PGHB0V2Ng9fVXDbHd+7fNNJVBcJVwNbwER3
-	 bJNZcrT2Pphzzlt3BaU09avn4mMfdVKAokXR8qi4fZI3japKEWyqqc5UzYs6dVN+r/
-	 2p5ZZF7qlsJUVElKhVWWEJG3mpAV+lMX2hnGtlOnaGJchJpotgbaVnojbpodRjIrZm
-	 4c8wT2D5yRreWy0o9Up7eYGMhGrfgWFfanq0vVl72GOohxeQGecb2RqFI+TjbrzVRt
-	 QToyK10t2WFYQ==
-Date: Sun, 29 Nov 2026 12:03:45 +0100
-From: Alejandro Colomar <alx+linux-hardening@kernel.org>
-To: Jack Wallner <jackwallner@gmail.com>
-Cc: Kees Cook <kees@kernel.org>, linux-hardening@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, Andy Lutomirski <luto@kernel.org>, 
-	Thomas Gleixner <tglx@kernel.org>, Vincenzo Frascino <vincenzo.frascino@arm.com>
-Subject: Re: [PATCH 7/8] vdso/align: Preserve object size through PTR_ALIGN()
-Message-ID: <awwD4Mnb1qtKSfHx@devuan>
-References: <20261129085612.22266-1-jackwallner@gmail.com>
- <20261129085612.22266-8-jackwallner@gmail.com>
+	dkim=pass (2048-bit key) header.d=tomeuvizoso-net.20260707.gappssmtp.com header.i=@tomeuvizoso-net.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=fXLpfC97
+Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-4ac109a8a12so5610959f8f.3
+        for <linux-hardening@vger.kernel.org>; Sun, 29 Nov 2026 03:36:58 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=tomeuvizoso-net.20260707.gappssmtp.com; s=20260707; t=1795952217; x=1796557017; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=Up52CMH6/hGgI+D6aYI89f0C8Pa2k+oiKGw23/udMKg=;
+        b=fXLpfC970DePXEO06nFGovrSi9B1XmrHKiZxCMuHxScR+4ji3t/8AfZDi65UH9FDtj
+         Sasnv1SgduyP0U5zOcMotVtgqBOegnEhk2LmuIw7UIvZSyvS0KVpmANRtXVQK3kcssnl
+         /u6btSul0o8XrvyrY4LI8eLxUReYuhFTQ8c5INaJxyah4Ph9msAPq+OocDzKV60DiHyN
+         KloHdGzrVZzQORm+n6QE6SYLkx6oi4+c9IelApIqkRyeW/0zVm3BXDwIEbg1pVG3Zg+P
+         ZzOdtqj4XoEqlKCDpRGWunZxiZkGGqDXWHwyas4rlUK52PRWRrnRjj0lz11gU14acTXF
+         noaw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795952217; x=1796557017;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=Up52CMH6/hGgI+D6aYI89f0C8Pa2k+oiKGw23/udMKg=;
+        b=d7woe+Ye6ympo0ap47ouX6GZxBpK99Hzo+qRKDwehz1QZNz/a6sUpAx9sQ97GF/7Sl
+         pZR1EM29mqrU0J+BB8XQPp37x5GB6sx90mi6h1ymPQnueSAGZhR1aww8/4fx92o2+SqB
+         KB1OXb4v4o1iiq3ZpMUItKmfzr36yi3tXJBUW2i8ehuaAQ+/DAVSnWuvPKuzx93p51/V
+         mOWGo6ju0JVK/sV59cLlbY4EqkPv61R8m6XnBqz9HF1Ru9VmO/8gtwiw41yb0hYnroPa
+         +reSab957EPLIJcMg1XdaF7vmHDeH3s9U/0UFgZsdaq5Ik7ga3NbkqFgiLybeWxINlV8
+         /+zQ==
+X-Forwarded-Encrypted: i=1; AL+hErF/BmFbQ8qBg3NgDF3SEVd942JAVpLAxc/QqJkqEu9jlL39TsIutno4e2Y/oStJ0XOIOHb5pQaR0VEqKxMlxdY=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8JcWOM0tDh0WNyrJvnTiRxNjMCapWCSrnjo5k/u639KiE9n2AQ
+	KpByhOLMj7FuAVYBURDRUYCbQANTELA67Blgq2pAE0FsNXFqfpPRQmUH78rMrrdViLs=
+X-Gm-Gg: AZFdTZd7uAhqJ27gOyx3W6s2nKlnMnw98feQUM/4NUX1lJPNTFi9P/sHaHZ3R32WLzy
+	b6NPuetoSeYVSSWFqYQuEFyqVBE7eLPHQSZD9GeVOi8NOd3seqTwnrauhVyYHG6JabQFmwHdm3h
+	Q/5ngf6DwOjcyzhxxbIGpInjrWFyEsBFl7JtaryRYgmwMMW8Z1YP68cP1hNnLhssIESvJTZITO6
+	+1MoxjitlzAe3ej/xQZR/1dj1iJG57hhaOJABNYtCPFqe/D5It7f5HZqPBGMxSt2qBfRS22jGrA
+	8VCUAiRROquCREXFr0BuPzWTJ0/K42vrVFLib/wjH992O8v/tIR+WF49h5mgpZ9cPEmSmFPFZhp
+	SPecP392RouIcj8MptJbySH1wmErCU186rmLja75s9vra9iKUsG4iMDWsfgo4egWUApp3g5jllM
+	/QltiCISzQfEHJyzzy0imDceqVL/TnWYMPp6DXKzdtluITcdYWdPmQEUYYLb547FxuDEUxzuXix
+	KLL3mW59F/9XVp1T1R/BDIdR14PD4otb0i33VXEAH5v9kFSOMaKlir7seEiuj/YIJl8FeNI8hi6
+	Cnu1kTVKL6942R6NN0ZQOrJ1+1AZ/zrfXMEcrgdEXoU46ww25XZ8+qU085k53S9bTbY0XSLLQu9
+	eLmnb03p5BBgo67fklGgfvY/Lv2cwSbICqkUoqFkCdDjNPZr9Vw==
+X-Received: by 2002:a05:600c:1d8c:b0:4bb:5345:606b with SMTP id 5b1f17b1804b1-4bb8882358dmr599751225e9.31.1795952216666;
+        Sun, 29 Nov 2026 03:36:56 -0800 (PST)
+Received: from [192.168.1.22] (cst-prg-55-250.cust.vodafone.cz. [46.135.55.250])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4b34e9c3ffesm43301748f8f.19.2026.11.29.03.36.53
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 29 Nov 2026 03:36:56 -0800 (PST)
+From: Tomeu Vizoso <tomeu@tomeuvizoso.net>
+Subject: [PATCH v4 00/14] New DRM accel driver for Texas Instruments' C7x
+ DSPs
+Date: Sun, 29 Nov 2026 12:35:33 +0100
+Message-Id: <20261129-thames-v4-0-003b1e3365bf@tomeuvizoso.net>
 X-Mailing-List: linux-hardening@vger.kernel.org
 List-Id: <linux-hardening.vger.kernel.org>
 List-Post: <mailto:linux-hardening@vger.kernel.org>
@@ -58,201 +93,238 @@ List-Unsubscribe: <mailto:linux-hardening+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hardening+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="kyhn5sud5zmscrzx"
-Content-Disposition: inline
-In-Reply-To: <20261129085612.22266-8-jackwallner@gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-B4-Tracking: v=1; b=H4sIAAUODGsC/22NwQ6CMAxAf4Xs7My6ji3z5H8YDxOq7AAzDBeV8
+ O8ODmiCx9f2vY4sUu8pskMxsp6Sjz50GdSuYFXjuhtxX2dmUkgtAJAPjWspckQF0jhZW6hZPr7
+ 3dPXPJXQ6Z258HEL/WroJ5ukmkYALbi1akRcWTXUcQkuP5N8hhn1HA5tDSf7KapVllskqpzVqE
+ qX4L+Mqg5Dfz5hldBclnAMDpdnK0zR9AOcIP8QcAQAA
+X-Change-ID: 20260113-thames-334127a2d91d
+To: Nishanth Menon <nm@ti.com>, "Andrew F. Davis" <afd@ti.com>, 
+ Randolph Sapp <rs@ti.com>, Jonathan Humphreys <j-humphreys@ti.com>, 
+ Andrei Aldea <a-aldea@ti.com>, Chirag Shilwant <c-shilwant@ti.com>, 
+ Vignesh Raghavendra <vigneshr@ti.com>, Beleswar Padhi <b-padhi@ti.com>, 
+ Tero Kristo <kristo@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Oded Gabbay <ogabbay@kernel.org>, 
+ Jonathan Corbet <corbet@lwn.net>, Sumit Semwal <sumit.semwal@linaro.org>, 
+ =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
+ Robert Nelson <robertcnelson@gmail.com>, David Airlie <airlied@gmail.com>, 
+ Simona Vetter <simona@ffwll.ch>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ Jani Nikula <jani.nikula@linux.intel.com>, 
+ Tvrtko Ursulin <tursulin@ursulin.net>, 
+ Markus Elfring <Markus.Elfring@web.de>, 
+ Bjorn Andersson <andersson@kernel.org>, 
+ Mathieu Poirier <mathieu.poirier@linaro.org>, Suman Anna <s-anna@ti.com>, 
+ Kees Cook <kees@kernel.org>, "Gustavo A. R. Silva" <gustavoars@kernel.org>, 
+ Shuah Khan <skhan@linuxfoundation.org>, 
+ Randy Dunlap <rdunlap@infradead.org>, Philipp Stanner <phasta@kernel.org>
+Cc: linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org, 
+ linux-doc@vger.kernel.org, linux-media@vger.kernel.org, 
+ linaro-mm-sig@lists.linaro.org, Tomeu Vizoso <tomeu@tomeuvizoso.net>, 
+ linux-remoteproc@vger.kernel.org, linux-hardening@vger.kernel.org
+X-Mailer: b4 0.15.2
 
+This series adds a new DRM accel driver that supports the C7x DSPs
+inside some Texas Instruments SoCs such as the J722S (the only SoC
+currently supported). These can be used as accelerators for various
+workloads, including machine learning inference.
 
---kyhn5sud5zmscrzx
-Content-Type: text/plain; protected-headers=v1; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-From: Alejandro Colomar <alx+linux-hardening@kernel.org>
-To: Jack Wallner <jackwallner@gmail.com>
-Cc: Kees Cook <kees@kernel.org>, linux-hardening@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, Andy Lutomirski <luto@kernel.org>, 
-	Thomas Gleixner <tglx@kernel.org>, Vincenzo Frascino <vincenzo.frascino@arm.com>
-Subject: Re: [PATCH 7/8] vdso/align: Preserve object size through PTR_ALIGN()
-Message-ID: <awwD4Mnb1qtKSfHx@devuan>
-References: <20261129085612.22266-1-jackwallner@gmail.com>
- <20261129085612.22266-8-jackwallner@gmail.com>
-MIME-Version: 1.0
-In-Reply-To: <20261129085612.22266-8-jackwallner@gmail.com>
+This driver attaches to the DSPs through remoteproc and talks to the
+firmware running on them through shared memory and a mailbox. The
+firmware is the accelerator's command processor: the driver pushes Jobs
+onto a per-core Ring in shared memory and rings a mailbox doorbell; the
+firmware runs each Job's Kernel in the DSP's user mode on the client's
+own page table, writes the Job's sequence number when the Job is done
+and rings back.
 
-Hi Jack,
+The kernel driver itself allocates buffers, manages contexts and submits
+jobs to the DSP firmware. It also populates the per-client page tables
+with io-pgtable-arm.
 
-> Date: 2026-11-29 00:56:09-0800
-> From: Jack Wallner <jackwallner@gmail.com>
->
-> PTR_ALIGN() rounds a pointer up by casting it to unsigned long, aligning
-> the integer and casting the result back. Compilers do not track which
-> object a pointer points into across that round trip, so
-> __builtin_object_size() and __builtin_dynamic_object_size() report
-> "unknown" for the result. FORTIFY_SOURCE then cannot bound a memcpy() or
-> similar call made through an aligned pointer.
->=20
-> Compute only the padding as an integer and add it to the original
-> pointer instead. The resulting address is the same, and both GCC and
-> Clang keep the object size. With
->=20
-> 	char *heap =3D kmalloc(200, GFP_KERNEL);
-> 	char *p =3D PTR_ALIGN(heap + 3, 64);
->=20
-> __builtin_dynamic_object_size(p, 0) is SIZE_MAX before this patch and
-> the number of bytes left in the allocation after it (136 if kmalloc()
-> returned a 64 byte aligned address), on GCC 13.3 and on Clang 18. The
-> same holds for pointers into stack objects and into struct members.
->=20
-> The argument has to be evaluated once and used twice, so PTR_ALIGN()
-> becomes a statement expression. Every current user is inside a function.
-> The casts use __force so that sparse stays quiet for the callers that
-> align __user and __iomem pointers.
->=20
-> The alignment itself compiles to the same instructions as before: at
-> -O2, GCC 13.3 on x86-64 and Clang 18 on x86-64, i386, arm, arm64,
-> riscv64 and powerpc64le emit identical code for the old and the new
-> form. In allmodconfig builds the text of the roughly 100 objects that
-> use PTR_ALIGN() grows by 0.09 to 0.15 percent in total on x86-64, i386,
-> arm64 and powerpc and by 0.35 to 0.5 percent on arm and riscv, the new
-> test case included. I attribute that to the compiler now carrying an
-> object size to more call sites.
->=20
-> PTR_ALIGN_DOWN() is left alone on purpose. Rounding down commonly gives
-> a pointer to before the start of the object the argument points into,
-> such as the start of the page holding it, and that pointer must not be
-> bounds checked against the smaller object. It has 25 users, most of them
-> page table and page start arithmetic, and can be looked at separately.
->=20
-> One thing does change for callers. Where GCC can see that the argument
-> points into a member of a structure, the result is now bounded by that
-> member as well (__builtin_dynamic_object_size(p, 1)), and FORTIFY_SOURCE
-> warns about a memcpy() through it that runs past the end of the member.
-> Two callers in crypto/ stepped past a member on purpose. The first patch
-> of this series changes them.
->=20
-> The same goes for Clang's -fsanitize=3Dlocal-bounds
-> (CONFIG_UBSAN_LOCAL_BOUNDS, which UBSAN_BOUNDS with UBSAN_TRAP enables):
-> an access through the result into an object whose size Clang can see is
-> now bounds checked, where the cast used to hide it. A kernel built with
-> Clang 18, UBSAN_BOUNDS and UBSAN_TRAP passes the fortify KUnit suite and
-> the crypto self-tests with and without this series. I did not test that
-> configuration beyond that.
->=20
-> To find the callers that could get a new FORTIFY report I had the
-> compiler list them. I built allmodconfig with a temporary PTR_ALIGN()
-> that calls a function declared with __attribute__((warning)) whenever
-> __builtin_dynamic_object_size() of the result is known, which reports
-> each call site after inlining. That covered the C files that use
-> PTR_ALIGN() and the directories that reach it through header helpers
-> (crypto/, lib/crypto/, drivers/crypto/, block/, drivers/md/, fs/crypto/,
-> security/keys/ and the net and driver directories that use those
-> helpers), with GCC 13.3 for x86-64, i386 and arm64 and with Clang 18 for
-> x86-64 and arm64. Code that builds only for other architectures is not
-> covered.
->=20
-> A size is visible at 69 call sites. At 62 of them it is the size of the
-> whole allocation or stack buffer being aligned, so a report there would
-> be a real overflow. At 7, with GCC only, it is the size of a struct
-> member: the two crypto callers above, and drivers/dma/ste_dma40.c (2),
-> drivers/i2c/busses/i2c-ismt.c (2) and
-> drivers/net/ethernet/broadcom/bnxt/bnxt.c (1), where the member is the
-> buffer being aligned. Of those three drivers only i2c-ismt.c passes the
-> result to a fortified function, and its copies fit: at most 32 bytes at
-> offset 1 of a buffer with at least 33 bytes left after alignment.
->=20
-> Link: https://github.com/KSPP/linux/issues/191
->=20
-> The change and this changelog were written by an AI coding assistant
-> (Claude, run in Claude Code) at my direction. See the cover letter for
-> how it was used and tested.
->=20
-> Signed-off-by: Jack Wallner <jackwallner@gmail.com>
-> ---
->  include/vdso/align.h | 23 ++++++++++++++++++++++-
->  1 file changed, 22 insertions(+), 1 deletion(-)
->=20
-> diff --git a/include/vdso/align.h b/include/vdso/align.h
-> index 02dd8626b..0b9fbac98 100644
-> --- a/include/vdso/align.h
-> +++ b/include/vdso/align.h
-> @@ -8,7 +8,28 @@
->  #define ALIGN(x, a)		__ALIGN_KERNEL((x), (a))
->  #define ALIGN_DOWN(x, a)	__ALIGN_KERNEL((x) - ((a) - 1), (a))
->  #define __ALIGN_MASK(x, mask)	__ALIGN_KERNEL_MASK((x), (mask))
-> -#define PTR_ALIGN(p, a)		((typeof(p))ALIGN((unsigned long)(p), (a)))
-> +
-> +/*
-> + * Only the distance to the boundary is computed as an integer. Applying=
- it
-> + * to the original pointer, instead of casting the aligned integer back =
-to a
-> + * pointer, lets the compiler keep track of the object being pointed int=
-o, so
-> + * __builtin_object_size() and __builtin_dynamic_object_size() still wor=
-k on
-> + * the result. @p must be a pointer: use ALIGN() for integers such as
-> + * dma_addr_t.
-> + *
-> + * PTR_ALIGN_DOWN() keeps the integer round trip on purpose: its result =
-often
-> + * points before the start of the object that @p points into (the start =
-of
-> + * the page holding it, for example), which must not be bounds checked
-> + * against that object.
-> + */
-> +#define PTR_ALIGN(p, a)							\
-> +({									\
-> +	typeof(p) __ptr_align_p =3D (p);					\
+No carveout holds buffers any more: every buffer is the kernel driver's
+and mapped through the DSP's MMU in the client's own page table, which
+answers Andrew F. Davis's question on v2. The one reserved region the
+driver uses is the first 256 KiB of the IPC pool, where the handshake,
+the Ring, the Context table and the Jobs' transfer tables live. A buffer
+that a DMA transfer names must be physically contiguous, since the DRU
+does not go through the MMU; the client asks for that at creation. Such
+a buffer is coherent memory the CPU maps write-combined, as Ethos-U and
+vc4 do, from the default CMA pool, which a model's largest buffer can
+exceed.
 
-This 'typeof(p)' could be replaced with just 'auto', right?
+If there is more than one C7x DSP core, the driver will load balance
+jobs between them with drm-gpu-scheduler.
 
-> +	unsigned long __ptr_align_v =3D (unsigned long)__ptr_align_p;	\
-> +									\
-> +	(__force typeof(p))((void __force *)__ptr_align_p +		\
+The firmware isolates clients by using its MMU to protect their memory
+and by running their kernels at a lower privilege level.
 
-The attribute makes more sense before the type, not in between.
-I see both uses already existing in the kernel, but attributes shouldn't
-go there.
+Besides executing user-generated DSP kernels, the firmware can also
+execute DMA transfers at the request of userspace. These don't go via
+the MMU, so are validated by the kernel driver.
 
-	(__force void *)
+The source code for the firmware running on the DSP is available at:
+https://gitlab.freedesktop.org/tomeu/thames-firmware/ mostly under the MIT
+license. The ABI with the firmware is defined in a shared header with
+versioning. This series was tested with the firmware at its tag
+thames-v4.
 
+Known limitations of this version:
 
-Have a lovely day!
-Alex
+- Runtime power management is not implemented (system suspend and
+  resume are).
+- The J722S does not resume from s2idle with TI's shipped
+  system-controller firmware, on the EVM or on the BeagleY-AI, with or
+  without this driver loaded. The driver's suspend and resume callbacks
+  ran on the BeagleY-AI as the freeze and thaw of a hibernation attempt,
+  also with Jobs in flight, but never across a real suspend.
+- The submit IOCTL waits on no sync object, which a Vulkan driver will
+  need.
+- The 4D block move is the only DMA transfer type accepted.
+- One firmware image serves both cores; a core found running another
+  firmware stays offline after the handshake's five seconds, until
+  remoteproc stops and starts it.
+- The DRU channel stride is stated for the J722S instead of queried.
+- The J722S is the only SoC this version runs on.
 
-> +			    (ALIGN(__ptr_align_v, (a)) - __ptr_align_v)); \
-> +})
->  #define PTR_ALIGN_DOWN(p, a)	((typeof(p))ALIGN_DOWN((unsigned long)(p), =
-(a)))
->  #define IS_ALIGNED(x, a)		(((x) & ((typeof(x))(a) - 1)) =3D=3D 0)
-> =20
-> --=20
-> 2.43.0
->=20
->=20
+Two additions were needed in the device tree bindings:
 
---=20
-<https://www.alejandro-colomar.es>
+- a second mailbox doorbell, since remoteproc's own serves rpmsg and
+  this firmware rings the Ring's; and
+- reg entries for the AUX SRAM and the DMA engine's registers, which
+  the driver maps into every client's page table.
 
---kyhn5sud5zmscrzx
-Content-Type: application/pgp-signature; name="signature.asc"
+Everything else is done in userspace, as a Gallium driver (also called
+thames) that is part of the Mesa3D project: https://docs.mesa3d.org/teflon.html
 
------BEGIN PGP SIGNATURE-----
+Userspace portion of the driver: https://gitlab.freedesktop.org/mesa/mesa/-/merge_requests/39298
 
-iQIzBAABCgAdFiEES7Jt9u9GbmlWADAi64mZXMKQwqkFAmsMBoYACgkQ64mZXMKQ
-wqksoQ//aq3mQGnG5V5YlxFwdkMuEY1uZiWAo4i+PXWy9+pAYEs34cQAWg+7wKQA
-GIa0VZo3yLrjkwowEGmQaM1b+nn1Nys/zJMirR6hDKnLRQHjFowsKFX7wl1GYA3I
-HlgVrUGkGlgT5ZkVW3zkTETOUoAWTn7VrlyQZm0Uqac13SNvcTGJ1OoYyfs+ygSn
-Bx0o0a+1GE/6uxoY5TX3lPCdN2t7sHQOZNxnk+1/7ofFh2lHMYcUVTmxeEPavoCu
-LK7slgdScRH46Zk1s+cQ1ub2dswP6k/qz/r0LQMBzVBi168kPAAYaI32Hoj0KUZj
-XXDLLFv4JXpbwCHdammsfzvxzPEXDRSTEyaft13VXkk8DI13rMqnzoRAUD5beMCE
-PnyltPKeWYFo1V+/m0vGf/HAF3UsgMF+hEdR3AFtAprMRogVsqXhd9udjiLshf7/
-6gy6Df440bMGBuv/8GyWfDXFIC8pN1kYcrezXuIFcw90OdavwySlNRIsnkPAMDqp
-zkQCmqmpAwDmDKbN6k0xqs8N/x4rx3Q5IdLPbbj7EkAuQ1FvXdkX8By3Diht6q4Y
-ofSlvXyKEoYhbR/mF8Xd9Z6eNLTPx48yF/avYDsscu2Ny7pJzwpcimCo3NepsEWb
-eH+oOlc71y3tBaW4PaqbPjrgYYVOhUWv8su2DcBoE8KigeriiKg=
-=ciqD
------END PGP SIGNATURE-----
+Signed-off-by: Tomeu Vizoso <tomeu@tomeuvizoso.net>
+---
+Changes in v4:
+- The firmware requests its own timer from the system controller; the
+  timers' power domains are gone from the bindings, the device tree and
+  the driver
+- A core is attached whenever remoteproc starts it; the probe no longer
+  boots cores or defers while remoteproc's auto-boot is pending
+- The platform device is created only with an available C7x node
+- The capability query carries the kernel driver's own limits and the
+  hardware ID
+- Contiguous buffers come from the GEM DMA helper, coherent and
+  write-combined
+- Client buffers are no longer 2 MiB aligned and are mapped in 4 KiB
+  pages only (Christian König)
+- A buffer unbound while Jobs of its Context may run is kept until they
+  end
+- A transfer's destination is bounded by the counts the DRU walks
+- After a reset the firmware empties the Ring; the kernel no longer
+  moves its head
+- The uAPI comments state each errno
+- The driver depends on 4 KiB host pages
+- List the two sub-mailboxes as items (Krzysztof Kozlowski)
+- Smaller changes are listed in each patch
+- Link to v3: https://patch.msgid.link/20261023-thames-v3-0-3ab40aa17157@tomeuvizoso.net
 
---kyhn5sud5zmscrzx--
+Changes in v3:
+- Shared-memory ring and mailbox doorbell replace rpmsg
+- The kernel driver writes the client page tables
+- Buffers are bound at userspace-chosen DSP addresses
+- Kernels run in the DSP's user mode; faults reported per job
+- DRU transfers submitted by userspace, checked and translated by the kernel driver
+- System suspend and resume
+- Versioned firmware ABI; hardware ID reported and checked against the SoC
+- Firmware rewritten bare-metal, MIT
+- Link to v2: https://lore.kernel.org/r/20260114-thames-v2-0-e94a6636e050@tomeuvizoso.net
+
+Changes in v2:
+- Add thames_accel.h UAPI header (Robert Nelson).
+- Link to v1: https://lore.kernel.org/r/20260113-thames-v1-0-99390026937c@tomeuvizoso.net
+
+To: Bjorn Andersson <andersson@kernel.org>
+To: Mathieu Poirier <mathieu.poirier@linaro.org>
+To: Rob Herring <robh@kernel.org>
+To: Krzysztof Kozlowski <krzk+dt@kernel.org>
+To: Conor Dooley <conor+dt@kernel.org>
+To: Suman Anna <s-anna@ti.com>
+To: Tomeu Vizoso <tomeu@tomeuvizoso.net>
+To: Oded Gabbay <ogabbay@kernel.org>
+To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>
+To: Maxime Ripard <mripard@kernel.org>
+To: Thomas Zimmermann <tzimmermann@suse.de>
+To: David Airlie <airlied@gmail.com>
+To: Simona Vetter <simona@ffwll.ch>
+To: Kees Cook <kees@kernel.org>
+To: "Gustavo A. R. Silva" <gustavoars@kernel.org>
+To: Sumit Semwal <sumit.semwal@linaro.org>
+To: Christian König <christian.koenig@amd.com>
+To: Jonathan Corbet <corbet@lwn.net>
+To: Shuah Khan <skhan@linuxfoundation.org>
+To: Randy Dunlap <rdunlap@infradead.org>
+To: Nishanth Menon <nm@ti.com>
+To: Vignesh Raghavendra <vigneshr@ti.com>
+To: Tero Kristo <kristo@kernel.org>
+To: Philipp Stanner <phasta@kernel.org>
+Cc: linux-remoteproc@vger.kernel.org
+Cc: devicetree@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org
+Cc: dri-devel@lists.freedesktop.org
+Cc: linux-hardening@vger.kernel.org
+Cc: linux-media@vger.kernel.org
+Cc: linaro-mm-sig@lists.linaro.org
+Cc: linux-doc@vger.kernel.org
+Cc: linux-arm-kernel@lists.infradead.org
+
+---
+Tomeu Vizoso (14):
+      dt-bindings: remoteproc: k3-dsp: Add the L2 auxiliary and DRU regions
+      dt-bindings: remoteproc: k3-dsp: Allow a second sub-mailbox
+      accel/thames: Add header with IPC definitions
+      accel/thames: Add driver for the C7x DSPs in TI SoCs
+      accel/thames: Create a context per client on device open
+      accel/thames: Add IOCTLs for BO creation and mapping
+      accel/thames: Add support for submitting DMA operations
+      accel/thames: Add IOCTLs for job creation and submission
+      accel/thames: Recover from faults and timeouts
+      accel/thames: Add IOCTL for memory synchronization
+      accel/thames: Install memory mappings populated and dirty
+      Documentation: accel/thames: Add initial docs
+      arm64: dts: ti: k3-j722s: Add the AUX L2 SRAM and DRU regions
+      arm64: dts: ti: k3-j722s: Add second submailbox to the C7x cores
+
+ Documentation/accel/index.rst                      |    1 +
+ Documentation/accel/thames/index.rst               |   54 +
+ .../bindings/remoteproc/ti,k3-dsp-rproc.yaml       |   18 +-
+ MAINTAINERS                                        |    9 +
+ arch/arm64/boot/dts/ti/k3-j722s-main.dtsi          |   16 +-
+ .../boot/dts/ti/k3-j722s-ti-ipc-firmware.dtsi      |   16 +-
+ arch/arm64/boot/dts/ti/k3-j722s.dtsi               |    4 +
+ drivers/accel/Kconfig                              |    1 +
+ drivers/accel/Makefile                             |    3 +-
+ drivers/accel/thames/Kconfig                       |   32 +
+ drivers/accel/thames/Makefile                      |   12 +
+ drivers/accel/thames/thames_abi.h                  |  242 ++++
+ drivers/accel/thames/thames_core.c                 |  808 ++++++++++++
+ drivers/accel/thames/thames_core.h                 |  120 ++
+ drivers/accel/thames/thames_device.h               |  112 ++
+ drivers/accel/thames/thames_drv.c                  |  588 +++++++++
+ drivers/accel/thames/thames_drv.h                  |   83 ++
+ drivers/accel/thames/thames_gem.c                  | 1080 ++++++++++++++++
+ drivers/accel/thames/thames_gem.h                  |   74 ++
+ drivers/accel/thames/thames_job.c                  | 1333 ++++++++++++++++++++
+ drivers/accel/thames/thames_job.h                  |   86 ++
+ drivers/accel/thames/thames_trace.h                |   77 ++
+ drivers/accel/thames/thames_transfers.c            |  401 ++++++
+ drivers/accel/thames/thames_transfers.h            |   52 +
+ include/uapi/drm/thames_accel.h                    |  820 ++++++++++++
+ 25 files changed, 6031 insertions(+), 11 deletions(-)
+---
+base-commit: 5ce32a0c94a827ff44ee60898c28060714dcff75
+change-id: 20260113-thames-334127a2d91d
+
+Best regards,
+--  
+Tomeu Vizoso <tomeu@tomeuvizoso.net>
+
