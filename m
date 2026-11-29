@@ -1,79 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1795937265;
-	b=KJg8ax4IWjET4zy21flRsS4lJ8BviG/FQW3BvKehQbf5zeZKgFz5lGldc7ltooc5M7kX
-	 dOfn9FpZa1ZvHbV+BL3q18Nvu8SOIN9ATwj+sZOI/fxjV0zD1Vm4uotJt+APk2zJ9h0Jw
-	 x2sws2Zfi/LcDMbOPjdiKxqcnBMKubOmutKErzx2DmrPMGVFuGb+Q/90WFCsxFPHFml2K
-	 vlMsHNpd0b+zXAoWKo1PbBtuCINaQBOe/RlUdrlRiHvdXFkrmzw9H1JkLTOMx65gIYnuy
-	 FFSznL6beeR/dOMKsvAnHE6m5UUrexxukE+23kV5NT3AGn2YMC8xmCiAPvNeodJgmPw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795937265;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=0CDrCn9tzwVDry50m3nvlT1nRd1EibMUOWlkwZaBkFI=;
-	b=m8N1GelTYRBtlBff4dWQllx4VUGn+gjrtyftCH9RDwhMVSmgdHUjEmkgLTF25T8Szpg2
-	 Kj4a4RyEaEvLlX6ZtuZphm6N2c6NRW00/iPwoMHEtdbiLItSB6UjrkwPWfbhw/9GqsBZ8
-	 bUXP/0RVN64244lc5CtiHPL8JAAduNkOwkPFVR5PKvaZBSlGMtONFXxrmGMiasdmCqV08
-	 ZjpyC0/0tmSO+jInLG15hjFdssvdWW5dkuDC+nKPZBod2BCZR+ukS3s4T/3yblkZmL2Ey
-	 lhWIO9eLpNzjosLAFG+K6csVo/0iFMt7YFD8gwYfJFWAPSEvO3awBSYcgg24y2w9vhg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="izT5zK/F";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9EC96606A6A3;
-	Sun, 29 Nov 2026 07:27:45 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=izT5zK/F
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1795937265;
-	b=gre+0fzEbiYTE9vIuKt0TyUlda0V/Ns501SxRtYBt9aLydT9W4K905vDPctP1ZpA2/aM
-	 tJoi8wW+7F+gBNLhdG+iXjSatNPCpuuWZ8W1DjJa+55SxFnArE7Fbad69b3YRb8ianuJi
-	 qLx1XVnu1o6FHc7tcpg2mIrNd0aDBHMjn+7Ml0PXPhoJdmGIFXmcFaM5YRhGQtgy1SxHm
-	 TA9Ua5xRsLucdaHoxatsn3HdCKYCOcd7gB8aMf1u0xvrSWip/IDWIjbvw+cbrwdwvoHWp
-	 LGy7u0ujM74aA9GHa3ktUoCEOQZLIKmGcCdYW5uw22FjT+/I7wl0SEiSL8jqP0s6KRQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1795937265;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=0CDrCn9tzwVDry50m3nvlT1nRd1EibMUOWlkwZaBkFI=;
-	b=2M0CmWskL0LQOum8hldxQm2Z7FCWYm3lA8g6EHk/+L8H1NLhNGf1RaQxNv3TFG/aXJ/d
-	 k+w5nkDQ/R+mD8rUfuedFDbSCQUxFaNNkj7iZbTmVEUxrJ/sobn9OuI5/aLVMiJkRPY2h
-	 SHXJzGesZrGneEPFJHVGFV+qZ016c3VzUKz2LAIBAMi0h7WR0Bm5aRdxAqvfxLy3iChIL
-	 g847AyPGPSRPBcn5aTLZ3MKu3HPRlqhPtlhIMXasrS711JK1yzZvzUt8VqSkyjHtTl07u
-	 vwqSknMzgVNsld6ioIZ4ghoGY4Y9Di1ciJcvGi/ErxpJDI16rRmByxJzD63doaBBuDw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.171
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1795938067;
+	b=VCkFITb7NTLenytQ56dsQmkKvHKd0Xbd7M+3baFW+ILHZUVYdMH5pJcs7NMBBTqEr298
+	 E8+7ioTCXNoppmW6fCmqRLVfFm0xBl+lrrrA6tC3/Rn5A2NTy50Z+OOxXs/8IeTe+L4Qh
+	 14+M3XNwiiv/OkM7Nl8HyQOfiVJwJlm23qSTF3P+WIowntIBlStbUiXcBp4NYvVTq94EC
+	 muJ8/0fjRrXCEyd95NWAazbxiE4xoC8mBQPPIIPE+7JpNFlJetJ/le7bwcoGuX5gRI039
+	 TXw9zh/9VXk83kzRJxfJIgG9/MbuHGFKqEL+oXAmbGXVTCv3cwgPVpTu2vTyhEbK5aQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795938067;
+	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Subject:From:To:Cc:
+	 Date:In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 User-Agent:MIME-Version:X-MBO-RS-ID:X-MBO-RS-META:X-Rspamd-Queue-Id;
+	bh=7mQwl2XfIlq0By1RCby2Av24QwMSQKbAWNYqBypl6GU=;
+	b=UuZZIjn/xfDXveCa0/4k/tLA7kj4POiuCiINdGxRMlSKCTkaQWzSxwKhUr9pncm8I9Qs
+	 uPu5Skm9fyCfAJs2uJd6DcwH3HLaWxLlEteC0B98+z0aFvWL8dBQW9ywx9zVHVi/NAlmd
+	 iXNah67GX65riKSqHHiD37uUeYSFbVSo0YllHjohiJuCDWYhQHAzlj1p69r7ZzIPdHd1K
+	 7jrWVGON4Vk+5wqrWs76F3k0osp84ojfUTZQ9lBXZyzCkxjfGa2bMASGcqjIxzueep9Z+
+	 I4eYLVOXhBiuWV0DP9ujgYJfI/dFid+PTZTYpLCDjLLHl3EjfdEZWxx126nAlbOBl8A==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=mailbox.org;
+	spf=pass smtp.mailfrom=mailbox.org;
+	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=dc78UcKS;
+	arc=none smtp.remote-ip=80.241.56.171
+Received: from mout-p-201.mailbox.org (mout-p-201.mailbox.org [80.241.56.171])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id C97311F000C1;
-	Sun, 29 Nov 2026 07:27:40 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795937265;
-	bh=0CDrCn9tzwVDry50m3nvlT1nRd1EibMUOWlkwZaBkFI=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=izT5zK/FsHqNc99uq73IW0kTWeqZryphnTXnv9sGjsRTqTa6hO96WEzg+6S7wIIKs
-	 IH4q0HDqoyaC/oPRZa1kIyqhMIDAj5JVZ8cPNOnuQtAJhpfa0TS0COUD/7FNyPRbr8
-	 xoisuntw4pNJAefgtVzHSDygHi14satHEH3nvlObRqNmOmjarI0zjsy2Ar+LmXQGuz
-	 UKnDlOBORE4I5kyHiQSYMi+DGiBbQaZu+QqIqZMn3W4YPWDnuUXd2NNec7aC790XWC
-	 R0VOBeyQQDWybLBoVsm140BGwElb3JqTfq5vMGOSzJbOpfwlqiEM16CPJBggI56ni0
-	 5B2W3pY4fubqw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 563194E390;
-	Sun, 29 Nov 2026 07:27:40 +0000 (UTC)
-From: Arina Kharlamova via B4 Relay <devnull+arina.kharlamova.mbzuai.ac.ae@kernel.org>
-Date: Sun, 29 Nov 2026 11:27:38 +0400
-Subject: [PATCH] drm/nouveau/gsp: Set the registry value length before
- copying it
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA4A5606A31C;
+	Sun, 29 Nov 2026 07:41:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA4A5606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=dc78UcKS
+Received: from smtp202.mailbox.org (smtp202.mailbox.org [IPv6:2001:67c:2050:b231:465::202])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-p-201.mailbox.org (Postfix) with ESMTPS id 4jcfGH5hwyzMlmW;
+	Sun, 29 Nov 2026 08:40:55 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
+	t=1795938061;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=7mQwl2XfIlq0By1RCby2Av24QwMSQKbAWNYqBypl6GU=;
+	b=dc78UcKSbdcYbpkJz4dBdb7M3nUmjgT37L7fJ7HQaSxCYr/j1/k4g0PrsrGvD8nSYZle3E
+	m6soAUpxPsgFctwR049zr75FmF9pil2HUSpWRKM1WmUEq9l5X1Tp3JmvIpUZYUQI1jQdiN
+	NgaCO/XgMVnSOHqjJqx6kU5s5UFjo2po8TJm+K6ge7QTBr0yDWYVT/CzPZBCA9ofX/S+Zb
+	lEd+kUrpQXajCtZ4IvI96mtr19+RP+1mv3CVWnVlAa36zvv4uEMAX1GWQ4JRRWxvNYMK90
+	A1SY8lh8qYo9Qt2/GPfBSo1BJMvSeZ+lowOdtNjFlLNCANVjWDqCc3iI2oFoRA==
+Authentication-Results: outgoing_mbo_mout;
+	dkim=none;
+	spf=pass (outgoing_mbo_mout: domain of manuelebnerli@mailbox.org designates 2001:67c:2050:b231:465::202 as permitted sender) smtp.mailfrom=manuelebnerli@mailbox.org
+Message-ID: <64a9e601da9b44bd8f8b141023c5b214b89cc34e.camel@mailbox.org>
+Subject: Re: [PATCH v2] slab: fix the kernel-doc of kmalloc_flex() on
+ counter overflow
+From: Manuel Ebner <manuelebnerli@mailbox.org>
+To: arina.kharlamova@mbzuai.ac.ae, Jonathan Corbet <corbet@lwn.net>, Shuah
+ Khan	 <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>,
+ Kees Cook	 <kees@kernel.org>, "Gustavo A. R. Silva"
+ <gustavoars@kernel.org>, Vlastimil Babka <vbabka@kernel.org>, Harry Yoo
+ <harry@kernel.org>, Hao Li <hao.li@linux.dev>,  Christoph Lameter	
+ <cl@gentwo.org>, David Rientjes <rientjes@google.com>, Roman Gushchin	
+ <roman.gushchin@linux.dev>
+Cc: workflows@vger.kernel.org, linux-doc@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-hardening@vger.kernel.org, 
+	linux-mm@kvack.org
+Date: Sun, 29 Nov 2026 08:40:44 +0100
+In-Reply-To: <20261129-slab-doc-v2-1-666aeac2fcc3@mbzuai.ac.ae>
+References: <20261129-slab-doc-v2-1-666aeac2fcc3@mbzuai.ac.ae>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.62.1 (3.62.1-1.fc45) 
 X-Mailing-List: linux-hardening@vger.kernel.org
 List-Id: <linux-hardening.vger.kernel.org>
 List-Post: <mailto:linux-hardening@vger.kernel.org>
@@ -83,85 +83,76 @@ List-Unsubscribe: <mailto:linux-hardening+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hardening+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261129-s2p-c18-v1-1-d4809e8f064b@mbzuai.ac.ae>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
- vPSU3UzU4B8JSMDIzNDQyNL3WKjAt1kQwtdAwtzk+SUFBMLoyRDJaDqgqLUtMwKsEnRsRB+cWl
- SVmpyCUi7Um0tAAf7PUlrAAAA
-X-Change-ID: 20261129-s2p-c18-0874cdd482b1
-To: Lyude Paul <lyude@redhat.com>, Danilo Krummrich <dakr@kernel.org>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Kees Cook <kees@kernel.org>, "Gustavo A. R. Silva" <gustavoars@kernel.org>, 
- Timur Tabi <ttabi@nvidia.com>
-Cc: dri-devel@lists.freedesktop.org, nouveau@lists.freedesktop.org, 
- linux-hardening@vger.kernel.org, stable@vger.kernel.org, 
- Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1795937259; l=1822;
- i=arina.kharlamova@mbzuai.ac.ae; s=20261123; h=from:subject:message-id;
- bh=/k/dzkmKH4NdLUIuNOjoZmUvIQ1syx6naLnCc7IJT0U=;
- b=HpcGkLV23lGMgJNGkcKXJnW3XPv1bFiJDeFDzE5husXzgyoHRRXdgU01S6IDqbHzmipyDkSRL
- hfL3lMzmawLBOFqksQ3BddCI95dskbkaYjMW6nBUnVNnxmLe8An7t/y
-X-Developer-Key: i=arina.kharlamova@mbzuai.ac.ae; a=ed25519;
- pk=DzQWwMpUtJvSDuzprqvRdbrC72n4Sq8dW6cq3NRt2Mk=
-X-Endpoint-Received: by B4 Relay for arina.kharlamova@mbzuai.ac.ae/20261123
- with auth_id=1625
-X-Original-From: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
-Reply-To: arina.kharlamova@mbzuai.ac.ae
-Content-Transfer-Encoding: 7bit
+X-MBO-RS-ID: 56d5ac669de922cbc2b
+X-MBO-RS-META: b69k6u3kbq11k6j7quksn1sm15d5snb7
+X-Rspamd-Queue-Id: 4jcfGH5hwyzMlmW
 
-From: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+Hi Arina,
 
-binary[] in struct registry_list_entry is annotated __counted_by(vlen),
-but add_registry() copies the value into it before vlen is set, and the
-entry comes from kmalloc(). With FORTIFY_SOURCE and a compiler that
-supports counted_by, the memcpy() is checked against an uninitialized
-length and can trigger a fortify panic for string entries given with
-NVreg_RegistryDwords.
+On Sun, 2026-11-29 at 10:04 +0400, Arina Kharlamova via B4 Relay wrote:
+> From: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+>=20
+> Commit fa5c82f4d2bb ("slab.h: disable completely broken overflow handling
+> in flex allocations") removed the counter overflow check from
+> __alloc_flex(), but the kernel-doc and deprecated.rst still say that the
+> allocation fails if COUNT does not fit in the __counted_by() counter.
+>=20
+> Update them to match the code. While at it, fix the Returns: line of
+> overflows_flex_counter_type(), where true and false are swapped.
+>=20
+> Fixes: fa5c82f4d2bb ("slab.h: disable completely broken overflow handling=
+ in flex allocations")
+> Signed-off-by: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+> ---
+> Found by checks derived from the spec2patch kernel API specifications,
+> with the help of an AI coding assistant (Claude); I reviewed the
+> analysis and the fix.
+> ---
+> Changes in v2:
+> - Shorten the changelog and the comments (Harry Yoo)
+> - Rebase on slab/for-next
+> - Link to v1: https://patch.msgid.link/20261124-slab-doc-v1-1-9f14dfce47c=
+8@mbzuai.ac.ae
+> ---
+> =C2=A0Documentation/process/deprecated.rst |=C2=A0 7 +++----
+> =C2=A0include/linux/overflow.h=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 |=C2=A0 5 +++--
+> =C2=A0include/linux/slab.h=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 | 10 ++++------
+> =C2=A03 files changed, 10 insertions(+), 12 deletions(-)
+>=20
+> diff --git a/Documentation/process/deprecated.rst b/Documentation/process=
+/deprecated.rst
+> index 22a5e62c92ea..ea392cf36fb8 100644
+> --- a/Documentation/process/deprecated.rst
+> +++ b/Documentation/process/deprecated.rst
+> @@ -405,7 +405,6 @@ become, respectively::
+> =C2=A0=09__auto_type ptr =3D kmalloc_obj(struct foo [, gfp] );
+> =C2=A0
+> =C2=A0The argument gfp is optional, the default value is GFP_KERNEL.
 
-Set vlen right after the allocation.
+could you add this diff in you patch?
+https://lore.kernel.org/all/20260909141255.1367539-2-manuelebnerli@mailbox.=
+org/
 
-Fixes: b58a0bc904ff ("nouveau: add command-line GSP-RM registry support")
-Cc: stable@vger.kernel.org
-Signed-off-by: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
----
-Found by checks derived from the spec2patch kernel API specifications,
-with the help of an AI coding assistant (Claude); I reviewed the
-analysis and the fix.
----
- drivers/gpu/drm/nouveau/nvkm/subdev/gsp/rm/r535/gsp.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Else looks good to me.
+Reviewed-by: Manuel Ebner <manuelebnerli@mailbox.org>
 
-diff --git a/drivers/gpu/drm/nouveau/nvkm/subdev/gsp/rm/r535/gsp.c b/drivers/gpu/drm/nouveau/nvkm/subdev/gsp/rm/r535/gsp.c
-index fe590a045d70..e10e41879639 100644
---- a/drivers/gpu/drm/nouveau/nvkm/subdev/gsp/rm/r535/gsp.c
-+++ b/drivers/gpu/drm/nouveau/nvkm/subdev/gsp/rm/r535/gsp.c
-@@ -426,6 +426,8 @@ static int add_registry(struct nvkm_gsp *gsp, const char *key,
- 	if (!reg)
- 		return -ENOMEM;
- 
-+	reg->vlen = length;
-+
- 	switch (type) {
- 	case REGISTRY_TABLE_ENTRY_TYPE_DWORD:
- 		reg->dword = *(const u32 *)(data);
-@@ -443,7 +445,6 @@ static int add_registry(struct nvkm_gsp *gsp, const char *key,
- 
- 	memcpy(reg->key, key, nlen);
- 	reg->klen = nlen;
--	reg->vlen = length;
- 	reg->type = type;
- 
- 	list_add_tail(&reg->head, &gsp->registry_list);
+Thanks
+ Manuel
 
----
-base-commit: 25faec9ce61c01fb45abf812a222c5b43c3cd5c5
-change-id: 20261129-s2p-c18-0874cdd482b1
-
-Best regards,
---  
-Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
-
-
+> -If `ptr->flex_member` is annotated with __counted_by(), the allocation
+> -will automatically fail if `count` is larger than the maximum
+> -representable value that can be stored in the counter member associated
+> -with `flex_member`.
+> +If `ptr->flex_member` is annotated with __counted_by(), the caller must
+> +make sure that `count` fits in the counter member associated with
+> +`flex_member`.
+> diff --git a/include/linux/overflow.h b/include/linux/overflow.h
+>=20
+> [...]
+>=20
+> Best regards,
+> --=C2=A0=20
+> Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+>=20
