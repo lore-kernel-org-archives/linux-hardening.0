@@ -1,101 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=209.85.222.177
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1795946584;
-	b=yvjFAFprIH83O4rwKuLfVSPN+f2L8T3vg2P8Frh2FaU65cnfuWtpE6LrzxhdOwcvcaMk
-	 hsxOj1P0PdxfTtOlRJzBZRy5a5KpfiS4YLg+f4Tqt0E+fzm9kX6xF28y1UN8aRY4+NyRj
-	 J91H5v6p1wntflaYLXv9/bt/0NIJ79eVYYvMk94HqhfIJ+6W8uHGC7SqPcWQOB/dB7uU/
-	 JTBD9YuduzVcovUlUgkc6RcYTgTwyXU7YRgbZU3upCJDu0Uf4w8y3uxQlJ4cBLC5y4Fff
-	 2Dyy7WUs4MRhe4bCQOCBGdZpFtk1Cufu8BPf8LdMYyS1D0Ijkyazr9qLNx1XJmSvwHA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795946584;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=5SZRQUeJqDb/o/fwXUyA7hPgm+t72wDwussT7gRVWdQ=;
-	b=wuUby/v06vi4ohgSkdvrVEpkXNkSkhn10uR73NL2Ot4px4EwYCVn7MU0hWzHiPjxyJOt
-	 E06zjUB771V6BmNPzsgl9z/GBePzeWnjNNvd04EvwhSBjOjF7A9rRRxRc5l4Y4uAq9HmH
-	 O2BzAEHo5bI3P0wRtsevTmT22tRAYzlJVCTVOkRiRAKFKzLrxBxIbQPwiCW80nr6UGOch
-	 MzSz3hzpaCBhX/vLG/hFhh++FSWnoqhE+Gtk84Je8K76YcEjMSue8XsZ45dpK+8AXBaLD
-	 vgq2+yaMa8wmm+AfKxOYN3pznHbq/3//w3lOe3jwjvWUZXCuSrCJpSUqnFmHEOCloGg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=tomeuvizoso.net;
-	spf=pass smtp.mailfrom=tomeuvizoso.net;
-	dkim=pass header.d=tomeuvizoso-net.20260707.gappssmtp.com header.i=@tomeuvizoso-net.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=TRApcy4I;
-	arc=fail smtp.remote-ip=209.85.222.177
-Received: from mail-qk1-f177.google.com (mail-qk1-f177.google.com [209.85.222.177])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1795950230;
+	b=n26Cv46n87ywecS7taRv8rhUr8sFlGKwxbK3QqIDZvcnIBLvPERYK/Ey3D7zLr/0Pw3J
+	 fUpRziKFriHMq/aDnVjj5O+By35M6LiM50/DEVHPuwrK0TKyD8wSodhyNEfph8XG+ViPA
+	 fHJjDv8Fb7fj8Wap/gYVp7vF0IY2xZm4m5Arq0vU6474clgk1Bs1U/6FoEygPRAEzXpHs
+	 qxqr4wGietnfjy4vIvt4mZWCPoe7iaUpcFPCNT/9KgDYJBDE/szQGWod4bJp/Hto3t7JR
+	 rv6DceyQ5bUSfKDW6/qzMuZcouN8M9VZki1iWRDP2J42/zK+nBeoY3+OYav0tgOBCHw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795950230;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=b4L6CkyrEmpLkapu1rilKx3rLni41kTtMNt9LUbY1k8=;
+	b=Oo/pZdU5eH3JSNkfKUXVzncolsZhK8/nviasYHUr0SWE6jvtBFpRp5pMcsirSGq0NO8h
+	 yVAvivXqi3p5oLAgYNeSrZSxK982f8EMovB+bx62RED5diMp15KaUUAJfgQ74Pmd6mu5B
+	 JaDojYU6+HYf/6zQMK50OEpuOorg4OUqJKGHPW9bzVZMlhU3IT9HqtS/mQ6Uu9CipxNUh
+	 +r0VQkWIx8XA6DBQMkf1K1fHJ4XnlU85uTQqGbRhJs6nMfgk+tMvKOafxp81kLNJ6Rgc4
+	 AoMFZom9NxTAWJErJnLFxnvpS+1btaZ2yHLKhYhUocbuWHZ6YeaFZPfhnyX1o6vkfGA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mJFILKpk;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 685D4606A325
-	for <linux-hardening@vger.kernel.org>; Sun, 29 Nov 2026 10:03:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 685D4606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=tomeuvizoso.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tomeuvizoso.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5885F606A31C;
+	Sun, 29 Nov 2026 11:03:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=tomeuvizoso-net.20260707.gappssmtp.com header.i=@tomeuvizoso-net.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=TRApcy4I
-Received: by mail-qk1-f177.google.com with SMTP id af79cd13be357-93f3c616c84so738435285a.1
-        for <linux-hardening@vger.kernel.org>; Sun, 29 Nov 2026 02:03:03 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1795946582; cv=none;
-        d=google.com; s=arc-20260327;
-        b=GE++s++ARWxS+sBCs1JQGKN98AfDX6Ey9AhZJFEN2erEQJr7Quy95vxkkPo1skjRHt
-         h5uJ2O46OT/NEhjPUgQHQKViX3k8pJZjzdxakHQHGcyZqwshtArL01/UrKhMwQzamBJE
-         peJfE2L+BSoGVHMhq4RHK3nB017DFOL6aBpOn4Xh5051LYb0rAidfTwNByXGiBc35763
-         QFwPvdoLVSGqOLejW7EUIQbNqaVxsoA3b3NClzAWNGCBCN+/kiRrgWAM0TW3LLAj0ww8
-         n/z/wv98su1sjttaiVWva1WYoHvu9hjjq99M0gPXTsdDz0Iz533PXgjdXLIlVoIKmvGt
-         1fnQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=5SZRQUeJqDb/o/fwXUyA7hPgm+t72wDwussT7gRVWdQ=;
-        fh=NIunbLrufbokvJ2A2+NC8QX7FVWdZPF92DuQfYv2yEE=;
-        b=gvC+UiX7GQsltJUldl/B+NNESrZTTKXKtI0DMxwLuLOcG3vngBEi6tvzq8lZYvajra
-         UgK9MsbK56cw+i9wvlZjaAzV+ie2XgaOdoa0XjXK4RDnRfyxX0l8y8W+ix6CuXfa7fXo
-         54XcOPvCpcLfExf0sL+pPPlJOLNKoDGro6n7cvLwt13EAO6tLFxvdClbT+n9eMelx/SI
-         eLzbpXAwOxKBdcid9sKZQGHq0/Gm1BrJpxMwbIj4bmP5Inzx5KPzh3LnHV2HGHxYBYIZ
-         00sRkh45bkdJGVozdRL8pUtRQ0DiRb5Z5y/WU6Zce5PjIQ0ASQsp1fqmNwhC/ErkXgNC
-         3+CA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=tomeuvizoso-net.20260707.gappssmtp.com; s=20260707; t=1795946582; x=1796551382; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=5SZRQUeJqDb/o/fwXUyA7hPgm+t72wDwussT7gRVWdQ=;
-        b=TRApcy4IPpYImom3G9v4YLlp49KyK4XkjwqNZUw8pRY/wJUBMgl2QGwEDCmLFbVI7T
-         103bCSRVCtV76T0FCNVVUzjhx8uBTl3dY5Qi6Ho5G30FwgyW8sEmXx4gC/UAT8jPQa+C
-         riWO9ww/uuHBx72DOGnbUQf0ZmoGf5NlLepea8jhW5UA+IQ/oPj7gBfx3FSl7hvbZlon
-         GdEag1J7nHyu/3xmt+DYDIbNt33/M0obT1DfX3K5Ym0MfchGPpNCHQ9RfFmw37K7bVMF
-         WNYIMnIsJrmWyIAzF8kELYwM9Xv1kmtsOqtAB9PKxdVK527ephhHsfZO32rjVGrS/D4v
-         Onjw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795946582; x=1796551382;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=5SZRQUeJqDb/o/fwXUyA7hPgm+t72wDwussT7gRVWdQ=;
-        b=oE5scMZZmeL8SPUjasjEU326Atn8GxrJYSAb6qfuhQOxqqc6lGWxcGwWCwxLQxXUS0
-         mZibxzYgJLsqmPmki+w/Wff5NSEQ68gp2tEumE/3lK3zTlH04SP6Xj2ON6UYq+4csE/j
-         hg/7+4GzuWaxjAl3o+RieIOp9VUnHlK1TAPg7IdW9hkA3i9MbpejD34APRbQ+ymfQS+4
-         fb1+A2dP6dLWFzgzKMxKz8VA5Yl2VWUxf59VvHQ9orKN6YThOdXz47fbJCSGCGmXowMu
-         7gJQHbg13bI8Y0f4tOx5w9ZZ2aEmPmUUqyEIoFy4eGgbh5cokTAPCLKIZ6TG9auBfsmM
-         mqig==
-X-Forwarded-Encrypted: i=1; AL+hErGWmODK2TWaad9aQ3NgrS++TUZSZ8Ty31+x33O3WAGpDcKNDCtA1Iarbtah4p1+XOPsG85fWdsE7SGBdi9gQS0=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9lipP3DfM/ik7hED2hs5ggVsFvc66OMusUwXD10pajN9EV8lUx
-	SSCRK35rV6NbRk6nP4SejsT+xWJqkRUnwxZ19MIQBZOU6dWTbVm5/iJn2zbf8mA2KmUCnePkgb0
-	ByiW1uR2j5jnkvfnTmcXUkezwjIEmc+U6wBSbjXAApg==
-X-Gm-Gg: AZFdTZdaFB6KiDAzuLcVkQ1pbfq6ckaKDmQXsiXEcQbgPsHoWz8AZ0DIGlJtbrcDaxw
-	Ec9G/daJyEtQzEtFg5sQVSEVuU40XMqZH6NO8R9xvwVdfwKwXBsJ0LqhPGTVqIAgMkzu5WbG890
-	hsyt5EDkNVaje3mHpW5ObYWx0VwjAAJfqFn7UOCtPDwqD03Bp7a/E0cWzQOqKo4959wFN3MEGQg
-	TbMVZRsv8KW53mWV3sPeurWjmq1UB5y1qgBS3K7i3njua7NG0XjXW2v6sG0GZgO2L941cfZ6KhD
-	yf4AoCHG2v53aI9ynH8jV1eqTLzyRA4t+u9I84b8Dj4qbEgnoIUCZgnWvNlBvKdLskDxYuwLb+R
-	jPpOq23fPW2vVIwoKF7zJw4Kwn/zWNWA8/J06lXNk+iDIbHub0wPZ3zAVR/IRNTpUYU7CuHGNOr
-	wW0BmuR9zQNETurAWrm+VhXBofUvIyyhE4rdIsLU8H
-X-Received: by 2002:a05:620a:8387:b0:947:8f04:1c1b with SMTP id
- af79cd13be357-949ba7e4216mr4863537485a.3.1795946582229; Sun, 29 Nov 2026
- 02:03:02 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mJFILKpk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5987F1F00897;
+	Sun, 29 Nov 2026 11:03:48 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1795950229;
+	bh=b4L6CkyrEmpLkapu1rilKx3rLni41kTtMNt9LUbY1k8=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=mJFILKpktHi2Qbhzk6V0Md7++0vdobtBsc2k0ziHWqGyzMwt4tBdm8rYfHZa0efKc
+	 Z0BNwzmXbqN87N+Bll/UxFSn1T4wre6PGHB0V2Ng9fVXDbHd+7fNNJVBcJVwNbwER3
+	 bJNZcrT2Pphzzlt3BaU09avn4mMfdVKAokXR8qi4fZI3japKEWyqqc5UzYs6dVN+r/
+	 2p5ZZF7qlsJUVElKhVWWEJG3mpAV+lMX2hnGtlOnaGJchJpotgbaVnojbpodRjIrZm
+	 4c8wT2D5yRreWy0o9Up7eYGMhGrfgWFfanq0vVl72GOohxeQGecb2RqFI+TjbrzVRt
+	 QToyK10t2WFYQ==
+Date: Sun, 29 Nov 2026 12:03:45 +0100
+From: Alejandro Colomar <alx+linux-hardening@kernel.org>
+To: Jack Wallner <jackwallner@gmail.com>
+Cc: Kees Cook <kees@kernel.org>, linux-hardening@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, Andy Lutomirski <luto@kernel.org>, 
+	Thomas Gleixner <tglx@kernel.org>, Vincenzo Frascino <vincenzo.frascino@arm.com>
+Subject: Re: [PATCH 7/8] vdso/align: Preserve object size through PTR_ALIGN()
+Message-ID: <awwD4Mnb1qtKSfHx@devuan>
+References: <20261129085612.22266-1-jackwallner@gmail.com>
+ <20261129085612.22266-8-jackwallner@gmail.com>
 X-Mailing-List: linux-hardening@vger.kernel.org
 List-Id: <linux-hardening.vger.kernel.org>
 List-Post: <mailto:linux-hardening@vger.kernel.org>
@@ -105,69 +58,201 @@ List-Unsubscribe: <mailto:linux-hardening+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hardening+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261023-thames-v3-0-3ab40aa17157@tomeuvizoso.net>
- <20261023-thames-v3-7-3ab40aa17157@tomeuvizoso.net> <93a8d4f5-fcbb-4fb1-a601-9503c215dfa6@amd.com>
-In-Reply-To: <93a8d4f5-fcbb-4fb1-a601-9503c215dfa6@amd.com>
-From: Tomeu Vizoso <tomeu@tomeuvizoso.net>
-Date: Sun, 29 Nov 2026 11:02:51 +0100
-X-Gm-Features: Aa3M54prkYx1d2s0G0ortxXu9zHoF1bc_-aVPDtAWe7JsSStISzOXNWU4ZYeCkk
-Message-ID: <CAPsqS2TuMqariZXAHj8tCX7MYjcLEif7J0zQXVZLiYvK7uX3cQ@mail.gmail.com>
-Subject: Re: [PATCH v3 07/16] accel/thames: Add IOCTLs for BO creation and mapping
-To: =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>
-Cc: Tomeu Vizoso <tomeu.vizoso@gmail.com>, Nishanth Menon <nm@ti.com>, "Andrew F. Davis" <afd@ti.com>, 
-	Randolph Sapp <rs@ti.com>, Jonathan Humphreys <j-humphreys@ti.com>, Andrei Aldea <a-aldea@ti.com>, 
-	Chirag Shilwant <c-shilwant@ti.com>, Vignesh Raghavendra <vigneshr@ti.com>, Beleswar Padhi <b-padhi@ti.com>, 
-	Tero Kristo <kristo@kernel.org>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Oded Gabbay <ogabbay@kernel.org>, Jonathan Corbet <corbet@lwn.net>, 
-	Sumit Semwal <sumit.semwal@linaro.org>, Robert Nelson <robertcnelson@gmail.com>, 
-	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>, 
-	Thomas Zimmermann <tzimmermann@suse.de>, Jani Nikula <jani.nikula@linux.intel.com>, 
-	Tvrtko Ursulin <tursulin@ursulin.net>, Markus Elfring <Markus.Elfring@web.de>, 
-	Bjorn Andersson <andersson@kernel.org>, Mathieu Poirier <mathieu.poirier@linaro.org>, 
-	Suman Anna <s-anna@ti.com>, Kees Cook <kees@kernel.org>, 
-	"Gustavo A. R. Silva" <gustavoars@kernel.org>, Shuah Khan <skhan@linuxfoundation.org>, 
-	Randy Dunlap <rdunlap@infradead.org>, linux-arm-kernel@lists.infradead.org, 
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	dri-devel@lists.freedesktop.org, linux-doc@vger.kernel.org, 
-	linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org, 
-	linux-remoteproc@vger.kernel.org, linux-hardening@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="kyhn5sud5zmscrzx"
+Content-Disposition: inline
+In-Reply-To: <20261129085612.22266-8-jackwallner@gmail.com>
+
+
+--kyhn5sud5zmscrzx
+Content-Type: text/plain; protected-headers=v1; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
+From: Alejandro Colomar <alx+linux-hardening@kernel.org>
+To: Jack Wallner <jackwallner@gmail.com>
+Cc: Kees Cook <kees@kernel.org>, linux-hardening@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, Andy Lutomirski <luto@kernel.org>, 
+	Thomas Gleixner <tglx@kernel.org>, Vincenzo Frascino <vincenzo.frascino@arm.com>
+Subject: Re: [PATCH 7/8] vdso/align: Preserve object size through PTR_ALIGN()
+Message-ID: <awwD4Mnb1qtKSfHx@devuan>
+References: <20261129085612.22266-1-jackwallner@gmail.com>
+ <20261129085612.22266-8-jackwallner@gmail.com>
+MIME-Version: 1.0
+In-Reply-To: <20261129085612.22266-8-jackwallner@gmail.com>
 
-On Mon, Oct 26, 2026 at 11:07=E2=80=AFAM Christian K=C3=B6nig
-<christian.koenig@amd.com> wrote:
+Hi Jack,
+
+> Date: 2026-11-29 00:56:09-0800
+> From: Jack Wallner <jackwallner@gmail.com>
 >
-> On 10/23/26 08:39, Tomeu Vizoso wrote:
-> > Creation returns a handle and maps nothing. The client maps a buffer
-> > with DRM_IOCTL_THAMES_BO_BIND at a DSP address of its choice, as a
-> > Vulkan driver would; the kernel enters the mapping in the page table
-> > of every core, because we cannot know upfront which core will run a
-> > given job.
-> >
-> > We use the SHMEM helpers for non-contiguous memory. Contiguous memory
-> > comes from the driver's own allocator, which aligns a buffer of 2 MiB o=
-r
-> > more to 2 MiB so it can be mapped as blocks; only the GEM DMA object
-> > and its mmap and vmap helpers are used for it.
->
-> How exactly do you do that? IIRC the SHMEM helpers can only do 2MiB alloc=
-ations on a best effort basis.
+> PTR_ALIGN() rounds a pointer up by casting it to unsigned long, aligning
+> the integer and casting the result back. Compilers do not track which
+> object a pointer points into across that round trip, so
+> __builtin_object_size() and __builtin_dynamic_object_size() report
+> "unknown" for the result. FORTIFY_SOURCE then cannot bound a memcpy() or
+> similar call made through an aligned pointer.
+>=20
+> Compute only the padding as an integer and add it to the original
+> pointer instead. The resulting address is the same, and both GCC and
+> Clang keep the object size. With
+>=20
+> 	char *heap =3D kmalloc(200, GFP_KERNEL);
+> 	char *p =3D PTR_ALIGN(heap + 3, 64);
+>=20
+> __builtin_dynamic_object_size(p, 0) is SIZE_MAX before this patch and
+> the number of bytes left in the allocation after it (136 if kmalloc()
+> returned a 64 byte aligned address), on GCC 13.3 and on Clang 18. The
+> same holds for pointers into stack objects and into struct members.
+>=20
+> The argument has to be evaluated once and used twice, so PTR_ALIGN()
+> becomes a statement expression. Every current user is inside a function.
+> The casts use __force so that sparse stays quiet for the callers that
+> align __user and __iomem pointers.
+>=20
+> The alignment itself compiles to the same instructions as before: at
+> -O2, GCC 13.3 on x86-64 and Clang 18 on x86-64, i386, arm, arm64,
+> riscv64 and powerpc64le emit identical code for the old and the new
+> form. In allmodconfig builds the text of the roughly 100 objects that
+> use PTR_ALIGN() grows by 0.09 to 0.15 percent in total on x86-64, i386,
+> arm64 and powerpc and by 0.35 to 0.5 percent on arm and riscv, the new
+> test case included. I attribute that to the compiler now carrying an
+> object size to more call sites.
+>=20
+> PTR_ALIGN_DOWN() is left alone on purpose. Rounding down commonly gives
+> a pointer to before the start of the object the argument points into,
+> such as the start of the page holding it, and that pointer must not be
+> bounds checked against the smaller object. It has 25 users, most of them
+> page table and page start arithmetic, and can be looked at separately.
+>=20
+> One thing does change for callers. Where GCC can see that the argument
+> points into a member of a structure, the result is now bounded by that
+> member as well (__builtin_dynamic_object_size(p, 1)), and FORTIFY_SOURCE
+> warns about a memcpy() through it that runs past the end of the member.
+> Two callers in crypto/ stepped past a member on purpose. The first patch
+> of this series changes them.
+>=20
+> The same goes for Clang's -fsanitize=3Dlocal-bounds
+> (CONFIG_UBSAN_LOCAL_BOUNDS, which UBSAN_BOUNDS with UBSAN_TRAP enables):
+> an access through the result into an object whose size Clang can see is
+> now bounds checked, where the cast used to hide it. A kernel built with
+> Clang 18, UBSAN_BOUNDS and UBSAN_TRAP passes the fortify KUnit suite and
+> the crypto self-tests with and without this series. I did not test that
+> configuration beyond that.
+>=20
+> To find the callers that could get a new FORTIFY report I had the
+> compiler list them. I built allmodconfig with a temporary PTR_ALIGN()
+> that calls a function declared with __attribute__((warning)) whenever
+> __builtin_dynamic_object_size() of the result is known, which reports
+> each call site after inlining. That covered the C files that use
+> PTR_ALIGN() and the directories that reach it through header helpers
+> (crypto/, lib/crypto/, drivers/crypto/, block/, drivers/md/, fs/crypto/,
+> security/keys/ and the net and driver directories that use those
+> helpers), with GCC 13.3 for x86-64, i386 and arm64 and with Clang 18 for
+> x86-64 and arm64. Code that builds only for other architectures is not
+> covered.
+>=20
+> A size is visible at 69 call sites. At 62 of them it is the size of the
+> whole allocation or stack buffer being aligned, so a report there would
+> be a real overflow. At 7, with GCC only, it is the size of a struct
+> member: the two crypto callers above, and drivers/dma/ste_dma40.c (2),
+> drivers/i2c/busses/i2c-ismt.c (2) and
+> drivers/net/ethernet/broadcom/bnxt/bnxt.c (1), where the member is the
+> buffer being aligned. Of those three drivers only i2c-ismt.c passes the
+> result to a fortified function, and its copies fit: at most 32 bytes at
+> offset 1 of a buffer with at least 33 bytes left after alignment.
+>=20
+> Link: https://github.com/KSPP/linux/issues/191
+>=20
+> The change and this changelog were written by an AI coding assistant
+> (Claude, run in Claude Code) at my direction. See the cover letter for
+> how it was used and tested.
+>=20
+> Signed-off-by: Jack Wallner <jackwallner@gmail.com>
+> ---
+>  include/vdso/align.h | 23 ++++++++++++++++++++++-
+>  1 file changed, 22 insertions(+), 1 deletion(-)
+>=20
+> diff --git a/include/vdso/align.h b/include/vdso/align.h
+> index 02dd8626b..0b9fbac98 100644
+> --- a/include/vdso/align.h
+> +++ b/include/vdso/align.h
+> @@ -8,7 +8,28 @@
+>  #define ALIGN(x, a)		__ALIGN_KERNEL((x), (a))
+>  #define ALIGN_DOWN(x, a)	__ALIGN_KERNEL((x) - ((a) - 1), (a))
+>  #define __ALIGN_MASK(x, mask)	__ALIGN_KERNEL_MASK((x), (mask))
+> -#define PTR_ALIGN(p, a)		((typeof(p))ALIGN((unsigned long)(p), (a)))
+> +
+> +/*
+> + * Only the distance to the boundary is computed as an integer. Applying=
+ it
+> + * to the original pointer, instead of casting the aligned integer back =
+to a
+> + * pointer, lets the compiler keep track of the object being pointed int=
+o, so
+> + * __builtin_object_size() and __builtin_dynamic_object_size() still wor=
+k on
+> + * the result. @p must be a pointer: use ALIGN() for integers such as
+> + * dma_addr_t.
+> + *
+> + * PTR_ALIGN_DOWN() keeps the integer round trip on purpose: its result =
+often
+> + * points before the start of the object that @p points into (the start =
+of
+> + * the page holding it, for example), which must not be bounds checked
+> + * against that object.
+> + */
+> +#define PTR_ALIGN(p, a)							\
+> +({									\
+> +	typeof(p) __ptr_align_p =3D (p);					\
 
-Only contiguous memory was aligned in v3, and that doesn't use the
-SHMEM helpers. But I have remeasured the performance impact of
-alignment and have decided that any gains are not worth it, so I
-dropped the custom allocator and I'm using the GEM DMA helpers in the
-soon to be posted v4.
+This 'typeof(p)' could be replaced with just 'auto', right?
 
-> In other words you don't get a guarantee that this always works and when =
-memory is fragmented the 4k fallback must work as well.
+> +	unsigned long __ptr_align_v =3D (unsigned long)__ptr_align_p;	\
+> +									\
+> +	(__force typeof(p))((void __force *)__ptr_align_p +		\
 
-Yep, thanks, now that I have dropped the 2MiB alignment and am using
-the helpers, we allocate contiguous memory if at all available and
-error out if we run out of it.
+The attribute makes more sense before the type, not in between.
+I see both uses already existing in the kernel, but attributes shouldn't
+go there.
 
-Regards,
+	(__force void *)
 
-Tomeu
+
+Have a lovely day!
+Alex
+
+> +			    (ALIGN(__ptr_align_v, (a)) - __ptr_align_v)); \
+> +})
+>  #define PTR_ALIGN_DOWN(p, a)	((typeof(p))ALIGN_DOWN((unsigned long)(p), =
+(a)))
+>  #define IS_ALIGNED(x, a)		(((x) & ((typeof(x))(a) - 1)) =3D=3D 0)
+> =20
+> --=20
+> 2.43.0
+>=20
+>=20
+
+--=20
+<https://www.alejandro-colomar.es>
+
+--kyhn5sud5zmscrzx
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAABCgAdFiEES7Jt9u9GbmlWADAi64mZXMKQwqkFAmsMBoYACgkQ64mZXMKQ
+wqksoQ//aq3mQGnG5V5YlxFwdkMuEY1uZiWAo4i+PXWy9+pAYEs34cQAWg+7wKQA
+GIa0VZo3yLrjkwowEGmQaM1b+nn1Nys/zJMirR6hDKnLRQHjFowsKFX7wl1GYA3I
+HlgVrUGkGlgT5ZkVW3zkTETOUoAWTn7VrlyQZm0Uqac13SNvcTGJ1OoYyfs+ygSn
+Bx0o0a+1GE/6uxoY5TX3lPCdN2t7sHQOZNxnk+1/7ofFh2lHMYcUVTmxeEPavoCu
+LK7slgdScRH46Zk1s+cQ1ub2dswP6k/qz/r0LQMBzVBi168kPAAYaI32Hoj0KUZj
+XXDLLFv4JXpbwCHdammsfzvxzPEXDRSTEyaft13VXkk8DI13rMqnzoRAUD5beMCE
+PnyltPKeWYFo1V+/m0vGf/HAF3UsgMF+hEdR3AFtAprMRogVsqXhd9udjiLshf7/
+6gy6Df440bMGBuv/8GyWfDXFIC8pN1kYcrezXuIFcw90OdavwySlNRIsnkPAMDqp
+zkQCmqmpAwDmDKbN6k0xqs8N/x4rx3Q5IdLPbbj7EkAuQ1FvXdkX8By3Diht6q4Y
+ofSlvXyKEoYhbR/mF8Xd9Z6eNLTPx48yF/avYDsscu2Ny7pJzwpcimCo3NepsEWb
+eH+oOlc71y3tBaW4PaqbPjrgYYVOhUWv8su2DcBoE8KigeriiKg=
+=ciqD
+-----END PGP SIGNATURE-----
+
+--kyhn5sud5zmscrzx--
