@@ -1,94 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795942603;
-	b=Jin6Hp0HWwTavFhf3eWjxvcM/CTBh/HYiL5e0Kk83F50niNr3i4PC+ugr7JTru5GeTz+
-	 +zXmHxqU0eLObmUnUf2J1v3J/w80tbpa/rVUNVEClue+spLsR4eLJNQ/nsPj4y82Puk8B
-	 t0fxJcOfmgoXRqBDjxulR3Lwo+MUBoCC3Zcii+/fA0w3oXqAGWVoB96L0WQ8ke6iESh+p
-	 tdAC8DVmQuL2Xaga2fMAYe8Od0WuUxfGt9Kh3zJE+hgVeVEkNpUV5lN413wo93sDqn/et
-	 aeV+dNDKlVR/Sd5xq8qhFnLpXzdAqIMdAeDncRrx1Rcl2H0i3KYDOVBn9xRUtXRj0qw==
+	t=1795942604;
+	b=2wq74jUrjT2nca4QuDLtS3O1k0ulRrAUiNfeGCGjoi89SsnJiI9KDOLOfYzIXLXmDJY9
+	 nGpqyaaw/ujzOC/cixwnAhsg/G3UXqCv1el6cEoqdZYRlwZF40qT2nR3lJNtTYKtMHvJu
+	 1pytdOUOgMMC6fHdSNsfwGwwuKheo2x1EdMnCQkmSi02rEULYUeslbKwJyXyhiTYN96fu
+	 ZGt7Di5IFHPB227uGu8cbpxl7lJN+ubkpb7oummLdoSU26ZSIJgeqcIOM61KWBKxzmUHz
+	 w5EIjV/BMeP1djK1CPZjJ4pg/2CobU41oMSwO+5n1QLJRUlPXU0//VTc+vEeBkkw45A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795942603;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795942604;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=KAMDi626+eths51iqxbZxok/KdMHBqw0c9+jtXXdXaM=;
-	b=ZLrSNenJVCdELMbGz9xs1vpGNCXFAa02AhN3lBPQAS3E0RBZUROkmM+dupdttiVCEkmY
-	 V1UT29IlmfxT+zdfhFUwkS1+x2KhWs6kwplktgS8HAL6DWD3mOvLr3ch5nRB/L+o3l/Mc
-	 hAVWiAA4lKlqQRkpMyUtmYzMJCHK2iTg9P/DPm99Ve4jlflOv0FoW/mgIWtwjBZiRyFyA
-	 VaOleKwoUnl4fTDk60VvALolhRQr30sYL5e35bhxcrpacKKmwyCrlEy13EyBkmWxOVZY7
-	 bT/XZ5dBgNjSujfc5MrxpChwer3rI+QIaoKQ9la1dLSN11Rl38iGIdkoW32ZazgS/GA==
+	bh=r8pYpsi3UX6NwFKbGdQmObtdpLJkj3oVh1o9pKvLrZ8=;
+	b=2+GciyyCztWfiADNTMOV7fzLlFrxn+FgYrXILoamZDhgMHsJVmMXE7EjDzIars7uo3PP
+	 xjhFI/7bCOMIJCDbs6k3iGhcYzcv4EAeDcUS9Gs8Vl9tHLmuZ7abFkf32M296nCts29Cr
+	 MdD9j/bDj4LvLJu0JW9RRBRlo34Ens9HNkkXK6qQBYQy/HgBm12DBzhEmTvumQZeGODWm
+	 h/YBEZmsvFpHuqHd4K817abOEHyRP5hBVOXD5wI8ZSLz13TbvHask0GSrYc6e00S/biGR
+	 TLSby82+lgZWnRw93FvvDXiunyMrcRE1GP2FIch52zkT4CBuFr2D3CnaY9BzdTMLcFQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=en2JbNGt;
-	arc=none smtp.remote-ip=209.85.214.178
-Received: from mail-pl1-f178.google.com (mail-pl1-f178.google.com [209.85.214.178])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=krINuobJ;
+	arc=none smtp.remote-ip=209.85.214.169
+Received: from mail-pl1-f169.google.com (mail-pl1-f169.google.com [209.85.214.169])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E46A3606A68F
-	for <linux-hardening@vger.kernel.org>; Sun, 29 Nov 2026 08:56:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E46A3606A68F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3433B60A261B
+	for <linux-hardening@vger.kernel.org>; Sun, 29 Nov 2026 08:56:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3433B60A261B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=en2JbNGt
-Received: by mail-pl1-f178.google.com with SMTP id d9443c01a7336-2f0458cc9easo73874275ad.3
-        for <linux-hardening@vger.kernel.org>; Sun, 29 Nov 2026 00:56:42 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=krINuobJ
+Received: by mail-pl1-f169.google.com with SMTP id d9443c01a7336-2f03920c477so79391995ad.2
+        for <linux-hardening@vger.kernel.org>; Sun, 29 Nov 2026 00:56:44 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795942602; x=1796547402; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1795942604; x=1796547404; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=KAMDi626+eths51iqxbZxok/KdMHBqw0c9+jtXXdXaM=;
-        b=en2JbNGtLmDnih23XtfcNhFa6xslA/bVgTFGhUdbFhrOlIBDT3afYunzBe9aYG2quU
-         +OO9ckMOUJencXnMDLfzlS98grV00QkfdlJq5hlZGe1eCTNME540OuT18SnmnFG21Cye
-         XXXb+X2picRvc7jKy0R1ljU4+quWhKT9mXH8fWHKYO347864n7koURbbsc7WJSqLka/m
-         uD71Cx1mp7OOU6/UXlj5/MrpQ7TcFaDTsbLPYVaVkBmOqqdtjJQsNdECJI0ISw6z48SU
-         EhkoNFZ1NOWhqLLEUD8G7yiZZnNTIAsbItOGg93LYUK6flUvziWly1zeJ1sSQRqbR1aW
-         Cxiw==
+        bh=r8pYpsi3UX6NwFKbGdQmObtdpLJkj3oVh1o9pKvLrZ8=;
+        b=krINuobJbEeL/FuK/uUc+ugglLEooXcQBmR/cCGiKouNLMJ1zgD96BLKwpnjptrLZw
+         ZVEsmmO/95kiyHscGnfFEfaWWjtaKKqegBxtNL4tK68jZ9nU6kFdHXjkieRWP1oFQbn3
+         Md2a4wCEu/K7rz72R/fk8+tSEuSzCA1dbNlAenDBG9kE9+RRNeFLqUa91nqgAI+cHRG8
+         cYIU95gn/CdA0yZFQvXszXz2DrszA1w6VR8FjtwTunkUaOEbsjiIu7JZFd1AkV/a4noY
+         Zh4JbWgisAiU/fZTMMIHigvxM+j3g1KNie6HykS+dJZF/VdmRktmvARAPTsiXLciyiyP
+         B19g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795942602; x=1796547402;
+        d=1e100.net; s=20260707; t=1795942604; x=1796547404;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=KAMDi626+eths51iqxbZxok/KdMHBqw0c9+jtXXdXaM=;
-        b=NHL8GUYh6I2yMQW0u09jQr36sMOn+ArfoqIitqEGKBOi5QZVK8FixiFjyAdBxG6byC
-         Ce2fxuij/rVHfFe1USAFH7gs9qtcd8DRcU2L4Ljs0jfpNKu0I13NCO48HctE02Tlc3DQ
-         uwOQ5peWAbpES+6R6stjZObV+2HnkPErZce4ysH6cRx7shsdr3O2OBEl5yslqsu+4+cA
-         M5LvESMrCnBUZobhws4Gl6qwrC8oL4Xik5rpvT6LCeweiCz3CkMoglZMCeKaO5ucM0Ky
-         gjIMoAUzS/0IMc0HJYqRV5NC536ixK/U3DhkpoDwp0mocGhyl14+1kJk/+0KOUpMPasW
-         rT8A==
-X-Gm-Message-State: APuU4Z/EjFy+8sEXVTHZGwD3lCJ5x0lIKa3ZZ/uwTIAekjAX8glYffU6
-	0oZzB4t59qHrN1Z6XpsdnGg5jBBg10dYkz5uVn5ZyTG3cfESMb42gKf1
-X-Gm-Gg: AZFdTZeeSqPsh1jS+NW0R1yPbkcrOgirMiqN+1zrQ2K+ZYaXv3jBK+MJGtF8Ri+uRfx
-	Y4rSA1iOVhrd31+JNo3S0pHD/06kpFbGDmkvm6LqgSBuzWj09kjxuagg29wrmqC5Cu0k0HtuOHQ
-	nftOzfX9lce/joruaYdMwc8HpdODZsgc9VIQSy1hxxqRo1WSsvh7F0d/QR/iWxDQDukN8pTGkGB
-	X9rcB1c8FcNH87P3JccqRZl6yheC+KY/Aq4sh01YqYUy33IKXEuAQJBf4JhU9QeY568ltlKgtys
-	Xv4SblPBfW6Hvj/x/VdEMHqj3Ev4Lit16B/utjfPVl11PbxTG2K/t9bFPU+WtJPwPdu+dqrrd+/
-	CjLMD98ff4jnRbRDcqUAquh/UNM3YsTx302yjfYxCVXeGK8vtyhkYEqZ4JGf4XbshIH4JwAU7WP
-	+FtnyWgVgfM+nA6CwSK2J1xf1vIkmYiIfRUduSoe+8KRw/mJuDAr0Y+NiSKekAYCoPGhAkI/IAO
-	dSYhcIgCunSGTa2bVhEoNMxSe+aYSkYyk9Zt/BlWGUUpFo7nSY0RZmXKLWyeUPqr/P5/zo1rMZT
-	gZfdzxn3/enEPP4FDA9YnQNoYin1kFOWxhtHiZk5jdg0OClw32v8hM4bIu7eAH6u6Kr0e7CXcHd
-	UeMgigOoiyULQws6zoRCTgsmLxjzT6jv8M9xDvhPPbmnb7Cyqo/jCh/LsEWyNO2bF8o5B3HQb9Z
-	rrBHkM
-X-Received: by 2002:a17:903:32d0:b0:2f1:6bb:55e4 with SMTP id d9443c01a7336-2f106bb7b12mr102602115ad.44.1795942602181;
-        Sun, 29 Nov 2026 00:56:42 -0800 (PST)
+        bh=r8pYpsi3UX6NwFKbGdQmObtdpLJkj3oVh1o9pKvLrZ8=;
+        b=ocBXj6qnPafMvc1LjI/PhnFarvRA2iakr2HgAlMaWFArCjeiMt2Me5u54JUxQiggqf
+         02pP8HW6MLkfrzKt/Gl7AKD+yNHvpkHP2P67+jtaQ0hEiLd3VxDnYaNdua6OB6Q5wjro
+         2QbOMq8jE2JhzChkakjOMlLcwwnFabSiFY2WDSDGqCNvF2pqsGnsR++8oNR68Khi7NTe
+         a7B1MZ7G7RlqIge1LV0VTbtzwwj/wcHL2SDzroNFENxaj+AkrN63AcDtdBKKtTwZlO4P
+         DAGStjdoAeepSW+9sw5ZKhlANlNLjiLaOGSqjZnb8EQPQOQenG+PDV7ad3ezmrigPLK6
+         WSmw==
+X-Gm-Message-State: APuU4Z9b9OmEgwmfYYKcnKdCLQvxtFP9AbuMq0BVOPeP9/MuPpgxyFQx
+	bdrwFxta3iy1wU0RXUpaakIsXLyaA6JHMSkpRyRQa7BZ71Kjxl6Bn1NiMAt6CYMfquo=
+X-Gm-Gg: AZFdTZcnbD8JV/k2lH1ri7OHMWwTsgx11UMJP3fjxQe8768xh5753prmHzxws+CVvhM
+	Zzcoc5eeN5JVcN/+ol2OhheHiWDoDARDoGT3QlDPbSzL9KDRi91+T74plfySovKlOUxncFnhjgd
+	/UkLcS4dxF0fctKfwf9WSh9BxxAOnPS1KhsvXS26cgsWdbklS/ovNPeIdGjq/BkKUxR4tE1Ajja
+	UJOpEId55uIgyfjnu9Ow6RlTSJBuAkD0MoyCmzZrHcd7W3w0LLhmcCBiMjQEsue1TuVDpE5jYwr
+	bzNDY3/GT5ERUZfextWusU/rl8KfYWzW1nUzwEasBBCak0hS6Tr3d9kXrnNDV4A+iG2VyV75SJy
+	pGWMoiNolywguJhjPBDbPoKQ8tAaxntTJOj0Oql3p+bEIwWcM6N1SQEWjbhooZwz0KHPiN/Qf+v
+	g0sTsn8VFBdrn6RkCQ4+h074jrNg2Ex/npk9/8uvynKTCoqfK2vk5UCSI9xTSSqvDE6hR9IToFn
+	1jlnX5Z7iCiMBBzItUkpXvgpGC1MzWiJwcDoM1adVaFyeSveiIPvCv1kEPwxyF3uwnJtkfKTYp+
+	X0VNhp5Evbc/fHLGzHXIAAWhlhyN0R//FhwGpdQ+sjmNC/XXSDlRknQ9LkE9Ab1Kc0vH2Z/Q22Y
+	76hWaRw0dYbt1fBVQqi2xmoPTRubd7wfuYJXQ03FhvwQijKMpiU22UlMUXmW0AtTX5YfCwS5Vqa
+	EhEp/d
+X-Received: by 2002:a17:903:b4b:b0:2df:991b:4368 with SMTP id d9443c01a7336-2f03f1817ddmr327228435ad.53.1795942603536;
+        Sun, 29 Nov 2026 00:56:43 -0800 (PST)
 Received: from localhost.localdomain ([2601:1c2:4100:453:29cf:2f71:51d4:4a57])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f03f0c2091sm144767735ad.20.2026.11.29.00.56.40
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f03f0c2091sm144767735ad.20.2026.11.29.00.56.42
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sun, 29 Nov 2026 00:56:41 -0800 (PST)
+        Sun, 29 Nov 2026 00:56:43 -0800 (PST)
 From: Jack Wallner <jackwallner@gmail.com>
 To: Kees Cook <kees@kernel.org>
 Cc: linux-hardening@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Andy Lutomirski <luto@kernel.org>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Vincenzo Frascino <vincenzo.frascino@arm.com>
-Subject: [PATCH 7/8] vdso/align: Preserve object size through PTR_ALIGN()
-Date: Sun, 29 Nov 2026 00:56:09 -0800
-Message-ID: <20261129085612.22266-8-jackwallner@gmail.com>
+	linux-kernel@vger.kernel.org
+Subject: [PATCH 8/8] kunit/fortify: Add PTR_ALIGN() object size test
+Date: Sun, 29 Nov 2026 00:56:10 -0800
+Message-ID: <20261129085612.22266-9-jackwallner@gmail.com>
 X-Mailer: git-send-email 2.54.0
 In-Reply-To: <20261129085612.22266-1-jackwallner@gmail.com>
 References: <20261129085612.22266-1-jackwallner@gmail.com>
@@ -103,83 +100,14 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-PTR_ALIGN() rounds a pointer up by casting it to unsigned long, aligning
-the integer and casting the result back. Compilers do not track which
-object a pointer points into across that round trip, so
-__builtin_object_size() and __builtin_dynamic_object_size() report
-"unknown" for the result. FORTIFY_SOURCE then cannot bound a memcpy() or
-similar call made through an aligned pointer.
+Check that the compiler still knows the size of the object behind a
+pointer after PTR_ALIGN(), for a member of a stack object and for a
+kmalloc() allocation, and that an out of bounds read through the aligned
+pointer is caught.
 
-Compute only the padding as an integer and add it to the original
-pointer instead. The resulting address is the same, and both GCC and
-Clang keep the object size. With
-
-	char *heap = kmalloc(200, GFP_KERNEL);
-	char *p = PTR_ALIGN(heap + 3, 64);
-
-__builtin_dynamic_object_size(p, 0) is SIZE_MAX before this patch and
-the number of bytes left in the allocation after it (136 if kmalloc()
-returned a 64 byte aligned address), on GCC 13.3 and on Clang 18. The
-same holds for pointers into stack objects and into struct members.
-
-The argument has to be evaluated once and used twice, so PTR_ALIGN()
-becomes a statement expression. Every current user is inside a function.
-The casts use __force so that sparse stays quiet for the callers that
-align __user and __iomem pointers.
-
-The alignment itself compiles to the same instructions as before: at
--O2, GCC 13.3 on x86-64 and Clang 18 on x86-64, i386, arm, arm64,
-riscv64 and powerpc64le emit identical code for the old and the new
-form. In allmodconfig builds the text of the roughly 100 objects that
-use PTR_ALIGN() grows by 0.09 to 0.15 percent in total on x86-64, i386,
-arm64 and powerpc and by 0.35 to 0.5 percent on arm and riscv, the new
-test case included. I attribute that to the compiler now carrying an
-object size to more call sites.
-
-PTR_ALIGN_DOWN() is left alone on purpose. Rounding down commonly gives
-a pointer to before the start of the object the argument points into,
-such as the start of the page holding it, and that pointer must not be
-bounds checked against the smaller object. It has 25 users, most of them
-page table and page start arithmetic, and can be looked at separately.
-
-One thing does change for callers. Where GCC can see that the argument
-points into a member of a structure, the result is now bounded by that
-member as well (__builtin_dynamic_object_size(p, 1)), and FORTIFY_SOURCE
-warns about a memcpy() through it that runs past the end of the member.
-Two callers in crypto/ stepped past a member on purpose. The first patch
-of this series changes them.
-
-The same goes for Clang's -fsanitize=local-bounds
-(CONFIG_UBSAN_LOCAL_BOUNDS, which UBSAN_BOUNDS with UBSAN_TRAP enables):
-an access through the result into an object whose size Clang can see is
-now bounds checked, where the cast used to hide it. A kernel built with
-Clang 18, UBSAN_BOUNDS and UBSAN_TRAP passes the fortify KUnit suite and
-the crypto self-tests with and without this series. I did not test that
-configuration beyond that.
-
-To find the callers that could get a new FORTIFY report I had the
-compiler list them. I built allmodconfig with a temporary PTR_ALIGN()
-that calls a function declared with __attribute__((warning)) whenever
-__builtin_dynamic_object_size() of the result is known, which reports
-each call site after inlining. That covered the C files that use
-PTR_ALIGN() and the directories that reach it through header helpers
-(crypto/, lib/crypto/, drivers/crypto/, block/, drivers/md/, fs/crypto/,
-security/keys/ and the net and driver directories that use those
-helpers), with GCC 13.3 for x86-64, i386 and arm64 and with Clang 18 for
-x86-64 and arm64. Code that builds only for other architectures is not
-covered.
-
-A size is visible at 69 call sites. At 62 of them it is the size of the
-whole allocation or stack buffer being aligned, so a report there would
-be a real overflow. At 7, with GCC only, it is the size of a struct
-member: the two crypto callers above, and drivers/dma/ste_dma40.c (2),
-drivers/i2c/busses/i2c-ismt.c (2) and
-drivers/net/ethernet/broadcom/bnxt/bnxt.c (1), where the member is the
-buffer being aligned. Of those three drivers only i2c-ismt.c passes the
-result to a fortified function, and its copies fit: at most 32 bytes at
-offset 1 of a buffer with at least 33 bytes left after alignment.
-
-Link: https://github.com/KSPP/linux/issues/191
+The test fails without "vdso/align: Preserve object size through
+PTR_ALIGN()" and is skipped on compilers without
+__builtin_dynamic_object_size().
 
 The change and this changelog were written by an AI coding assistant
 (Claude, run in Claude Code) at my direction. See the cover letter for
@@ -187,42 +115,96 @@ how it was used and tested.
 
 Signed-off-by: Jack Wallner <jackwallner@gmail.com>
 ---
- include/vdso/align.h | 23 ++++++++++++++++++++++-
- 1 file changed, 22 insertions(+), 1 deletion(-)
+ lib/tests/fortify_kunit.c | 63 +++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 63 insertions(+)
 
-diff --git a/include/vdso/align.h b/include/vdso/align.h
-index 02dd8626b..0b9fbac98 100644
---- a/include/vdso/align.h
-+++ b/include/vdso/align.h
-@@ -8,7 +8,28 @@
- #define ALIGN(x, a)		__ALIGN_KERNEL((x), (a))
- #define ALIGN_DOWN(x, a)	__ALIGN_KERNEL((x) - ((a) - 1), (a))
- #define __ALIGN_MASK(x, mask)	__ALIGN_KERNEL_MASK((x), (mask))
--#define PTR_ALIGN(p, a)		((typeof(p))ALIGN((unsigned long)(p), (a)))
+diff --git a/lib/tests/fortify_kunit.c b/lib/tests/fortify_kunit.c
+index 413cdbf3d..4df55eed3 100644
+--- a/lib/tests/fortify_kunit.c
++++ b/lib/tests/fortify_kunit.c
+@@ -43,6 +43,7 @@ void fortify_add_kunit_error(int write);
+ #include <kunit/device.h>
+ #include <kunit/test.h>
+ #include <kunit/test-bug.h>
++#include <linux/align.h>
+ #include <linux/device.h>
+ #include <linux/slab.h>
+ #include <linux/string.h>
+@@ -1011,6 +1012,67 @@ static void fortify_test_kmemdup(struct kunit *test)
+ 	kfree(copy);
+ }
+ 
++struct fortify_ptr_align {
++	unsigned long bytes_before;
++	char buf[40];
++	unsigned long bytes_after;
++};
 +
 +/*
-+ * Only the distance to the boundary is computed as an integer. Applying it
-+ * to the original pointer, instead of casting the aligned integer back to a
-+ * pointer, lets the compiler keep track of the object being pointed into, so
-+ * __builtin_object_size() and __builtin_dynamic_object_size() still work on
-+ * the result. @p must be a pointer: use ALIGN() for integers such as
-+ * dma_addr_t.
-+ *
-+ * PTR_ALIGN_DOWN() keeps the integer round trip on purpose: its result often
-+ * points before the start of the object that @p points into (the start of
-+ * the page holding it, for example), which must not be bounds checked
-+ * against that object.
++ * PTR_ALIGN() must not hide which object a pointer points into, or the
++ * bounds checking loses track of it.
 + */
-+#define PTR_ALIGN(p, a)							\
-+({									\
-+	typeof(p) __ptr_align_p = (p);					\
-+	unsigned long __ptr_align_v = (unsigned long)__ptr_align_p;	\
-+									\
-+	(__force typeof(p))((void __force *)__ptr_align_p +		\
-+			    (ALIGN(__ptr_align_v, (a)) - __ptr_align_v)); \
-+})
- #define PTR_ALIGN_DOWN(p, a)	((typeof(p))ALIGN_DOWN((unsigned long)(p), (a)))
- #define IS_ALIGNED(x, a)		(((x) & ((typeof(x))(a) - 1)) == 0)
++static void fortify_test_ptr_align(struct kunit *test)
++{
++#if !__has_builtin(__builtin_dynamic_object_size)
++	kunit_skip(test, "Compiler is missing __builtin_dynamic_object_size() support\n");
++#else
++	struct fortify_ptr_align pad = { };
++	size_t size = unknown_size;
++	size_t offset = 11;
++	char *heap, *up, *copy;
++	size_t avail;
++
++	/* Keep the compiler from knowing the starting offset. */
++	OPTIMIZER_HIDE_VAR(offset);
++
++	/* Into a member of a stack object. */
++	up = PTR_ALIGN(&pad.buf[offset], 8);
++	KUNIT_EXPECT_TRUE(test, IS_ALIGNED((unsigned long)up, 8));
++	KUNIT_EXPECT_LT(test, up - &pad.buf[offset], 8);
++	KUNIT_EXPECT_EQ(test, __struct_size(up),
++			sizeof(pad) - (up - (char *)&pad));
++	/*
++	 * Compilers differ in whether they track the member (buf) or only
++	 * the object (pad) here, so accept either bound.
++	 */
++	KUNIT_EXPECT_GE(test, __member_size(up),
++			sizeof(pad.buf) - (up - pad.buf));
++	KUNIT_EXPECT_LE(test, __member_size(up), __struct_size(up));
++
++	/* Into a heap object. */
++	heap = kzalloc(size, GFP_KERNEL);
++	KUNIT_ASSERT_NOT_NULL(test, heap);
++	up = PTR_ALIGN(heap + offset, 8);
++	avail = size - (up - heap);
++	KUNIT_EXPECT_EQ(test, __struct_size(up), avail);
++
++	/* Reading what is left after aligning is within bounds. */
++	copy = kmemdup(up, avail, GFP_KERNEL);
++	KUNIT_EXPECT_NOT_NULL(test, copy);
++	KUNIT_EXPECT_EQ(test, fortify_read_overflows, 0);
++	kfree(copy);
++
++	/* Out of bounds by 1 byte is caught, and nothing is read. */
++	copy = kmemdup(up, avail + 1, GFP_KERNEL);
++	KUNIT_EXPECT_PTR_EQ(test, copy, ZERO_SIZE_PTR);
++	KUNIT_EXPECT_EQ(test, fortify_read_overflows, 1);
++	kfree(copy);
++
++	kfree(heap);
++#endif
++}
++
+ static int fortify_test_init(struct kunit *test)
+ {
+ 	if (!IS_ENABLED(CONFIG_FORTIFY_SOURCE))
+@@ -1054,6 +1116,7 @@ static struct kunit_case fortify_test_cases[] = {
+ 	KUNIT_CASE(fortify_test_memchr_inv),
+ 	KUNIT_CASE(fortify_test_memcmp),
+ 	KUNIT_CASE(fortify_test_kmemdup),
++	KUNIT_CASE(fortify_test_ptr_align),
+ 	{}
+ };
  
 -- 
 2.43.0
