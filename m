@@ -1,88 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795952227;
-	b=AjB2rFFXbsUwUnps7GEsaxZ8Dfiqmui4bzsT29R0viAmZoOVRz4b4a7zki8++BVyxp7G
-	 Gv7Zz1KLwE5/lLhrnupAH2XBLLpWHSc+4FGNu1Fmp9+f67xBN1T4M1X8uPth4giVHHJSI
-	 fXPPA0IRytdLoKhwRuSy7Itm9JWykuJdjJtxwmfrdGCeWSrxduSsr8udHNqjHxphbP3/u
-	 CEYjkSPPUcwEBXX1e3DEBRuzwpeETKdQpuQw5ZiGp2eaHfmnI8g1GC8NrUag0AhlaljJ9
-	 Mdrw8KWj4qpzf9CVJWy3cJ6KaRGoGcjBqvqFJG0Uq7Ss3sHKa0Wc30QcmGuIwGjLywg==
+	t=1795952239;
+	b=YHFglhUdg3PEHNWdmO97Eeresaua1/If1YkKH1F0JUKK3HUsmpwja9TgOezdZsQrJ5/t
+	 d6n00bVZnqLoFxe1FwGW4vw6qOL1wMN1DoJDkCQdo8Mpe2Gw5981qhJva5FORVKt7iHc8
+	 ep0BmkRaECcJr2MXXytknLepOQ8AHOmHwL8NEuTQYwaIY0h10VBmsd/XIwuJnB659HXR0
+	 zE2HzijI2qK915Wz94ZSOl+dH02Vq+SuGg1sLbkEhOHeMp31gxXg6IbLNzWTvK/dV6sUC
+	 PNsbt2eY2pdgLZZLvNdWXgb8dmOiqnT1KSj8Bgb9JkPypyiS9r1ey8g4XTXgyleiwWQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795952227;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795952239;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=wDiqPxn0Zl9C1J1Tjzu9/QoLeWf2klasScIBhjqbcrg=;
-	b=pW0YnGEDPzBhcAiYJEaa4CmIJURHxQJVRosLtf44kF9eRn9hX2GBcGN3u4l4CWPCdHyW
-	 gMbDHaJ94+AVTkqz6UZ1mugzGRFhm9wv7DefuLAy9lJFSoE3WCaQKc6nNsxJNmQEOy2oj
-	 FQLS8deKzxubJlQSCnhSGR085oKHTvdrL8Y/L5PQeKa2asbupJC29MpyM70JQ8TKiAotA
-	 kl+VOqAXQBN4Fqdgl0pXnsTV8Ss8wQAZSY37yYmRndJzEWVu8V6v/ghUOi2x8FVhoetYh
-	 zd4hSiREpJxQgXYJsqrrF0N20JF5cLcWiGc23IEsfAeuV69kC34HdOcYkuklV5xjZZw==
+	bh=ezR378UojtGbC9rDCn8kDgZhUs2w78QLBHTwpdWUBgI=;
+	b=gHWJGV+N+v9PsJAJhFiDneqUjNElG31PedgIcfoOI8es1cFUEnyId2+C/uFYcVsCAKw/
+	 SVPPrJmkMaXDVmeruk9vc45F2b1xhigve2VawzbRc0TEq8JBqcKGXlrQx/L6QvAXDIb+U
+	 DjaEdu8RjByHxOgszbQQrzi399dppOhVZlydAV4fX3yCsFTQQSXbq04WXl5FSbK5K+mbR
+	 htKLauhPhUKSNIrXLH0FWxyJB0mvpmsXjCGxQQhzmuJBwigq0TYt4J3p08x95sFPEwe4R
+	 pp4oQ0YTyLdcU+0zjSau8GxZnGrnxVFwU48xMiTOMey++FNwFVALZhcN+SPIhqUJZEw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=tomeuvizoso.net;
 	spf=pass smtp.mailfrom=tomeuvizoso.net;
-	dkim=pass header.d=tomeuvizoso-net.20260707.gappssmtp.com header.i=@tomeuvizoso-net.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=oQWwVT9u;
-	arc=none smtp.remote-ip=209.85.221.41
-Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
+	dkim=pass header.d=tomeuvizoso-net.20260707.gappssmtp.com header.i=@tomeuvizoso-net.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=TfZlZgPJ;
+	arc=none smtp.remote-ip=209.85.221.53
+Received: from mail-wr1-f53.google.com (mail-wr1-f53.google.com [209.85.221.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6ABB660A2602
-	for <linux-hardening@vger.kernel.org>; Sun, 29 Nov 2026 11:37:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6ABB660A2602
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0295B606A6A1
+	for <linux-hardening@vger.kernel.org>; Sun, 29 Nov 2026 11:37:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0295B606A6A1
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=tomeuvizoso.net
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tomeuvizoso.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=tomeuvizoso-net.20260707.gappssmtp.com header.i=@tomeuvizoso-net.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=oQWwVT9u
-Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-4ac109a8a12so5611055f8f.3
-        for <linux-hardening@vger.kernel.org>; Sun, 29 Nov 2026 03:37:06 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=tomeuvizoso-net.20260707.gappssmtp.com header.i=@tomeuvizoso-net.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=TfZlZgPJ
+Received: by mail-wr1-f53.google.com with SMTP id ffacd0b85a97d-4a68190a2a7so8147324f8f.1
+        for <linux-hardening@vger.kernel.org>; Sun, 29 Nov 2026 03:37:16 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=tomeuvizoso-net.20260707.gappssmtp.com; s=20260707; t=1795952225; x=1796557025; darn=vger.kernel.org;
+        d=tomeuvizoso-net.20260707.gappssmtp.com; s=20260707; t=1795952235; x=1796557035; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=wDiqPxn0Zl9C1J1Tjzu9/QoLeWf2klasScIBhjqbcrg=;
-        b=oQWwVT9u/vd2Jt0yu4xUxUEdFZw5wL8QBg/G2yxHCayWuY2QnSgq8j75VYfGwNM950
-         zN8BoQLPIRjcLIpdSCLzfANWoiQI+0MWnqjsmRRdiXIUEGAfrzctAEJ9qDIC0s4pC7Tz
-         ZiVjMY5nYi0r2ZRCDlMMe9S7WhHWfQ8RnAxiFPOB8gVUPoODIaeRA1J8S2VqAD7Hmmyd
-         Bm+hmfCiTLbEUUcvnywLDJwbz4FIWQmE33oKQDIl0N8sbgsA7+mfD5utWV1HfI8LlXUV
-         xlzRieZMsaTh+VFWxECpCfr0IRUY64qIw18aZ1GjxT3CZ2/axJwTWrS6SKO3uD3wT16c
-         cgDw==
+        bh=ezR378UojtGbC9rDCn8kDgZhUs2w78QLBHTwpdWUBgI=;
+        b=TfZlZgPJ3GSfffW33brQxU75cU0izOPB71SYmC7BQUIG47ihS49Fmui9XIm44fICBV
+         +G4P6VrIW1hkkN67d7zyyuMSNhtv2e5TRn7tzSF9kZ58xE9ohcj9kntP8YI5BNF2CEWS
+         H7dXHyCxcPS9JOJ/6KBcp5jPdjDusytRdqHmv49QMVLROaRQu4Ci1rqGD4jZuz6ocHe3
+         TQeZU0HAzZ75U2T+y2zl1iiR30+YFgD6mlHo+cWrYaibH9rsCnI4cqkJ/sqs1M6BMRLS
+         WW9AMRCPxUIWrm5YYNNcXScwSGCKQc8UcHzlRHJ+TdwGXvrUxVlHa0MjEAD7z/UHaNrT
+         JNmg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795952225; x=1796557025;
+        d=1e100.net; s=20260707; t=1795952235; x=1796557035;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=wDiqPxn0Zl9C1J1Tjzu9/QoLeWf2klasScIBhjqbcrg=;
-        b=XmAfwEqJajf+xV1rw9Usm7ok8+hvC66C0H3kYZpaXHGbKSBOLLbKi+yZEXV0zOWowF
-         WB2hODTfERAuukx6o8hx0IeYCX5tAhHH/PsbVj/2RuiXbeOvRL9Ihx/+YptObpR/+2/N
-         TYZQ0Uo7yNt+vtv7+8RaVmjWjMrOoq9xiYz9+S07c5t7yhYFMFmpHfkCbjmfg2qW73bR
-         Wk3hRQgJ5WsMGY5AH7DPvweRTrON2qLV6PtSavIgYKuUB3VaPRuf5ad9GHHATQalkFtm
-         QcskbEqQljST4XgAJzJKionzb7Cppfk4bnIcly/zMlepB1RYHtzESuH8gdcAucuuxfJJ
-         7VSg==
-X-Forwarded-Encrypted: i=1; AL+hErHssHU1YfW7RdjQne/eeoumLCcwyvD+5eResm4yRTACUlQ5SSA01+pHuaHaoddZATgXJjkOy/rPHqnZXYZsqRw=@vger.kernel.org
-X-Gm-Message-State: APuU4Z96iKa6LbK87SRi1bP3pxkw3SSuTOZBL9vwpYOcn9bvIMHrYxKr
-	1ZPXIPvx6uu+XQO436OXqXqaXMRcgKhYEtU7FUtKh+hbF60GA6GT/Wq0r97CE95MRzg=
-X-Gm-Gg: AZFdTZeq4P9Y3NZd3oi7LbCion87dGbnbwtizPj2e4elJ3fOKiZ+yWoPQ9/A8mOjshi
-	1MPJgRTlT6RxkeFHxin61ZAujzzcOVZGnvj049YSQzNU76byeEWx5KiZUAbbIG84z6pljBpwwsb
-	gJ5rQizK0NJvurkba2wql91RxHyZfuuCGS5QG3WEUPeMwnt+8bQcS/we8jKRjRsFwRzJ/LcjhHg
-	nrE0KsFatRDn2Oa1lp7NQkp3SiuKXifwxq3cZmVOsIutCmrmLLzB4knNHnoPI9D92MdLlTS3cVL
-	nq74JpeNYJ9RHBuh0xR0weXhrJe99pvNVpTDboe281BvYQtjEaJ8fOTTh/pPz+zDDlCZKL9TaF+
-	4fmWlua/Us23N8H+Y/GxXgPUvE/VW3qM0GiUrZwLhxnfQAj+uOuwbKus26elTslNK73N24JrIHV
-	FA5aM8AgsvS7HfeDND/vuVqRGIMOSe9AqFuV1Pc304L0vSwuWK/jUBBUl+aaVUF6s5UpSS9sveK
-	40Lf0zj/NAXEdc/f94bXL1FWo37LsMIqaGx5JO6M8YxPNW0nd76A/hmuhCbydxheQrDlzjO4Aon
-	25cJMvIxuv17QRTUDaC2oIH/VymuNxqlviz/3CXZ+e++OJfL93qLunu3XmuYGM2lzBT4OGEKVCP
-	rhmA5jEnYCKHDeZLl4NRu6IvySddvvLQ5TeRwGGNQfzecoQ8rQZP+fSYQDcLtT3inhwd9Nk4=
-X-Received: by 2002:a05:6000:454f:b0:4a7:518f:bebc with SMTP id ffacd0b85a97d-4abb225e981mr40476629f8f.25.1795952224709;
-        Sun, 29 Nov 2026 03:37:04 -0800 (PST)
+        bh=ezR378UojtGbC9rDCn8kDgZhUs2w78QLBHTwpdWUBgI=;
+        b=VijOOLjfumcNECXnf/g1wkwrZOIgsGTFS2DyQT6wyc611elICemEneoK5gCz/6XvG0
+         1gdhq80y/0WJJHFemTHRu1lOIyKaesaQkTLQizhhq/2iBW/5Zx/nLamkqrNDlQVDlgOE
+         0IiE8rJ+6uoOeYARmq6mN4md43BbqVjmMo9Yyv4nGi4qh2pAsaDa0xieq9CI3xRMjp8G
+         OtI+X4XKPLU76chrq6A/YvTcyngmW0u7k8ffWyVQ9O5YVoPhey9EubMc5J1Po5AXnBZc
+         fOCmEfimy5mI/hUXQB8pY9fLwm5eHmT3AG5o1yzkm1XWW2jfNRiJEBflCUXlFeEdudTZ
+         samg==
+X-Forwarded-Encrypted: i=1; AL+hErHTtaHhqp0NFBZyl1z11qwrUPJ86yWhvg3vkCWBnFq2ATvh++kZpAyQ32Y7zKIFZahg0VwuxagJKFyiS0L8SQY=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8xj/qIc73rYH69LlpyCO70p8nRh1NMAy55iPph8mIvILWDN/7S
+	cTo+8yy7JSBGWfX5ZciM/ZOkOvopPRks1TuY1dr6FuEBczC2E7HPhD5EVHrk7Ub40WM=
+X-Gm-Gg: AZFdTZcKc2YW+iq0ZabqK1cPCtq16VbvtGwZIIyB62n0tZko3hh1iNf79r/Kzk3Brqn
+	sMsvsXfMK3jdfrcZuff+epej8zq67uiZH0B/A2M6y8t2P6f3w2FC/HSGP5s8XQN9hnnNil3UGot
+	nH51KtGhErGohdkG8iDRZD40cP0ooixmbGd41q1s4ujNhmj+2WPGeBe2WJALes/2OS6Cs2BQEsQ
+	eRLs7jTONyN9p3chpOWgIIeJPed1HfYSDFmSsbGJ5eIVWdxkoqZnnUKqxAtvwxi/9uf95dohslw
+	YwRuhtGkEk4rKzeeBhASSw2ir8IDc3zYMQEtCebr1KKdvILR9DfM7pJgdZ5Li3jokxzbuNf6BeT
+	ZCCZgg6MXJJ7ZmjuIC/Gk/FNexSWXPSQE2hvwMpAu1daxhexaDB3ioOR6hUOkN4lLeDRr8h9nwl
+	ZXN3iAp96OQp9JI1q6BI2VPrDcJPsO5zvGwHLk+Lm7DVr/kPw6Wq4qOXDjYo9cNHPnoB4+gK1wG
+	hYxlhbGHQ08fkZn7hd8CP7SHDvqJ80qqk1PcZugwGfFuCd73GFCcNm3sdR+vR79timHik8QOjjY
+	DtjQ4IcgZh7IO/WMIHPav6Mo4P/GRKCqgvQFCv5DjqnFoe4ltSQd4GOm3ZqS7e6tfVsQw/VehfX
+	nYtRXOv8ZqY6qFb0um9ikap2n3/zd/dZNH1uQhtvX9Tfc8l34pQ==
+X-Received: by 2002:a05:6000:2903:b0:49d:7e8c:e8a2 with SMTP id ffacd0b85a97d-4abb244870cmr66219651f8f.33.1795952235263;
+        Sun, 29 Nov 2026 03:37:15 -0800 (PST)
 Received: from [192.168.1.22] (cst-prg-55-250.cust.vodafone.cz. [46.135.55.250])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4b34e9c3ffesm43301748f8f.19.2026.11.29.03.37.01
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4b34e9c3ffesm43301748f8f.19.2026.11.29.03.37.12
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 03:37:04 -0800 (PST)
+        Sun, 29 Nov 2026 03:37:14 -0800 (PST)
 From: Tomeu Vizoso <tomeu@tomeuvizoso.net>
-Date: Sun, 29 Nov 2026 12:35:36 +0100
-Subject: [PATCH v4 03/14] accel/thames: Add header with IPC definitions
+Date: Sun, 29 Nov 2026 12:35:39 +0100
+Subject: [PATCH v4 06/14] accel/thames: Add IOCTLs for BO creation and
+ mapping
 X-Mailing-List: linux-hardening@vger.kernel.org
 List-Id: <linux-hardening.vger.kernel.org>
 List-Post: <mailto:linux-hardening@vger.kernel.org>
@@ -93,8 +94,8 @@ List-Owner: <mailto:linux-hardening+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261129-thames-v4-3-003b1e3365bf@tomeuvizoso.net>
+Content-Transfer-Encoding: 8bit
+Message-Id: <20261129-thames-v4-6-003b1e3365bf@tomeuvizoso.net>
 References: <20261129-thames-v4-0-003b1e3365bf@tomeuvizoso.net>
 In-Reply-To: <20261129-thames-v4-0-003b1e3365bf@tomeuvizoso.net>
 To: Nishanth Menon <nm@ti.com>, "Andrew F. Davis" <afd@ti.com>, 
@@ -125,286 +126,1086 @@ Cc: linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org,
  linux-remoteproc@vger.kernel.org, linux-hardening@vger.kernel.org
 X-Mailer: b4 0.15.2
 
-This header defines constants and structs used by both the kernel driver
-and the firmware for communication.
+Creation returns a handle and maps nothing. The client maps a buffer
+with DRM_IOCTL_THAMES_BO_BIND at a DSP address of its choice, as a
+Vulkan driver would; the kernel enters the mapping in the page table
+of every core, because we cannot know upfront which core will run a
+given job.
 
-It is versioned following Sound Open Firmware's conventions with some
-measures to avoid having to increase the major (incompatible) version.
+We use the SHMEM helpers for non-contiguous memory. Contiguous memory
+comes from the GEM DMA helper, as coherent memory the CPU maps
+write-combined. Client buffers are mapped in 4 KiB pages only.
 
-An identical copy is in the firmware's code.
+Contiguous memory is needed for buffers that are going to be read from
+or written into by the DRU, as it doesn't resolve addresses via the MMU.
 
-Every structure is laid out on 128-byte lines, the coherence line of
-the C7x, with the words the host writes and the words the firmware
-writes on different lines. The Ring has 64 entries and a fault record
-per entry; the Context table has 64 entries, the ASID width the
-firmware reports permitting. The Kernels' stack and save area sit at a
-fixed address in every Context, above 1 TiB, so the firmware's user-mode
-entry needs no per-Context setup. The host writes a random challenge
-into the Ring and the firmware echoes it in the handshake, which tells
-this boot's handshake from one an earlier firmware left in the memory.
+Binding at an address the client chooses lets a program be compiled,
+with its addresses fixed, on a machine without the hardware, and is what
+a Vulkan driver needs.
+
+A buffer is bound anywhere from 4 GiB up to the user region at 1 TiB; a
+buffer shared through a dma-buf may be bound in several Contexts, so
+the bindings are kept under one device-wide lock. The IOCTLs take their
+arrays as versioned objects whose stride is the size userspace was
+built against, so a structure can grow under a minor bump.
+
+A binding holds a reference on its buffer, and closing a file's last
+handle to a buffer unbinds it in that file's Context. A core's TLB may
+still translate an unbound range until the firmware's next invalidate,
+so a buffer unbound while a Job of its Context may run keeps its pages
+until the Context has no Job left; the submission of Jobs, added later
+in the series, counts them.
 
 Signed-off-by: Tomeu Vizoso <tomeu@tomeuvizoso.net>
 
 ---
 
 v4:
-- Drop the L2 size from the handshake.
-- Describe the transfer table's layout and the Ring's stamps in full.
+- Contiguous buffers come from the GEM DMA helper, coherent and
+  write-combined.
+- Client buffers are no longer 2 MiB aligned and are mapped in 4 KiB
+  pages only (Christian König).
+- Log the size of a contiguous allocation that fails.
+- A binding holds a reference on its buffer; closing a file's last
+  handle unbinds it, and an unbound buffer is kept until its Context's
+  Jobs end.
+- Read the new buffer's size before its handle is published.
+- Take the bindings lock uninterruptibly, so a signal cannot cut a bind
+  call short and have it retried with a shortened array.
+- Depend on MMU.
+- The uAPI comments state each errno.
 
 v3:
-- Initial version.
----
- drivers/accel/thames/thames_abi.h | 242 ++++++++++++++++++++++++++++++++++++++
- 1 file changed, 242 insertions(+)
+- Added read-only, executable and contiguous flags.
+- Added BO_BIND IOCTL.
+- Copy the IOCTLs' arrays with vmemdup_array_user(), through one helper
+  for versioned arrays (Tvrtko Ursulin).
 
-diff --git a/drivers/accel/thames/thames_abi.h b/drivers/accel/thames/thames_abi.h
-new file mode 100644
-index 000000000000..18eccf53b7d1
---- /dev/null
-+++ b/drivers/accel/thames/thames_abi.h
-@@ -0,0 +1,242 @@
-+/* SPDX-License-Identifier: GPL-2.0-only OR MIT */
-+/* Copyright (C) 2026 Texas Instruments Incorporated - https://www.ti.com/ */
-+#ifndef __THAMES_ABI_H__
-+#define __THAMES_ABI_H__
+v2:
+- Add thames_accel.h UAPI header (Robert Nelson).
+---
+ drivers/accel/thames/Kconfig         |   3 +
+ drivers/accel/thames/thames_device.h |   7 +
+ drivers/accel/thames/thames_drv.c    |  47 ++++
+ drivers/accel/thames/thames_drv.h    |  18 ++
+ drivers/accel/thames/thames_gem.c    | 469 +++++++++++++++++++++++++++++++++++
+ drivers/accel/thames/thames_gem.h    |  25 ++
+ include/uapi/drm/thames_accel.h      | 190 +++++++++++++-
+ 7 files changed, 758 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/accel/thames/Kconfig b/drivers/accel/thames/Kconfig
+index e96a81fdd86f..f62373dc416a 100644
+--- a/drivers/accel/thames/Kconfig
++++ b/drivers/accel/thames/Kconfig
+@@ -5,11 +5,14 @@ config DRM_ACCEL_THAMES
+ 	depends on DRM_ACCEL
+ 	depends on ARM64 || COMPILE_TEST
+ 	depends on !GENERIC_ATOMIC64	# for IOMMU_IO_PGTABLE_LPAE
++	depends on MMU
+ 	depends on IOMMU_SUPPORT
+ 	depends on PAGE_SIZE_4KB || COMPILE_TEST
+ 	depends on TI_K3_DSP_REMOTEPROC
+ 	depends on REMOTEPROC
+ 	depends on MAILBOX
++	select DRM_GEM_DMA_HELPER
++	select DRM_GEM_SHMEM_HELPER
+ 	select IOMMU_IO_PGTABLE_LPAE
+ 	help
+ 	  Choose this option if you have a Texas Instruments J722S and want to
+diff --git a/drivers/accel/thames/thames_device.h b/drivers/accel/thames/thames_device.h
+index 347654e78e98..c91b6aff153d 100644
+--- a/drivers/accel/thames/thames_device.h
++++ b/drivers/accel/thames/thames_device.h
+@@ -67,6 +67,13 @@ struct thames_device {
+ 	struct list_head contexts;
+ 	struct mutex contexts_lock;
+ 
++	/*
++	 * Protects every buffer's and every Context's list of bindings.  One
++	 * lock for the device, as a buffer shared through a dma-buf is bound in
++	 * several files' Contexts.
++	 */
++	struct mutex bindings_lock;
 +
-+/* Shared with the firmware, whose copy is byte-equal. */
-+#ifdef __KERNEL__
-+#include <linux/types.h>
-+#include <linux/stddef.h>
-+#include <linux/build_bug.h>
-+#else
-+#include <stdint.h>
-+#include <stddef.h>
-+typedef uint8_t __u8;
-+typedef uint16_t __u16;
-+typedef uint32_t __u32;
-+typedef uint64_t __u64;
-+#endif
+ };
+ 
+ #define to_thames_device(drm_dev) \
+diff --git a/drivers/accel/thames/thames_drv.c b/drivers/accel/thames/thames_drv.c
+index 6add8308fd5c..bc6532473c21 100644
+--- a/drivers/accel/thames/thames_drv.c
++++ b/drivers/accel/thames/thames_drv.c
+@@ -102,6 +102,41 @@ static void thames_postclose(struct drm_device *dev, struct drm_file *file)
+ 	thames_file_priv_put(thames_priv);
+ }
+ 
++void *thames_get_uobj_array(const struct drm_thames_obj_array *in, u32 min_stride, u32 obj_size)
++{
++	void __user *in_ptr = u64_to_user_ptr(in->array);
++	void *out, *out_ptr;
++	int ret;
++	u32 i;
 +
-+#ifndef THAMES_ABI_ASSERT
-+#ifdef __KERNEL__
-+#define THAMES_ABI_ASSERT(expr, msg) static_assert(expr, msg)
-+#else
-+#define THAMES_ABI_ASSERT(expr, msg) _Static_assert(expr, msg)
-+#endif
-+#endif
++	if (!in->count)
++		return NULL;
 +
++	if (in->stride < min_stride)
++		return ERR_PTR(-EINVAL);
++
++	if (in->stride == obj_size)
++		return vmemdup_array_user(in_ptr, in->count, obj_size);
++
++	out = kvmalloc_array(in->count, obj_size, GFP_KERNEL);
++	if (!out)
++		return ERR_PTR(-ENOMEM);
++
++	out_ptr = out;
++	for (i = 0; i < in->count; i++) {
++		ret = copy_struct_from_user(out_ptr, obj_size, in_ptr, in->stride);
++		if (ret) {
++			kvfree(out);
++			return ERR_PTR(ret);
++		}
++
++		out_ptr += obj_size;
++		in_ptr += in->stride;
++	}
++
++	return out;
++}
++
+ #define THAMES_DRIVER_MAJOR 1
+ #define THAMES_DRIVER_MINOR 0
+ 
+@@ -124,6 +159,8 @@ static int thames_query_caps(struct drm_device *dev, struct drm_thames_dev_query
+ 	const struct thames_caps *reported = &tdev->caps;
+ 	struct drm_thames_caps caps = {
+ 		.hardware_id = reported->hardware_id,
++		.dsp_va_range.dsp_va = THAMES_BIND_VA_START,
++		.dsp_va_range.size = THAMES_BIND_VA_END - THAMES_BIND_VA_START,
+ 		.user_region.dsp_va = THAMES_USER_REGION_BASE,
+ 		.user_region.size = THAMES_USER_REGION_SIZE,
+ 	};
+@@ -166,11 +203,17 @@ static int thames_ioctl_##func##_entered(struct drm_device *dev, void *data,	\
+ 	return ret;								\
+ }
+ 
++THAMES_IOCTL_ENTERED(bo_create)
++THAMES_IOCTL_ENTERED(bo_mmap_offset)
+ THAMES_IOCTL_ENTERED(dev_query)
++THAMES_IOCTL_ENTERED(bo_bind)
+ 
+ static const struct drm_ioctl_desc thames_drm_driver_ioctls[] = {
+ #define THAMES_IOCTL(n, func) DRM_IOCTL_DEF_DRV(THAMES_##n, thames_ioctl_##func, 0)
++	THAMES_IOCTL(BO_CREATE, bo_create_entered),
++	THAMES_IOCTL(BO_MMAP_OFFSET, bo_mmap_offset_entered),
+ 	THAMES_IOCTL(DEV_QUERY, dev_query_entered),
++	THAMES_IOCTL(BO_BIND, bo_bind_entered),
+ };
+ 
+ DEFINE_DRM_ACCEL_FOPS(thames_accel_driver_fops);
+@@ -240,6 +283,10 @@ static struct thames_device *thames_device_init(struct platform_device *pdev,
+ 	if (err)
+ 		return ERR_PTR(err);
+ 
++	err = drmm_mutex_init(&tdev->ddev, &tdev->bindings_lock);
++	if (err)
++		return ERR_PTR(err);
++
+ 	INIT_LIST_HEAD(&tdev->contexts);
+ 
+ 	tdev->asid_next = 1;
+diff --git a/drivers/accel/thames/thames_drv.h b/drivers/accel/thames/thames_drv.h
+index 63980d1acefe..902863b07b3b 100644
+--- a/drivers/accel/thames/thames_drv.h
++++ b/drivers/accel/thames/thames_drv.h
+@@ -15,6 +15,7 @@
+ #include "thames_device.h"
+ 
+ struct drm_gem_dma_object;
++struct drm_thames_obj_array;
+ 
+ struct thames_file_priv {
+ 	struct thames_device *tdev;
+@@ -39,6 +40,21 @@ struct thames_file_priv {
+ 	struct drm_mm_node user_region;
+ 	struct drm_mm_node window_nodes[THAMES_NUM_WINDOWS];
+ 
++	struct list_head bindings;
++
++	/*
++	 * A core's TLB may still translate a removed binding while a Job of
++	 * this Context runs, so such a binding moves to @retired and keeps
++	 * its buffer until @job_count drops to zero.
++	 *
++	 * @job_count covers each submitted Job until it is cleaned up, not
++	 * until its done fence signals: a core that timed out may still be
++	 * running the Kernel when the fence signals.
++	 */
++	spinlock_t retire_lock;		/* Protects job_count and retired. */
++	unsigned int job_count;
++	struct list_head retired;
++
+ 	u32 context_id;
+ 
+ 	u64 context_serial;
+@@ -49,4 +65,6 @@ struct thames_file_priv {
+ 
+ void thames_file_priv_put(struct thames_file_priv *priv);
+ 
++void *thames_get_uobj_array(const struct drm_thames_obj_array *in, u32 min_stride, u32 obj_size);
++
+ #endif
+diff --git a/drivers/accel/thames/thames_gem.c b/drivers/accel/thames/thames_gem.c
+index e1f36a0daf3b..fd1ee8429e0c 100644
+--- a/drivers/accel/thames/thames_gem.c
++++ b/drivers/accel/thames/thames_gem.c
+@@ -13,7 +13,9 @@
+ 
+ #include <drm/drm_device.h>
+ #include <drm/drm_drv.h>
++#include <drm/drm_file.h>
+ #include <drm/drm_gem_dma_helper.h>
++#include <drm/drm_gem_shmem_helper.h>
+ #include <drm/drm_print.h>
+ #include <drm/drm_timeout.h>
+ #include <drm/thames_accel.h>
+@@ -23,6 +25,27 @@
+ #include "thames_drv.h"
+ #include "thames_gem.h"
+ 
++/* References the buffer, not the Context, whose destruction removes it. */
++struct thames_binding {
++	struct thames_gem_object *bo;
++	struct thames_file_priv *priv;
++	struct drm_mm_node mm;
++	struct list_head bo_link;
++	struct list_head context_link;
++};
++
++static int thames_bo_flags_to_prot(u32 flags)
++{
++	int prot = IOMMU_READ | IOMMU_CACHE;
++
++	if (!(flags & DRM_THAMES_BO_EXECUTABLE))
++		prot |= IOMMU_NOEXEC;
++	if (!(flags & (DRM_THAMES_BO_READ_ONLY | DRM_THAMES_BO_EXECUTABLE)))
++		prot |= IOMMU_WRITE;
++
++	return prot;
++}
++
+ static size_t thames_pgsize(u64 addr, size_t size, size_t pgsize_max, size_t *count)
+ {
+ 	size_t blk_offset = -addr % SZ_2M;
+@@ -102,6 +125,71 @@ static int thames_context_map(struct thames_file_priv *priv, u64 dsp_va, int pro
+ 	return 0;
+ }
+ 
++static void thames_context_unmap(struct thames_file_priv *priv, u64 dsp_va, u64 size)
++{
++	unsigned int c;
++
++	for (c = 0; c < priv->tdev->num_cores; c++)
++		thames_pgtable_unmap(priv->pgtbl_ops[c], dsp_va, size, SZ_4K);
++}
++
++struct thames_gem_object *thames_context_find_bo(struct thames_file_priv *priv, u64 start,
++						 u64 end, u64 *offset)
++{
++	struct thames_binding *binding;
++	struct thames_gem_object *bo;
++	struct drm_mm_node *node;
++	unsigned int i;
++
++	guard(mutex)(&priv->mm_lock);
++
++	node = __drm_mm_interval_first(&priv->mm, start, start);
++	if (node == &priv->mm.head_node || node == &priv->first_page ||
++	    node == &priv->user_region)
++		return NULL;
++
++	for (i = 0; i < THAMES_NUM_WINDOWS; i++) {
++		if (node == &priv->window_nodes[i])
++			return NULL;
++	}
++
++	binding = container_of(node, struct thames_binding, mm);
++	bo = binding->bo;
++	if (end > node->start + bo->base.base.size)
++		return NULL;
++
++	drm_gem_object_get(&bo->base.base);
++
++	*offset = start - node->start;
++
++	return bo;
++}
++
++static struct thames_binding *thames_bo_find_binding(struct thames_gem_object *bo,
++						     struct thames_file_priv *priv)
++{
++	struct thames_binding *binding;
++
++	lockdep_assert_held(&priv->tdev->bindings_lock);
++
++	list_for_each_entry(binding, &bo->bindings, bo_link) {
++		if (binding->priv == priv)
++			return binding;
++	}
++
++	return NULL;
++}
++
++u64 thames_bo_dsp_va(struct thames_gem_object *bo, struct thames_file_priv *priv)
++{
++	struct thames_binding *binding;
++
++	guard(mutex)(&priv->tdev->bindings_lock);
++	binding = thames_bo_find_binding(bo, priv);
++
++	return binding ? binding->mm.start : 0;
++}
++
+ /* Cyclic, so a freed ASID is not handed out again at once. */
+ static int thames_asid_alloc(struct thames_device *tdev)
+ {
+@@ -224,6 +312,7 @@ static int thames_context_map_core_regions(struct thames_file_priv *priv)
+ }
+ 
+ static const struct drm_gem_object_funcs thames_gem_funcs;
++static const struct drm_gem_object_funcs thames_gem_shmem_funcs;
+ 
+ struct drm_gem_object *thames_gem_create_object(struct drm_device *ddev, size_t size)
+ {
+@@ -233,11 +322,44 @@ struct drm_gem_object *thames_gem_create_object(struct drm_device *ddev, size_t
+ 	if (!bo)
+ 		return ERR_PTR(-ENOMEM);
+ 
++	INIT_LIST_HEAD(&bo->bindings);
+ 	bo->base.base.funcs = &thames_gem_funcs;
+ 
+ 	return &bo->base.base;
+ }
+ 
 +/*
-+ * The kernel driver refuses a firmware whose major differs; a newer minor on
-+ * either side is accepted.  A field appended under a minor reads zero from an
-+ * older firmware, which means "not reported".
++ * The DSP reaches these pages only through the page tables, never by a DRU
++ * transfer.
 + */
-+#define THAMES_ABI_MAJOR	1
-+#define THAMES_ABI_MINOR	0
-+#define THAMES_ABI_PATCH	0
++static struct thames_gem_object *thames_gem_create_shmem(struct drm_device *ddev, size_t size)
++{
++	struct thames_gem_object *bo;
++	struct sg_table *sgt;
++	int ret;
 +
-+#define THAMES_ABI_VERSION \
-+	((THAMES_ABI_MAJOR << 24) | (THAMES_ABI_MINOR << 12) | THAMES_ABI_PATCH)
++	bo = kzalloc_obj(*bo, GFP_KERNEL);
++	if (!bo)
++		return ERR_PTR(-ENOMEM);
 +
-+#define THAMES_ABI_VERSION_MAJOR(version)	(((version) >> 24) & 0xff)
-+#define THAMES_ABI_VERSION_MINOR(version)	(((version) >> 12) & 0xfff)
-+#define THAMES_ABI_VERSION_PATCH(version)	((version) & 0xfff)
++	INIT_LIST_HEAD(&bo->bindings);
++	bo->shmem.base.funcs = &thames_gem_shmem_funcs;
 +
++	ret = drm_gem_shmem_init(ddev, &bo->shmem, PAGE_ALIGN(size));
++	if (ret) {
++		kfree(bo);
++		return ERR_PTR(ret);
++	}
++
++	sgt = drm_gem_shmem_get_pages_sgt(&bo->shmem);
++	if (IS_ERR(sgt)) {
++		drm_gem_object_put(&bo->shmem.base);
++		return ERR_CAST(sgt);
++	}
++
++	return bo;
++}
++
+ static struct drm_gem_dma_object *thames_context_alloc_user_pages(struct thames_file_priv *priv,
+ 								  u64 dsp_va, size_t size)
+ {
+@@ -426,6 +548,9 @@ int thames_context_create(struct thames_file_priv *priv)
+ 
+ 	priv->context_id = ret;
+ 	priv->context_serial = atomic64_inc_return(&tdev->last_context_serial);
++	INIT_LIST_HEAD(&priv->bindings);
++	INIT_LIST_HEAD(&priv->retired);
++	spin_lock_init(&priv->retire_lock);
+ 
+ 	ret = thames_context_va_init(priv);
+ 	if (ret)
+@@ -467,14 +592,76 @@ int thames_context_create(struct thames_file_priv *priv)
+ 	return ret;
+ }
+ 
 +/*
-+ * No coherence line holds both a field the kernel driver writes and one the
-+ * firmware writes.
++ * Unmaps the binding and moves it to the Context's retired list while the
++ * Context has a Job, or else to @put, whose buffer references the caller drops
++ * after releasing bindings_lock.
 + */
-+#define THAMES_ABI_LINE_SIZE	128
++static void thames_binding_remove(struct thames_binding *binding, struct list_head *put)
++{
++	struct thames_file_priv *priv = binding->priv;
 +
-+#define THAMES_RING_DEPTH	64
-+#define THAMES_MAX_CONTEXTS	64
++	lockdep_assert_held(&priv->tdev->bindings_lock);
 +
-+#define THAMES_USER_REGION_BASE		0x10000000000ull
-+#define THAMES_USER_REGION_SIZE		0x200000ull
++	thames_context_unmap(priv, binding->mm.start, binding->mm.size);
++	thames_context_bump_generation(priv);
++
++	scoped_guard(mutex, &priv->mm_lock)
++		drm_mm_remove_node(&binding->mm);
++
++	list_del(&binding->bo_link);
++
++	/*
++	 * After the new generation, so the firmware invalidates the TLB before
++	 * any Job counted from here on.
++	 */
++	scoped_guard(spinlock, &priv->retire_lock)
++		list_move_tail(&binding->context_link, priv->job_count ? &priv->retired : put);
++}
++
++static void thames_bindings_put(struct list_head *put)
++{
++	struct thames_binding *binding, *tmp;
++
++	list_for_each_entry_safe(binding, tmp, put, context_link) {
++		drm_gem_object_put(&binding->bo->base.base);
++		kfree(binding);
++	}
++}
++
++void thames_context_add_job(struct thames_file_priv *priv)
++{
++	guard(spinlock)(&priv->retire_lock);
++	priv->job_count++;
++}
++
++void thames_context_remove_job(struct thames_file_priv *priv)
++{
++	LIST_HEAD(put);
++
++	scoped_guard(spinlock, &priv->retire_lock) {
++		if (!--priv->job_count)
++			list_splice_init(&priv->retired, &put);
++	}
++
++	thames_bindings_put(&put);
++}
++
+ void thames_context_destroy(struct thames_file_priv *priv)
+ {
+ 	struct thames_device *tdev = priv->tdev;
++	struct thames_binding *binding, *tmp;
++	LIST_HEAD(put);
+ 
+ 	/*
+ 	 * Each submitted Job holds a reference on the Context until the Job is
+ 	 * cleaned up, so no Job can run on the mappings removed here.
+ 	 */
++	scoped_guard(mutex, &tdev->bindings_lock) {
++		list_for_each_entry_safe(binding, tmp, &priv->bindings, context_link)
++			thames_binding_remove(binding, &put);
++	}
++
+ 	scoped_guard(mutex, &tdev->contexts_lock)
+ 		list_del(&priv->context_node);
+ 
+@@ -482,6 +669,7 @@ void thames_context_destroy(struct thames_file_priv *priv)
+ 
+ 	thames_context_pgtable_fini(priv);
+ 	thames_context_free_user_pages(priv);
++	thames_bindings_put(&put);
+ 	ida_free(&tdev->asid_ida, priv->asid);
+ 	ida_free(&tdev->ctx_ida, priv->context_id);
+ 
+@@ -489,13 +677,166 @@ void thames_context_destroy(struct thames_file_priv *priv)
+ 		priv->context_id, priv->asid);
+ }
+ 
++static int thames_context_map_sgt(struct thames_file_priv *priv, u64 dsp_va, int prot,
++				  struct sg_table *sgt)
++{
++	struct scatterlist *sg;
++	u64 offset = 0;
++	unsigned int i;
++	int ret;
++
++	for_each_sgtable_dma_sg(sgt, sg, i) {
++		ret = thames_context_map(priv, dsp_va + offset, prot, sg_dma_address(sg),
++					 sg_dma_len(sg));
++		if (ret) {
++			thames_context_unmap(priv, dsp_va, offset);
++			return ret;
++		}
++
++		offset += sg_dma_len(sg);
++	}
++
++	return 0;
++}
++
++static int thames_bo_bind(struct thames_file_priv *priv, struct thames_gem_object *bo,
++			  u64 dsp_va)
++{
++	size_t size = bo->base.base.size;
++	int prot = thames_bo_flags_to_prot(bo->flags);
++	struct thames_binding *binding;
++	int ret;
++
++	if (!IS_ALIGNED(dsp_va, PAGE_SIZE))
++		return -EINVAL;
++
++	if (dsp_va < THAMES_BIND_VA_START || dsp_va > THAMES_BIND_VA_END ||
++	    size > THAMES_BIND_VA_END - dsp_va)
++		return -EINVAL;
++
++	binding = kzalloc_obj(*binding);
++	if (!binding)
++		return -ENOMEM;
++
++	binding->bo = bo;
++	binding->priv = priv;
++	binding->mm.start = dsp_va;
++	binding->mm.size = size;
++
++	mutex_lock(&priv->tdev->bindings_lock);
++
++	if (thames_bo_find_binding(bo, priv)) {
++		ret = -EBUSY;
++		goto err_unlock;
++	}
++
++	scoped_guard(mutex, &priv->mm_lock)
++		ret = drm_mm_reserve_node(&priv->mm, &binding->mm);
++	if (ret)
++		goto err_unlock;
++
++	if (bo->flags & DRM_THAMES_BO_CONTIGUOUS)
++		ret = thames_context_map(priv, dsp_va, prot, bo->base.dma_addr, size);
++	else
++		ret = thames_context_map_sgt(priv, dsp_va, prot, bo->shmem.sgt);
++	if (ret) {
++		scoped_guard(mutex, &priv->mm_lock)
++			drm_mm_remove_node(&binding->mm);
++		goto err_unlock;
++	}
++
++	drm_gem_object_get(&bo->base.base);
++	list_add_tail(&binding->bo_link, &bo->bindings);
++	list_add_tail(&binding->context_link, &priv->bindings);
++	mutex_unlock(&priv->tdev->bindings_lock);
++
++	return 0;
++
++err_unlock:
++	mutex_unlock(&priv->tdev->bindings_lock);
++	kfree(binding);
++	return ret;
++}
++
++static int thames_bo_unbind(struct thames_file_priv *priv, struct thames_gem_object *bo)
++{
++	struct thames_binding *binding;
++	LIST_HEAD(put);
++	int ret = 0;
++
++	mutex_lock(&priv->tdev->bindings_lock);
++
++	binding = thames_bo_find_binding(bo, priv);
++	if (binding)
++		thames_binding_remove(binding, &put);
++	else
++		ret = -EINVAL;
++
++	mutex_unlock(&priv->tdev->bindings_lock);
++
++	thames_bindings_put(&put);
++
++	return ret;
++}
++
 +/*
-+ * The save area sits on an 8 KiB boundary: TCSP keeps a nesting count in bits
-+ * 16:13 and reserves bits 12:0 (SPRUIP0 3.7.49.2, Table 3-76).
++ * Whether @file holds another handle to @obj, so that closing one handle of
++ * several keeps the binding.  A handle being deleted is already out of the
++ * file's table when this runs; at file close every handle is still in it, so a
++ * buffer with more than one handle, in any file, keeps its binding until the
++ * Context is destroyed.
 + */
-+#define THAMES_USER_SAVE_AREA_BASE	(THAMES_USER_REGION_BASE + 0x2000ull)
-+#define THAMES_USER_SAVE_AREA_SIZE	0x2000ull
-+#define THAMES_USER_STACK_BASE		(THAMES_USER_REGION_BASE + 0x5000ull)
-+#define THAMES_USER_STACK_SIZE		0x1000ull
++static bool thames_file_has_other_handle(struct drm_file *file, struct drm_gem_object *obj)
++{
++	struct drm_gem_object *iter;
++	int id;
 +
++	if (READ_ONCE(obj->handle_count) == 1)
++		return false;
++
++	guard(spinlock)(&file->table_lock);
++	idr_for_each_entry(&file->object_idr, iter, id) {
++		if (iter == obj)
++			return true;
++	}
++
++	return false;
++}
++
++static void thames_gem_close(struct drm_gem_object *obj, struct drm_file *file)
++{
++	struct thames_file_priv *priv = file->driver_priv;
++	struct thames_binding *binding;
++	LIST_HEAD(put);
++
++	if (thames_file_has_other_handle(file, obj))
++		return;
++
++	scoped_guard(mutex, &priv->tdev->bindings_lock) {
++		binding = thames_bo_find_binding(to_thames_bo(obj), priv);
++		if (binding)
++			thames_binding_remove(binding, &put);
++	}
++
++	thames_bindings_put(&put);
++}
++
+ static void thames_gem_bo_free(struct drm_gem_object *obj)
+ {
+ 	drm_gem_dma_free(to_drm_gem_dma_obj(obj));
+ }
+ 
++static void thames_gem_shmem_bo_free(struct drm_gem_object *obj)
++{
++	struct thames_gem_object *bo = to_thames_bo(obj);
++
++	drm_gem_free_mmap_offset(obj);
++	drm_gem_shmem_free(&bo->shmem);
++}
++
+ static const struct drm_gem_object_funcs thames_gem_funcs = {
+ 	.free = thames_gem_bo_free,
++	.close = thames_gem_close,
+ 	.print_info = drm_gem_dma_object_print_info,
+ 	.get_sg_table = drm_gem_dma_object_get_sg_table,
+ 	.vmap = drm_gem_dma_object_vmap,
+@@ -503,3 +844,131 @@ static const struct drm_gem_object_funcs thames_gem_funcs = {
+ 	.vm_ops = &drm_gem_dma_vm_ops,
+ };
+ 
++static const struct drm_gem_object_funcs thames_gem_shmem_funcs = {
++	.free = thames_gem_shmem_bo_free,
++	.close = thames_gem_close,
++	.print_info = drm_gem_shmem_object_print_info,
++	.pin = drm_gem_shmem_object_pin,
++	.unpin = drm_gem_shmem_object_unpin,
++	.get_sg_table = drm_gem_shmem_object_get_sg_table,
++	.vmap = drm_gem_shmem_object_vmap,
++	.vunmap = drm_gem_shmem_object_vunmap,
++	.mmap = drm_gem_shmem_object_mmap,
++	.vm_ops = &drm_gem_shmem_vm_ops,
++};
++
++int thames_ioctl_bo_create(struct drm_device *ddev, void *data, struct drm_file *file)
++{
++	struct drm_thames_bo_create *args = data;
++	struct thames_gem_object *bo;
++	struct drm_gem_dma_object *mem;
++	int ret;
++
++	if (args->handle)
++		return -EINVAL;
++
++	if (!args->size)
++		return -EINVAL;
++
++	if (args->flags & ~(DRM_THAMES_BO_READ_ONLY | DRM_THAMES_BO_EXECUTABLE |
++			    DRM_THAMES_BO_CONTIGUOUS))
++		return -EINVAL;
++
++	if (args->flags & DRM_THAMES_BO_CONTIGUOUS) {
++		mem = drm_gem_dma_create(ddev, args->size);
++		if (IS_ERR(mem)) {
++			dev_err_ratelimited(ddev->dev,
++					    "Failed to allocate a contiguous buffer of %llu bytes, the CMA pool may be too small (see the cma= kernel parameter)\n",
++					    args->size);
++			return PTR_ERR(mem);
++		}
++		bo = to_thames_bo(&mem->base);
++	} else {
++		bo = thames_gem_create_shmem(ddev, args->size);
++		if (IS_ERR(bo))
++			return PTR_ERR(bo);
++	}
++
++	bo->flags = args->flags;
++	/* Once it has a handle, another thread of the client can free it. */
++	args->size = bo->base.base.size;
++
++	ret = drm_gem_handle_create(file, &bo->base.base, &args->handle);
++	drm_gem_object_put(&bo->base.base);
++	if (ret)
++		dev_err(ddev->dev, "Failed to create gem handle: %d", ret);
++
++	return ret;
++}
++
++static int thames_bind_exec_op(struct drm_file *file, const struct drm_thames_bind_op *op)
++{
++	struct thames_file_priv *priv = file->driver_priv;
++	struct drm_gem_object *obj;
++	int ret;
++
++	if (op->flags & ~DRM_THAMES_BIND_OP_UNBIND)
++		return -EINVAL;
++
++	if ((op->flags & DRM_THAMES_BIND_OP_UNBIND) && op->dsp_va)
++		return -EINVAL;
++
++	obj = drm_gem_object_lookup(file, op->handle);
++	if (!obj)
++		return -ENOENT;
++
++	if (op->flags & DRM_THAMES_BIND_OP_UNBIND)
++		ret = thames_bo_unbind(priv, to_thames_bo(obj));
++	else
++		ret = thames_bo_bind(priv, to_thames_bo(obj), op->dsp_va);
++
++	drm_gem_object_put(obj);
++
++	return ret;
++}
++
++int thames_ioctl_bo_bind(struct drm_device *ddev, void *data, struct drm_file *file)
++{
++	struct drm_thames_bo_bind *args = data;
++	struct drm_thames_bind_op *ops;
++	int ret = 0;
++	u32 i;
++
++	if (args->flags || args->pad)
++		return -EINVAL;
++
++	ops = thames_get_uobj_array(&args->ops, sizeof(*ops), sizeof(*ops));
++	if (IS_ERR(ops))
++		return PTR_ERR(ops);
++
++	for (i = 0; i < args->ops.count; i++) {
++		ret = thames_bind_exec_op(file, &ops[i]);
++		if (ret) {
++			args->ops.count = i;
++			break;
++		}
++	}
++
++	kvfree(ops);
++
++	return ret;
++}
++
++int thames_ioctl_bo_mmap_offset(struct drm_device *ddev, void *data, struct drm_file *file)
++{
++	struct drm_thames_bo_mmap_offset *args = data;
++	struct drm_gem_object *obj;
++
++	if (args->pad)
++		return -EINVAL;
++
++	obj = drm_gem_object_lookup(file, args->handle);
++	if (!obj)
++		return -ENOENT;
++
++	args->offset = drm_vma_node_offset_addr(&obj->vma_node);
++	drm_gem_object_put(obj);
++
++	return 0;
++}
++
+diff --git a/drivers/accel/thames/thames_gem.h b/drivers/accel/thames/thames_gem.h
+index dc4f6fd0d8af..eb58193644e5 100644
+--- a/drivers/accel/thames/thames_gem.h
++++ b/drivers/accel/thames/thames_gem.h
+@@ -12,6 +12,13 @@
+ 
+ #include "thames_abi.h"
+ 
 +/*
-+ * The uAPI's fault kinds, register indexes and hardware IDs, for the firmware,
-+ * which cannot include the uAPI header.
++ * Bindings start above the windows, which sit below 4 GiB because Kernels load
++ * their addresses with 32-bit moves.
 + */
-+#define THAMES_FAULT_KIND_KERNEL	1u
-+#define THAMES_FAULT_KIND_FIRMWARE	2u
-+#define THAMES_FAULT_KIND_TIMEOUT	3u
++#define THAMES_BIND_VA_START	SZ_4G
++#define THAMES_BIND_VA_END	THAMES_USER_REGION_BASE
 +
-+#define THAMES_FAULT_REG_IERR		0
-+#define THAMES_FAULT_REG_IEAR		1
-+#define THAMES_FAULT_REG_IESR		2
-+#define THAMES_FAULT_REG_NRP		3
-+#define THAMES_FAULT_REG_NTSR		4
-+#define THAMES_FAULT_REG_SE0_FAR	5
-+#define THAMES_FAULT_REG_SE0_FSR	6
-+#define THAMES_FAULT_REG_SE1_FAR	7
-+#define THAMES_FAULT_REG_SE1_FSR	8
-+#define THAMES_FAULT_REGISTERS		9
+ struct thames_core;
+ struct thames_device;
+ struct thames_file_priv;
+@@ -25,11 +32,21 @@ struct thames_gem_object {
+ 		struct drm_gem_dma_object base;
+ 		struct drm_gem_shmem_object shmem;
+ 	};
 +
-+#define THAMES_HW_J722S_C7524		1u
++	struct list_head bindings;
 +
-+/*
-+ * Written by the firmware at boot.  Its loop then copies the Ring's challenge
-+ * into challenge_echo, which tells this boot's handshake from one an earlier
-+ * firmware left in the IPC memory.
++	u32 flags;
+ };
+ 
+ 
+ struct drm_gem_object *thames_gem_create_object(struct drm_device *ddev, size_t size);
+ 
++int thames_ioctl_bo_create(struct drm_device *ddev, void *data, struct drm_file *file);
++
++int thames_ioctl_bo_mmap_offset(struct drm_device *ddev, void *data, struct drm_file *file);
++
++int thames_ioctl_bo_bind(struct drm_device *ddev, void *data, struct drm_file *file);
++
+ int thames_context_create(struct thames_file_priv *priv);
+ 
+ void thames_context_destroy(struct thames_file_priv *priv);
+@@ -37,6 +54,14 @@ void thames_context_rewrite_entries(struct thames_core *core);
+ 
+ void thames_context_va_fini(struct thames_file_priv *priv);
+ 
++void thames_context_add_job(struct thames_file_priv *priv);
++void thames_context_remove_job(struct thames_file_priv *priv);
++
++struct thames_gem_object *thames_context_find_bo(struct thames_file_priv *priv, u64 start,
++						 u64 end, u64 *offset);
++
++u64 thames_bo_dsp_va(struct thames_gem_object *bo, struct thames_file_priv *priv);
++
+ static inline struct thames_gem_object *to_thames_bo(struct drm_gem_object *obj)
+ {
+ 	return container_of(obj, struct thames_gem_object, base.base);
+diff --git a/include/uapi/drm/thames_accel.h b/include/uapi/drm/thames_accel.h
+index a8e24ce0bb87..c8b9779749fd 100644
+--- a/include/uapi/drm/thames_accel.h
++++ b/include/uapi/drm/thames_accel.h
+@@ -45,15 +45,117 @@ extern "C" {
+  * definitions instead.
+  */
+ enum drm_thames_ioctl_id {
++	/** @DRM_THAMES_BO_CREATE: Create a buffer object. */
++	DRM_THAMES_BO_CREATE,
++
++	/**
++	 * @DRM_THAMES_BO_MMAP_OFFSET: Get the file offset to pass to
++	 * mmap to map a GEM object.
++	 */
++	DRM_THAMES_BO_MMAP_OFFSET,
++
+ 	/** @DRM_THAMES_DEV_QUERY: Query the device's capabilities. */
+ 	DRM_THAMES_DEV_QUERY,
+ 
++	/**
++	 * @DRM_THAMES_BO_BIND: Bind buffers into the file's Context at the
++	 * addresses the client chooses, or unbind them.
++	 */
++	DRM_THAMES_BO_BIND,
+ };
+ 
+ /**
+  * DOC: IOCTL arguments
+  */
+ 
++/**
++ * enum drm_thames_bo_flags - Buffer object flags, passed at creation time.
 + *
-+ * @ipc_address: the address the firmware was linked for.
-+ * @dru_kernel_channel_first: the first of the dru_channel_count channels a
-+ *	Job's transfers name, all on one page of the DRU's real-time registers;
-+ *	the firmware's own channels are on another.
++ * A buffer with neither permission flag is user read-write and execute-never;
++ * DRM_THAMES_BO_CONTIGUOUS chooses the backing, not the permissions.
 + */
-+struct thames_handshake {
-+	__u32 abi_version;
-+	__u32 pad0;
-+	__u64 ipc_address;
-+	__u32 dru_channel_count;
-+	__u32 dru_queue_depth;
-+	__u32 asid_bits;
-+	__u32 hardware_id;
-+	__u32 dru_channel_stride;
-+	__u32 dru_kernel_channel_first;
-+	__u32 timestamp_hz;
-+	__u32 pad1;
-+	__u64 challenge_echo;
-+	__u64 dru_capabilities;
-+	__u32 transfer_table_pool_size;
-+	__u8 reserved[2 * THAMES_ABI_LINE_SIZE - 68];
-+};
-+THAMES_ABI_ASSERT(sizeof(struct thames_handshake) == 2 * THAMES_ABI_LINE_SIZE,
-+		  "handshake must be two coherence lines");
++enum drm_thames_bo_flags {
++	/**
++	 * @DRM_THAMES_BO_READ_ONLY: Mapped user read-only in the Context.  For
++	 * the params, the coefficients and the constants, so that a Kernel
++	 * cannot alter the inputs of a Job's next run.
++	 */
++	DRM_THAMES_BO_READ_ONLY = 1 << 0,
 +
-+/*
-+ * The firmware invalidates the core's TLB before a Job whose entry's
-+ * mapping_generation differs from the one it last honoured.  The page tables
-+ * take io-pgtable-arm's attribute indexes for ARM_64_LPAE_S1: 0 non-cacheable,
-+ * 1 cacheable, 2 device.
++	/**
++	 * @DRM_THAMES_BO_EXECUTABLE: Mapped user read-execute and not
++	 * writable.  Required of a Job's program.
++	 */
++	DRM_THAMES_BO_EXECUTABLE = 1 << 1,
++
++	/**
++	 * @DRM_THAMES_BO_CONTIGUOUS: Backed by one physically contiguous
++	 * allocation, so that a transfer of a Job can name it.  For the buffers
++	 * a DRU transfer reads or writes; any other buffer is backed page by
++	 * page.  Its CPU mapping is write-combined, so reads through it are
++	 * slow.
++	 */
++	DRM_THAMES_BO_CONTIGUOUS = 1 << 2,
++};
++
++/**
++ * struct drm_thames_bo_create - Arguments passed to DRM_IOCTL_THAMES_BO_CREATE.
++ *
++ * Returns a handle and no address; the buffer is bound in no Context until
++ * DRM_IOCTL_THAMES_BO_BIND.
 + */
-+struct thames_context_entry {
-+	__u64 page_table_base;
-+	__u64 mapping_generation;
-+	__u32 asid;
-+	__u8 reserved[THAMES_ABI_LINE_SIZE - 20];
-+};
-+THAMES_ABI_ASSERT(sizeof(struct thames_context_entry) == THAMES_ABI_LINE_SIZE,
-+		  "context entry must be one coherence line");
++struct drm_thames_bo_create {
++	/**
++	 * @size: Requested size for the object
++	 *
++	 * The (page-aligned) allocated size for the object will be returned.
++	 */
++	__u64 size;
 +
-+/*
-+ * SPRUIL1D 10.4.3.3; physical addresses: the DRU does not translate through
-+ * the core's MMU.
++	/**
++	 * @handle: MBZ on input; returns the object's handle, which is nonzero.
++	 */
++	__u32 handle;
++
++	/** @flags: Combination of &enum drm_thames_bo_flags. */
++	__u32 flags;
++};
++
++/**
++ * struct drm_thames_bo_mmap_offset - Arguments passed to DRM_IOCTL_THAMES_BO_MMAP_OFFSET.
 + */
-+struct thames_dru_record {
-+	__u32 words[16];
-+};
-+THAMES_ABI_ASSERT(sizeof(struct thames_dru_record) == 64, "a DRU record is 64 bytes");
++struct drm_thames_bo_mmap_offset {
++	/** @handle: Handle of the object we want an mmap offset for. */
++	__u32 handle;
 +
-+/*
-+ * A transfer table holds transfer_count DRU records, then one byte per transfer
-+ * naming its channel, padded to 8 bytes, then one __u16 per group giving the
-+ * number of transfers in it, the groups in table order.  A table takes whole
-+ * coherence lines.
-+ */
-+#define THAMES_TRANSFER_TABLE_CHANNELS_OFFSET(transfer_count)	((transfer_count) * 64u)
-+#define THAMES_TRANSFER_TABLE_GROUPS_OFFSET(transfer_count) \
-+	((transfer_count) * 64u + (((transfer_count) + 7u) & ~7u))
-+#define THAMES_TRANSFER_TABLE_SIZE(transfer_count, group_count) \
-+	((THAMES_TRANSFER_TABLE_GROUPS_OFFSET(transfer_count) + (group_count) * 2u + \
-+	  THAMES_ABI_LINE_SIZE - 1u) & ~(THAMES_ABI_LINE_SIZE - 1u))
-+
-+/*
-+ * @context_serial: a change makes the firmware clear what the last Context left
-+ *	in the core.
-+ * @timeout_ms: 0 is no device timeout.
-+ */
-+struct thames_ring_host {
-+	__u32 context_id;
-+	__u32 transfer_count;
-+	__u64 seqno;
-+	__u64 program_dsp_va;
-+	__u64 params_dsp_va;
-+	__u64 context_serial;
-+	__u32 transfer_table_offset;
-+	__u32 transfer_group_count;
-+	__u32 timeout_ms;
-+	__u8 reserved[THAMES_ABI_LINE_SIZE - 52];
-+};
-+THAMES_ABI_ASSERT(sizeof(struct thames_ring_host) == THAMES_ABI_LINE_SIZE,
-+		  "ring host half must be one coherence line");
-+
-+/*
-+ * Stamps in ticks of the handshake's timestamp_hz.  kernel_entry_stamp and
-+ * kernel_exit_stamp are zero when no Kernel ran, and kernel_exit_stamp is set
-+ * also when the Kernel faulted or timed out.  For an entry the firmware
-+ * refuses, run_start_stamp and run_end_stamp equal doorbell_seen_stamp.
-+ */
-+struct thames_ring_fw {
-+	__u64 doorbell_seen_stamp;
-+	__u64 run_start_stamp;
-+	__u64 run_end_stamp;
-+	__u64 fence_value;
-+	__u64 kernel_entry_stamp;
-+	__u64 kernel_exit_stamp;
-+	__u8 reserved[THAMES_ABI_LINE_SIZE - 48];
-+};
-+THAMES_ABI_ASSERT(sizeof(struct thames_ring_fw) == THAMES_ABI_LINE_SIZE,
-+		  "ring firmware half must be one coherence line");
-+
-+struct thames_ring_entry {
-+	struct thames_ring_host host;
-+	struct thames_ring_fw fw;
-+};
-+THAMES_ABI_ASSERT(sizeof(struct thames_ring_entry) ==
-+		  sizeof(struct thames_ring_host) + THAMES_ABI_LINE_SIZE, "");
-+
-+struct thames_ring {
-+	__u32 tail;
++	/** @pad: MBZ. */
 +	__u32 pad;
-+	__u64 challenge;
-+	__u8 tail_pad[THAMES_ABI_LINE_SIZE - 16];
-+	__u32 head;
-+	__u8 head_pad[THAMES_ABI_LINE_SIZE - sizeof(__u32)];
-+	struct thames_ring_entry entries[THAMES_RING_DEPTH];
++
++	/** @offset: The fake offset to use for subsequent mmap calls. */
++	__u64 offset;
 +};
 +
-+struct thames_fence {
-+	__u64 seqno;
-+	__u8 reserved[THAMES_ABI_LINE_SIZE - 8];
-+};
-+THAMES_ABI_ASSERT(sizeof(struct thames_fence) == THAMES_ABI_LINE_SIZE,
-+		  "fence must be one coherence line");
-+
-+/* The fence_value of a failed or refused Job; the Fence still advances past it. */
-+#define THAMES_FENCE_ERROR	(~(__u64)0)
-+
-+/* @seqno tells a record from one an earlier Job left in the same Ring slot. */
-+struct thames_fault_record {
-+	__u32 kind;
-+	__u32 pad;
-+	__u64 seqno;
-+	__u64 registers[THAMES_FAULT_REGISTERS];
-+	__u8 reserved[THAMES_ABI_LINE_SIZE - 88];
-+};
-+THAMES_ABI_ASSERT(sizeof(struct thames_fault_record) == THAMES_ABI_LINE_SIZE,
-+		  "fault record must be one coherence line");
-+
-+/*
-+ * The handshake's transfer_table_pool_size bytes follow the fixed part.  The
-+ * IPC memory is mapped in no Context, so a Kernel cannot change a transfer
-+ * record after the kernel driver checked it.
++/**
++ * struct drm_thames_obj_array - An array of versioned objects passed by pointer.
++ *
++ * The stride is the size of the object userspace was built against, so a
++ * structure can grow at its end under a minor bump.  A stride smaller than
++ * the kernel's size has the rest read as zero, down to the size the
++ * structure had when it entered the uAPI; a smaller stride is refused with
++ * -EINVAL.  A larger stride is accepted only if the bytes the kernel does
++ * not know are zero, and refused with -E2BIG otherwise.
 + */
-+struct thames_ipc {
-+	struct thames_handshake handshake;
-+	struct thames_context_entry context_table[THAMES_MAX_CONTEXTS];
-+	struct thames_ring ring;
-+	struct thames_fence fence;
-+	struct thames_fault_record fault_records[THAMES_RING_DEPTH];
-+	__u8 transfer_table_pool[];
++struct drm_thames_obj_array {
++	/** @stride: Size of one element in bytes. */
++	__u32 stride;
++
++	/** @count: Number of elements. */
++	__u32 count;
++
++	/** @array: User pointer to the first element. */
++	__u64 array;
 +};
 +
-+#endif /* __THAMES_ABI_H__ */
+ /**
+  * struct drm_thames_range - A range of the Context's address space.
+  */
+@@ -65,6 +167,79 @@ struct drm_thames_range {
+ 	__u64 size;
+ };
+ 
++/**
++ * DOC: Bind operation flags
++ *
++ * - %DRM_THAMES_BIND_OP_UNBIND: Unbind the buffer from the Context instead
++ *   of binding it; &drm_thames_bind_op.dsp_va must be 0.
++ */
++#define DRM_THAMES_BIND_OP_UNBIND	(1 << 0)
++
++/**
++ * struct drm_thames_bind_op - One operation of DRM_IOCTL_THAMES_BO_BIND
++ *
++ * A bind maps the whole buffer at @dsp_va in every page table of the file's
++ * Context, with the permissions of its creation flags; an unbind removes the
++ * mapping.  A buffer is bound at most once in a Context, at one address, over
++ * no range another buffer is bound in.  A buffer shared through a dma-buf may
++ * be bound in each importing file's Context, each at its own address.
++ *
++ * Unbinding a buffer a submitted Job still reaches through the MMU is the
++ * client's error: the mapping goes at once, and until the Job ends it may
++ * fault in the client's own Context as on any other fault, or still reach the
++ * buffer's pages, which the kernel driver keeps until no Job of the Context
++ * can run.  A Job's transfers keep the buffers they reach, whether bound or
++ * not, until the Job is destroyed.  Closing the file's last handle to a bound
++ * buffer unbinds it.
++ *
++ * A bind fails with -EINVAL for a @dsp_va not page-aligned or a buffer not
++ * wholly inside &drm_thames_caps.dsp_va_range, -EBUSY for a buffer already
++ * bound in the Context and -ENOSPC for a range another buffer is bound in;
++ * an unbind of a buffer not bound fails with -EINVAL, and a handle that
++ * names no buffer with -ENOENT.
++ */
++struct drm_thames_bind_op {
++	/** @handle: The buffer. */
++	__u32 handle;
++
++	/**
++	 * @flags: 0 to bind the buffer at @dsp_va,
++	 * %DRM_THAMES_BIND_OP_UNBIND to unbind it.
++	 */
++	__u32 flags;
++
++	/**
++	 * @dsp_va: Where the buffer is bound in the DSP's address space,
++	 * page-aligned, the buffer wholly inside
++	 * &drm_thames_caps.dsp_va_range; 0 for an unbind.
++	 *
++	 * The address the core's MMU translates through the Context's page
++	 * table, the same on every core.  It is the number userspace embeds
++	 * in params and Kernel code.  It is neither the bus address the page
++	 * table entries hold nor the CPU address mmap returns.
++	 */
++	__u64 dsp_va;
++};
++
++/**
++ * struct drm_thames_bo_bind - Arguments passed to DRM_IOCTL_THAMES_BO_BIND
++ *
++ * The operations are applied in order and each is done when the call
++ * returns.  The call stops at the first operation that fails and returns its
++ * error; the operations before it hold, and @ops.count is set to their
++ * number.
++ */
++struct drm_thames_bo_bind {
++	/** @flags: MBZ. */
++	__u32 flags;
++
++	/** @pad: MBZ. */
++	__u32 pad;
++
++	/** @ops: Array of &struct drm_thames_bind_op, applied in order. */
++	struct drm_thames_obj_array ops;
++};
++
+ /**
+  * enum drm_thames_dev_query_type - Query type
+  *
+@@ -113,9 +288,16 @@ struct drm_thames_caps {
+ 	/** @pad: Zero. */
+ 	__u32 pad;
+ 
++	/**
++	 * @dsp_va_range: The span of the Context's address space the client
++	 * binds its buffers in with DRM_IOCTL_THAMES_BO_BIND.  @user_region is
++	 * above it.
++	 */
++	struct drm_thames_range dsp_va_range;
++
+ 	/**
+ 	 * @user_region: Where the kernel driver maps the Context's user stack
+-	 * and save area.
++	 * and save area, outside @dsp_va_range.
+ 	 */
+ 	struct drm_thames_range user_region;
+ };
+@@ -156,8 +338,14 @@ struct drm_thames_dev_query {
+ 			   struct drm_thames_ ## __type)
+ 
+ enum {
++	DRM_IOCTL_THAMES_BO_CREATE =
++		DRM_IOCTL_THAMES(WR, BO_CREATE, bo_create),
++	DRM_IOCTL_THAMES_BO_MMAP_OFFSET =
++		DRM_IOCTL_THAMES(WR, BO_MMAP_OFFSET, bo_mmap_offset),
+ 	DRM_IOCTL_THAMES_DEV_QUERY =
+ 		DRM_IOCTL_THAMES(WR, DEV_QUERY, dev_query),
++	DRM_IOCTL_THAMES_BO_BIND =
++		DRM_IOCTL_THAMES(WR, BO_BIND, bo_bind),
+ };
+ 
+ #if defined(__cplusplus)
 
 -- 
 2.54.0
