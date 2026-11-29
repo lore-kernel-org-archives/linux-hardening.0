@@ -1,100 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795929671;
-	b=wXSSVkEklbljcKHVmYd3m7HyW1zwl7NRo0PvyREYjwPAN5pG2RmRk/Cly2dZiLhNj6n0
-	 YsjgBMg07cEDePXJHRg30J2kEhqVAGk1F0p9Rr8bexS2NIjWhcpKE0yHfinjkXsujr2cv
-	 L+5zT7DDaVHAcrWT+0pejOOkADWEf4Cb8AwzAGkzkVbINF9GTC1/VfxXgG/ZzvsAZQ5g3
-	 VbI8ZtbkKMbGiSGdQh3FouJLuqdjRU4SZJ2lEgvavCdFOPfsXMaOIcU7cpaMD1UZk1OAy
-	 bA+mD9cF2V0uscHZ4CNAneOYHudLJx5qU2eoGEf6EG4YG3mhqh4icXRr2dpJkbJM4sw==
+	t=1795929677;
+	b=MmOZcEcVNxZw7vQmmqCjiSAYTBuPe51Rk/nWRHmd5mKPN/Hy8n1jB4zy+L2ts4oLGkXD
+	 0NbLtfRCidL9qr55FZi5mRkqe8P4+j7qAhHUNDbiNHTP9tC+s4jGBf+fLnhcJwuFIgc15
+	 p42ASpZkbb+20UPbS15h9HCadeDEgrMQtbOsfUAuxZuVkNbgAnIHMrqfWHtt5ivzFLhdE
+	 xCf/MpHe/BUmcZJ2HVQWpi8hFIGq8V1WCVrkUmDg0xyBNgNGPlCR7Km/Mch6nEq70P3OQ
+	 B7t4rYg53xHjkYKxntTE8sLQ3xwhpIQfnNAPz7RK7jy2tb8mAN3esnP0AJ+AmnxDTFQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795929671;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795929677;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Date:From:To:Cc:Subject:In-Reply-To:References:Message-ID:
 	 MIME-Version:Content-Type:Content-Disposition:User-Agent;
-	bh=nZu8+QY3dIRf0k0EukvrFUJ2f/GtiKLg8W6LKYkcntU=;
-	b=M2lXRAhSkAf9f8VOv2uOA6e/TGAPoGcU+iP6vn2HDqwtA6/WJHxnqnjzSXdhccX5ARtS
-	 IYdd1CMAkRona1IXoQzDQ2H/vcNO0zMfyMXmG7UyzlOW6VEW+Z0Pm/+ANne+4lz9XVY0s
-	 J5RMtsoXRjfQ8lnx/NM9KF/+/yur1kt9hphRsySQItrZbntYeIEW//7FNrMC8DzPsO0cD
-	 DptFz3JrwNN4b54tYrlt5BMNANb1Eds5SePnr0SvuJBgaNbahYG+tDZzFkpSGIk3WjgWc
-	 rjD8HPZHtd/tylzN2HcaU9KXlVSl8wDu4GlWUL2UQ/Y6Fn48ReGZJ2B+Qj8P5wDAxXg==
+	bh=IYw01PHk9RMJHthy0gSw6B5M2B+JQ+uuoFp5Y+I2ldw=;
+	b=Osn5BL2p8Hk2SDpCPD2h0c5BYQE2IfPhxUBgM3MZ4UH2IIEwa75LMLHW6IkiQ9L2/gio
+	 92JqMIIjDxR+EeBiMPvNupHX7KE2EKn0qGqAyURp7HuNHxGSJ+NNU67h85IwQiIF8ufBS
+	 tOZAteW1ZJYqv8eDvdsPDo3v4IbgCY2z4d1KtgC6cALO8PeBqeBHYWuLr7VV1j2F05s4o
+	 CT4Ft8mBd8+EETdfP7ZLX1S0gmPMqs1zNA66t+Q+GyvHxYav8+yJSZNTOmlege6UEW5dP
+	 WaVI47mSk0B29u3PIBcnDp9vCBsRinsQJ+zAxzEs9jaDNFlEGu+Vm3ag6lT9uURHzaQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=chrisdown.name;
 	spf=pass smtp.mailfrom=chrisdown.name;
-	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=sKSEpmuo;
-	arc=none smtp.remote-ip=74.125.224.44
-Received: from mail-yx1-f44.google.com (mail-yx1-f44.google.com [74.125.224.44])
+	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=d+zIH1gi;
+	arc=none smtp.remote-ip=209.85.128.173
+Received: from mail-yw1-f173.google.com (mail-yw1-f173.google.com [209.85.128.173])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4386A606A323
-	for <linux-hardening@vger.kernel.org>; Sun, 29 Nov 2026 05:21:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4386A606A323
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0183606A331
+	for <linux-hardening@vger.kernel.org>; Sun, 29 Nov 2026 05:21:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D0183606A331
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=sKSEpmuo
-Received: by mail-yx1-f44.google.com with SMTP id 956f58d0204a3-679a2b5fe87so8450252d50.3
-        for <linux-hardening@vger.kernel.org>; Sat, 28 Nov 2026 21:21:11 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=d+zIH1gi
+Received: by mail-yw1-f173.google.com with SMTP id 00721157ae682-8b4d6981c67so60754677b3.1
+        for <linux-hardening@vger.kernel.org>; Sat, 28 Nov 2026 21:21:16 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chrisdown.name; s=google; t=1795929670; x=1796534470; darn=vger.kernel.org;
+        d=chrisdown.name; s=google; t=1795929676; x=1796534476; darn=vger.kernel.org;
         h=user-agent:content-disposition:content-type:mime-version:message-id
          :references:in-reply-to:subject:cc:to:from:date:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=nZu8+QY3dIRf0k0EukvrFUJ2f/GtiKLg8W6LKYkcntU=;
-        b=sKSEpmuoSFsWKDtGmE/XcZCkv5yxPVs2BlVr8sYHY6CQHB4NQTId9Fnza0zbwAom5z
-         8exhETtUsY8rzRvxANJIDaNVs/qVQEv/s9WbFjveIWWXh/qfacGlImoKCcS+q9jahZnv
-         4Z/gTB+VZvmeCzlGl0d5dYS6PL5r7MvYn+zaU=
+        bh=IYw01PHk9RMJHthy0gSw6B5M2B+JQ+uuoFp5Y+I2ldw=;
+        b=d+zIH1gistEn9Lf4sWXtblv+FQDla505gAsnclvgiuRdrPUMsAzFlaTunpjhy9VBaG
+         H5oExXO+o1+/u2JfILKACTuGV0R8p3pwxUJD/5fBsImzqxo9mXVktPyOroT50W3ACI86
+         Chw68pLe61ckx25EcnciU5nA/4ufn3O9cHq9E=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795929670; x=1796534470;
+        d=1e100.net; s=20260707; t=1795929676; x=1796534476;
         h=user-agent:content-disposition:content-type:mime-version:message-id
          :references:in-reply-to:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=nZu8+QY3dIRf0k0EukvrFUJ2f/GtiKLg8W6LKYkcntU=;
-        b=GzbupP9gycaoFaFyMQvznQVyd+Z63OoGHx5MJxWH6ORNOcYPMCNey0PwLjBVtUvIzi
-         i/IuRJSHs4XGQWlfd+TSfr2q6ALo1vGUBmYIGnf8VBqpn+G05utR3min73fPFaOQEj4b
-         VkorhsZW+coKDAUCmvA22Nq2DA6+omAg7YYCpSXyBwwm0xFdlAqjq+qLxf1nuekj6K5k
-         sMkkeZUwDimnUCjS4AfJJ6ZHAKqEL5jf6K3s9eaWKSwZM4fZRYTvRKqPEbqlrfkMTZ5k
-         GfhuDns4+GYCY4K6az15uDxEFc7ruSdw5lonPLyq94HCkiRjmesGD57Zu/6XnaY2eJ+3
-         Gg5g==
-X-Forwarded-Encrypted: i=1; AL+hErFddXTvuKPkgLj+mpm0B8mnG32/9jsWZAv68SQ6KqICgVKMeoAQ1Dk7EuAVbgTjuR2ckQ2qEepqG00un4/K48o=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/bQLhkQ4/wHQX053K1aKWOZzIn/Vxu9HBcfKxJNFAmgKNP19Pz
-	oVi0SIdJ0C4YzkkXxj5Gibpxv7k0NDzVWPBG85dh8Toh/8URlhGnK4P/6MN9DScdU3s=
-X-Gm-Gg: AZFdTZc4heaaSei9bK62GOOvM+xySoxVgNW4K4dP2DgovHZUQRHGJjnTtd7gPmkUlkD
-	Tdg5tfwaLM12gBz+eFMsPrk5xv96Fl8vCcFHORu15uaDERHrcvctYJicK3m12sdF4/URA0W1t3J
-	Qr289syZnhA680Fqrn3NcG779KjhDF5GDSHA3CdA/TOGb/u6vofGMVVyqYGq/dejWncC8yeown7
-	UoMQLjODzKevoSKGFBp5FTBYUNIzf8f1I94LqvM9sGAq6yUGNye3LCwEAzHIumILYdsgsukUP+0
-	DdX7oZmOfsUEYgjtvUTJEph9IrwJscmrq2eiZhvVYfNXOZd+Ni9CcQXClf+Y56AAI+Zy9WrNGbD
-	P3xem0EWjXymm7JhBvdrcoYt63mLPyKXfcZmwfG4OoU1v3l8/iI7VAz44f6bZl9/dyaVnYU/vsN
-	rSqk6A4oFBiK/Hu4G+m1BpwZBx/uI+WUs2Eo99Ku3mxC/r24FPWO7NR+mL0euPnL8hZNmD4Z67y
-	fmj479UW0qKR9fg807+BjR2YlWIvm0tPOMoTK8AkprOAPkCtfqLT9ioNatGfoKhcQyHy+7adiwT
-	hFgZqIJghkrdG7zl9ZCcO4AWXAp35YCGO6BFdjCifwMvQYhpIA11+B8pSz4THbTJcl0e6bmNXPS
-	3G++4Pd/Sbtb/AQqXw6MbHBBIHKb3p2w8ZH72TxIIOTXPQtpH5kdlze7bsiG7G2dZbeYGkc+LyZ
-	J+HpmfnPRljmp3dB/30+Bwacrv4S3LhcNoYvJjhgjkPW5FeSr+eB8mMXsNQ7WLpiR9FgPcn1/XQ
-	A3OMW3YYjR9DkvVWwFf19E=
-X-Received: by 2002:a05:690e:4503:10b0:67d:a0e0:1c8 with SMTP id 956f58d0204a3-67df4425b61mr7314888d50.40.1795929670176;
-        Sat, 28 Nov 2026 21:21:10 -0800 (PST)
+        bh=IYw01PHk9RMJHthy0gSw6B5M2B+JQ+uuoFp5Y+I2ldw=;
+        b=mDmdx9NS+pN4fQvikS/bIT/2xbyDwkmOdULd7341E83YhbNufyAScd+pAxkP4r2N2+
+         Pb9n9nc0EDIVfa/Ojd+gAqPLHeMBj/BaNWq3Rx4BVoiPUFCd/UeRbghOga977K7DSVO/
+         ehwS3/b4Qs4oD6L4dGrmAF1GDgZoKG3FXLSyG63UDn5wWFg9PqV9cIiZToee5JwErd3r
+         RPLJU9GLofx1ldd2x6oYJPcld1aUJ4d0C3pblxVgHOId5HjsmM0gVbIBs+vb8KOKSS1x
+         efS6aiiMVH42/0N+i5OsiKMkzXXrG7mR1H8I0T3ymzln1+Lkeg3gaUJ9MEQnlx4i0XFK
+         lamw==
+X-Forwarded-Encrypted: i=1; AL+hErFdsA34kUdNB1Rdc/dqMRRKbFYQq3V7WztfMEpm4LR9wMyBtnQznFcAFblxdWLEwh8f/74ojRll/uJlArCO6rU=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9Hsaopq1TuRPUhiP2h+ds2klpxjjvi6vsGrnasQzIdnPxhMyN4
+	7mGF/Q8sX/jux4WkTjUC30qiH6njlfp99QggvxKMlq3zZ7piaToEM75AHk5VnQPEoMI=
+X-Gm-Gg: AZFdTZcrWLLEFu5Z1GSmGA0n2aYk0KJ1xPO2wXERK5Y4wF+SNLngNQO8JP97Dt1syt5
+	nb087R7RM8+VakNoDHj9EghLAy9Vt6FYgWKLBQ+DEK3Nh+uMZMI5rqHg+0KpWkqiYpH+72i1R15
+	HlqTL6OM6T8HGWQ5/ywO54+35/3KySDQ4zyV9t+A5lGcvzQyLmulHYpHrC74sjAC6+TT/KoQk8j
+	g6K06JmNWCnj9S9jIgLkI225RvD88jf/QdAnlVx2MOTnexItcXkv5MO2Db1MWtObOWmBPTojRaI
+	Jd2PRcvmcipfNQYKH7mx4wM+C873OmaOYS+WmWIha1TQZAUKreRJLK6z7ZihQMtN04y007qK30P
+	I/URM5k2KjVHyFSLQpxapLH5nbJEtOvI+VBoka9iMEnRfV3QIMkthP8H7exgFbKFTL5tMA8RppX
+	4/vpFf3ZfK6j5DPDxs4zJgg+ByKbEPUd3nKxqnITE0UjJRrDd/GkqAVm3t2Lh7rxh6UQLWOokCH
+	Yrg9gmh+mKFSW0Ns3zEOlU1kg4zDKIADqSyFkhfBsVNOr025IM/+gDpEJ5OjdY1kmBqUrwhJBjG
+	5KNKAf3+Sz+MaCr+qPMVksXiTbGUIXjsIeGdcympJozFnTuUwYU1KlDWOgDOG81ooUPttvRYvWT
+	/RpINn9o6PivnUlCoBh7WGe4egNNtm371q1DHIWJKqnnx2fv4pBmNswRXEF/9PrGBj2zahvfocd
+	AW0elnKbQbK82sDFANrCeHxFhlTkw2U+Rkp5yIHpOuNjbTYaj8DP82RHSu7Uh22CsWnh9d+KLYv
+	Axh722PPH2rPhH8p3RM8Uc=
+X-Received: by 2002:a05:690c:c9b:b0:8b4:d8f4:8cba with SMTP id 00721157ae682-8b5205041d4mr136900727b3.59.1795929675921;
+        Sat, 28 Nov 2026 21:21:15 -0800 (PST)
 Received: from [172.20.0.2] (c-73-207-185-9.hsd1.ga.comcast.net. [73.207.185.9])
-        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-67df33a1cddsm13609703d50.18.2026.11.28.21.21.08
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b520309d3esm113870017b3.30.2026.11.28.21.21.13
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 28 Nov 2026 21:21:09 -0800 (PST)
-Date: Sat, 28 Nov 2026 21:21:06 -0800
+        Sat, 28 Nov 2026 21:21:14 -0800 (PST)
+Date: Sat, 28 Nov 2026 21:21:11 -0800
 From: Chris Down <chris@chrisdown.name>
-To: Marco Elver <elver@google.com>
-Cc: Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>, Hao Li <hao.li@linux.dev>,
-	Christoph Lameter <cl@gentwo.org>, David Rientjes <rientjes@google.com>,
+To: "Vlastimil Babka (SUSE)" <vbabka@kernel.org>
+Cc: Harry Yoo <harry@kernel.org>, Andrew Morton <akpm@linux-foundation.org>,
+	Hao Li <hao.li@linux.dev>, Christoph Lameter <cl@gentwo.org>,
+	David Rientjes <rientjes@google.com>,
 	Roman Gushchin <roman.gushchin@linux.dev>, Kees Cook <kees@kernel.org>,
-	GONG Ruiqi <gongruiqi@huaweicloud.com>, Jonathan Corbet <corbet@lwn.net>,
-	linux-mm@kvack.org, linux-hardening@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, kernel-team@meta.com
+	Marco Elver <elver@google.com>, GONG Ruiqi <gongruiqi@huaweicloud.com>,
+	Jonathan Corbet <corbet@lwn.net>, linux-mm@kvack.org,
+	linux-hardening@vger.kernel.org, linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org, kernel-team@meta.com
 Subject: Re: [PATCH v3 0/6] mm/slab: Support selecting slab hardening features
 	at boot
-In-Reply-To: <CANpmjNP0cWB_670hYj7p+Dd=do1qEu4XHeW+c7sTv-MXi0UBTg@mail.gmail.com>
+In-Reply-To: <8b6e489a-eb73-4b2a-ac65-dfadc8c73bfc@kernel.org>
 References: <cover.1794506262.git.chris@chrisdown.name>
-	<CANpmjNP0cWB_670hYj7p+Dd=do1qEu4XHeW+c7sTv-MXi0UBTg@mail.gmail.com>
-Message-ID: <awu2Qux1XD5TsFp_@chrisdown.name>
+	<8b6e489a-eb73-4b2a-ac65-dfadc8c73bfc@kernel.org>
+Message-ID: <awu2R73hy6gULDkz@chrisdown.name>
 X-Mailing-List: linux-hardening@vger.kernel.org
 List-Id: <linux-hardening.vger.kernel.org>
 List-Post: <mailto:linux-hardening@vger.kernel.org>
@@ -108,26 +109,37 @@ Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
 
-Hi Marco,
+Hi Vlastimil,
 
-Marco Elver writes:
->One thing that users may want is an "all off" option, similar to
->mitigations=off, should they wish to get max performance back with a
->single option. So you could consider slab_hardening=off. But at that
->point it may be more consistent to drop slab_buckets= and
->kmalloc_partition= in favor of arguments to slab_hardening=, such as
->slab_hardening=nobuckets,partition. This would mirror mitigations=,
->and should cater to the usecase of slab_hardening=off to get max
->performance with a single option.
+Vlastimil Babka (SUSE) writes:
+>I'm not thrilled about the "default to on". We usually do these features
+>opt-in. Now our distro kernel would likely need to have these "disable this"
+>options in the default command line, with documentation to remove it for a
+>hardened setup.
+>
+>But yeah doing it opt-in, the hardened setups would now have to start
+>passing the extra params to enable this, even if until now enabling the
+>config option was enough. Also not great, but we can argue they are still
+>the minority?
+>
+>Of course there's always the possibility of adding another _DEFAUT_ON
+>configs. Not great either. Sigh.
 
-That makes sense. In that case, in v4, I will have slab_buckets= and
-kmalloc_partition= go away, and slab_hardening= will take "on", "off", and
-[no]buckets and [no]partition as a comma separated list.
+Yes, it is ugly. Given that Harry asked for one of those [1], how about
+a single SLAB_HARDENING_DEFAULT_ON for both features in v4? With it set
+to n, a distro kernel can build them in and a hardened setup only needs
+to add slab_hardening=on (slab_hardening= will replace slab_buckets=
+and kmalloc_partition= in v4, as Marco suggested [2]).
 
->But I would not add options such as 'light', 'full'.
-
-Agreed.
+It can still default to y in order that existing configs don't quietly lose
+these features. The downside is that SLAB_BUCKETS defaults to
+SLAB_FREELIST_HARDENED, which this series makes default y, so a defconfig
+kernel would get the buckets built in and on at boot. Or would you rather
+have n anyway, with hardening.config setting it to y?
 
 Thanks!
 
 Chris
+
+[1] https://lore.kernel.org/r/avdbfEfQHpF9Ez-e@thinkstation
+[2] https://lore.kernel.org/r/CANpmjNP0cWB_670hYj7p+Dd=do1qEu4XHeW+c7sTv-MXi0UBTg@mail.gmail.com
