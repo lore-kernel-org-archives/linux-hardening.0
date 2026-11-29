@@ -1,94 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.169
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795942604;
-	b=2wq74jUrjT2nca4QuDLtS3O1k0ulRrAUiNfeGCGjoi89SsnJiI9KDOLOfYzIXLXmDJY9
-	 nGpqyaaw/ujzOC/cixwnAhsg/G3UXqCv1el6cEoqdZYRlwZF40qT2nR3lJNtTYKtMHvJu
-	 1pytdOUOgMMC6fHdSNsfwGwwuKheo2x1EdMnCQkmSi02rEULYUeslbKwJyXyhiTYN96fu
-	 ZGt7Di5IFHPB227uGu8cbpxl7lJN+ubkpb7oummLdoSU26ZSIJgeqcIOM61KWBKxzmUHz
-	 w5EIjV/BMeP1djK1CPZjJ4pg/2CobU41oMSwO+5n1QLJRUlPXU0//VTc+vEeBkkw45A==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795942604;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.179
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1795943352;
+	b=eNmBEZU2oTiahOX2dfwy1LBHQK0Njn6RjcetWjwvraTJKiOdVtLCt8AYnaQpwApPZz4E
+	 J8nO8fvFc+oe33rqklBAu+wqnCbMDORRfRzuDKQmv7QOj31hSisNrLl/xaFb6XrUE+GCg
+	 2aGGL3rsiDsWw/MRmEGhjOuWckXACEIlEDYCX6Ed/hVotzE3cBeUWqPvSKlLa7dcp5NN+
+	 UazQeDkMP0n3dDJ56JTDZjlYg+1jZ+nwTiHCH2NdYWSETgIrs0CunTeCrqtETLIT1mMUG
+	 XbbNW02gAhLk9MIAEk2zIIlCsBGTvNw8Gs713AYY8ocgu2OYPdI+TLlqYjTH6GcB8TQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795943352;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=r8pYpsi3UX6NwFKbGdQmObtdpLJkj3oVh1o9pKvLrZ8=;
-	b=2+GciyyCztWfiADNTMOV7fzLlFrxn+FgYrXILoamZDhgMHsJVmMXE7EjDzIars7uo3PP
-	 xjhFI/7bCOMIJCDbs6k3iGhcYzcv4EAeDcUS9Gs8Vl9tHLmuZ7abFkf32M296nCts29Cr
-	 MdD9j/bDj4LvLJu0JW9RRBRlo34Ens9HNkkXK6qQBYQy/HgBm12DBzhEmTvumQZeGODWm
-	 h/YBEZmsvFpHuqHd4K817abOEHyRP5hBVOXD5wI8ZSLz13TbvHask0GSrYc6e00S/biGR
-	 TLSby82+lgZWnRw93FvvDXiunyMrcRE1GP2FIch52zkT4CBuFr2D3CnaY9BzdTMLcFQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=krINuobJ;
-	arc=none smtp.remote-ip=209.85.214.169
-Received: from mail-pl1-f169.google.com (mail-pl1-f169.google.com [209.85.214.169])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=FnDTrockLKqNzEDmdBZfACImqZFEcFoKc7MkH2iGm+o=;
+	b=Jyeg4HY+St5FkwbaBfdBnDDBwxBT8qvnp08Fp+Il6cwyRrtOLxDg3It9msIlIDTdeYBi
+	 boH4sKy+ZJ+xx2TbsmFNGxYqTzTZZxyllBGqunSPqi+pfqiKHQgE1rFwRLCPWsnaVFJSO
+	 IBnv/bX8ZoFvlvap5n/IBJMslfgS2av8I3macQZzMJgs2239ULUERyFYS7WMv//crHMm+
+	 FnvlljOjQo7KXbVqNO71WdtSFrsjid2OZg2eKpQqA/h+dB5QFbJR+l1fnzOY3ZGPFQP+h
+	 QL8qqr84nB6RCg7QJeVd6+d/AdsMJf5IP7HAfvHFD+oQa8pC1lcxbjT530wb5vrIWsA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=tomeuvizoso.net;
+	spf=pass smtp.mailfrom=tomeuvizoso.net;
+	dkim=pass header.d=tomeuvizoso-net.20260707.gappssmtp.com header.i=@tomeuvizoso-net.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=TWGjHOjk;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.179
+Received: from mail-qk1-f179.google.com (mail-qk1-f179.google.com [209.85.222.179])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3433B60A261B
-	for <linux-hardening@vger.kernel.org>; Sun, 29 Nov 2026 08:56:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3433B60A261B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB761606A323
+	for <linux-hardening@vger.kernel.org>; Sun, 29 Nov 2026 09:09:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CB761606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=tomeuvizoso.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tomeuvizoso.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=krINuobJ
-Received: by mail-pl1-f169.google.com with SMTP id d9443c01a7336-2f03920c477so79391995ad.2
-        for <linux-hardening@vger.kernel.org>; Sun, 29 Nov 2026 00:56:44 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=tomeuvizoso-net.20260707.gappssmtp.com header.i=@tomeuvizoso-net.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=TWGjHOjk
+Received: by mail-qk1-f179.google.com with SMTP id af79cd13be357-930c0f9c1b1so1009224885a.1
+        for <linux-hardening@vger.kernel.org>; Sun, 29 Nov 2026 01:09:10 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1795943349; cv=none;
+        d=google.com; s=arc-20260327;
+        b=jHboUFH6/uor0Z1rBaM/TOVULs/NjIg656omTQrZqQ17YPOnxWejiTSU0j+HygGWf+
+         nqhJ/WxwrAX2q7o6E+oksPTjcck1VUSfxl5Hj6O2hdsL+ReuycemE79l4Ac7K6WdtHka
+         C3ePII4WxIqD2wAWaQ5TGlna5d3YILLD/yEJsfguFlMpeZi3uNIW3oJMz7gI669Op1wk
+         PdnR1uuoax9HRj9Pjyc+kd9+jZS7h6T9/c79Et6POEBuucF6rWNraNak0iDcIEwns/07
+         Fb3ASso1ovUYJw3DZ9u1xRDgoP16LDnBQCE0jvNEBNDttxq7GiyjlnTBMofin78gw8uc
+         Uk6g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=FnDTrockLKqNzEDmdBZfACImqZFEcFoKc7MkH2iGm+o=;
+        fh=arpnAFXnxTabRHiJkQkXki2JFRXgYiZpQ+w9enqL/fQ=;
+        b=eqAvLIR3B6Wv7twMlR/bwDYBI6z6ZLU0NNrU0QM9K91Ody1BBZ+ylTXF6vgMSqaX4n
+         FZ0F98vzOmePbSJ6R2l97wtju8xK3pCxEXdxu2n595c91vZsEtjTpx3ObR3IkRQSIitt
+         xL15xxjGhK9i47R5RZfXrAk9O90mJT7Ckv1dwj7/3YxEOvz8TAPTATgc5BFTSw0r+dSI
+         IyddoqwY09vAzxZbs036eTqSUuT9t9E5oAyb6X0ra5FXvO0tutE4htTzSqIUfmoQeje7
+         F+xYyOdzzuV0j/tJRYwfWXsPiPvhpuFymJ26qFv6yh8B50qRYfjTPZznEp5mQsMgLU+i
+         80gQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795942604; x=1796547404; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=r8pYpsi3UX6NwFKbGdQmObtdpLJkj3oVh1o9pKvLrZ8=;
-        b=krINuobJbEeL/FuK/uUc+ugglLEooXcQBmR/cCGiKouNLMJ1zgD96BLKwpnjptrLZw
-         ZVEsmmO/95kiyHscGnfFEfaWWjtaKKqegBxtNL4tK68jZ9nU6kFdHXjkieRWP1oFQbn3
-         Md2a4wCEu/K7rz72R/fk8+tSEuSzCA1dbNlAenDBG9kE9+RRNeFLqUa91nqgAI+cHRG8
-         cYIU95gn/CdA0yZFQvXszXz2DrszA1w6VR8FjtwTunkUaOEbsjiIu7JZFd1AkV/a4noY
-         Zh4JbWgisAiU/fZTMMIHigvxM+j3g1KNie6HykS+dJZF/VdmRktmvARAPTsiXLciyiyP
-         B19g==
+        d=tomeuvizoso-net.20260707.gappssmtp.com; s=20260707; t=1795943349; x=1796548149; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=FnDTrockLKqNzEDmdBZfACImqZFEcFoKc7MkH2iGm+o=;
+        b=TWGjHOjkCyh8i1LC9v2HrvjXDrVe8PeuAUXDz58x9noe2aBv7IssmWCGYT9rV4eMDw
+         tynZD8QR3vYRGJACr64LfbBn0YHCQfJQ2ErprG0QxbifAs/zho8w49s5P1ewmUKSblB5
+         23KmD1XtFnA9mndzmFBcN7855CEMpgOfu87xcouIUeQ/ceCt4irzFCdHXTHCbXbH/xNu
+         dwFnBnqrMTEQQnLp/kAElZb3z6YeWahNo3b3xg/+YSx7N4G5WjnfdgVKewhr5oZhkK8Z
+         ZXq8LKUcuNtAX/eJ7RFUz/70Eq7v7M0fKnvy6QJxl1k9dRnOXBdyRIMFSMLz5SHKvqmY
+         FbkA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795942604; x=1796547404;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=r8pYpsi3UX6NwFKbGdQmObtdpLJkj3oVh1o9pKvLrZ8=;
-        b=ocBXj6qnPafMvc1LjI/PhnFarvRA2iakr2HgAlMaWFArCjeiMt2Me5u54JUxQiggqf
-         02pP8HW6MLkfrzKt/Gl7AKD+yNHvpkHP2P67+jtaQ0hEiLd3VxDnYaNdua6OB6Q5wjro
-         2QbOMq8jE2JhzChkakjOMlLcwwnFabSiFY2WDSDGqCNvF2pqsGnsR++8oNR68Khi7NTe
-         a7B1MZ7G7RlqIge1LV0VTbtzwwj/wcHL2SDzroNFENxaj+AkrN63AcDtdBKKtTwZlO4P
-         DAGStjdoAeepSW+9sw5ZKhlANlNLjiLaOGSqjZnb8EQPQOQenG+PDV7ad3ezmrigPLK6
-         WSmw==
-X-Gm-Message-State: APuU4Z9b9OmEgwmfYYKcnKdCLQvxtFP9AbuMq0BVOPeP9/MuPpgxyFQx
-	bdrwFxta3iy1wU0RXUpaakIsXLyaA6JHMSkpRyRQa7BZ71Kjxl6Bn1NiMAt6CYMfquo=
-X-Gm-Gg: AZFdTZcnbD8JV/k2lH1ri7OHMWwTsgx11UMJP3fjxQe8768xh5753prmHzxws+CVvhM
-	Zzcoc5eeN5JVcN/+ol2OhheHiWDoDARDoGT3QlDPbSzL9KDRi91+T74plfySovKlOUxncFnhjgd
-	/UkLcS4dxF0fctKfwf9WSh9BxxAOnPS1KhsvXS26cgsWdbklS/ovNPeIdGjq/BkKUxR4tE1Ajja
-	UJOpEId55uIgyfjnu9Ow6RlTSJBuAkD0MoyCmzZrHcd7W3w0LLhmcCBiMjQEsue1TuVDpE5jYwr
-	bzNDY3/GT5ERUZfextWusU/rl8KfYWzW1nUzwEasBBCak0hS6Tr3d9kXrnNDV4A+iG2VyV75SJy
-	pGWMoiNolywguJhjPBDbPoKQ8tAaxntTJOj0Oql3p+bEIwWcM6N1SQEWjbhooZwz0KHPiN/Qf+v
-	g0sTsn8VFBdrn6RkCQ4+h074jrNg2Ex/npk9/8uvynKTCoqfK2vk5UCSI9xTSSqvDE6hR9IToFn
-	1jlnX5Z7iCiMBBzItUkpXvgpGC1MzWiJwcDoM1adVaFyeSveiIPvCv1kEPwxyF3uwnJtkfKTYp+
-	X0VNhp5Evbc/fHLGzHXIAAWhlhyN0R//FhwGpdQ+sjmNC/XXSDlRknQ9LkE9Ab1Kc0vH2Z/Q22Y
-	76hWaRw0dYbt1fBVQqi2xmoPTRubd7wfuYJXQ03FhvwQijKMpiU22UlMUXmW0AtTX5YfCwS5Vqa
-	EhEp/d
-X-Received: by 2002:a17:903:b4b:b0:2df:991b:4368 with SMTP id d9443c01a7336-2f03f1817ddmr327228435ad.53.1795942603536;
-        Sun, 29 Nov 2026 00:56:43 -0800 (PST)
-Received: from localhost.localdomain ([2601:1c2:4100:453:29cf:2f71:51d4:4a57])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f03f0c2091sm144767735ad.20.2026.11.29.00.56.42
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sun, 29 Nov 2026 00:56:43 -0800 (PST)
-From: Jack Wallner <jackwallner@gmail.com>
-To: Kees Cook <kees@kernel.org>
-Cc: linux-hardening@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH 8/8] kunit/fortify: Add PTR_ALIGN() object size test
-Date: Sun, 29 Nov 2026 00:56:10 -0800
-Message-ID: <20261129085612.22266-9-jackwallner@gmail.com>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261129085612.22266-1-jackwallner@gmail.com>
-References: <20261129085612.22266-1-jackwallner@gmail.com>
+        d=1e100.net; s=20260707; t=1795943349; x=1796548149;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=FnDTrockLKqNzEDmdBZfACImqZFEcFoKc7MkH2iGm+o=;
+        b=hT7KI8oSeCiXFGLCxfvf9+rWV3N1ZwNJNKFdo8J7oNrFEhjkSFwsBSBKOouJIRizr9
+         p6lMU6QtD3ZbVGhIznsgCf2IXaUin623A/tzOM11hu06rbcNsBEPPAVaxiKKuEbCiKlJ
+         csIzNpFikFL/groousLxRAAip7yT/gutf0BijCEZ42VpbW3ZrM7NzklZ7XrMj0CunZZg
+         RtRogsba7M093uj3ddQLFN6KLd08+BhkysbOB5ZVBPjikoB1rLylESK55I165AsSG0p5
+         7aOM8SucmsKXxKcJld8zx0jNcZiPLVhQg1lsQV1d0fgI3oPIm1bAAb2PHmSmGO2XcXAc
+         Rk1w==
+X-Forwarded-Encrypted: i=1; AL+hErGdngGbQsBBvTCjUVnjC277jsh2Y5Kd5PzY2ml1O7/o/lZm9kwJwuh/V9nlJqDxIo0rOJ5R46T6hk+0TfH9Eho=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9rg5xRFbhyR7I3UzDHSmRN/yd9i5hPuykfAUZtnnK7hUroYwWK
+	PgLNh03QEoO8Wety0hqHFuoa/2KsmeetNsM0WG4RqRVDfzzQFiAaDt3bLCuNR63FiG5nYLud6Md
+	NSPddrZF6afP5+YKmm0O7vuiqYTYKQBAy0ptBSYP8+Q==
+X-Gm-Gg: AZFdTZd4+HQU8D44c9XKVgO4CW6/ny66jM7zytpbqllVA9quGvlLjDvVjWEx4K5AQzN
+	rVOGu80W00UvWH4c9AshYhBXmHepPgo6znF1KRYPuoSk1qqoOWtTkIG6o/Dm24sDFrKy9Nzj4EH
+	20Q4vLVe8FZycpmtdU8/53tYxAec2/VVpn8U+i6F30pS26qvND2Y6kUtBdVtYmgC3orn6Sg6sDR
+	d3wgFzpq0SfYQVVWKYTusxnmZxXzWtZlzKJ4QJhsWal86CgyXgNFn4dfeF61InEYpZaAlVV0kGZ
+	K6HNO2CkSWEjU9hyemCtSDWgkWMwWoR119CDURzQB8KIXVu2Vo5AU1JI0Ncsj5a4u4IAGIh1UGE
+	B/vnBIjxq+iZZon6IDvb8NH/N/cynaIwmiYLzN8ITGinGDbzpT6Z6mtLmSEDQ7vjbTTWpCglAef
+	uvbi0gm4fSGLzQfEfEaSI=
+X-Received: by 2002:a05:620a:2856:b0:949:873d:3dbf with SMTP id
+ af79cd13be357-949bab58cebmr5607247885a.59.1795943349594; Sun, 29 Nov 2026
+ 01:09:09 -0800 (PST)
 X-Mailing-List: linux-hardening@vger.kernel.org
 List-Id: <linux-hardening.vger.kernel.org>
 List-Post: <mailto:linux-hardening@vger.kernel.org>
@@ -98,114 +105,96 @@ List-Unsubscribe: <mailto:linux-hardening+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hardening+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261023-thames-v3-0-3ab40aa17157@tomeuvizoso.net>
+ <20261023-thames-v3-3-3ab40aa17157@tomeuvizoso.net> <20261026-encouraging-musical-piculet-debfeb@quoll>
+In-Reply-To: <20261026-encouraging-musical-piculet-debfeb@quoll>
+From: Tomeu Vizoso <tomeu@tomeuvizoso.net>
+Date: Sun, 29 Nov 2026 10:08:57 +0100
+X-Gm-Features: Aa3M54p088p2E6A7GgcpyVfXAcHpn3uSf2z8DN35tS-j3XUAwdabl24tI07yYyU
+Message-ID: <CAPsqS2Rapsi407Eop8D+SqujFvc=8H1207r_B5=0G8skdMFs8A@mail.gmail.com>
+Subject: Re: [PATCH v3 03/16] dt-bindings: remoteproc: k3-dsp: Allow
+ referencing the timers' power domains
+To: Krzysztof Kozlowski <krzk@kernel.org>
+Cc: Tomeu Vizoso <tomeu.vizoso@gmail.com>, Nishanth Menon <nm@ti.com>, "Andrew F. Davis" <afd@ti.com>, 
+	Randolph Sapp <rs@ti.com>, Jonathan Humphreys <j-humphreys@ti.com>, Andrei Aldea <a-aldea@ti.com>, 
+	Chirag Shilwant <c-shilwant@ti.com>, Vignesh Raghavendra <vigneshr@ti.com>, Beleswar Padhi <b-padhi@ti.com>, 
+	Tero Kristo <kristo@kernel.org>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Oded Gabbay <ogabbay@kernel.org>, Jonathan Corbet <corbet@lwn.net>, 
+	Sumit Semwal <sumit.semwal@linaro.org>, =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
+	Robert Nelson <robertcnelson@gmail.com>, David Airlie <airlied@gmail.com>, 
+	Simona Vetter <simona@ffwll.ch>, Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+	Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+	Jani Nikula <jani.nikula@linux.intel.com>, Tvrtko Ursulin <tursulin@ursulin.net>, 
+	Markus Elfring <Markus.Elfring@web.de>, Bjorn Andersson <andersson@kernel.org>, 
+	Mathieu Poirier <mathieu.poirier@linaro.org>, Suman Anna <s-anna@ti.com>, Kees Cook <kees@kernel.org>, 
+	"Gustavo A. R. Silva" <gustavoars@kernel.org>, Shuah Khan <skhan@linuxfoundation.org>, 
+	Randy Dunlap <rdunlap@infradead.org>, linux-arm-kernel@lists.infradead.org, 
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	dri-devel@lists.freedesktop.org, linux-doc@vger.kernel.org, 
+	linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org, 
+	linux-remoteproc@vger.kernel.org, linux-hardening@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Check that the compiler still knows the size of the object behind a
-pointer after PTR_ALIGN(), for a member of a stack object and for a
-kmalloc() allocation, and that an out of bounds read through the aligned
-pointer is caught.
+On Mon, Oct 26, 2026 at 8:51=E2=80=AFAM Krzysztof Kozlowski <krzk@kernel.or=
+g> wrote:
+>
+> On Fri, Oct 23, 2026 at 08:39:28AM +0200, Tomeu Vizoso wrote:
+> > A firmware may drive the core's timers, which need their power domains
+> > held; the remoteproc driver does not hold them, so let the DSP node
+> > reference them for a driver that attaches to the running core to hold.
+> >
+> > Assisted-by: LLM
+> > Signed-off-by: Tomeu Vizoso <tomeu@tomeuvizoso.net>
+> >
+> > ---
+> >
+> > v3:
+> > - Initial version
+> > ---
+> >  .../devicetree/bindings/remoteproc/ti,k3-dsp-rproc.yaml | 17 +++++++++=
+++++++++
+> >  1 file changed, 17 insertions(+)
+> >
+> > diff --git a/Documentation/devicetree/bindings/remoteproc/ti,k3-dsp-rpr=
+oc.yaml b/Documentation/devicetree/bindings/remoteproc/ti,k3-dsp-rproc.yaml
+> > index d6319c8e96f8..80eaef0a19b8 100644
+> > --- a/Documentation/devicetree/bindings/remoteproc/ti,k3-dsp-rproc.yaml
+> > +++ b/Documentation/devicetree/bindings/remoteproc/ti,k3-dsp-rproc.yaml
+> > @@ -76,6 +76,23 @@ properties:
+> >  # Optional properties:
+> >  # --------------------
+> >
+> > +  power-domains:
+> > +    description: |
+> > +      Power domains of the SoC timers the running firmware ticks on an=
+d
+> > +      times its work out with. The firmware programs these timers itse=
+lf
+> > +      and makes no power request for them, and the timers' own nodes a=
+re
+> > +      reserved for it, so nothing else requests their power; a client
+> > +      driver of the firmware holds them on while it drives the process=
+or.
+> > +      The processor's own power is managed through ti,sci-dev-id, not =
+here.
+> > +    items:
+> > +      - description: power domain of the first timer
+>
+> first timer
+>
+> > +      - description: power domain of the second timer
+>
+> second timer
+>
+> No need to say that power domain is a power domain.
+>
+> Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
-The test fails without "vdso/align: Preserve object size through
-PTR_ALIGN()" and is skipped on compilers without
-__builtin_dynamic_object_size().
+Thanks, but I decided to have the firmware request the timers via
+TI-SCI, so this patch isn't needed and I will be dropping it from v4.
 
-The change and this changelog were written by an AI coding assistant
-(Claude, run in Claude Code) at my direction. See the cover letter for
-how it was used and tested.
+Regards,
 
-Signed-off-by: Jack Wallner <jackwallner@gmail.com>
----
- lib/tests/fortify_kunit.c | 63 +++++++++++++++++++++++++++++++++++++++
- 1 file changed, 63 insertions(+)
-
-diff --git a/lib/tests/fortify_kunit.c b/lib/tests/fortify_kunit.c
-index 413cdbf3d..4df55eed3 100644
---- a/lib/tests/fortify_kunit.c
-+++ b/lib/tests/fortify_kunit.c
-@@ -43,6 +43,7 @@ void fortify_add_kunit_error(int write);
- #include <kunit/device.h>
- #include <kunit/test.h>
- #include <kunit/test-bug.h>
-+#include <linux/align.h>
- #include <linux/device.h>
- #include <linux/slab.h>
- #include <linux/string.h>
-@@ -1011,6 +1012,67 @@ static void fortify_test_kmemdup(struct kunit *test)
- 	kfree(copy);
- }
- 
-+struct fortify_ptr_align {
-+	unsigned long bytes_before;
-+	char buf[40];
-+	unsigned long bytes_after;
-+};
-+
-+/*
-+ * PTR_ALIGN() must not hide which object a pointer points into, or the
-+ * bounds checking loses track of it.
-+ */
-+static void fortify_test_ptr_align(struct kunit *test)
-+{
-+#if !__has_builtin(__builtin_dynamic_object_size)
-+	kunit_skip(test, "Compiler is missing __builtin_dynamic_object_size() support\n");
-+#else
-+	struct fortify_ptr_align pad = { };
-+	size_t size = unknown_size;
-+	size_t offset = 11;
-+	char *heap, *up, *copy;
-+	size_t avail;
-+
-+	/* Keep the compiler from knowing the starting offset. */
-+	OPTIMIZER_HIDE_VAR(offset);
-+
-+	/* Into a member of a stack object. */
-+	up = PTR_ALIGN(&pad.buf[offset], 8);
-+	KUNIT_EXPECT_TRUE(test, IS_ALIGNED((unsigned long)up, 8));
-+	KUNIT_EXPECT_LT(test, up - &pad.buf[offset], 8);
-+	KUNIT_EXPECT_EQ(test, __struct_size(up),
-+			sizeof(pad) - (up - (char *)&pad));
-+	/*
-+	 * Compilers differ in whether they track the member (buf) or only
-+	 * the object (pad) here, so accept either bound.
-+	 */
-+	KUNIT_EXPECT_GE(test, __member_size(up),
-+			sizeof(pad.buf) - (up - pad.buf));
-+	KUNIT_EXPECT_LE(test, __member_size(up), __struct_size(up));
-+
-+	/* Into a heap object. */
-+	heap = kzalloc(size, GFP_KERNEL);
-+	KUNIT_ASSERT_NOT_NULL(test, heap);
-+	up = PTR_ALIGN(heap + offset, 8);
-+	avail = size - (up - heap);
-+	KUNIT_EXPECT_EQ(test, __struct_size(up), avail);
-+
-+	/* Reading what is left after aligning is within bounds. */
-+	copy = kmemdup(up, avail, GFP_KERNEL);
-+	KUNIT_EXPECT_NOT_NULL(test, copy);
-+	KUNIT_EXPECT_EQ(test, fortify_read_overflows, 0);
-+	kfree(copy);
-+
-+	/* Out of bounds by 1 byte is caught, and nothing is read. */
-+	copy = kmemdup(up, avail + 1, GFP_KERNEL);
-+	KUNIT_EXPECT_PTR_EQ(test, copy, ZERO_SIZE_PTR);
-+	KUNIT_EXPECT_EQ(test, fortify_read_overflows, 1);
-+	kfree(copy);
-+
-+	kfree(heap);
-+#endif
-+}
-+
- static int fortify_test_init(struct kunit *test)
- {
- 	if (!IS_ENABLED(CONFIG_FORTIFY_SOURCE))
-@@ -1054,6 +1116,7 @@ static struct kunit_case fortify_test_cases[] = {
- 	KUNIT_CASE(fortify_test_memchr_inv),
- 	KUNIT_CASE(fortify_test_memcmp),
- 	KUNIT_CASE(fortify_test_kmemdup),
-+	KUNIT_CASE(fortify_test_ptr_align),
- 	{}
- };
- 
--- 
-2.43.0
-
+Tomeu
