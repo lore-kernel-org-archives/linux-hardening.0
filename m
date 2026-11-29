@@ -1,101 +1,120 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.179
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1795942164;
-	b=XG0Jh60ZhLfy8x4fih0pY4/kx3je2Bdhdvn4EEse61l0IZt5tm6ZWdBC/zmwHdErc+yp
-	 zZMKvF7vSCW41XZF6WYJR4hOUZol94WCuYEoD77SzVYVI96VTCRFOnP5lWPqP6IEgbnNP
-	 +TeWKvWcdQZ7IwzVNPp0nlgchzShZuLRiYtHxjM32jynr5ubs7lvM6eoexTbjkKwkvkzK
-	 U0kgR1Ah9C/k3tMsdrnSp2bpgFvy1on3Q3ZYHWEzQ3CI1iIcXz7PBepWBU3ItGp25Z8TD
-	 kAOZOTxK+MozW1Z8TUNNS1W+KiwrnNXzW0tCaf6rv9fFnEr8yh6rMUb4aGsNQ9IULXQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795942164;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.169
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1795942589;
+	b=jUYVTvL1qMIWmxDs95Q1bIP7Y2fKwPTTt5HE9tNtOqXlH45PsAwpJelr3qQp+W1rYixE
+	 wRKuC6ibHUOwFAbnK36z/SG3Xn4SX+YbxBIoF/EJuz6T6JaY9zmqGLHjmJrUfEtpSKSTP
+	 VUHtkTQE8qGZRJ3paZ7ZYnyNTExJU88SLL3kTIikqXA1vJMClspZGVyhpS52ZoxvXVl3J
+	 c8HLJl2Ut2vjnQ9BL0NXt+F7RBV0QRzgFU1Ug7EcKq5S1nyE1Wl4qXfr10DxGY5AlBIZ6
+	 uS4PenqYQy+Xr0hjCRUmx5oXhZ1pYzxQY+CkHQN2tgeyEvpkD87CO5I5xqzcKBe/iCQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795942589;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=RXWg8BhiV8HMPIvxQTv75Vja8pLffqLkgqBwU3MVL0o=;
-	b=0ghl8j4a4VJpPEpaI4xlhcefkaBfemJ+ttZkLZw6A7PGUqiAEtasZI3H98clWTKS7p2l
-	 KQ9neFQen1erOWqK00GtQglnLMOJC8CmbplZN4B+oL/npK534+mSU3PRbwzo7q6KJJTt+
-	 iVDzMJEfYCDoU/FXnTUtdmcyhO0rSOnCVVMSFFldjlpRbFXBJXXXeRekYb2GoT+Bsgldb
-	 RaMmiFVMQXgWzQVET5OxIFXedaOLewospJoIAlqyxh5rwkQdfmp/F61rQ61vUpD54TSx8
-	 D09CKh+k21gkfEz8C0mzciyjJtg97OOGbURd+zRcPq1eKHuAg7B1KQ8OFuayWh0rjfw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=tomeuvizoso.net;
-	spf=pass smtp.mailfrom=tomeuvizoso.net;
-	dkim=pass header.d=tomeuvizoso-net.20260707.gappssmtp.com header.i=@tomeuvizoso-net.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b="Lyd/Cpwh";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.179
-Received: from mail-qk1-f179.google.com (mail-qk1-f179.google.com [209.85.222.179])
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=nQOUOJrHqF0g/nQBtE9Zszixd53GFW85GTOtEczYuco=;
+	b=YzKYmLgSyGeKBh7diikCOuVE/MFCX4icZamvm4nDRWzEfpHhpCmiVu3rzE8L+bAgnPnl
+	 XQvB9uAYw4NGGkQHjNaFwNYY0TzygqsgeuYuVU7QIhDKeFs/yjd1UBcnrPToK4YMNFvpp
+	 oHrpdHHcTVUXhlU1dnDCIUrPCu3DHSAY4LI+o3bPWozi65T91XTyGmh8oYG1CJ4s7HyWc
+	 3jW3+rh1GA6fqVj7Sc1b2pbWH3hGHC7j4D6eF8PyfHU9tgmzdrXnMJJ4issRC0+O2P1kU
+	 YICk1vO1oyyqHXlahgCO15ClkmVd0lS88Ps3/hpXeG84/mp7njV+C1ZigpgiXHxIf2g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="JLPN/nWP";
+	arc=none smtp.remote-ip=209.85.214.169
+Received: from mail-pl1-f169.google.com (mail-pl1-f169.google.com [209.85.214.169])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D71AF606A31C
-	for <linux-hardening@vger.kernel.org>; Sun, 29 Nov 2026 08:49:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D71AF606A31C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=tomeuvizoso.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tomeuvizoso.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7852A606A31C
+	for <linux-hardening@vger.kernel.org>; Sun, 29 Nov 2026 08:56:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7852A606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=tomeuvizoso-net.20260707.gappssmtp.com header.i=@tomeuvizoso-net.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=Lyd/Cpwh
-Received: by mail-qk1-f179.google.com with SMTP id af79cd13be357-9496577d4c4so1082519185a.1
-        for <linux-hardening@vger.kernel.org>; Sun, 29 Nov 2026 00:49:22 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1795942162; cv=none;
-        d=google.com; s=arc-20260327;
-        b=VFfOwbcCZCWSZpoI2svhKjAe1BhaitwQaKCOhVdi2DlaV8PYfJo9NFBIShQzjQ5V8B
-         FaskTglSnKli/7/vKvQxleMmnPsM1kLt2ea7wl2W0zzwzV1glbkRtpACad8uz85eq47N
-         UYRJ+zLZRt+zR9hpzU1CaDNSuHrBPysxnKfz6zNScSVs4SCtTulvgx0UU1CDGXvq25Yk
-         RkyNNqLp+SW+IF4XaVrplRrgBteEwYVd1rAi6rCs3zg5z1msetNkIim1vIA0uwx0YWab
-         XFYuW9O1thz0r3bueIaSgJjvSpdacCH/EOAAq22u5owzbFbhtGtZSvrUgmiGbInJc7/C
-         b4JA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=RXWg8BhiV8HMPIvxQTv75Vja8pLffqLkgqBwU3MVL0o=;
-        fh=+UAxb3yF9jxZGcHCfZnXaPOVdBn8TktBSjy7mZA/Hlw=;
-        b=rh/yXjHV9giqtIvsQZAUNhFInRUclTxcJifiUX+8DRR4O4djRwcRtU8zUxYL0hD5AG
-         8VoAjO0F8WwoTL8rTjYDeLXQAQnJnRW/9XlJMAysyKwP7/l2un5wuS7CPAVr6xhuTrYi
-         bumcklENz6q8x6SsFTIjdzZUyIh6muteGwOrz+8rScIczlU1I7O7TonERUhi1y3g2unq
-         GEahPKLsFmpWnFw4ijRkJcKhCogMvgXuHUKV0gM7uOaHM8c3Rib7oiBh6rMq6NtngPRl
-         TfL0E8Ew6TRzokNIak6shpJbSiGSoi3at81gtAUm26ZX/vI/aVPT7cARK2g+y2H+PcPx
-         wtnA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JLPN/nWP
+Received: by mail-pl1-f169.google.com with SMTP id d9443c01a7336-2f037bc348dso74439815ad.0
+        for <linux-hardening@vger.kernel.org>; Sun, 29 Nov 2026 00:56:29 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=tomeuvizoso-net.20260707.gappssmtp.com; s=20260707; t=1795942162; x=1796546962; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=RXWg8BhiV8HMPIvxQTv75Vja8pLffqLkgqBwU3MVL0o=;
-        b=Lyd/CpwhziaZqroXW4mHNbNKcri2pR3UEOLTUdH/hTeWW9m90ATVAiYVX+K2s7ziTb
-         Dik+Y/M4yWBhHXZquvGyN9S8iuukn6SR8au+PSspd09Neqvys4Y5ixgpDSIrfGibwFpv
-         xWCTToPGKjFJBVq1fg9A4O37Bz338U1txqqBjaXT/auzra2VcbeEV5EH3dYlAENCQRpu
-         O2d3l9gwj864TOZUiJTnD6rUdTLjQbfr/mkOqrxpPJgKWgKELiwCr04pic9r+b19HXbT
-         vP/DKwcRm1q+4a/bjIUhOMy9ZD+lCllu+pXRGrEAzMS94EJsIWwWsT7OWKS/6s570FTy
-         wKug==
+        d=gmail.com; s=20260707; t=1795942589; x=1796547389; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=nQOUOJrHqF0g/nQBtE9Zszixd53GFW85GTOtEczYuco=;
+        b=JLPN/nWPXdWDWsPWKzjyrue9UzLSwl27HltDSu7lqSS0sgLpg56VT7oXEuW2vjrR+C
+         r+iwwSNJM9LHJLHlaNH5bqnBECPexzvJBxnDoHyqblFIuWggPgx4FrnanLjsM7lcvnFG
+         6aDEG9YzGCSC3UfJtIznfeBbi4sC3rcD1OfLnuKC4vhMngaK8T3D+KFiY+LUpsKYi3CW
+         K3MxAZVkRJTC+lt5yAVHWNNhjYfAb4sO9mrsZ75vCDmhRcnP5Lse2jVPHX2BE8nXQ2i3
+         F7n97WRHqLh5Zl/Ba2Jto4Lu3hANsf1Rde0PujxZxk/PBV+RIpG5s9+Z/7L6iWXVNIuh
+         +YYQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795942162; x=1796546962;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=RXWg8BhiV8HMPIvxQTv75Vja8pLffqLkgqBwU3MVL0o=;
-        b=T+Bf1/fMe1IdeltkC82hjL72jJJA3JUcKtsTGR5ygfodkNIX3Pd5d1zEYrhZrs3j6l
-         tX0GVH+gDBXTsNL0LjKEg3ytD0+CMlznvXkq+x6DTLcGdgxFmlCLn33a38JZmkPH9vo6
-         pw2DnCMv+Q3bZWordevut9H/sHHNE9mCpGZ4XbNeR+ukjSV8nSUzWiJJ7WiDMMwYwu9t
-         B7dReI+qUcs4+e2QZHVeOvwiTBmBBkl713ac+ab8a2TkP2QKmbK4t9h5aMMAPQGLRXu7
-         9m7E3LBSdR7WDkOszY/srabrjjUKrcGfLbSr0mxcfrJW1Z/nj0yqg03R5qFWOHBkatji
-         168w==
-X-Forwarded-Encrypted: i=1; AL+hErHqPkWZDk6Nr1wxk0l7XLXhVewhr5EMA0F/Cf3cuo3D2yWskHC+GOffTwvsTztcl3s//iFWEh4dPycscR6h8rM=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+P5VncHroKo3zV1Evd5IirXiygJbZBaKFWV+ckZ+HII4wimdoG
-	j542pABtl8M7sq30flcVjITBAzd5HomcPk1Ok88hZeOage8pSDUwC3Nhh/w7XI41COl0ORq0g7N
-	rM6gByWidLqPK+QP1pIKbKVmxQ8sq98NVfCyB0DMKIA==
-X-Gm-Gg: AZFdTZfakEHe2xOb+2qPzo0fwVI6+poZBzEuaFJ0PUCt2LXHRKnnZ/xqyhtiOGcIEih
-	ux40W9liOGCYLLYwFiJ86LIzHYtve4WDY26a7IG+nLJF4vE6SScmloVurBk1+fxu68pQO5eOEki
-	3Ywc3uxQTj2EikH2zH2007fGc6tJhk/Aoe9TcrvwebFpFlvm3LCa8qugwUcI0nUT/mXbt1KFDud
-	iiUxUxGvweLejY0jrKKxOL5DDEOg7tMXOky62g2ZCjhSVlVXSAgNDmFWX3dqcGTEGIhefNkQ13/
-	3gS+Q1Ag9LfudQQ45aQBy8nKPladh4Efjw2j7ULPMtoFZuWtK0U+YWBuxe7oeTtDfoEkZ2RErXm
-	wy6SkNuaxvABKoeRLBRqBtabxkFYuKnLMrOHNy1s7Rghio5Tmbk4CmPjADHWd7hLQKRrVh8aiWN
-	EouO9OKMI24mOu8xoMcYU=
-X-Received: by 2002:a05:620a:29c8:b0:93f:2bca:2cf0 with SMTP id
- af79cd13be357-949baa09d3cmr5138971285a.35.1795942161665; Sun, 29 Nov 2026
- 00:49:21 -0800 (PST)
+        d=1e100.net; s=20260707; t=1795942589; x=1796547389;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=nQOUOJrHqF0g/nQBtE9Zszixd53GFW85GTOtEczYuco=;
+        b=YIS0T2jN3RxXSnAoKgZpb5aDFy6AhT21z5Pjja3RawLvYQ2W633n/kh+pzDNI2O2hv
+         7ZX3PbV5HbwWSIAiSnCPPdWlraCRD29pcLfgbarJooToJhxC12L2sQ5YEgB9yOwfdMtT
+         PQ1I/nFt3vrm+C+ASrWoZfUPOxuSZAiCdh96PS122cLrUBJaUsHG8npQT/vmjKTqSqym
+         Fp2ZBNnIhjTHG18h7Sq1pvQPEnKTClTVQhbOliCRpJE2yn3aJQChTQFAdgUYWrZMUp62
+         KMhIT4pbEjk1b1ve9cVPfnqCT3eAoShJwroy3Bg2x4FYNIsltWwrePyIX75CjEpwTY+W
+         GEPQ==
+X-Gm-Message-State: APuU4Z/m/l9fvvoQfQl7Ez/CmHrnYZB/hEjrGaj49G5WwHQGd8Y5EVXx
+	sebrG8y6umgfD9u7OUkx9+gxp/rWkZE/TdA7W4glKHx/2AJGRDxjgYcW
+X-Gm-Gg: AZFdTZerLmUorCHdIfr1qnhlDXS6pz4uM48vY6FCbWjaHWGUC2pdoB1Mmvgt1rF2aKg
+	lIjAS7otgGQN/c19ucpBEOuiGVinzsF92wcGJW66ovDKp+r+5KdYg5+d6YYQWcHuKRuixCfaovh
+	GIALcAZ5/oNNpYcaUNDWMsAD9r937irzBuOC+Zp7wmrMc2n0efmmGIZKxq8EjxrspjSHgk/Pcvq
+	v0jEaol+pOV//5O13ADebHHOPm9CiGv6r3H2SE7Y8A+qufKuOFKMbPBGsxwzYi0GKbjYi/BFLmE
+	uWDx55uDLQXVIvseSyk5rtgPqQDXHM+rzi57AqwfCaR6emv9+FV//2U6N8diT/M8//IoF/7d/A8
+	x9w+IGIA9m8IrQa4wT+m1C5cv1NfwRaShmTXnMrkPsy7MEgzHLwCDP12OdecD2Wk5IdNj/Oi/Cq
+	iYbH0p+weprsEY1fhBLIfAJa0SoHYgo4hBMntslWBPQhgG4xuRXGgcZwX1oH4jhCofamsBBq7Cn
+	2b7cUfyU7XQw44MTyrOCoYPzWk8x1efUZQ7TX2k7zY1adTVjwPj3cWhVc5P3295dykPORPsDMm8
+	fe/HFk60FVuS5XrpV84Cb/IRsXSGJzUrX6F7qHSqd4f6oPkXXTpTKjaZuyC6SMFFquGBktrgqI1
+	hyOFN8pporuDEa0ksqQRv/EMIeMlKvgpyyMLapcmMZFBqx39mSFGfHmjbe2RvuI00Qc6o94jQ/B
+	aKjlhr
+X-Received: by 2002:a17:902:e88e:b0:2f0:4f8d:377a with SMTP id d9443c01a7336-2f04f8d38d3mr290354535ad.34.1795942588601;
+        Sun, 29 Nov 2026 00:56:28 -0800 (PST)
+Received: from localhost.localdomain ([2601:1c2:4100:453:29cf:2f71:51d4:4a57])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f03f0c2091sm144767735ad.20.2026.11.29.00.56.24
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Sun, 29 Nov 2026 00:56:27 -0800 (PST)
+From: Jack Wallner <jackwallner@gmail.com>
+To: Kees Cook <kees@kernel.org>
+Cc: linux-hardening@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	"David S. Miller" <davem@davemloft.net>,
+	linux-crypto@vger.kernel.org,
+	Srujana Challa <schalla@marvell.com>,
+	Bharat Bhushan <bbhushan2@marvell.com>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	=?UTF-8?q?Krzysztof=20Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
+	Kishon Vijay Abraham I <kishon@kernel.org>,
+	Frank Li <Frank.Li@kernel.org>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	linux-pci@vger.kernel.org,
+	Ajit Khaparde <ajit.khaparde@broadcom.com>,
+	Sriharsha Basavapatna <sriharsha.basavapatna@broadcom.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	netdev@vger.kernel.org,
+	Sunil Goutham <sgoutham@marvell.com>,
+	Geetha sowjanya <gakula@marvell.com>,
+	Ratheesh Kannoth <rkannoth@marvell.com>,
+	Subbaraya Sundeep <sbhatta@marvell.com>,
+	Ketan Mukadam <ketan.mukadam@broadcom.com>,
+	"James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
+	"Martin K. Petersen" <mkp@kernel.org>,
+	linux-scsi@vger.kernel.org,
+	Andy Lutomirski <luto@kernel.org>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Vincenzo Frascino <vincenzo.frascino@arm.com>
+Subject: [PATCH 0/8] Preserve object size through PTR_ALIGN()
+Date: Sun, 29 Nov 2026 00:56:02 -0800
+Message-ID: <20261129085612.22266-1-jackwallner@gmail.com>
+X-Mailer: git-send-email 2.54.0
 X-Mailing-List: linux-hardening@vger.kernel.org
 List-Id: <linux-hardening.vger.kernel.org>
 List-Post: <mailto:linux-hardening@vger.kernel.org>
@@ -105,96 +124,109 @@ List-Unsubscribe: <mailto:linux-hardening+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hardening+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261023-thames-v3-0-3ab40aa17157@tomeuvizoso.net>
- <20261023-thames-v3-2-3ab40aa17157@tomeuvizoso.net> <20261026-illegal-gifted-rooster-047a1a@quoll>
-In-Reply-To: <20261026-illegal-gifted-rooster-047a1a@quoll>
-From: Tomeu Vizoso <tomeu@tomeuvizoso.net>
-Date: Sun, 29 Nov 2026 09:49:10 +0100
-X-Gm-Features: Aa3M54p7GJ5Ss2cjXAcaMR3h4-G0ruol84bIbd8RXtmKmjpssIV0-_V6Q9_Kr50
-Message-ID: <CAPsqS2Q=ykF35p-W0QQQYKqt6VoZYtux2QEZU78Ys7gb-1iEbg@mail.gmail.com>
-Subject: Re: [PATCH v3 02/16] dt-bindings: remoteproc: k3-dsp: Allow a second sub-mailbox
-To: Krzysztof Kozlowski <krzk@kernel.org>
-Cc: Tomeu Vizoso <tomeu.vizoso@gmail.com>, Nishanth Menon <nm@ti.com>, "Andrew F. Davis" <afd@ti.com>, 
-	Randolph Sapp <rs@ti.com>, Jonathan Humphreys <j-humphreys@ti.com>, Andrei Aldea <a-aldea@ti.com>, 
-	Chirag Shilwant <c-shilwant@ti.com>, Vignesh Raghavendra <vigneshr@ti.com>, Beleswar Padhi <b-padhi@ti.com>, 
-	Tero Kristo <kristo@kernel.org>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Oded Gabbay <ogabbay@kernel.org>, Jonathan Corbet <corbet@lwn.net>, 
-	Sumit Semwal <sumit.semwal@linaro.org>, =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
-	Robert Nelson <robertcnelson@gmail.com>, David Airlie <airlied@gmail.com>, 
-	Simona Vetter <simona@ffwll.ch>, Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
-	Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
-	Jani Nikula <jani.nikula@linux.intel.com>, Tvrtko Ursulin <tursulin@ursulin.net>, 
-	Markus Elfring <Markus.Elfring@web.de>, Bjorn Andersson <andersson@kernel.org>, 
-	Mathieu Poirier <mathieu.poirier@linaro.org>, Suman Anna <s-anna@ti.com>, Kees Cook <kees@kernel.org>, 
-	"Gustavo A. R. Silva" <gustavoars@kernel.org>, Shuah Khan <skhan@linuxfoundation.org>, 
-	Randy Dunlap <rdunlap@infradead.org>, linux-arm-kernel@lists.infradead.org, 
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	dri-devel@lists.freedesktop.org, linux-doc@vger.kernel.org, 
-	linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org, 
-	linux-remoteproc@vger.kernel.org, linux-hardening@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Mon, Oct 26, 2026 at 8:49=E2=80=AFAM Krzysztof Kozlowski <krzk@kernel.or=
-g> wrote:
->
-> On Fri, Oct 23, 2026 at 08:39:27AM +0200, Tomeu Vizoso wrote:
-> > Allow specifying a second sub-mailbox that could be used by the firmwar=
-e
-> > in addition to the first one, which is taken by remoteproc.
-> >
-> > This is required by firmware that doesn't use rpmsg for their
-> > communication with the Linux kernel.
-> >
-> > Assisted-by: LLM
->
-> Drop
->
-> > Signed-off-by: Tomeu Vizoso <tomeu@tomeuvizoso.net>
->
-> DCO mismatch.
->
-> >
-> > ---
-> >
-> > v3:
-> > - Initial version
-> > ---
-> >  .../devicetree/bindings/remoteproc/ti,k3-dsp-rproc.yaml        | 10 ++=
-++++----
-> >  1 file changed, 6 insertions(+), 4 deletions(-)
-> >
-> > diff --git a/Documentation/devicetree/bindings/remoteproc/ti,k3-dsp-rpr=
-oc.yaml b/Documentation/devicetree/bindings/remoteproc/ti,k3-dsp-rproc.yaml
-> > index 278b88b7f906..d6319c8e96f8 100644
-> > --- a/Documentation/devicetree/bindings/remoteproc/ti,k3-dsp-rproc.yaml
-> > +++ b/Documentation/devicetree/bindings/remoteproc/ti,k3-dsp-rproc.yaml
-> > @@ -51,10 +51,12 @@ properties:
-> >
-> >    mboxes:
-> >      description: |
-> > -      OMAP Mailbox specifier denoting the sub-mailbox, to be used for
-> > -      communication with the remote processor. This property should ma=
-tch
-> > -      with the sub-mailbox node used in the firmware image.
-> > -    maxItems: 1
-> > +      OMAP Mailbox specifiers denoting the sub-mailboxes allotted to
-> > +      communication with the remote processor. The first is the one th=
-e
-> > +      remoteproc core uses and should match the sub-mailbox node used =
-in the
-> > +      firmware image. The second is optional.
->
-> Instead list the items with description and minItems: 1. Don't repeat
-> constraints in free form text.
+PTR_ALIGN() rounds a pointer up by casting it to unsigned long and back,
+which makes the compiler lose track of the object the pointer belongs
+to. __builtin_object_size() and __builtin_dynamic_object_size() then
+return "unknown" for the result and FORTIFY_SOURCE cannot bound accesses
+made through it. This is KSPP issue 191:
 
-All feedback taken in v4, thanks.
+  https://github.com/KSPP/linux/issues/191
 
-Tomeu
+Patch 7 changes PTR_ALIGN() to add the padding to the original pointer
+instead, which is the approach the October triage note on that issue
+suggests. Patch 8 adds a KUnit test. Patches 1 to 6 prepare callers.
 
-> > +    minItems: 1
->
-> Best regards,
-> Krzysztof
->
+Patch 1 changes two crypto templates that compute an address starting
+one past the end of a struct member. That only escaped a FORTIFY warning
+because of the integer cast in PTR_ALIGN().
+
+Patches 2 to 6 convert the ten callers that pass a dma_addr_t to
+PTR_ALIGN() over to ALIGN(), one patch per subsystem. Patches 3, 4 and 6
+are needed before patch 7: without them it adds cast warnings on 32-bit
+kernels with a 64-bit dma_addr_t. Patches 2 and 5 are
+for drivers that depend on 64BIT, where nothing would warn, and are only
+there so that no caller passes an integer to a macro meant for pointers.
+
+PTR_ALIGN_DOWN() is not changed. Its result is often meant to point
+before the object its argument points into (the start of a page or of a
+block of page table entries), so it needs its own look at the 25 users.
+Patch 7 has the details.
+
+I do not know which tree this should go through. The driver patches are
+independent of each other and can be picked up by their maintainers. If
+it is easier, the whole series could go through the hardening tree with
+acks.
+
+Testing, on mainline at 946d9ed1aa02 (v7.4-rc4 plus a few merges), all
+with the full series applied unless noted:
+
+- lib/tests/fortify_kunit and the crypto self-tests
+  (CRYPTO_SELFTESTS_FULL) under QEMU on x86-64, built with GCC 13.3 and
+  with Clang 18, with and without KASAN: 26 of 26 fortify cases pass and
+  there is no FORTIFY or KASAN report. With the old macro the new test
+  case fails on both compilers and the other 25 pass. Without patch 1
+  the GCC boot prints the warning quoted in patch 1.
+- The same boot with Clang 18, UBSAN_BOUNDS and UBSAN_TRAP, which turns
+  on -fsanitize=local-bounds, with and without the series: no trap.
+- allmodconfig builds with W=1 of the C files that use PTR_ALIGN(),
+  before and after: x86-64 and i386 with GCC, and x86-64, arm64, arm,
+  riscv and powerpc with Clang. No new diagnostics in any file that
+  builds. arch/x86/kernel/unwind_frame.c is not part of that
+  configuration and fails to compile with and without the series. 125
+  of the 136 files build in at least one of these. Six more build with
+  the series applied on s390, loongarch and mips with Clang, without a
+  diagnostic from the macro. The other five did not build in any
+  configuration I tried.
+- sparse (built from git) on the callers that align __user and __iomem
+  pointers on x86-64: no new warnings, also with -Wcast-to-as.
+- The compile-time scan described in patch 7, which is how I looked for
+  callers that would get a new FORTIFY report.
+
+Not tested: any of the drivers on real hardware, GCC other than 13.3,
+Clang other than 18, LTO builds, and sparse on the arm64 __user caller.
+linux-next has four new PTR_ALIGN() users in lib/crypto/tests/ that the
+scan did not cover. They align pointers into buffers allocated with
+room for the padding.
+
+Use of AI tools, as Documentation/process/generated-content.rst asks:
+the code, the test and the changelogs in this series were written by an
+AI coding assistant (Anthropic's Claude, run in Claude Code). I asked it
+to pick one open KSPP issue and produce a fix that could be merged, and
+then had separate Claude sessions review the result with the instruction
+to find reasons to reject it. Those reviews are where the caller changes
+in patches 1 to 6, the compile-time scan and the UBSAN boot came from.
+The assistant also ran every build, boot and scan listed above, on my
+machines. I have read the series and the test results, and I am
+responsible for it.
+
+Jack Wallner (8):
+  crypto: gcm, ccm - Derive the rfc4106/rfc4309 IV from the request
+    context
+  crypto: nitrox, octeontx, octeontx2 - Use ALIGN() on DMA addresses
+  misc: pci_endpoint_test: Use ALIGN() on DMA addresses
+  be2net: Use ALIGN() on a DMA address
+  octeontx2-pf: Use ALIGN() on a DMA address
+  scsi: be2iscsi: Use ALIGN() on a DMA address
+  vdso/align: Preserve object size through PTR_ALIGN()
+  kunit/fortify: Add PTR_ALIGN() object size test
+
+ crypto/ccm.c                                  |  2 +-
+ crypto/gcm.c                                  |  2 +-
+ drivers/crypto/cavium/nitrox/nitrox_lib.c     |  2 +-
+ .../crypto/marvell/octeontx/otx_cptpf_ucode.c |  2 +-
+ drivers/crypto/marvell/octeontx2/otx2_cptlf.h |  3 +-
+ drivers/misc/pci_endpoint_test.c              |  8 +--
+ drivers/net/ethernet/emulex/benet/be_main.c   |  2 +-
+ .../marvell/octeontx2/nic/cn10k_ipsec.c       |  2 +-
+ drivers/scsi/be2iscsi/be_main.c               |  2 +-
+ include/vdso/align.h                          | 23 ++++++-
+ lib/tests/fortify_kunit.c                     | 63 +++++++++++++++++++
+ 11 files changed, 97 insertions(+), 14 deletions(-)
+
+
+base-commit: 946d9ed1aa021d572467a1cdcdc2991f89b788a1
+-- 
+2.43.0
+
