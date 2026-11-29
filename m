@@ -1,99 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795942597;
-	b=tpdqgYzG0maJYQEbuhqJs23pglDRL1RX3BBdgQoH9OFerju+ejIG4m8oQdDL9XsJj/Qp
-	 5Db+e+xMbsZZv+2RvhPNe3+DfRG+FvtTAiJF+HCZ941aWdr2gtOc5CT4+a1aJ9tzjxKXM
-	 hIdd1dYolWerfoBHxCrrYCK7odTc6kTMXZlXgL608B/v2SYc2+P/+KAS0+H/cBenWNyoz
-	 GZoksJuYCYDyHlCFHn5qE/t1c/23gSLCHsdbqlZWlmF0cXiyb5u3GT5tTgyE+b9KSBcdx
-	 d8uzQrvI8aNeuT097czW2t6RbwJ7IlqPD6zymXcxj8fGiENEfoIspbjtBn+JjmHsF3w==
+	t=1795942599;
+	b=PXYf29pkT7w7dVKXgWTbRjNQrDsyMyBhUSeqSbQFgq4zugzUg8iFIEYwrY7XQXY/cz6N
+	 NeO5nT7Ez43Dq8HLxBqNxeFqVp8T+QZ/tiSk7TiDW0frwV/6ztapE8twXQpNE20EXYiDw
+	 gdhkblUdhe2fNYkyv0kN49zmQBPwlz7/PFU1/2sVnljhieoFildu5qVDr4o4SQBNTsB/y
+	 paAQfjsVFGsNYHqazJ1+kvQvuTS+x+isiVdyWyMPhAfMNSmL1SaK3DoPPofcMoP0dekLM
+	 PErpNDPiR50gtoxnHrC6QRe2jmPGxcv6RxX5uU2TyOCgdfESSfNCPJWJ3+4XmFoo/+w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795942597;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795942599;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=Po2TcY++VHKT6FW0gPaPV/6YNnTfbX+nFHcfXzSD4pg=;
-	b=m7IMEGjhriwe9niR46DK+NElc80afOW7UAymJI29bWkw0V+fc2vWDmM9CYY8YTpQgP8S
-	 9SlrCf147TzURSrF1t/OtgN9Cknt83DamULmyrFk5eAFkzPNiaQxMQS1ngTP3IHcAWKbr
-	 A+shkOsJNOhfaekikQUUfZSOXsiwCpBnTlBFZaThvuarvnbsOvX6K4c6tllnr3/QeEoeW
-	 dA0YFNzqNa4+1My/Gdl8FW9QdtpJPzS8YfPFx/ABiBgiXrdXb6Vk2XpWQXlSwlMz+WFUf
-	 Upi8eQLs865Jd/a32Cml+38IntMe0v8Ms52QCepF/BQGdgBby5lbMcSiWPEgbPMgnRw==
+	bh=xPC+7vndETRjzCcPMWaGbOmskcoM3UXWQyI3d9ci1Vw=;
+	b=lEX8C3LY2gtxyQ/bjbO/GoFMnc2iAdMXqfFqgo7Y1B8XAJZ7Ej0uyMgf3Q6uFsCngg74
+	 fkHVdDg46NBJpd/GCW+kiE55dNxa6IjNgWGYcs5cdzGKNmA5KT75tzQNcgLAt9Gn6zWoX
+	 PoLX2skyEeLUsKyq4uzPiASnxNj+7f7ewkdnSXTlUjqpEkhIO50wXDxXA2iKJYHX6KEx6
+	 3lcotLHgzjtfIxHXiWlxZq6kfOwaeauoTEG6FykHLhFqPZRuGF3Qj1Y3AdbYp0p3NIdB6
+	 2TfaFl9nbOhfLrBAqivk/CD6ezuxsSy23oy2SUaZCMNaR8fcFN7rrC77dnVf3R+40iw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nFBfmKDn;
-	arc=none smtp.remote-ip=209.85.214.177
-Received: from mail-pl1-f177.google.com (mail-pl1-f177.google.com [209.85.214.177])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KbA479zU;
+	arc=none smtp.remote-ip=209.85.214.179
+Received: from mail-pl1-f179.google.com (mail-pl1-f179.google.com [209.85.214.179])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42AF5606A69B
-	for <linux-hardening@vger.kernel.org>; Sun, 29 Nov 2026 08:56:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 42AF5606A69B
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E7FF606A335
+	for <linux-hardening@vger.kernel.org>; Sun, 29 Nov 2026 08:56:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5E7FF606A335
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nFBfmKDn
-Received: by mail-pl1-f177.google.com with SMTP id d9443c01a7336-2e9ae391a05so64012565ad.1
-        for <linux-hardening@vger.kernel.org>; Sun, 29 Nov 2026 00:56:37 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KbA479zU
+Received: by mail-pl1-f179.google.com with SMTP id d9443c01a7336-2f04b676219so50950785ad.0
+        for <linux-hardening@vger.kernel.org>; Sun, 29 Nov 2026 00:56:39 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795942596; x=1796547396; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1795942599; x=1796547399; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Po2TcY++VHKT6FW0gPaPV/6YNnTfbX+nFHcfXzSD4pg=;
-        b=nFBfmKDn9oyz4kJQvQYTYjKvlpiS1ClytshG6ccn7oHC0m5g7YDJ85G6sPWicVOZPZ
-         nDN2+xl+Ez+GGVU7lK/RO++3plDT+Z2wrtxbmgwlxlNf9NUIr22Wira91xnoH8QbFKMV
-         61AjxCiHOHORErE3VgMbIAjx6JmVD19gyI+i2uQicNlQwJNQV3Rz7yNwe8MylZlsY+z+
-         PVKGZ7BoFowo/cx2lHGu6IdS9wCIcCPbWj16xqcTV1gXHT8ichaV3+Ko6cKMkxdzuwkJ
-         rJTDMUzssoo7H6YGdMnqHATtM5YBJziTVMFkrSURVE57wyfBPCq+YwTslDA7sNt3RtFP
-         Ivbg==
+        bh=xPC+7vndETRjzCcPMWaGbOmskcoM3UXWQyI3d9ci1Vw=;
+        b=KbA479zU9b/kDxUSXI7D+XYPwjf2s0dLbGpTX4tJJNB32nm1hd0lcSuavpODoDBssZ
+         i0JRXpwpHAjWkvEpiORoaL2F7FhuPKuhEiS5sY1vr7RnfiPVSYwVAW8lZH5zzNFMyvgj
+         +yvKXFv0LvbgPuOqWB/zAjjQGpi48DgR6/goOZA3vNkdzbvXcyb7hQm51u1XT0W4+o9O
+         c629J45kCP7Hs1lAD8ksfwxDDfQxtEgHZG5xFOoBMqaRwhKKOPwOu9fdiGxZ5jyj6VHq
+         x8j5OPxD6MyOQUuWYm/Ei3go2qIFdimHuBrsitA7bdocx0PX0o9QG4g+6w5G1FDrXi8D
+         kaYA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795942596; x=1796547396;
+        d=1e100.net; s=20260707; t=1795942599; x=1796547399;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Po2TcY++VHKT6FW0gPaPV/6YNnTfbX+nFHcfXzSD4pg=;
-        b=Th0ScNra0xU6pBbYDmKCXuKZNg1LBwsGUahEFQilEeKe+F3Q5D8PjUPIIfZHzU8lSu
-         IrCWrfPf98+/ufw722sotISnx1tS0R7d2GZFvo8u3ZNuiAHOXtmUt1CYoARyg9QSeY2m
-         e0qwD1v7pDV8y2OPzWg/iuy8xZq67HOCcOc1plr1wOqg8VnH+1RXn2iIEMLArDXeNN5X
-         7MYbSpUhHON0vZGAskseBFHK+uYoQawNGx6QQeZKDJ0CLmPbW7oe3kEfFaznt5cTb6vG
-         3nANO52k/lg56v8cIpbjeD8V1Q5ZBJFzzcCB8E3pF1JEt+89GYFJd9OZ8QFds8VSEeVB
-         PL0w==
-X-Gm-Message-State: APuU4Z+MYs7ZHKAlRvRkGSxYC3/mlFfPLOTv1hL3sVZVJRaMcl++f7IM
-	+QPve6o7ZnZbbQqxNw+Md/yBixift9ZBfNF3vU7AfMAUpohsNtABEPrP
-X-Gm-Gg: AZFdTZcXJ0R44HslBN2bNJXk/zVl6kg3NExzI5KOJFP8tUoTqBrEtZtU02gg3ur8jxm
-	zjN1qyky/UY/f1dnqah0newb81VVyJfAOtJAM/Zsve06DzFf5WyC86l8ltckqaEQB14drQnfgSX
-	09f3MYaUoMmFQkzIeodGV5Ni5ggh2dSFAlKcGnO2UXCGzJdN4HgR2yAp65QyuZ7+IG3jPCJchVY
-	7IXfrQY3UVucqsN743adtRK/EjVYKWBIACjjd6lU7aroPm8eB1zOd/NLzwB3Rt5Zvozg7Lw769d
-	ecWt3XfcOee4ntTeVkCC5Ny3wbA2XcPo3FYvQ0dEAvAYuyLnHS4qO2bIyebLmSVsmOom2WXWKZd
-	vCAu5dmAVnaE2NHIavvAtbDZmvKp6ULq+qJxJrNST2A7bWn8l8MrqKbPaHd8wwPyxZkd4+fREda
-	dq/ukKYsWLR/sehnHCDXHI8JjSzE/9t45PzyCDNki72I72z365xweDgTmbPNUm7Qst8s7QBqFaX
-	TJzmiHS6U/kavijClh1U2nSLKD4QKVv4avgUt5uJk0P/eeZFfIE1rvDtMiAxHqy/E0V2/paL0CW
-	bdvvkHqaMyitQJhZ2/wBB0LX39IbcNtDt/Sqz6TXkKgsvDsvIy/4bPK7KKAR6lP+raXZ/jZUQMx
-	VMsccwbdnTyxmcPKSJlXvuJ+lbN3HeNoN+BFy2apsWzmAirbWas+NXVA7qFUE3jBNWISmogxfXW
-	vAXnPE
-X-Received: by 2002:a17:902:ce8f:b0:2f0:ea79:1280 with SMTP id d9443c01a7336-2f0ea791333mr85865305ad.41.1795942596421;
-        Sun, 29 Nov 2026 00:56:36 -0800 (PST)
+        bh=xPC+7vndETRjzCcPMWaGbOmskcoM3UXWQyI3d9ci1Vw=;
+        b=vSKHQ5/uYSLrAfxajxH9dtJFCdCPRmKWVwIDL3bpd2o7MLHbG2UEztN1u941I32MkP
+         PiOIVSE0uxVKTjk9iJWEbBhAuHvUdOpsDwdBKFsXLQvP/2qoH/0xacMbTBfQiPoysKNW
+         jcT0iOh5KNhG+y2Nban04sxJ5VwGLNZ9DYb6jKp3U3Z10NWL77GdrxK1zLhth3v8FKZv
+         H5pwKMm+UBQoPzI0x5FVhMheIK5RuadYyCODkKwmxwTzt/++BRZV9GFLQsICxVoKNNMm
+         34b7IdYX4FW4jzdYnJOwdsAfh3EY7RjBX4740Bs8CMwROFrldX/N8OZTHlaAvUo9kuM5
+         v8kQ==
+X-Gm-Message-State: APuU4Z80r2P5ia58DiIZnzNrr7C4D/XymocMFhYBDw6rB9DFXIO6rfXg
+	KXYHDcqpLwdqKi//1AtrOwbjpCz1r61+YF48R1fRR16tIYamzRtFCKDr
+X-Gm-Gg: AZFdTZdsyO+JuCANb4PULMvEnglChZfUvrqnVpN4pt1K2hTJYrr7MX9ZO6dni5OlJnh
+	bl2r6vUxiXQ3uT4xVrCNwsalM5e9YPC+AD3VHyznhpaAFQj8bwEUAS6s6MYPSNcutgpZIcAhom7
+	8WayDIvZy6UhLyiiiV6BANW86j5TU2Hp4S4NZIPJHdBZyUSCYEjPp81BdOxRnRdsgJj2I49Fwst
+	I6EkK4rgMljQGkuci3Vln1VuoHYMMi6ogsmAFHvMz0duGN/+3UaqSXVsrWLWjEx7F8vVwnGMeqv
+	XRNAaIJ9JTrsiTaM0gYt2W2DxqquDPWTpmh2gEhzk0ZHemKt028suGj5vdiL26LuUXTsfZxvFFa
+	qizv+pofgIRuBKUAsNuc3wa4IpjBXyiriN3Z97yNc6Xvo6AuGwhxV24XhMjDc4uHV3ARIkyFTwb
+	iY3HlAetojP1v5vKTFG+mRB9v5tyJr4esyM7gziJ/TqY7Dcb83XikAv1etkQpuN6t2oC9ZGCkIr
+	ZIo83njxj0XjBIYOr3IsKIbQ07sAvlxVPzsIkFkQwyMP8SZVv78/uVre2sPHUavKjqT0DEuYHdZ
+	3e09zo/4x2LtUz2tl1QYvlmElFzn0NKlnnLuZc59gUpV2X3KCV7iF7A7y3AOTQp8HaUhOtU9O09
+	77Qin6R8ZZtm/7eczN1Do/UGFtnsE3iV+1P9IGyXMLNXyCiAzbnCBRl+BuhH44+c8DXDnJY387t
+	JXLfTN
+X-Received: by 2002:a17:902:db11:b0:2ef:e13e:779c with SMTP id d9443c01a7336-2f03ef873cfmr315870045ad.6.1795942598696;
+        Sun, 29 Nov 2026 00:56:38 -0800 (PST)
 Received: from localhost.localdomain ([2601:1c2:4100:453:29cf:2f71:51d4:4a57])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f03f0c2091sm144767735ad.20.2026.11.29.00.56.34
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f03f0c2091sm144767735ad.20.2026.11.29.00.56.36
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sun, 29 Nov 2026 00:56:36 -0800 (PST)
+        Sun, 29 Nov 2026 00:56:38 -0800 (PST)
 From: Jack Wallner <jackwallner@gmail.com>
 To: Kees Cook <kees@kernel.org>
 Cc: linux-hardening@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	Ajit Khaparde <ajit.khaparde@broadcom.com>,
-	Sriharsha Basavapatna <sriharsha.basavapatna@broadcom.com>,
+	Sunil Goutham <sgoutham@marvell.com>,
+	Geetha sowjanya <gakula@marvell.com>,
+	Ratheesh Kannoth <rkannoth@marvell.com>,
+	Subbaraya Sundeep <sbhatta@marvell.com>,
+	Bharat Bhushan <bbhushan2@marvell.com>,
 	Andrew Lunn <andrew+netdev@lunn.ch>,
 	"David S. Miller" <davem@davemloft.net>,
 	Eric Dumazet <edumazet@kernel.org>,
 	Jakub Kicinski <kuba@kernel.org>,
 	Paolo Abeni <pabeni@redhat.com>,
 	netdev@vger.kernel.org
-Subject: [PATCH 4/8] be2net: Use ALIGN() on a DMA address
-Date: Sun, 29 Nov 2026 00:56:06 -0800
-Message-ID: <20261129085612.22266-5-jackwallner@gmail.com>
+Subject: [PATCH 5/8] octeontx2-pf: Use ALIGN() on a DMA address
+Date: Sun, 29 Nov 2026 00:56:07 -0800
+Message-ID: <20261129085612.22266-6-jackwallner@gmail.com>
 X-Mailer: git-send-email 2.54.0
 In-Reply-To: <20261129085612.22266-1-jackwallner@gmail.com>
 References: <20261129085612.22266-1-jackwallner@gmail.com>
@@ -108,26 +111,19 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-PTR_ALIGN() is meant for pointers. be_drv_init() passes it the DMA
-address of the mailbox, a dma_addr_t. That compiles because PTR_ALIGN()
-casts its argument to unsigned long and back.
+PTR_ALIGN() is meant for pointers. cn10k_outb_cptlf_iq_alloc() passes it
+a dma_addr_t. That compiles because PTR_ALIGN() casts its argument to
+unsigned long and back.
 
 A later patch in this series makes PTR_ALIGN() do pointer arithmetic on
-its argument so that the compiler can keep track of the object size.
-With that change this line gets -Wint-to-pointer-cast and
--Wpointer-to-int-cast warnings on 32-bit kernels with a 64-bit
-dma_addr_t (x86 with PAE, for example). I confirmed that with an i386
-allmodconfig build.
+its argument so that the compiler can keep track of the object size,
+and documents that the argument has to be a pointer. Use ALIGN() for
+this address, which works in the type of its argument.
 
-Use ALIGN(), which works in the type of its argument. There is no change
-on 64-bit kernels. On a 32-bit kernel with a 64-bit dma_addr_t the old
-form would drop the upper 32 bits of the address. I have not seen that
-happen and did not try to trigger it: this is a cleanup and a
-prerequisite for the PTR_ALIGN() change, not a fix for a reported
-problem.
+No functional change: the driver depends on 64BIT, where both macros
+give the same value.
 
-Compile tested only, including i386 allmodconfig, which has a 64-bit
-dma_addr_t.
+Compile tested only.
 
 The change and this changelog were written by an AI coding assistant
 (Claude, run in Claude Code) at my direction. See the cover letter for
@@ -135,22 +131,22 @@ how it was used and tested.
 
 Signed-off-by: Jack Wallner <jackwallner@gmail.com>
 ---
- drivers/net/ethernet/emulex/benet/be_main.c | 2 +-
+ drivers/net/ethernet/marvell/octeontx2/nic/cn10k_ipsec.c | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/net/ethernet/emulex/benet/be_main.c b/drivers/net/ethernet/emulex/benet/be_main.c
-index ac09fd3a4..b2544de63 100644
---- a/drivers/net/ethernet/emulex/benet/be_main.c
-+++ b/drivers/net/ethernet/emulex/benet/be_main.c
-@@ -5639,7 +5639,7 @@ static int be_drv_init(struct be_adapter *adapter)
+diff --git a/drivers/net/ethernet/marvell/octeontx2/nic/cn10k_ipsec.c b/drivers/net/ethernet/marvell/octeontx2/nic/cn10k_ipsec.c
+index 443435608..7ba0f4a28 100644
+--- a/drivers/net/ethernet/marvell/octeontx2/nic/cn10k_ipsec.c
++++ b/drivers/net/ethernet/marvell/octeontx2/nic/cn10k_ipsec.c
+@@ -248,7 +248,7 @@ static int cn10k_outb_cptlf_iq_alloc(struct otx2_nic *pf)
  
- 	mbox_mem_align->size = sizeof(struct be_mcc_mailbox);
- 	mbox_mem_align->va = PTR_ALIGN(mbox_mem_alloc->va, 16);
--	mbox_mem_align->dma = PTR_ALIGN(mbox_mem_alloc->dma, 16);
-+	mbox_mem_align->dma = ALIGN(mbox_mem_alloc->dma, 16);
+ 	/* Align pointers */
+ 	iq->vaddr = PTR_ALIGN(iq->vaddr, OTX2_ALIGN);
+-	iq->dma_addr = PTR_ALIGN(iq->dma_addr, OTX2_ALIGN);
++	iq->dma_addr = ALIGN(iq->dma_addr, OTX2_ALIGN);
+ 	return 0;
+ }
  
- 	rx_filter->size = sizeof(struct be_cmd_req_rx_filter);
- 	rx_filter->va = dma_alloc_coherent(dev, rx_filter->size,
 -- 
 2.43.0
 
