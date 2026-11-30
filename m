@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796055559;
-	b=FNKsU0EvvTYOfH4pdeSZbdaZoyx0ej6f4TLihSha7AZPJf+RyBxaCXWUULlg+D1y0VGl
-	 xoWsOdBNa2zFe2Qca+WfWKguMPycmkbBxVXxaRjos1nxnmKuIeNawsSuQbtlUcZ0MlkJ3
-	 a4Z5tuyWYLa0PY7M51WGiFInYbzOiXoz1aMnZD5UJ/sGqhL/2xMhzycqrO/rrCAJcvb+k
-	 KCZ1eyfunz/iEqyjhMjDmt24l+u1FIQaUCwXZ/dZjnq4AyL15D1wBAJNoYYHPm7EOCiwD
-	 ZJbJp0wfseyLMTw0KnhlHS0RqZ19dO7bslfnPEZ/ulZd5LW//v0xNXCG4/Xa3wmFISw==
+	t=1796057447;
+	b=IS1N7/Otv1XjsFUolb7XI/12B5q4Gwycqz0nXauoJCjw7VY++Avi776io51XwnCg97Ae
+	 NpmJ3shiHjIhdbNARnt81uZbc8jFt0lyuPMMmSH2/l8T/Lw/6o0SN/3naBaXIpmDI0XcW
+	 j6NafNjBltmmTl53bdyA7g5hP2s3Vq5QIjMqFFpUfl1lnEtrsZ5xRGEQpHwUclPHlIfZV
+	 8mR9+uCJTEukL33CsgOpZdXyBtCS2Op3oPWFrb6Sd0OefI9id3n5t+SkfFXGpk/ngrWrf
+	 3/7NurqQyMkuNXbdOpyoZfKaPvo497fbzHneQwnTrL0SN3APvvT4bVtijREQ12ZR3FQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796055559;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796057447;
 	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
 	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
 	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=gWRXUw3iQDLXFNbwSFcAO6V2Q+4+T1xRGgorURdmF/s=;
-	b=AHtZX69DwHfBSU+5/6RLyyDzYIbLDtxuR0DPblYYU4tZ1znCX5zD2/KjBZpsLRk51LQh
-	 UxpIJJGwZI2mQQM2haoqVUASONAHBgOqts4BSkkiTLpW7RsLaepiHyq54h/OZBMyAqN9H
-	 J6zUsNaDbUTZsfvorqzujJ5i4XDhaUk3beuAnc7PQqN+JTOZkNGz766UYjDqnOuGvRFmF
-	 HcWrPm37W4Biy+O2n7qPdqwLeRGvVqg2hoGGBKbCO5qgwhVtN3s6GTymoNlBJOlsIlu6x
-	 pMXrME1OyG74GR2qCdGETNPoRNOe1HPJ07QVf1+cy9AtFEMnFIgX8EyNDj6hwdACKqw==
+	bh=15QQggIvgdDTwea2J8ceyAnYiEEpixY2xHNyKvO6X24=;
+	b=Ril5m+iS6+4PKR5Joks60pKIUjYQW2zFftsikw6gp67Uey5z2b/aFVfscJ2RfirgEm4P
+	 okY3Xd35HP5eqM98QdSfpksQ4AVOSldxsZekBJ6KTBgrGQMKPjLdgFuehGyqLT/oy+1ie
+	 K7MtDBBeSUpz84YasjrGHzWLEG2taUrP6HXmD9ZfV/sGVVQxxKw+ZUbd2Cjx6uaFeomAP
+	 JE1h72Q9CGy3BgV2A13BAfFeGvJeSJtkuSegxgi6vK++AwqAUBLmPI2HBMYh6c+FW/kpm
+	 n7juA4VaR5nWrqUCE+YugFc7MzDYl7OjNWfBKZ7jND0k0+QHBAghcdpDLJXByuAv+MQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FX6NoRjC;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=arWkF4H2;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABA91606A32D
-	for <linux-hardening@vger.kernel.org>; Mon, 30 Nov 2026 16:19:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A5B2606A31C
+	for <linux-hardening@vger.kernel.org>; Mon, 30 Nov 2026 16:50:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FX6NoRjC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F3B781F00925
-	for <linux-hardening@vger.kernel.org>; Mon, 30 Nov 2026 16:19:18 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=arWkF4H2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1B8281F00898
+	for <linux-hardening@vger.kernel.org>; Mon, 30 Nov 2026 16:50:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796055559;
-	bh=gWRXUw3iQDLXFNbwSFcAO6V2Q+4+T1xRGgorURdmF/s=;
+	s=k20260515; t=1796057447;
+	bh=15QQggIvgdDTwea2J8ceyAnYiEEpixY2xHNyKvO6X24=;
 	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=FX6NoRjCu8knfkEPUFvnuRAYlwswNOWt9lefRzNTmXIFycJUgI4oScoRBysl6EB43
-	 ELMivDrtXQCbDXW0YZrIVkl+GfrqfMiQRrRU6ghRMOG13tOeyEEQeqjLblCNI/VmIv
-	 AcxvYNffAcsgJmePsW+qT8wxWW831bmiIVWq/4VmYasfaECPHpZeXpshHUnEV1z1e3
-	 rgRzkE4cG2kVemUq9+08GwSofFdGLCFe6kjxTmdKjY0MYpPnsAUcB58f3Y4EYLAk9c
-	 b36inOKRQQtup7dksZRiD9RVnGBXh03x7zmgmAmcVhqUQrRfSssFI88mZEgSjYKDnx
-	 E/TnLnO5iZ29w==
-Received: by mail-ej1-f48.google.com with SMTP id a640c23a62f3a-c516a194350so631117566b.3
-        for <linux-hardening@vger.kernel.org>; Mon, 30 Nov 2026 08:19:18 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErH/NpERS/5L9pC5+oZFpnA2stNjpMM0OyBgn11ROjybsQYUyPi0LDEX+l0IlMf4CQof0nyjAHg108S036OZHHg=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+Iq3cVzul8KyU4JcnzH3/UhJ11P9WFt8/o1uFegOQ3S19JSVqb
-	pZxlKy7PuNzU/a9xd3oKAH+eu/dQClR2chDhNEgpA+6JaqGiT5BewmdABXAf38BAlMF0fboj+EU
-	9RQ/BK9rQqfVGMRhsFn+TQcol7mRiFxy/IPDL8Q+JdA==
-X-Received: by 2002:a17:907:3ccb:b0:c3f:84aa:af0d with SMTP id
- a640c23a62f3a-c513a811d6amr2716967166b.18.1796055557860; Mon, 30 Nov 2026
- 08:19:17 -0800 (PST)
+	b=arWkF4H2wZqNbXfqdbj2Oq4/68ho9gCmAxTt87wA6X8+jZClMber8ogo6XM5x5eUX
+	 th62SkfMm/HoJQ1GHMnve4JyzsXfRj5jGp5VYgW+nbNkWIS8kIM5FzUFvMD6c9Rw3F
+	 PHBMNQ0jKhqEeEgurLkpdkF/tA4Bl9EEHI2sU7fROjvvBXRz/d4JGzrUeJSnX1qUin
+	 /UPfg/JPKIg5MiYUWyNTeTjzsa6W02ky1w/VitP0i8i6c28FfVnKAARtlz+EcnsCmM
+	 8IIpr1HydM6doe6SY5tDApQvpgV656OJm3QbBKJLduxjmqZtc5JPltkhbalVIq0gPy
+	 7fDCj51lV+Hhw==
+Received: by mail-ej1-f41.google.com with SMTP id a640c23a62f3a-c506a231b88so1416876966b.3
+        for <linux-hardening@vger.kernel.org>; Mon, 30 Nov 2026 08:50:47 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErGvfCrMKS3w+tdoxpi/1h211dog6b8VfQQ5ReGDfMX9nbZ8o6h8pzdI3hKpHZ4D3wUdcuiOjE3Duk6qSdMMyns=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8r9RmlhNxa5UHS8KAK+c4u+rV6d4ql+3Fx5R2fubY9khC8+3U0
+	XQ9Iv1P5L95d3LErpiK33yLtsXbYRNm+ACcs7uPNTliyJD7C+e3s0sqgfFTkL7hCNOe6V+JekFo
+	wtvxi0GaldFEvkcSlQPnuR3TreIxZ8KP1flR502nMEA==
+X-Received: by 2002:a17:907:d48c:b0:c51:bcdc:15ba with SMTP id
+ a640c23a62f3a-c51bcdc16d2mr1262173466b.43.1796057445906; Mon, 30 Nov 2026
+ 08:50:45 -0800 (PST)
 X-Mailing-List: linux-hardening@vger.kernel.org
 List-Id: <linux-hardening.vger.kernel.org>
 List-Post: <mailto:linux-hardening@vger.kernel.org>
@@ -59,15 +59,15 @@ List-Unsubscribe: <mailto:linux-hardening+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hardening+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <cover.1795439990.git.lianux.mm@gmail.com> <7d2e42d489849716d6a4a3b906673959e6d9a28d.1795439990.git.lianux.mm@gmail.com>
-In-Reply-To: <7d2e42d489849716d6a4a3b906673959e6d9a28d.1795439990.git.lianux.mm@gmail.com>
+References: <cover.1795439990.git.lianux.mm@gmail.com>
+In-Reply-To: <cover.1795439990.git.lianux.mm@gmail.com>
 From: Chris Li <chrisl@kernel.org>
-Date: Mon, 30 Nov 2026 08:19:06 -0800
-X-Gmail-Original-Message-ID: <CACePvbV1RR7Y+PQaLkZW+b5VQ8f2=8He-j8101SZHnioP6BFXQ@mail.gmail.com>
-X-Gm-Features: Aa3M54oFTd2cRGihV-t9MqGfphLEIdV6YNn267Oy7IdoCD-vd6ROJtHbbzh0FGg
-Message-ID: <CACePvbV1RR7Y+PQaLkZW+b5VQ8f2=8He-j8101SZHnioP6BFXQ@mail.gmail.com>
-Subject: Re: [PATCH v5 17/19] mm/swap: advance the global queue cursor
- directly between priority rings
+Date: Mon, 30 Nov 2026 08:50:32 -0800
+X-Gmail-Original-Message-ID: <CACePvbUV+EDwwmjeER3AHrr=CgdFiGd-hRyqNqKr-MUp4VR5Uw@mail.gmail.com>
+X-Gm-Features: Aa3M54oNS48_BVFhhO_-p3AQeUJFV6wGyMJ4CwvAFZZTRDS2vBSy9Mzz6I0jojg
+Message-ID: <CACePvbUV+EDwwmjeER3AHrr=CgdFiGd-hRyqNqKr-MUp4VR5Uw@mail.gmail.com>
+Subject: Re: [PATCH v5 00/19] mm/swap: introduce priority queues for swap
+ device allocation
 To: Lian Wang <lianux.mm@gmail.com>
 Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
 	Andrew Morton <akpm@linux-foundation.org>, Nhat Pham <nphamcs@gmail.com>, 
@@ -79,161 +79,173 @@ Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org,
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Mon, Nov 23, 2026 at 6:20=E2=80=AFAM Lian Wang <lianux.mm@gmail.com> wro=
+On Mon, Nov 23, 2026 at 6:16=E2=80=AFAM Lian Wang <lianux.mm@gmail.com> wro=
 te:
 >
-> The allocation walk previously passed a total retry index to the selector=
-.
-> Each retry translated it back to a priority ring by scanning from the
-> beginning of swap_queue. Keep the ring index and the number of attempted
-> peers in the task-local cursor instead.
+> Hi all,
 >
-> Snapshot the starting device only on the first visit to each ring and
-> advance each peer exactly once, including masked entries. Preserve the
-> large-folio same-ring boundary and the stale reader-offset correction.
-> The selector's complete walk is linear in the devices and priority groups=
-;
-> device cluster scanning and availability updates have their own costs.
->
-> Keep the topology read lock and CPU migration protection across the walk.
-> The global selector uses only existing priorities and adds no per-memcg
-> device-selection state or ABI. Existing swap charging and limits remain
-> in folio_alloc_swap(), whose failure path classifies allocation errors.
->
-> The walk no longer returns an ignored internal error to that caller.
+> This is v5 of Kairui Song's swap priority queue series. Today, choosing
+> among swap devices of equal priority means rotating a shared plist.
+> With this series, each CPU advances its own position in a ring of
+> equal-priority devices. The allocator selects a device before looking for
+> slots on it. This keeps the existing global swap priorities and does not
+> add a tier ABI or a per-memcg device-selection policy. Memcg swap
+> accounting and limits are unchanged.
 
-Again I did not review much of the rest of the change considering the
-alternative idea might impact it.
+Here is my reading of it:
 
-I will comment on the idea in reply to the cover letter.
+The core design implements a read-only swap queue structure, where
+each queue contains an array of devices sharing the same priority
+level. The rotation mechanism is tracked via a per-CPU iteration
+structure off the swap queue, effectively serving as an index. This
+design separates the data structure into a static, read-only component
+and a dynamic component=E2=80=94the per-CPU index=E2=80=94which is updated
+independently during rotation without modifying the read-only swap
+queue itself.
+
+Updating the read-only swap queue is expensive, requiring the write
+lock during swap on/off. Otherwise for reading only take the rwsem for
+the read lock. That is the common case because swap on/off is rare and
+slow.
+
+The idea is brilliant. I think that is a direction we should follow.
+The implementation I have two complains:
+1) A bit complex, the two level structure queue first then ring with
+array of devices.
+2) The dynamic allocation of the swap queue and the array of devices
+creates a lot of code.
+
+While I agree that the design is a significant step in the right
+direction, I have concerns regarding the current implementation's
+complexity, specifically the two-level structure (a queue of rings
+containing arrays of devices) and the complexity introduced by dynamic
+memory allocation for these structures.
+
+I propose a flattened approach that might simplify the implementation:
+
+1. Replace the two-level structure with a single, statically
+allocated, priority-sorted array of swap devices.
+2. Introduce a secondary static array that maps each priority level to
+the index of the first device within the sorted device array.
+3. Keep the per-CPU spinning index. Each device can include a pointer
+or index back to its corresponding entry in the priority array.
+
+Under this model, the device mask logic remains the same but operates
+directly on the flattened array. During allocation, the system would
+identify the first available device; if the device shares a priority
+with others, it would use the per-CPU iteration index to locate the
+current position and scan accordingly. This avoids the overhead of
+dynamic structure management while keeping the spinning mechanism as
+an optional step only when shared priorities are involved.
+
+This structure seems much easier to manipulate and maintain. It should
+be faster as well because the mask bit array can fit into one cache
+line. Would you be open to exploring this alternative?
+
+I can spend some time discussing this with you offline.
 
 Chris
+
 >
-> Reviewed-by: Kunwu Chan <kunwu.chan@gmail.com>
-> Signed-off-by: Lian Wang <lianux.mm@gmail.com>
+> Thanks to Kairui and Kunwu Chan for reviewing v4. I'm dropping the RFC
+> tag and submitting the series for review.
+>
+> Changes since v4:
+>
+> - Rebased onto mm-unstable at 7d1a16abe4cc (7.4-rc3), retaining the
+>   upstream swap size reporting fix in swap_show() and swapon().
+> - Following Kairui's review, renamed swap_ring_iterator to
+>   swap_queue_reader_head and ring_only to no_fallback. A large folio
+>   can still try other devices of the same priority after an allocation
+>   failure, but not a lower priority.
+> - Following Kunwu's review, retained READ_ONCE() in the availability
+>   check, removed a misleading comment about slot reuse, and made both
+>   /proc/swaps iterators check the published swap_file under the read
+>   lock.
+> - Split the off-list bit fix into patch 10, before the queue conversion.
+>   The plist allocator also needs to mask that bit when checking whether
+>   a swap device is full.
+> - Revised patch 04 to distinguish all allocated descriptors from
+>   writable devices. drain_mmlist() needs only the usage count and no
+>   longer reads the flags. si_swapinfo() takes one flags snapshot when
+>   accounting for devices being taken offline. I have not carried the
+>   previous Reviewed-by on that patch.
+>
+> Testing:
+>
+> I ran Kairui's benchmarks on the 7.4-rc3 base (7d1a16abe4cc) before and
+> after applying the then-current v5 patches.
+>
+> On one x86-64 host, both kernels built the same source (4dbe24720eb3)
+> with make -j96 and eight 8-GiB ZRAM devices. Each build used a fresh
+> output directory. The BRD test used twelve 8-GiB RAM disks, a 24-GiB
+> memcg limit and one invocation per kernel:
+>
+>   usemem --init-time -O -y -x -n 32 1536M
+>
+> Times are in seconds (means for kbuild).
+>
+>   Workload        Runs/kernel   SYS: Before -> After      Wall: Before ->=
+ After
+>   kbuild, 2 GiB        12       4193.23 -> 4271.06        167.80 -> 168.8=
+0
+>   kbuild, 3 GiB        12       2257.60 -> 2299.63        136.29 -> 136.7=
+7
+>   12-BRD                1        141.16 ->  131.44          6.61 ->   6.3=
+2
+>
+> Both kbuild cases used 1.86% more system CPU time; elapsed time rose by
+> 0.60% and 0.35%, respectively. In the single BRD run, throughput
+> (48 GiB mapped divided by elapsed time) rose from 7436 to 7777 MiB/s
+> (+4.59%). There was one boot per kernel and the baseline ran first.
+> The BRD result alone does not establish a repeatable speedup.
+>
+> v4:
+> https://lore.kernel.org/all/cover.1794666741.git.lianux.mm@gmail.com/
+> v1 and original test method:
+> https://lore.kernel.org/all/20260714-swap-pcp-priq-v1-0-de9b164ed419@tenc=
+ent.com/
+> Related swap tier work:
+> https://lore.kernel.org/all/20260916183437.2946306-1-youngjun.park@lge.co=
+m/
+>
+> Best regards,
+> Lian Wang
+>
 > ---
->  mm/swapfile.c | 51 ++++++++++++++++++++++++---------------------------
->  1 file changed, 24 insertions(+), 27 deletions(-)
 >
-> diff --git a/mm/swapfile.c b/mm/swapfile.c
-> index 0c4452fa53ae..5a8663e9f954 100644
-> --- a/mm/swapfile.c
-> +++ b/mm/swapfile.c
-> @@ -194,10 +194,10 @@ struct swap_queue_reader {
->  };
+> Kairui Song (12):
+>   mm/swap: remove unused parameter for reading swap header
+>   mm/swap: clean up hibernation error handling
+>   mm/swap: cleanup and document swap device availability flag usage
+>   mm/swap: introduce swap device iteration helper
+>   mm/swap: change the swapon lock into a percpu rwsem
+>   mm/swap: serialize swap publication before removing swapon mutex
+>   mm/swap: consolidate swap inuse accounting helpers
+>   mm/swap: add priority queue for swap device allocation
+>   mm/swap: remove available list
+>   mm/swap: bound synchronous discard outside the allocation reader
+>   mm/swap: drop swap active plist
+>   lib/plist.c: remove requeue function
 >
->  struct swap_queue_cursor {
-> -       bool valid;
->         bool no_fallback; /* Do not descend to a lower priority ring. */
->         unsigned int ring_idx;
->         unsigned int offset;
-> +       unsigned int nr_iter;
->  };
+> Lian Wang (6):
+>   mm/swap: avoid direct reclaim when populating swap cluster metadata
+>   mm/swap: mask the off-list bit when checking whether swap is full
+>   mm/swap: reuse per-CPU queue readers across priority changes
+>   mm/swap: advance the global queue cursor directly between priority
+>     rings
+>   mm/swap: skip reader rotation for single-device priority rings
+>   mm/swap: redistribute queue readers after membership changes
 >
->  static __percpu struct swap_queue_reader *swap_queue_readers;
-> @@ -307,37 +307,39 @@ static void swap_queue_install_readers(struct swap_=
-queue_reader __percpu *reader
->         swap_queue_reset_readers();
->  }
+> Youngjun Park (1):
+>   mm/swap: change back to use each swap device's percpu cluster
 >
-> -static struct swap_info_struct *swap_queue_get_device(long nr_alloc, int=
- nr_iter,
-> -                                                     struct swap_queue_c=
-ursor *cursor)
-> +static struct swap_info_struct *
-> +swap_queue_get_device(long nr_alloc, struct swap_queue_cursor *cursor)
->  {
->         bool rotate =3D false;
->         struct swap_info_struct *si;
->         struct swap_queue_reader_head *head;
->         struct swap_prio_ring *ring;
-> -       unsigned int dev_idx, queue_idx;
-> +       unsigned int dev_idx, queue_idx, nr_iter;
+>  include/linux/plist.h |    2 -
+>  include/linux/swap.h  |   45 +-
+>  lib/plist.c           |   71 --
+>  mm/swap.h             |   12 +-
+>  mm/swapfile.c         | 1446 ++++++++++++++++++++++++++---------------
+>  5 files changed, 963 insertions(+), 613 deletions(-)
 >
-> -       if (!swap_queue_len)
-> +       queue_idx =3D cursor->ring_idx;
-> +       if (queue_idx >=3D swap_queue_len)
->                 return ERR_PTR(-ENOENT);
 >
-> -       queue_idx =3D 0;
-> -       while (nr_iter >=3D swap_queue[queue_idx]->size) {
-> -               nr_iter -=3D swap_queue[queue_idx]->size;
-> -               if (++queue_idx >=3D swap_queue_len)
-> -                       return ERR_PTR(cursor->no_fallback ? -E2BIG : -EN=
-OENT);
-> -       }
-> -       if (cursor->no_fallback && cursor->ring_idx !=3D queue_idx)
-> -               return ERR_PTR(-E2BIG);
-> -
->         ring =3D swap_queue[queue_idx];
-> +       if (cursor->nr_iter >=3D ring->size) {
-> +               if (cursor->no_fallback)
-> +                       return ERR_PTR(-E2BIG);
-> +               queue_idx =3D ++cursor->ring_idx;
-> +               if (queue_idx >=3D swap_queue_len)
-> +                       return ERR_PTR(-ENOENT);
-> +               cursor->nr_iter =3D 0;
-> +               ring =3D swap_queue[queue_idx];
-> +       }
-> +
-> +       /* Consume masked peers too, so every walk remains bounded. */
-> +       nr_iter =3D cursor->nr_iter++;
->         local_lock(&swap_queue_readers->lock);
->         head =3D this_cpu_ptr(&swap_queue_readers->heads[queue_idx]);
->         /*
->          * Snapshot the starting offset for this walk. Other allocations =
-on
->          * this CPU can move the shared head between retries.
->          */
-> -       if (!cursor->valid || cursor->ring_idx !=3D queue_idx) {
-> -               cursor->valid =3D true;
-> -               cursor->ring_idx =3D queue_idx;
-> +       if (!nr_iter) {
->                 if (head->rr_counter < nr_alloc)
->                         rotate =3D true;
->                 else if (head->offset >=3D ring->size)
-> @@ -1845,29 +1847,25 @@ static bool get_swap_device_info(struct swap_info=
-_struct *si)
->         return true;
->  }
->
-> -static int swap_alloc_entry(struct folio *folio)
-> +static void swap_alloc_entry(struct folio *folio)
->  {
->         struct swap_queue_cursor cursor =3D {};
->         long nr_pages =3D folio_nr_pages(folio);
->         struct swap_info_struct *si;
-> -       int nr_iter, ret;
->
->         percpu_down_read(&swapon_rwsem);
->         migrate_disable();
-> -       for (nr_iter =3D 0;; nr_iter++) {
-> -               si =3D swap_queue_get_device(nr_pages, nr_iter, &cursor);
-> +       for (;;) {
-> +               si =3D swap_queue_get_device(nr_pages, &cursor);
->                 if (IS_ERR(si)) {
-> -                       ret =3D PTR_ERR(si);
-> -                       if (ret =3D=3D -EBUSY)
-> +                       if (PTR_ERR(si) =3D=3D -EBUSY)
->                                 continue;
->                         break;
->                 }
->                 cluster_alloc_swap_entry(si, folio);
->
-> -               if (folio_test_swapcache(folio)) {
-> -                       ret =3D 0;
-> +               if (folio_test_swapcache(folio))
->                         break;
-> -               }
->
->                 /*
->                  * For large allocations, try every device at the same pr=
-iority,
-> @@ -1882,7 +1880,6 @@ static int swap_alloc_entry(struct folio *folio)
->
->         migrate_enable();
->         percpu_up_read(&swapon_rwsem);
-> -       return ret;
->  }
->
->  /*
+> base-commit: 7d1a16abe4cc5dccd21e3d6262e44433a5885d27
