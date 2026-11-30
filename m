@@ -1,55 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796074470;
-	b=zlYD9ivluvqyieww04OiAEQytxSPZm7H9rigxjaTlFB/jyDFBDjmw+JaMRJV+LP/h9lc
-	 qa/HxmrYDFUbz92vkHzwiI2N0OstJy1AoMZEoBbDfqeaah0HcR7Efj0/g5jyuNmZWb1c1
-	 Tf6/sheFguF3eBM2wo99pyLg/Trzt/djLyKXeAmPwZ3Ti3mLCeG7X79D5Q0sHOBBZppmv
-	 xQwPrvCSKRt+kXLXg5xWQV1FYdpW5gTdur5S14znHA8qDX8QdEHKtWs89srOxErqyP1rv
-	 Ox3RbSzNpG7+kaaFVq/U5NhwPiYk25TYO5xuicJeVyvbydf7ARgeJQH2C46U+D0CdUQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796074470;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=rl2cslRrfvvQ6DGVSAEqYCtwDI7ogo70Q1VPLlmLr4o=;
-	b=F9520VD7hCjpgY3P3scfqc1UC3UqoDHZ+9pq3T6Kwj6+v6dUftCd8fdCpkLBJCm/4IBZ
-	 ctyC2vikBTYAXEQoN/tNu7750jY6mGqWEjk++BVg0XqIIfpOX50bo7hV2APtrxltAuJBi
-	 fjngYStZ9Uksyo+MBOnNDjkdTr3OirZnCcPM3eYd97qjBNzQsgmn8Z2NQP5bu1ZJ43+9X
-	 Kw8NEuWViPFVb11z3xGxEfp5HtgF+7ad24Q2qUvxTD1japQBu6uJyh9wE0cda94zZYcQ4
-	 burVoGBZdosUcMgeMX/B+ZJcqQ2YdhItmTBIZVzdeCqPH8KHdsxA4dLPsA16M6k0rgg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="GX/325nO";
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796077792;
+	b=5kjMtdtWa5CGvUDBZ9BaaJ2J7dGDr8fZ43AFM1WAXX5G6NiUzu6omRd7w4uLGVKhUnDw
+	 UYV2+uKmc0xCCjOug4a7DzyrBgqeE2/HWJJXcFaLBA600KGekoHQgg7Zlp3vojK+tDiIP
+	 7yugLx55U65Tzde1Zz6ze1DO8A+/inCKI84kgyi/4vceRb1qqjs2C4I76KnvuXtUrdWLt
+	 GQyZWJ03YegzrvhQm6MGk2UnsnozwgS0UOxiKNnxl7bZJTAk2+5dhoDY/EsXtbo70igg2
+	 s8l7Xo38iJlLO1ZGuwV8KTtWFKKAYM+2PLIGgY9Ohtxua/elZegTzgIY6gcb7OpfqNQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796077792;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=KiQH7ck1PR0OlOe8W3DId2hza9PP2/T4eVDClZHqTHU=;
+	b=NC0pT41KK7zup/qGcUpt/BicAfIlcEHcDlRWfJeeCUppjymMGLeqR4yx44scwAGwV+2K
+	 mWi/I3wgG+JDWgO/qZd+KmegD6Bi3bTjQMvLrnGtjTkh1UKQxtgo5vfJTzLPeU9q1BRSI
+	 ALBESZsLN+TnN7goTolSJUGbMROR85QukqlzHuB6LlM+hHUl7w0d/OsKHdG5DKxB/vKgE
+	 +JhOnfUltYoa/wsu/PZAc455j9lxDuUNDeZWKU+Mx03+AKY9TSDUSJRG0vKx222BGgHs6
+	 zdAmupNelpNj2K8uP6zKEbGUJI6+dPKqxCt7T4EX+KPwgQ3qDMNP/aqbhA9AoBUwqvg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lwn088bN;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD7C1606A338
-	for <linux-hardening@vger.kernel.org>; Mon, 30 Nov 2026 21:34:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1DEF606A320;
+	Mon, 30 Nov 2026 22:29:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GX/325nO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 764A51F00A1E
-	for <linux-hardening@vger.kernel.org>; Mon, 30 Nov 2026 21:34:30 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lwn088bN
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796077792;
+	b=g7ILmfnlYV/I1HokGGSUegoEzRtNAHdOij7zutz1wIikFnshumRfjZ3dlOsNssX02gWT
+	 RwmpHyBcMmxsHvEHNDU+F867v33fzWojF8DilrZBS5+FDQ/PVn5EsitA8H/iI9pmrM1PH
+	 ozxi1ScflLTWXwv+RC2ygUaFbexaJduQlyeN5IYJyiw+gXuFef6Suq7Eamo+O9zLDREu/
+	 gulAnDWkJ+UkZWWSBbuRvWmZNnEonlO0QsTbMrLKMRmH1MgAP4L7vYItYhDPVpaMDtbx0
+	 Rr2z/Pd/PZgCGcaPPq3e2ZhxM4QNKMjRXEVmD25ZBxx2lxmNCurHWt86yU8vVH6mkoA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796077792;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=KiQH7ck1PR0OlOe8W3DId2hza9PP2/T4eVDClZHqTHU=;
+	b=lHOgZAo5y8dBRp12wy9Qzlm2T4kef1ElaFHUndp6S/KjFCLj7W7rNgIWxFI45yA8qEir
+	 fismGT5AvFxeMQpwTurWp4hkv5qgUYtj8dMxyEEqApVtDgFWJDTpMuJZS/2kLeKm0uFui
+	 WcCHrPR/u54L+cqye1FdQXNTFY0setkTa4y50FEtpZH2IpGubzO2k3RRL57ytAtlDqaM5
+	 KdUK703fFK0RHDSAC/K1Nw9qCW65pKCa0+yv+amL2+P2+iA5zuSrJzgJKxxRLmPfEPJpY
+	 ditpQrz+2lrTSum8q4uYrbpcRN0TFG/FSbxfKpc+eIKvhKyxvv+c5ZdpUZvI+9F8J8g==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 65EAB1F00919;
+	Mon, 30 Nov 2026 22:29:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796074470;
-	bh=rl2cslRrfvvQ6DGVSAEqYCtwDI7ogo70Q1VPLlmLr4o=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=GX/325nONiHDxHhEjLYRuKKinZ/XtbHT7iuGlEaeyyv/DgMzSF/7pZiMrS1Hnc6bV
-	 yBWXXnZrsciqr02jndp9AYKLyzqfLHuAvdv7Y2KXT2/GLt/3cn0EAuFeqsrloHvA21
-	 3caqe78f86CWLZLtcbGAMThYDInnnKtJbgw39LPZ70+V5s/uuTglMW/FYk1rcTn4IK
-	 zb/bgr3QjK9Ur4RTg3I680FdtuXyv9kkj8AhT8AQiuCbGpVEjNOWWlv/tEbhoKGc+f
-	 whKUq4AwglrzRNYzACfGy4lfcxAFrWzXqvfhvcfM5FGxFNSZZgadsxAUdXrxd2E8/T
-	 z9hQypk7Cxq0w==
-Received: by mail-lf1-f51.google.com with SMTP id 2adb3069b0e04-5c07c7306e1so9018569e87.1
-        for <linux-hardening@vger.kernel.org>; Mon, 30 Nov 2026 13:34:30 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErEkwHOZIlMtR0F4GHftlm46RXFyV48xqaMNqy8D8GWgoG6FiNnMA0CJvb1/cm3vuH1BSMU2YsTcR38hIOOlgHw=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9y4owCfA2mH2ybat5tYAzuHlgP18zgxMQ2Y6H/phWSUKPDdOWt
-	Gst7AYrHL2nODOuGmoroNUl8ghc/CcN0egVK3NfgyMw791kuGZVx0Wr6UN6iy0UO/C7U1rKBhls
-	cR08VxxoM36XuUDqmgdmpnGmgIvybs94=
-X-Received: by 2002:a05:6512:b96:b0:5c3:1984:3a33 with SMTP id
- 2adb3069b0e04-5c341a355d5mr3762807e87.12.1796074469234; Mon, 30 Nov 2026
- 13:34:29 -0800 (PST)
+	s=k20260515; t=1796077792;
+	bh=KiQH7ck1PR0OlOe8W3DId2hza9PP2/T4eVDClZHqTHU=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=Lwn088bNjCPKm6BW+xjxV9N1njoC0ITSJLWQYt7/1sYDJOlvHW/HdsxTpGa9w6HES
+	 rl/KxWdWdnVYSpCES57LoxKbV+2Rv03NLV8hl6Sgt7JeNPaxiSQqOmOd2oxwkAYhSQ
+	 QfANVPawD00IEY1sE4Ul5AFUWRlsRMsHXoa02cdUifjvYwV+pD8HUoe5G17rH10jhg
+	 kvMOpPlIuNwz87sxQCwpDpufiYdUNdx6TXoWVemYyKCAQdeLVtVsCiyEC1L6jUUCi5
+	 vvD3JFqD5hnIAnIu6r/T8oi8Dz4FGomkWZa/eQmIwsesT4whE8OrWS96bCx0z7hunW
+	 3MtyJCR9XF2aQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id EDC524EA8A;
+	Mon, 30 Nov 2026 22:29:44 +0000 (UTC)
+From: Arina Kharlamova via B4 Relay <devnull+arina.kharlamova.mbzuai.ac.ae@kernel.org>
+Date: Tue, 01 Dec 2026 02:29:42 +0400
+Subject: [PATCH v3] slab: fix the kernel-doc of kmalloc_flex() on counter
+ overflow
 X-Mailing-List: linux-hardening@vger.kernel.org
 List-Id: <linux-hardening.vger.kernel.org>
 List-Post: <mailto:linux-hardening@vger.kernel.org>
@@ -59,64 +83,143 @@ List-Unsubscribe: <mailto:linux-hardening+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hardening+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261120-fwnode-for-each-prop-v3-0-808e304dc73e@oss.qualcomm.com>
-In-Reply-To: <20261120-fwnode-for-each-prop-v3-0-808e304dc73e@oss.qualcomm.com>
-From: Linus Walleij <linusw@kernel.org>
-Date: Mon, 30 Nov 2026 22:34:16 +0100
-X-Gmail-Original-Message-ID: <CAD++jL=__D-DUhmNOq0kotJYfG=hCdTnNCq3KsQrAAXaW6AZeg@mail.gmail.com>
-X-Gm-Features: Aa3M54qu56E-ukpX87NuGYlKfuzpN3YoIQ2i9F92qgdthqJNfyeVa2E8BZchmpU
-Message-ID: <CAD++jL=__D-DUhmNOq0kotJYfG=hCdTnNCq3KsQrAAXaW6AZeg@mail.gmail.com>
-Subject: Re: [PATCH v3 00/10] gpio: make gpiolib-shared more fwnode-centric
-To: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-Cc: Andy Shevchenko <andriy.shevchenko@linux.intel.com>, Daniel Scally <djrscally@gmail.com>, 
-	Heikki Krogerus <heikki.krogerus@linux.intel.com>, 
-	Sakari Ailus <sakari.ailus@linux.intel.com>, Bartosz Golaszewski <brgl@kernel.org>, 
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, "Rafael J. Wysocki" <rafael@kernel.org>, 
-	Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>, Hans Verkuil <hverkuil@kernel.org>, 
-	Laurent Pinchart <laurent.pinchart@ideasonboard.com>, Kees Cook <kees@kernel.org>, 
-	Andy Shevchenko <andy@kernel.org>, Len Brown <lenb@kernel.org>, Rob Herring <robh@kernel.org>, 
-	Saravana Kannan <saravanak@kernel.org>, Andrew Morton <akpm@linux-foundation.org>, 
-	"Gustavo A. R. Silva" <gustavoars@kernel.org>, linux-acpi@vger.kernel.org, 
-	driver-core@lists.linux.dev, linux-kernel@vger.kernel.org, 
-	linux-hardening@vger.kernel.org, devicetree@vger.kernel.org, 
-	linux-gpio@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261201-slab-doc-v3-1-e4c8ba976456@mbzuai.ac.ae>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/22NQQ7CIBQFr9KwlgYowdaV9zAu6OdjMdoaaIna9
+ O5C3TTG5SRv5s0koHcYyKGYicfoghv6BNWuINDp/oLUmcREMKE4F5KGm26pGYDyupGgmTSMKZL
+ mD4/WPdfU6fzlMLVXhDH7edG5MA7+tX5Fnnd/spFTThvLpbGAcg/18d6+J+1KDaVGkstRbN1m4
+ 4rkKqU0ahAWoPpxl2X5AMBUd9nxAAAA
+X-Change-ID: 20261124-slab-doc-1894ca04d006
+To: Jonathan Corbet <corbet@lwn.net>, 
+ Shuah Khan <skhan@linuxfoundation.org>, 
+ Randy Dunlap <rdunlap@infradead.org>, Kees Cook <kees@kernel.org>, 
+ "Gustavo A. R. Silva" <gustavoars@kernel.org>, 
+ Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>, 
+ Hao Li <hao.li@linux.dev>, Christoph Lameter <cl@gentwo.org>, 
+ David Rientjes <rientjes@google.com>, 
+ Roman Gushchin <roman.gushchin@linux.dev>
+Cc: workflows@vger.kernel.org, linux-doc@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-hardening@vger.kernel.org, 
+ linux-mm@kvack.org, Manuel Ebner <manuelebnerli@mailbox.org>, 
+ Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796077783; l=5017;
+ i=arina.kharlamova@mbzuai.ac.ae; s=20261123; h=from:subject:message-id;
+ bh=Jrgj+eUt+w0IYW6f5GUHLG6XPaXv9nnJ1P3hHErAsJw=;
+ b=wCDwuxwSAa6xehI69FDM0dBmXxJlphq4A/HKopau3faNvvHDX+GBuWAjMFsabOUpWr9R7s1cr
+ KLRYqyhY8gLDKAs1TIPxIf8AIgisPSpoOlYhFPWuYhAuXyCbAMQbGo/
+X-Developer-Key: i=arina.kharlamova@mbzuai.ac.ae; a=ed25519;
+ pk=DzQWwMpUtJvSDuzprqvRdbrC72n4Sq8dW6cq3NRt2Mk=
+X-Endpoint-Received: by B4 Relay for arina.kharlamova@mbzuai.ac.ae/20261123
+ with auth_id=1625
+X-Original-From: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+Reply-To: arina.kharlamova@mbzuai.ac.ae
+Content-Transfer-Encoding: 7bit
 
-On Fri, Nov 20, 2026 at 1:46=E2=80=AFPM Bartosz Golaszewski
-<bartosz.golaszewski@oss.qualcomm.com> wrote:
+From: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
 
-> Currently the code in gpiolib-shared.c only supports OF nodes and uses a
-> lot of OF-specific APIs. This series attempts to make the code more
-> generic, ahead of extending support for sharing GPIOs to other types of
-> firmware nodes, by defining two new fwnode operations, implementing them
-> for OF nodes and using them in GPIOLIB in order to limit the OF-specific
-> API usage to only a few places guarded by ifdefs.
->
-> The new fwnode APIs are:
-> a) property_get_names() - this closes the gap between OF nodes and
->    fwnodes: OF nodes allow users to iterate over all properties while
->    fwnodes don't advertise all properties in any way at the moment
-> b) count_references() - there's currently no way of counting references
->    in an fwnode reliably: using fwnode_property_get_reference_args()
->    does not work for empty references (e.g.: phandle =3D <0>, <&foo 1 2>;=
-)
->
-> The first patch adds a CLASS() for string arrays. The following 6 define
-> and implement new fwnode operations. The final patch generalizes the code
-> in gpiolib-shared.c.
->
-> Merging strategy: patches 1-8 should go through the driver core tree and
-> be provided on an immutable branch to me so that I can pull it and queue
-> the final 2 patches via the GPIO tree.
->
-> This series depends on the series from Alejandro Colomar adding
-> strprefix() as indicated in the b4 tracking.
+Commit fa5c82f4d2bb ("slab.h: disable completely broken overflow handling
+in flex allocations") removed the counter overflow check from
+__alloc_flex(), but the kernel-doc and deprecated.rst still say that the
+allocation fails if COUNT does not fit in the __counted_by() counter.
 
-Overall I like it but don't have time to do an in-depth review because
-of the AI patch storm weather, but from a quick view all this
-looks good, so FWIW:
-Acked-by: Linus Walleij <linusw@kernel.org>
+Update them to match the code. While at it, fix the Returns: line of
+overflows_flex_counter_type(), where true and false are swapped, and
+mark gfp and GFP_KERNEL in the same paragraph of deprecated.rst, as
+Manuel Ebner proposed.
 
-Yours,
-Linus Walleij
+Fixes: fa5c82f4d2bb ("slab.h: disable completely broken overflow handling in flex allocations")
+Link: https://lore.kernel.org/all/20260909141255.1367539-2-manuelebnerli@mailbox.org/
+Reviewed-by: Manuel Ebner <manuelebnerli@mailbox.org>
+Signed-off-by: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+---
+Found by checks derived from the spec2patch kernel API specifications,
+with the help of an AI coding assistant (Claude); I reviewed the
+analysis and the fix.
+---
+Changes in v3:
+- Mark gfp and GFP_KERNEL in deprecated.rst (Manuel Ebner)
+- Add Reviewed-by from Manuel Ebner
+- Link to v2: https://patch.msgid.link/20261129-slab-doc-v2-1-666aeac2fcc3@mbzuai.ac.ae
+
+Changes in v2:
+- Shorten the changelog and the comments (Harry Yoo)
+- Rebase on slab/for-next
+- Link to v1: https://patch.msgid.link/20261124-slab-doc-v1-1-9f14dfce47c8@mbzuai.ac.ae
+---
+ Documentation/process/deprecated.rst |  9 ++++-----
+ include/linux/overflow.h             |  5 +++--
+ include/linux/slab.h                 | 10 ++++------
+ 3 files changed, 11 insertions(+), 13 deletions(-)
+
+diff --git a/Documentation/process/deprecated.rst b/Documentation/process/deprecated.rst
+index 22a5e62c92ea..09c6e45210b8 100644
+--- a/Documentation/process/deprecated.rst
++++ b/Documentation/process/deprecated.rst
+@@ -404,8 +404,7 @@ become, respectively::
+ 	ptr = kmalloc_flex(*ptr, flex_member, count [, gfp] );
+ 	__auto_type ptr = kmalloc_obj(struct foo [, gfp] );
+ 
+-The argument gfp is optional, the default value is GFP_KERNEL.
+-If `ptr->flex_member` is annotated with __counted_by(), the allocation
+-will automatically fail if `count` is larger than the maximum
+-representable value that can be stored in the counter member associated
+-with `flex_member`.
++The argument `gfp` is optional, the default value is `GFP_KERNEL`.
++If `ptr->flex_member` is annotated with __counted_by(), the caller must
++make sure that `count` fits in the counter member associated with
++`flex_member`.
+diff --git a/include/linux/overflow.h b/include/linux/overflow.h
+index d0f04436343e..2eb5490c2f2c 100644
+--- a/include/linux/overflow.h
++++ b/include/linux/overflow.h
+@@ -566,8 +566,9 @@ static __always_inline size_t __must_check size_sub(size_t minuend, size_t subtr
+  * @FAM: Member name of the FAM within @TYPE.
+  * @COUNT: Value to check against the __counted_by annotated @FAM's counter.
+  *
+- * Returns: true if @COUNT can be represented in the @FAM's counter. When
+- * @FAM is not annotated with __counted_by(), always returns true.
++ * Returns: true if @COUNT cannot be represented in the @FAM's counter.
++ * When @FAM is not annotated with __counted_by(), @COUNT is checked
++ * against size_t.
+  */
+ #define overflows_flex_counter_type(TYPE, FAM, COUNT)		\
+ 	(overflows_type(COUNT, typeof_flex_counter(((TYPE *)NULL)->FAM)))
+diff --git a/include/linux/slab.h b/include/linux/slab.h
+index ad645967a3ee..5d67144c5a81 100644
+--- a/include/linux/slab.h
++++ b/include/linux/slab.h
+@@ -1092,9 +1092,8 @@ void *kmalloc_nolock(size_t size, gfp_t gfp_flags, int node);
+  * @COUNT: how many @FAM elements to allocate space for.
+  *
+  * Returns: Newly allocated pointer to @TYPE with @COUNT-many trailing
+- * @FAM elements, or NULL on failure or if @COUNT cannot be represented
+- * by the member of @TYPE that counts the @FAM elements (annotated via
+- * __counted_by()).
++ * @FAM elements, or NULL on failure. @COUNT is not checked against the
++ * type of the __counted_by() counter of @FAM.
+  */
+ #define __alloc_flex(KMALLOC, GFP, TYPE, FAM, COUNT)			\
+ ({									\
+@@ -1137,9 +1136,8 @@ void *kmalloc_nolock(size_t size, gfp_t gfp_flags, int node);
+  * @...: optional GFP flags for the allocation (GFP_KERNEL when not specified).
+  *
+  * Returns: newly allocated pointer to @VAR_OR_TYPE on success, NULL on
+- * failure. If @FAM has been annotated with __counted_by(), the allocation
+- * will immediately fail if @COUNT is larger than what the type of the
+- * struct's counter variable can represent.
++ * failure. If @FAM has been annotated with __counted_by(), the caller
++ * must make sure that @COUNT fits in the struct's counter variable.
+  */
+ #define kmalloc_flex(VAR_OR_TYPE, FAM, COUNT, ...) \
+ 	__alloc_flex(kmalloc, default_gfp(__VA_ARGS__), typeof(VAR_OR_TYPE), FAM, COUNT)
+
+---
+base-commit: 0b0985aeb9979c5fa5c3b872cecdf97ed4ed2b3e
+change-id: 20261124-slab-doc-1894ca04d006
+
+Best regards,
+--  
+Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+
+
