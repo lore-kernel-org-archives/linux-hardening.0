@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796054542;
-	b=h+Livga33beifGOHVMafoStVV/6lrL8jWTnBQdG7vLjsnYQXsDPBYyorNqZ/sVvQkTb0
-	 1VJoTthwSVnvSvdLylYX5y2cXsfO9bFydQ/9JU8xgZ6LFa5QxchKhkjc5psNntHuOQAZ9
-	 oZAVi7V8Tv6xM34cUwv/UX4QzmvK/J3v21F1PFOVA9JgetKELpVFLeqfYBzRzq90Y2jvg
-	 YWV7/oEceq9LjR/LUKdc5Sc7Tti2Yux3PxRcOP1FSrSWbR9FlsBJsEMunXPNKrwm4qhX+
-	 L687UURMgq+6BPNnHCYTGPEZS+s/Te5Xyzda6p8VHu0m8N6i6FZbqt+wwv8RKVuZuOw==
+	t=1796054984;
+	b=BK02vwksUVv2VturcLphixi81dkyDA84xe/cOZ54mzNV6Oiua4M0NC5n+Z1KlUmV6kmr
+	 0+kAr462kBCvFvYEYwt4Q2TprsdhpejTfMDyGAwT22bxFw8OGeypZJTGhQ20S+aQbHpFG
+	 VmvCkmPNDIVWagciJdk188PQZvV0omo9pc8TuNtqUsMOF+0X0dxFopnfosCnbPK4hTdUf
+	 ofKTKM2fa62ufT0LJ5t7lcUDwt2UU/+wYVB29RPduswcIVUGNEzeiEYy2GBZeolq9JhJk
+	 rwZPdxsDhVaZznHRt1Y8XjOuz/Q4Ey+46wGksB4UXWoasIrkcxd5Ke+bV7TUkNgsK+g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796054542;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796054984;
 	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
 	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
 	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=DD+enpvXwyPsNA0DXB9ool1OLSiimE1+mcINjzAigl4=;
-	b=GHcUjSwff9/2jIi/iJK+dYQ4EKYbF5XCx0LUFJV15cRvvQXLfF+4qqyEQotQ9y4eObC1
-	 ief+l4I/O4AwsiJBrjAG0UjnFLjn/YeK4u6nLtD3Cmz0wqotE7EFPr3uRplPcs+QOP6SE
-	 6nTPBMvmjJrISb37FmFlml0DmOxUhaza2s9d2zd0zlO8lFUShM8oDNo5fsA04nBrVkUN9
-	 IFQLCCMdegreX3GbZ2lBcL8ADGohHC8M9zAmCiMp8ojB9gYEcrs8kuFK9Px/pBrnPwnD+
-	 ODeelhswOHy0pdHTNFspotbOlSAeQAivxZy6kCVxbVbxoeHQ89mz7tgYM9jJv+xkgsA==
+	bh=8MO4qtXkR0JX57RA3ECj1zOCJBsZx4iwtUYk83f0ynA=;
+	b=Yojxs40hyFWxqeXuMbcDPKzqiiI2zAr7A9MeCQQmd5+ScPo5yjWUDaGMsaUBqb60DL5T
+	 p5nGvlLxoXzfTPId87biV3nHlJhcXnYoNdAqjCh++vWCxSJaIZJHzFZLyEAghRbPpFliF
+	 cYqEUBGoM5chEFDGq9Clq/q0TAIs9sQfGck6yu++I4wWNnmEKsyYwKOwIcvsaX/G/dper
+	 RebhfNoxlD5ngN+Fpjawt8Jp80a1kGiRj61RZxuS4SbIHkMGeayIxPoxeiAnlm/4/apXy
+	 sElnLbjrhBWAJFIuwi6tbpNxzfAaoxZmtmTedzsaG79cqt/ciSZOgMOFRpnaK+/1irA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="T/Z/rg9y";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ihai4xMf;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87431606A320
-	for <linux-hardening@vger.kernel.org>; Mon, 30 Nov 2026 16:02:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE672606A32E
+	for <linux-hardening@vger.kernel.org>; Mon, 30 Nov 2026 16:09:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T/Z/rg9y
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DC4771F0092B
-	for <linux-hardening@vger.kernel.org>; Mon, 30 Nov 2026 16:02:21 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ihai4xMf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 310161F0089B
+	for <linux-hardening@vger.kernel.org>; Mon, 30 Nov 2026 16:09:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796054542;
-	bh=DD+enpvXwyPsNA0DXB9ool1OLSiimE1+mcINjzAigl4=;
+	s=k20260515; t=1796054984;
+	bh=8MO4qtXkR0JX57RA3ECj1zOCJBsZx4iwtUYk83f0ynA=;
 	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=T/Z/rg9y5HfoRNMbbH86eW1dHlD5O9bsqEH1YZF4j7dobKPEl2UzRSAM/uoqIcflI
-	 CTzxCEFBZXL9RBJ3dy2oSBtwKf7KlDSuSY/yfXLKpLKJBuq9vOyRyQuEsezAzZXcZB
-	 THUiAxvJhcCZdU2U8U5zG/czwoybG+NDqlpGNrvPsdzxVz//xdlqW0K0hbf0RMdFT4
-	 WjTlPGBuX6nBmu57TgL4EAb6pd6/7mba7W2ez41E+JBBku0skbw2KlZdF25GiEkMJ7
-	 XZPV0gJfl8eJMO9CqbC8bnVtNAiedKvfzVmqOI8kHVOQsgZLeLplRfSx3oz7VA2LM/
-	 OpcMXg3uHhYkg==
-Received: by mail-ed1-f52.google.com with SMTP id 4fb4d7f45d1cf-6b8815693e2so12175951a12.0
-        for <linux-hardening@vger.kernel.org>; Mon, 30 Nov 2026 08:02:21 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErFg2h8CaBfQBuQ9nAPvTqCsGhRrirc6KkCyF0Iw0VViW7/CkKd8ATxxZnGY6h34pXSC1wdMFm8PnP7dY70n2+w=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+vWO28ssNkylr8s7HbaErVjmK3eo2Q8hV2skYSo096xYK7rodV
-	VK7PrLAfOKnaAT02p21cN1eTvU3V1Z32N8m3Opa8DqydCd2CQns/t4qXhctl212uD7ZMgeSw4db
-	5a+C5WNHENaNls6BIKMj9duDIfCXRxg+G84yItIfQfA==
-X-Received: by 2002:a17:907:5c8:b0:c52:16ce:c353 with SMTP id
- a640c23a62f3a-c5216cec455mr206917666b.18.1796054540636; Mon, 30 Nov 2026
- 08:02:20 -0800 (PST)
+	b=Ihai4xMfCoXRrJZhF6DAjbNWUS67jgncQgR3PsQ07LZd9osKXdRiZRWsjr4ynDCi6
+	 2VCxnu4To3RE7YjbLLu7I7Sh9OqllEiW1p3CqOq0vxqu+MXRg7pmjW42lch9ChkYxS
+	 UH463eHS8bIE/G+k3BNVkIdNFgviZyn/JQ6WfATluo617SNtfR3XrpZE2wPgbX0brt
+	 HqR9rlwWmuojzYI0zxhq5rsHY6QjLP/I/a03wmabrchNdgK4GMohT6bpiKxkZmSE0b
+	 UMqLbuulBRLmSO++wczH67iblUNSbdy3BAIML/E2M9j7JBcQ3eEVIhR6YliLIARktX
+	 2pnq3DS4pALJQ==
+Received: by mail-ej1-f49.google.com with SMTP id a640c23a62f3a-c5188e17487so765848166b.2
+        for <linux-hardening@vger.kernel.org>; Mon, 30 Nov 2026 08:09:44 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErHa+8rF3jD909JmhMXm4rfQ+j/LNDKm8xD7/rez+2J0/yFK22a56FBdIOlUi0jHSUsPsdI6+Qo1l16cs88XhSk=@vger.kernel.org
+X-Gm-Message-State: APuU4Z80d13l8E54DMTYqAwZNEgI/6AKcJepXb4+gK+HMN8TvCsSqF1s
+	5sXXddaTaX8zQIwsAh2Hbs2ytq/hDjVeAzny2grW7Nz6jZnapR3RfWZ87X9ZpWwW9BNIxcq1zoj
+	clTe20i3BB0rrR8MhC8Yi1WOf/4zexMA7SwL3/OyvHg==
+X-Received: by 2002:a17:907:3d10:b0:c2e:3a72:ffbd with SMTP id
+ a640c23a62f3a-c513ac8d785mr2798393466b.41.1796054982974; Mon, 30 Nov 2026
+ 08:09:42 -0800 (PST)
 X-Mailing-List: linux-hardening@vger.kernel.org
 List-Id: <linux-hardening.vger.kernel.org>
 List-Post: <mailto:linux-hardening@vger.kernel.org>
@@ -59,15 +59,14 @@ List-Unsubscribe: <mailto:linux-hardening+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hardening+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <cover.1795439990.git.lianux.mm@gmail.com> <ed722bf572f44133ee44f5b2c3d90f53b99f38e2.1795439990.git.lianux.mm@gmail.com>
-In-Reply-To: <ed722bf572f44133ee44f5b2c3d90f53b99f38e2.1795439990.git.lianux.mm@gmail.com>
+References: <cover.1795439990.git.lianux.mm@gmail.com> <31eee155bb6d4100e78a071cc101b6afd48feb17.1795439990.git.lianux.mm@gmail.com>
+In-Reply-To: <31eee155bb6d4100e78a071cc101b6afd48feb17.1795439990.git.lianux.mm@gmail.com>
 From: Chris Li <chrisl@kernel.org>
-Date: Mon, 30 Nov 2026 08:02:09 -0800
-X-Gmail-Original-Message-ID: <CACePvbWxj51BCy2-JVDQwqsZtBxNzUVkRHOu1NdzR+VXntWUUw@mail.gmail.com>
-X-Gm-Features: Aa3M54qTEr34LDQSSJOlLxy8TZWPJOBWS41y4nMil1yODPipmN4Hts4KOxSBvDE
-Message-ID: <CACePvbWxj51BCy2-JVDQwqsZtBxNzUVkRHOu1NdzR+VXntWUUw@mail.gmail.com>
-Subject: Re: [PATCH v5 13/19] mm/swap: bound synchronous discard outside the
- allocation reader
+Date: Mon, 30 Nov 2026 08:09:30 -0800
+X-Gmail-Original-Message-ID: <CACePvbV=CFMZ0T47nQr7+c=CNMC2U2ugGEr2KTEQGD_FauejFg@mail.gmail.com>
+X-Gm-Features: Aa3M54oi0H-A7nt_gyRNQsUTibk6diTEIjfYgCyNWXoFsHZfnylXhO7Qn-IepdQ
+Message-ID: <CACePvbV=CFMZ0T47nQr7+c=CNMC2U2ugGEr2KTEQGD_FauejFg@mail.gmail.com>
+Subject: Re: [PATCH v5 14/19] mm/swap: drop swap active plist
 To: Lian Wang <lianux.mm@gmail.com>
 Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
 	Andrew Morton <akpm@linux-foundation.org>, Nhat Pham <nphamcs@gmail.com>, 
@@ -84,368 +83,191 @@ te:
 >
 > From: Kairui Song <kasong@tencent.com>
 >
-> The synchronous discard fallback drains a list that freeing paths can
-> keep replenishing. Limit each foreground step to one cluster, retaining
-> CLUSTER_FLAG_DISCARD while I/O is in flight and returning the cluster to
-> the free list only after completion. The background worker continues to
-> process the remaining list.
+> Remove swap_active_head and the associated plist_node. Device identity
+> lookups can use the writable swap_info iterator without ordering.
 >
-> Keep synchronous discard outside the topology reader. Enter this fallback
-> only after a complete normal order-0 allocation walk fails. A higher-
-> priority device with only pending discard work does not force synchronous
-> I/O if a lower-priority device satisfies that walk.
+> Keep priority ordering for the block-cgroup swap throttle target by
+> walking the priority queue under the topology reader. Choose the first
+> unmasked, writable, non-offlist device with a backing block device.
+> Check OFFLIST as well as the pointer tag because full transitions can
+> temporarily leave an unmasked entry, and keep the explicit WRITEOK
+> check. The disable transition already publishes its mask before
+> releasing the topology writer.
 >
-> Find a writable discard-capable device under the reader and take its live
-> reference, then release the reader before issuing I/O. Drop the reference
-> after completion and restart allocation with a fresh cursor, so a
-> concurrent topology change cannot leave stale ring state. This also sees
-> discard work produced by the preceding reclaim scans.
+> This read-only lookup does not consume per-CPU allocation quotas or
+> change retry cursors. It avoids making the throttle disk depend on
+> swapon's swap-type assignment order when devices have different
+> priorities.
 >
-> Track the swap types already processed during this folio allocation and
-> check each candidate at most once per fallback search. An empty check
-> does not consume the I/O budget. Each swap type can complete at most one
-> synchronous cluster discard, bounding successful retries by MAX_SWAPFILES
-> even if membership changes. Do not keep discarding until this task wins
-> a free cluster from a peer.
->
-> Large folios retain the existing same-priority retry and split boundary;
-> their reader-held cluster walk does not issue synchronous discard. The
-> budget bounds work count, not device I/O completion latency.
->
-> Link: https://lore.kernel.org/all/CAMgjq7CsYhEjvtN85XGkrONYAJxve7gG593TFe=
-OGV-oax++kWA@mail.gmail.com/
 > Signed-off-by: Kairui Song <kasong@tencent.com>
 > Reviewed-by: Kunwu Chan <kunwu.chan@gmail.com>
-> Co-developed-by: Lian Wang <lianux.mm@gmail.com>
 > Signed-off-by: Lian Wang <lianux.mm@gmail.com>
 > ---
->  mm/swapfile.c | 175 ++++++++++++++++++++++++++++----------------------
->  1 file changed, 100 insertions(+), 75 deletions(-)
+>  include/linux/swap.h |  1 -
+>  mm/swapfile.c        | 60 +++++++++++++++++++++++---------------------
+>  2 files changed, 32 insertions(+), 29 deletions(-)
 >
+> diff --git a/include/linux/swap.h b/include/linux/swap.h
+> index d31f3f023d36..ce8a800751ca 100644
+> --- a/include/linux/swap.h
+> +++ b/include/linux/swap.h
+> @@ -263,7 +263,6 @@ struct swap_info_struct {
+>         struct percpu_ref users;        /* indicate and keep swap device =
+valid. */
+>         unsigned long   flags;          /* SWP_USED etc: see above */
+>         signed short    prio;           /* swap priority of this type */
+> -       struct plist_node list;         /* entry in swap_active_head */
+>         signed char     type;           /* strange name for an index */
+>         unsigned int    max;            /* size of this swap device */
+>         struct swap_cluster_info *cluster_info; /* array, one entry per c=
+luster */
 > diff --git a/mm/swapfile.c b/mm/swapfile.c
-> index 1f31a3ae75d6..d28dd10c92cc 100644
+> index d28dd10c92cc..7d932035c961 100644
 > --- a/mm/swapfile.c
 > +++ b/mm/swapfile.c
-> @@ -6,6 +6,7 @@
->   *  Swap reorganised 29.12.95, Stephen Tweedie
->   */
+> @@ -42,7 +42,6 @@
+>  #include <linux/completion.h>
+>  #include <linux/suspend.h>
+>  #include <linux/zswap.h>
+> -#include <linux/plist.h>
 >
-> +#include <linux/bitmap.h>
->  #include <linux/blkdev.h>
->  #include <linux/mm.h>
->  #include <linux/sched/mm.h>
-> @@ -583,6 +584,26 @@ static long swap_usage_in_pages(struct swap_info_str=
-uct *si)
->         return atomic_long_read(&si->inuse_pages) & SWAP_USAGE_COUNTER_MA=
-SK;
->  }
+>  #include <asm/tlbflush.h>
+>  #include <linux/leafops.h>
+> @@ -91,12 +90,6 @@ bool swap_migration_ad_supported;
+>  static const char Bad_file[] =3D "Bad swap file entry ";
+>  static const char Bad_offset[] =3D "Bad swap offset entry ";
 >
-> +/*
-> + * Serialize the allocation on single CPU or globally to avoid
-> + * fragmentation and make the workflow easier to follow.
-> + */
-> +static void swap_alloc_lock_device(struct swap_info_struct *si)
-> +{
-> +       if (si->flags & SWP_SOLIDSTATE)
-> +               local_lock(&si->percpu_cluster->lock);
-> +       else
-> +               spin_lock(&si->global_cluster->lock);
-> +}
-> +
-> +static void swap_alloc_unlock_device(struct swap_info_struct *si)
-> +{
-> +       if (si->flags & SWP_SOLIDSTATE)
-> +               local_unlock(&si->percpu_cluster->lock);
-> +       else
-> +               spin_unlock(&si->global_cluster->lock);
-> +}
-> +
->  /* Reclaim the swap entry anyway if possible */
->  #define TTRS_ANYWAY            0x1
->  /*
-> @@ -914,12 +935,8 @@ static int swap_cluster_alloc_table(struct swap_info=
-_struct *si,
->
->  lock:
->         if (!locked) {
-> -               if (si) {
-> -                       if (si->flags & SWP_SOLIDSTATE)
-> -                               local_lock(&si->percpu_cluster->lock);
-> -                       else
-> -                               spin_lock(&si->global_cluster->lock);
-> -               }
-> +               if (si)
-> +                       swap_alloc_lock_device(si);
->                 spin_lock(&ci->lock);
->         }
->         lockdep_assert_held(&ci->lock);
-> @@ -1022,10 +1039,7 @@ swap_cluster_populate(struct swap_info_struct *si,
->          * which could give allocator hooks and failure cleanup reserve a=
-ccess.
->          */
->         spin_unlock(&ci->lock);
-> -       if (si->flags & SWP_SOLIDSTATE)
-> -               local_unlock(&si->percpu_cluster->lock);
-> -       else
-> -               spin_unlock(&si->global_cluster->lock);
-> +       swap_alloc_unlock_device(si);
->
->         gfp =3D (GFP_KERNEL | __GFP_HIGH | __GFP_NOMEMALLOC) &
->                 ~__GFP_DIRECT_RECLAIM;
-> @@ -1132,44 +1146,40 @@ static struct swap_cluster_info *isolate_lock_clu=
-ster(
->  }
->
->  /*
-> - * Doing discard actually. After a cluster discard is finished, the clus=
-ter
-> - * will be added to free cluster list. Discard cluster is a bit special =
-as
-> - * they don't participate in allocation or reclaim, so clusters marked a=
-s
-> - * CLUSTER_FLAG_DISCARD must remain off-list or on discard list.
-> + * Discard one cluster. After the discard is finished, the cluster will =
-be
-> + * added to the free cluster list. Discard clusters are special because =
-they
-> + * don't participate in allocation or reclaim, so CLUSTER_FLAG_DISCARD m=
-ust
-> + * remain set while a cluster is either queued or being discarded.
->   */
-> -static bool swap_do_scheduled_discard(struct swap_info_struct *si)
-> +static bool swap_discard_one_cluster(struct swap_info_struct *si)
->  {
->         struct swap_cluster_info *ci;
-> -       bool ret =3D false;
->         unsigned int idx;
->
->         spin_lock(&si->lock);
-> -       while (!list_empty(&si->discard_clusters)) {
-> -               ci =3D list_first_entry(&si->discard_clusters, struct swa=
-p_cluster_info, list);
-> -               /*
-> -                * Delete the cluster from list to prepare for discard, b=
-ut keep
-> -                * the CLUSTER_FLAG_DISCARD flag, there could be percpu_c=
-luster
-> -                * pointing to it, or ran into by relocate_cluster.
-> -                */
-> -               list_del(&ci->list);
-> -               idx =3D cluster_index(si, ci);
-From a review standpoint, moving the while loop body to a separate
-function doesn't add much value, as it results in a large diff output
-without significant real code change. Is there any technical benefit
-to moving the loop body into one function? If there is one, I prefer
-to see the move as two steps; step one is just a pure move with no
-functional change. That patch is very easy to review. Then the follow
-up one is the actual behavior change. Right now this loop body move is
-causing a lot of diff output; I need to carefully compare the original
-behavior.
-
-Ah, I see the following place using the discard one from the swap
-queue. In that case, making two patches helps reduce the review
-overhead. Just Nitpicking.
-
-> +       if (list_empty(&si->discard_clusters)) {
->                 spin_unlock(&si->lock);
-> -               discard_swap_cluster(si, idx * SWAPFILE_CLUSTER,
-> -                               SWAPFILE_CLUSTER);
+> -/*
+> - * all active swap_info_structs
+> - * protected with swapon_rwsem, and ordered by priority.
+> - */
+> -static PLIST_HEAD(swap_active_head);
 > -
-> -               spin_lock(&ci->lock);
-> -               /*
-> -                * Discard is done, clear its flags as it's off-list, the=
-n
-> -                * return the cluster to allocation list.
-> -                */
-> -               ci->flags =3D CLUSTER_FLAG_NONE;
-> -               __free_cluster(si, ci);
-> -               spin_unlock(&ci->lock);
-> -               ret =3D true;
-> -               spin_lock(&si->lock);
-> +               return false;
->         }
-> +
-> +       ci =3D list_first_entry(&si->discard_clusters,
-> +                             struct swap_cluster_info, list);
-> +       /*
-> +        * Delete the cluster from the list, but keep CLUSTER_FLAG_DISCAR=
-D
-> +        * set while the discard is in flight. A percpu cluster may still
-> +        * point to it, or relocate_cluster() may encounter it.
-> +        */
-> +       list_del(&ci->list);
-> +       idx =3D cluster_index(si, ci);
+>  static inline struct swap_info_struct *__swap_iter(int *i, unsigned long=
+ flag)
+>  {
+>         lockdep_assert_held(&swapon_rwsem);
+> @@ -3533,7 +3526,6 @@ static void __swap_device_enable(struct swap_info_s=
+truct *si)
 >         spin_unlock(&si->lock);
-> -       return ret;
-> +
-> +       discard_swap_cluster(si, idx * SWAPFILE_CLUSTER, SWAPFILE_CLUSTER=
-);
-> +
-> +       spin_lock(&ci->lock);
-> +       ci->flags =3D CLUSTER_FLAG_NONE;
-> +       __free_cluster(si, ci);
-> +       spin_unlock(&ci->lock);
-> +       return true;
+>         atomic_long_add(si->pages, &nr_swap_pages);
+>         total_swap_pages +=3D si->pages;
+> -       plist_add(&si->list, &swap_active_head);
+>         add_to_avail_list(si);
 >  }
 >
->  static void swap_discard_work(struct work_struct *work)
-> @@ -1178,7 +1188,8 @@ static void swap_discard_work(struct work_struct *w=
-ork)
+> @@ -3553,9 +3545,8 @@ static int swap_device_disable(struct address_space=
+ *mapping,
+>         int err =3D -EINVAL;
 >
->         si =3D container_of(work, struct swap_info_struct, discard_work);
->
-> -       swap_do_scheduled_discard(si);
-> +       while (swap_discard_one_cluster(si))
-> +               cond_resched();
->  }
->
->  static void swap_users_ref_free(struct percpu_ref *ref)
-> @@ -1607,15 +1618,11 @@ static unsigned long cluster_alloc_swap_entry(str=
-uct swap_info_struct *si,
->         if (order && !(si->flags & SWP_BLKDEV))
->                 return 0;
->
-> -       if (si->flags & SWP_SOLIDSTATE) {
-> -               /* Fast path using per CPU cluster */
-> -               local_lock(&si->percpu_cluster->lock);
-> +       swap_alloc_lock_device(si);
-> +       if (si->flags & SWP_SOLIDSTATE)
->                 offset =3D __this_cpu_read(si->percpu_cluster->next[order=
-]);
-> -       } else {
-> -               /* Serialize HDD SWAP allocation for each device. */
-> -               spin_lock(&si->global_cluster->lock);
-> +       else
->                 offset =3D si->global_cluster->next[order];
-> -       }
->
->         if (offset !=3D SWAP_ENTRY_INVALID) {
->                 ci =3D swap_cluster_lock(si, offset);
-> @@ -1683,10 +1690,7 @@ static unsigned long cluster_alloc_swap_entry(stru=
-ct swap_info_struct *si,
->                         goto done;
->         }
->  done:
-> -       if (si->flags & SWP_SOLIDSTATE)
-> -               local_unlock(&si->percpu_cluster->lock);
-> -       else
-> -               spin_unlock(&si->global_cluster->lock);
-> +       swap_alloc_unlock_device(si);
->
->         return found;
->  }
-> @@ -1881,33 +1885,50 @@ static int swap_alloc_entry(struct folio *folio)
->  }
->
->  /*
-> - * Discard pending clusters in a synchronized way when under high pressu=
-re.
-> - * Return: true if any cluster is discarded.
-> + * Discard outside the topology reader, holding only the selected device=
-'s
-> + * live reference across I/O. Each successful retry starts a fresh queue=
- walk.
->   */
-> -static bool swap_sync_discard(void)
-> +static bool swap_discard_for_alloc(unsigned long *discarded)
-
-Again, please do not name the function from the caller's usage
-perspective. Name it after what the function does. Here it is just
-using the swap
->  {
-> -       bool ret =3D false;
-> -       struct swap_info_struct *si, *next;
-> +       DECLARE_BITMAP(checked, MAX_SWAPFILES) =3D {};
-> +       struct swap_info_struct *si, *candidate;
-> +       unsigned int i, j;
-> +       bool done;
-> +       int type;
->
-> -       percpu_down_read(&swapon_rwsem);
-> -start_over:
-> -       plist_for_each_entry_safe(si, next, &swap_active_head, list) {
-> -               percpu_up_read(&swapon_rwsem);
-> -               if (get_swap_device_info(si)) {
-> -                       if (si->flags & SWP_PAGE_DISCARD)
-> -                               ret =3D swap_do_scheduled_discard(si);
-> -                       put_swap_device(si);
-> +       for (;;) {
-> +               candidate =3D NULL;
-> +               percpu_down_read(&swapon_rwsem);
-> +               for (i =3D 0; i < swap_queue_len && !candidate; i++) {
-> +                       struct swap_prio_ring *ring =3D swap_queue[i];
-> +
-> +                       for (j =3D 0; j < ring->size; j++) {
-> +                               si =3D swap_device_unmask_ptr(READ_ONCE(r=
-ing->dev[j]));
-> +                               type =3D si->type;
-> +                               if (test_bit(type, discarded) || test_bit=
-(type, checked))
-> +                                       continue;
-> +                               __set_bit(type, checked);
-> +                               if ((READ_ONCE(si->flags) & (SWP_WRITEOK =
-| SWP_PAGE_DISCARD)) !=3D
-> +                                   (SWP_WRITEOK | SWP_PAGE_DISCARD))
-> +                                       continue;
-> +                               if (get_swap_device_info(si)) {
-> +                                       candidate =3D si;
-> +                                       break;
-This loop looks for a swap device that has something to discard. I
-notice the break here will cause the outer loop to retry and possibly
-overwrite the candidate pointer again. Is that the intended behavior?
-
-> +                               }
-> +                       }
+>         percpu_down_write(&swapon_rwsem);
+> -       plist_for_each_entry(si, &swap_active_head, list) {
+> -               if ((si->flags & SWP_WRITEOK) &&
+> -                   si->swap_file->f_mapping =3D=3D mapping) {
+> +       for_each_avail_swap(si) {
+> +               if (si->swap_file->f_mapping =3D=3D mapping) {
+>                         err =3D 0;
+>                         break;
 >                 }
-> -               if (ret)
-> -                       return true;
-> +               percpu_up_read(&swapon_rwsem);
-> +               if (!candidate)
-> +                       return false;
->
-> -               percpu_down_read(&swapon_rwsem);
-> -               if (plist_node_empty(&next->list))
-> -                       goto start_over;
-> +               type =3D candidate->type;
-> +               done =3D swap_discard_one_cluster(candidate);
-
-Ah, this is where it calls `swap_discard_one_cluster`.
-
-> +               if (done)
-> +                       __set_bit(type, discarded);
-> +               put_swap_device(candidate);
-> +               if (done)
-> +                       return true;
->         }
-> -       percpu_up_read(&swapon_rwsem);
+> @@ -3581,8 +3572,6 @@ static int swap_device_disable(struct address_space=
+ *mapping,
+>         spin_lock(&si->lock);
+>         del_from_avail_list(si, true);
+>         spin_unlock(&si->lock);
 > -
-> -       return false;
+> -       plist_del(&si->list, &swap_active_head);
+>         total_swap_pages -=3D si->pages;
+>         atomic_long_sub(si->pages, &nr_swap_pages);
+>
+> @@ -3907,7 +3896,6 @@ static struct swap_info_struct *alloc_swap_info(voi=
+d)
+>                  */
+>         }
+>         p->swap_extent_root =3D RB_ROOT;
+> -       plist_node_init(&p->list, 0);
+>         p->flags =3D SWP_USED;
+>         percpu_up_write(&swapon_rwsem);
+>         if (defer) {
+> @@ -4317,12 +4305,7 @@ SYSCALL_DEFINE2(swapon, const char __user *, speci=
+alfile, int, swap_flags)
+>         if (swap_flags & SWAP_FLAG_PREFER)
+>                 prio =3D swap_flags & SWAP_FLAG_PRIO_MASK;
+>
+> -       /*
+> -        * The plist prio is negated because plist ordering is
+> -        * low-to-high, while swap ordering is high-to-low
+> -        */
+>         si->prio =3D prio;
+> -       si->list.prio =3D -si->prio;
+>
+>         /*
+>          * Publish swap_file before making the percpu ref live, then add =
+the device
+> @@ -4450,7 +4433,33 @@ int swap_dup_entry_direct(swp_entry_t entry)
+>  #if defined(CONFIG_MEMCG) && defined(CONFIG_BLK_CGROUP)
+>  static bool __has_usable_swap(void)
+>  {
+> -       return !plist_head_empty(&swap_active_head);
+> +       return READ_ONCE(total_swap_pages) > 0;
+> +}
+> +
+> +static struct swap_info_struct *swap_queue_first_usable_bdev(void)
+> +{
+> +       struct swap_prio_ring *ring;
+> +       struct swap_info_struct *si;
+> +       unsigned int ring_idx, dev_idx;
+> +
+> +       lockdep_assert_held(&swapon_rwsem);
+> +       for (ring_idx =3D 0; ring_idx < swap_queue_len; ring_idx++) {
+> +               ring =3D swap_queue[ring_idx];
+> +               for (dev_idx =3D 0; dev_idx < ring->size; dev_idx++) {
+
+It seems this pattern is repeat a lot. Maybe consider create a
+for_each macro to does the two level of loop. You will need an
+end_for_each macro to terminate the two levels of looping.
+
+> +                       si =3D READ_ONCE(ring->dev[dev_idx]);
+> +                       if (swap_device_masked(si))
+> +                               continue;
+> +                       si =3D swap_device_unmask_ptr(si);
+> +                       if (!(READ_ONCE(si->flags) & SWP_WRITEOK))
+> +                               continue;
+> +                       if (atomic_long_read(&si->inuse_pages) &
+> +                           SWAP_USAGE_OFFLIST_BIT)
+> +                               continue;
+A lot of this test logic should be part of the for each macro as well.
+
+> +                       if (si->bdev)
+> +                               return si;
+> +               }
+> +       }
+> +       return NULL;
 >  }
 >
->  static int swap_extend_table_alloc(struct swap_info_struct *si,
-> @@ -2211,12 +2232,16 @@ int folio_alloc_swap(struct folio *folio)
->                 }
->         }
+>  void __folio_throttle_swaprate(struct folio *folio, gfp_t gfp)
+> @@ -4474,14 +4483,9 @@ void __folio_throttle_swaprate(struct folio *folio=
+, gfp_t gfp)
+>                 return;
 >
-> -again:
->         swap_alloc_entry(folio);
->
->         if (!order && unlikely(!folio_test_swapcache(folio))) {
-> -               if (swap_sync_discard())
-> -                       goto again;
-> +               DECLARE_BITMAP(discarded, MAX_SWAPFILES) =3D {};
-> +
-> +               while (swap_discard_for_alloc(discarded)) {
-> +                       swap_alloc_entry(folio);
-> +                       if (folio_test_swapcache(folio))
-> +                               break;
-> +               }
+>         percpu_down_read(&swapon_rwsem);
+> -       plist_for_each_entry(si, &swap_active_head, list) {
+> -               if ((si->flags & SWP_WRITEOK) &&
+> -                   !(atomic_long_read(&si->inuse_pages) &
+> -                     SWAP_USAGE_OFFLIST_BIT) && si->bdev) {
+> -                       blkcg_schedule_throttle(si->bdev->bd_disk, true);
+> -                       break;
+> -               }
+> -       }
 
-Do we need two different ways to discard? It would be  nice if we
-could unify the two some how. I haven't tried it myself.
+I think if you create the new for each loop macro using the swap
+queue. That will match to the orighnal plist_for_each_entry pretty
+well. The code diff will be smaller and easier to review.
 
 Chris
->         }
->
->         /* Need to call this even if allocation failed, for MEMCG_SWAP_FA=
-IL. */
+
+> +       si =3D swap_queue_first_usable_bdev();
+> +       if (si)
+> +               blkcg_schedule_throttle(si->bdev->bd_disk, true);
+>         percpu_up_read(&swapon_rwsem);
+>  }
+>  #endif
