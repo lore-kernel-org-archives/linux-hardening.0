@@ -1,55 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796057447;
-	b=IS1N7/Otv1XjsFUolb7XI/12B5q4Gwycqz0nXauoJCjw7VY++Avi776io51XwnCg97Ae
-	 NpmJ3shiHjIhdbNARnt81uZbc8jFt0lyuPMMmSH2/l8T/Lw/6o0SN/3naBaXIpmDI0XcW
-	 j6NafNjBltmmTl53bdyA7g5hP2s3Vq5QIjMqFFpUfl1lnEtrsZ5xRGEQpHwUclPHlIfZV
-	 8mR9+uCJTEukL33CsgOpZdXyBtCS2Op3oPWFrb6Sd0OefI9id3n5t+SkfFXGpk/ngrWrf
-	 3/7NurqQyMkuNXbdOpyoZfKaPvo497fbzHneQwnTrL0SN3APvvT4bVtijREQ12ZR3FQ==
+	t=1796063469;
+	b=U8ExXHmvGiCG2HFDneuAfa2zeyc39w8jd9whlTx6wKOmpAQl4MMEETP10+NLH1oQhjrN
+	 xK4EFxr0aaHkDKvBytqV8fBbjWn2z1pNh7ca3+7uZAN5X7IJXY2qz8JG0Kp8LynMF80Ve
+	 Q2nzzP77MiGjmy5IJykeihT0S+R00cn4Yn5hTaocenFvsa8Rh9PZm3QP5Mz4hZwXvbtr3
+	 ELPWDII6iiBnpIUgJr0NH8iWLSBRphJo8jHNDB0kQAprcmH2n3X4uYYKOYd7C/VpVyhVK
+	 UL9Sda0yIg/dGofzf/zQWbolRcI2QUoI35eJ+iOx2TseFZN/1F5RSR20TYHwY8rkSew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796057447;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=15QQggIvgdDTwea2J8ceyAnYiEEpixY2xHNyKvO6X24=;
-	b=Ril5m+iS6+4PKR5Joks60pKIUjYQW2zFftsikw6gp67Uey5z2b/aFVfscJ2RfirgEm4P
-	 okY3Xd35HP5eqM98QdSfpksQ4AVOSldxsZekBJ6KTBgrGQMKPjLdgFuehGyqLT/oy+1ie
-	 K7MtDBBeSUpz84YasjrGHzWLEG2taUrP6HXmD9ZfV/sGVVQxxKw+ZUbd2Cjx6uaFeomAP
-	 JE1h72Q9CGy3BgV2A13BAfFeGvJeSJtkuSegxgi6vK++AwqAUBLmPI2HBMYh6c+FW/kpm
-	 n7juA4VaR5nWrqUCE+YugFc7MzDYl7OjNWfBKZ7jND0k0+QHBAghcdpDLJXByuAv+MQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796063469;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=QeWHZIAMMO40AvIoDz/qTv4xTM3ghWqQJBnAiaRRd3k=;
+	b=MhZQRJSbD4uQY7yr1Gm2MwllYaTpwxmo7VLJfERjdNj85wde1chk5OAuei9x69/eWqHR
+	 raH+KwDu+Y44gwV+wpEJyueqWdfkoIEHOiLTEpDnU147hoZw+FYmPk8mSMosnn8xumWp6
+	 HGEomf9zClfJwRqiw8YxgIRFDvej05QNMxGXPNWEmmTUPFNtaiXDB9bB9uU+hirGqFvja
+	 DlQbQTKLvaYgH+pqOPq09ud+TgTHpFjcs3kuGhmUUZDc+uEThlXx9E/8utIII+bzVLiA9
+	 n5ONPcViA9IeToPMYRqURixgvRoEZ9vQMdEIjIjk3uBidIKQl50nphO7bipVkT/bb6g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=arWkF4H2;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=collabora.com;
+	spf=pass smtp.mailfrom=collabora.com;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=ByXH1I5o;
+	arc=none smtp.remote-ip=148.251.105.195
+Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A5B2606A31C
-	for <linux-hardening@vger.kernel.org>; Mon, 30 Nov 2026 16:50:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39F0F60A3824;
+	Mon, 30 Nov 2026 18:31:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 39F0F60A3824
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=arWkF4H2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1B8281F00898
-	for <linux-hardening@vger.kernel.org>; Mon, 30 Nov 2026 16:50:47 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796057447;
-	bh=15QQggIvgdDTwea2J8ceyAnYiEEpixY2xHNyKvO6X24=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=arWkF4H2wZqNbXfqdbj2Oq4/68ho9gCmAxTt87wA6X8+jZClMber8ogo6XM5x5eUX
-	 th62SkfMm/HoJQ1GHMnve4JyzsXfRj5jGp5VYgW+nbNkWIS8kIM5FzUFvMD6c9Rw3F
-	 PHBMNQ0jKhqEeEgurLkpdkF/tA4Bl9EEHI2sU7fROjvvBXRz/d4JGzrUeJSnX1qUin
-	 /UPfg/JPKIg5MiYUWyNTeTjzsa6W02ky1w/VitP0i8i6c28FfVnKAARtlz+EcnsCmM
-	 8IIpr1HydM6doe6SY5tDApQvpgV656OJm3QbBKJLduxjmqZtc5JPltkhbalVIq0gPy
-	 7fDCj51lV+Hhw==
-Received: by mail-ej1-f41.google.com with SMTP id a640c23a62f3a-c506a231b88so1416876966b.3
-        for <linux-hardening@vger.kernel.org>; Mon, 30 Nov 2026 08:50:47 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErGvfCrMKS3w+tdoxpi/1h211dog6b8VfQQ5ReGDfMX9nbZ8o6h8pzdI3hKpHZ4D3wUdcuiOjE3Duk6qSdMMyns=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8r9RmlhNxa5UHS8KAK+c4u+rV6d4ql+3Fx5R2fubY9khC8+3U0
-	XQ9Iv1P5L95d3LErpiK33yLtsXbYRNm+ACcs7uPNTliyJD7C+e3s0sqgfFTkL7hCNOe6V+JekFo
-	wtvxi0GaldFEvkcSlQPnuR3TreIxZ8KP1flR502nMEA==
-X-Received: by 2002:a17:907:d48c:b0:c51:bcdc:15ba with SMTP id
- a640c23a62f3a-c51bcdc16d2mr1262173466b.43.1796057445906; Mon, 30 Nov 2026
- 08:50:45 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=ByXH1I5o
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
+	s=mail; t=1796063467;
+	bh=7/JDfbhCPvonYlSXxYCaszrZC4psz2znUttzXd2GGX4=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+	b=ByXH1I5og7n/+lZm5eyPO66O+9o+mttVYYWLtcj8D7Otgb2fZBKsDnrk61eJdeX3m
+	 crbeR8sjt00+sPmNJe47WpLBs2jCZodD3Ko/wM2lhc3uhdqTK4ax0IsYcF3FlkbPtU
+	 xPr4911GFg3AkI5zqyAVl/OMXY6HtnoS5ehIo1ilq02M6tPd8ngaep0vmkT3UCkiCv
+	 1UG8h/xTBCp2kbEDVAOwgw2AXlm5goPYg7kS05Gu+3xPZ1qillNsyaidSxx0VwOxrW
+	 eP5TTs0YiMx5EDXaQ7O4QUOyHtvus+SK2ImI5vY6wkHZk//nRptWXaRLUs9H/F5qP9
+	 ZHvvTSGLoCyIQ==
+Received: from nicolas-x1.lan (unknown [100.64.0.214])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: nicolas)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id B57C317E154C;
+	Mon, 30 Nov 2026 19:31:05 +0100 (CET)
+From: Nicolas Dufresne <nicolas.dufresne@collabora.com>
+To: benjamin.gaignard@collabora.com,
+	p.zabel@pengutronix.de,
+	Mariia Nikitash <nikitash.mariiaw@gmail.com>
+Cc: Nicolas Dufresne <nicolas.dufresne@collabora.com>,
+	mchehab@kernel.org,
+	hverkuil+cisco@kernel.org,
+	linux-media@vger.kernel.org,
+	linux-rockchip@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	linux-hardening@vger.kernel.org,
+	kees@kernel.org,
+	justinstitt@google.com,
+	morbo@google.com,
+	david.laight.linux@gmail.com
+Subject: Re: [PATCH v2] media: verisilicon: Replace strlcat() with scnprintf()
+Date: Mon, 30 Nov 2026 13:29:45 -0500
+Message-ID: <179606297692.348956.3153925576840326489.b4-ty@collabora.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261111032446.29803-1-nikitash.mariiaw@gmail.com>
+References: <20261105084518.386234-1-nikitash.mariiaw@gmail.com> <20261111032446.29803-1-nikitash.mariiaw@gmail.com>
 X-Mailing-List: linux-hardening@vger.kernel.org
 List-Id: <linux-hardening.vger.kernel.org>
 List-Post: <mailto:linux-hardening@vger.kernel.org>
@@ -59,193 +80,25 @@ List-Unsubscribe: <mailto:linux-hardening+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hardening+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <cover.1795439990.git.lianux.mm@gmail.com>
-In-Reply-To: <cover.1795439990.git.lianux.mm@gmail.com>
-From: Chris Li <chrisl@kernel.org>
-Date: Mon, 30 Nov 2026 08:50:32 -0800
-X-Gmail-Original-Message-ID: <CACePvbUV+EDwwmjeER3AHrr=CgdFiGd-hRyqNqKr-MUp4VR5Uw@mail.gmail.com>
-X-Gm-Features: Aa3M54oNS48_BVFhhO_-p3AQeUJFV6wGyMJ4CwvAFZZTRDS2vBSy9Mzz6I0jojg
-Message-ID: <CACePvbUV+EDwwmjeER3AHrr=CgdFiGd-hRyqNqKr-MUp4VR5Uw@mail.gmail.com>
-Subject: Re: [PATCH v5 00/19] mm/swap: introduce priority queues for swap
- device allocation
-To: Lian Wang <lianux.mm@gmail.com>
-Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
-	Andrew Morton <akpm@linux-foundation.org>, Nhat Pham <nphamcs@gmail.com>, 
-	Baoquan He <baoquan.he@linux.dev>, Barry Song <baohua@kernel.org>, 
-	Youngjun Park <youngjun.park@lge.com>, Kemeng Shi <shikemeng@huaweicloud.com>, 
-	Kairui Song <kasong@tencent.com>, Jihan LIN <linjh22s@gmail.com>, 
-	Kunwu Chan <kunwu.chan@linux.dev>, Kees Cook <kees@kernel.org>, 
-	"Gustavo A. R. Silva" <gustavoars@kernel.org>, Thomas Gleixner <tglx@kernel.org>, linux-hardening@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 
-On Mon, Nov 23, 2026 at 6:16=E2=80=AFAM Lian Wang <lianux.mm@gmail.com> wro=
-te:
->
-> Hi all,
->
-> This is v5 of Kairui Song's swap priority queue series. Today, choosing
-> among swap devices of equal priority means rotating a shared plist.
-> With this series, each CPU advances its own position in a ring of
-> equal-priority devices. The allocator selects a device before looking for
-> slots on it. This keeps the existing global swap priorities and does not
-> add a tier ABI or a per-memcg device-selection policy. Memcg swap
-> accounting and limits are unchanged.
 
-Here is my reading of it:
+On Tue, 10 Nov 2026 19:24:46 -0800, Mariia Nikitash wrote:
+> In preparation for removing the deprecated strlcat() API [1], replace the
+> strscpy() and strlcat() calls in hantro_add_func() with a single
+> scnprintf() call.
+> 
+> This preserves the resulting string, including NUL termination
+> and truncation behavior.
+> 
+> [...]
 
-The core design implements a read-only swap queue structure, where
-each queue contains an array of devices sharing the same priority
-level. The rotation mechanism is tracked via a per-CPU iteration
-structure off the swap queue, effectively serving as an index. This
-design separates the data structure into a static, read-only component
-and a dynamic component=E2=80=94the per-CPU index=E2=80=94which is updated
-independently during rotation without modifying the read-only swap
-queue itself.
+Applied, thanks!
 
-Updating the read-only swap queue is expensive, requiring the write
-lock during swap on/off. Otherwise for reading only take the rwsem for
-the read lock. That is the common case because swap on/off is rare and
-slow.
+[1/1] media: verisilicon: Replace strlcat() with scnprintf()
+      commit: b9094b6e6fa85c21220446f43f0f71cde4ba8003
 
-The idea is brilliant. I think that is a direction we should follow.
-The implementation I have two complains:
-1) A bit complex, the two level structure queue first then ring with
-array of devices.
-2) The dynamic allocation of the swap queue and the array of devices
-creates a lot of code.
-
-While I agree that the design is a significant step in the right
-direction, I have concerns regarding the current implementation's
-complexity, specifically the two-level structure (a queue of rings
-containing arrays of devices) and the complexity introduced by dynamic
-memory allocation for these structures.
-
-I propose a flattened approach that might simplify the implementation:
-
-1. Replace the two-level structure with a single, statically
-allocated, priority-sorted array of swap devices.
-2. Introduce a secondary static array that maps each priority level to
-the index of the first device within the sorted device array.
-3. Keep the per-CPU spinning index. Each device can include a pointer
-or index back to its corresponding entry in the priority array.
-
-Under this model, the device mask logic remains the same but operates
-directly on the flattened array. During allocation, the system would
-identify the first available device; if the device shares a priority
-with others, it would use the per-CPU iteration index to locate the
-current position and scan accordingly. This avoids the overhead of
-dynamic structure management while keeping the spinning mechanism as
-an optional step only when shared priorities are involved.
-
-This structure seems much easier to manipulate and maintain. It should
-be faster as well because the mask bit array can fit into one cache
-line. Would you be open to exploring this alternative?
-
-I can spend some time discussing this with you offline.
-
-Chris
-
->
-> Thanks to Kairui and Kunwu Chan for reviewing v4. I'm dropping the RFC
-> tag and submitting the series for review.
->
-> Changes since v4:
->
-> - Rebased onto mm-unstable at 7d1a16abe4cc (7.4-rc3), retaining the
->   upstream swap size reporting fix in swap_show() and swapon().
-> - Following Kairui's review, renamed swap_ring_iterator to
->   swap_queue_reader_head and ring_only to no_fallback. A large folio
->   can still try other devices of the same priority after an allocation
->   failure, but not a lower priority.
-> - Following Kunwu's review, retained READ_ONCE() in the availability
->   check, removed a misleading comment about slot reuse, and made both
->   /proc/swaps iterators check the published swap_file under the read
->   lock.
-> - Split the off-list bit fix into patch 10, before the queue conversion.
->   The plist allocator also needs to mask that bit when checking whether
->   a swap device is full.
-> - Revised patch 04 to distinguish all allocated descriptors from
->   writable devices. drain_mmlist() needs only the usage count and no
->   longer reads the flags. si_swapinfo() takes one flags snapshot when
->   accounting for devices being taken offline. I have not carried the
->   previous Reviewed-by on that patch.
->
-> Testing:
->
-> I ran Kairui's benchmarks on the 7.4-rc3 base (7d1a16abe4cc) before and
-> after applying the then-current v5 patches.
->
-> On one x86-64 host, both kernels built the same source (4dbe24720eb3)
-> with make -j96 and eight 8-GiB ZRAM devices. Each build used a fresh
-> output directory. The BRD test used twelve 8-GiB RAM disks, a 24-GiB
-> memcg limit and one invocation per kernel:
->
->   usemem --init-time -O -y -x -n 32 1536M
->
-> Times are in seconds (means for kbuild).
->
->   Workload        Runs/kernel   SYS: Before -> After      Wall: Before ->=
- After
->   kbuild, 2 GiB        12       4193.23 -> 4271.06        167.80 -> 168.8=
-0
->   kbuild, 3 GiB        12       2257.60 -> 2299.63        136.29 -> 136.7=
-7
->   12-BRD                1        141.16 ->  131.44          6.61 ->   6.3=
-2
->
-> Both kbuild cases used 1.86% more system CPU time; elapsed time rose by
-> 0.60% and 0.35%, respectively. In the single BRD run, throughput
-> (48 GiB mapped divided by elapsed time) rose from 7436 to 7777 MiB/s
-> (+4.59%). There was one boot per kernel and the baseline ran first.
-> The BRD result alone does not establish a repeatable speedup.
->
-> v4:
-> https://lore.kernel.org/all/cover.1794666741.git.lianux.mm@gmail.com/
-> v1 and original test method:
-> https://lore.kernel.org/all/20260714-swap-pcp-priq-v1-0-de9b164ed419@tenc=
-ent.com/
-> Related swap tier work:
-> https://lore.kernel.org/all/20260916183437.2946306-1-youngjun.park@lge.co=
-m/
->
-> Best regards,
-> Lian Wang
->
-> ---
->
-> Kairui Song (12):
->   mm/swap: remove unused parameter for reading swap header
->   mm/swap: clean up hibernation error handling
->   mm/swap: cleanup and document swap device availability flag usage
->   mm/swap: introduce swap device iteration helper
->   mm/swap: change the swapon lock into a percpu rwsem
->   mm/swap: serialize swap publication before removing swapon mutex
->   mm/swap: consolidate swap inuse accounting helpers
->   mm/swap: add priority queue for swap device allocation
->   mm/swap: remove available list
->   mm/swap: bound synchronous discard outside the allocation reader
->   mm/swap: drop swap active plist
->   lib/plist.c: remove requeue function
->
-> Lian Wang (6):
->   mm/swap: avoid direct reclaim when populating swap cluster metadata
->   mm/swap: mask the off-list bit when checking whether swap is full
->   mm/swap: reuse per-CPU queue readers across priority changes
->   mm/swap: advance the global queue cursor directly between priority
->     rings
->   mm/swap: skip reader rotation for single-device priority rings
->   mm/swap: redistribute queue readers after membership changes
->
-> Youngjun Park (1):
->   mm/swap: change back to use each swap device's percpu cluster
->
->  include/linux/plist.h |    2 -
->  include/linux/swap.h  |   45 +-
->  lib/plist.c           |   71 --
->  mm/swap.h             |   12 +-
->  mm/swapfile.c         | 1446 ++++++++++++++++++++++++++---------------
->  5 files changed, 963 insertions(+), 613 deletions(-)
->
->
-> base-commit: 7d1a16abe4cc5dccd21e3d6262e44433a5885d27
+Best regards,
+-- 
+Nicolas Dufresne <nicolas.dufresne@collabora.com>
