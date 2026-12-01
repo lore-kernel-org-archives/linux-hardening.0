@@ -1,79 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796077792;
-	b=5kjMtdtWa5CGvUDBZ9BaaJ2J7dGDr8fZ43AFM1WAXX5G6NiUzu6omRd7w4uLGVKhUnDw
-	 UYV2+uKmc0xCCjOug4a7DzyrBgqeE2/HWJJXcFaLBA600KGekoHQgg7Zlp3vojK+tDiIP
-	 7yugLx55U65Tzde1Zz6ze1DO8A+/inCKI84kgyi/4vceRb1qqjs2C4I76KnvuXtUrdWLt
-	 GQyZWJ03YegzrvhQm6MGk2UnsnozwgS0UOxiKNnxl7bZJTAk2+5dhoDY/EsXtbo70igg2
-	 s8l7Xo38iJlLO1ZGuwV8KTtWFKKAYM+2PLIGgY9Ohtxua/elZegTzgIY6gcb7OpfqNQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796077792;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=KiQH7ck1PR0OlOe8W3DId2hza9PP2/T4eVDClZHqTHU=;
-	b=NC0pT41KK7zup/qGcUpt/BicAfIlcEHcDlRWfJeeCUppjymMGLeqR4yx44scwAGwV+2K
-	 mWi/I3wgG+JDWgO/qZd+KmegD6Bi3bTjQMvLrnGtjTkh1UKQxtgo5vfJTzLPeU9q1BRSI
-	 ALBESZsLN+TnN7goTolSJUGbMROR85QukqlzHuB6LlM+hHUl7w0d/OsKHdG5DKxB/vKgE
-	 +JhOnfUltYoa/wsu/PZAc455j9lxDuUNDeZWKU+Mx03+AKY9TSDUSJRG0vKx222BGgHs6
-	 zdAmupNelpNj2K8uP6zKEbGUJI6+dPKqxCt7T4EX+KPwgQ3qDMNP/aqbhA9AoBUwqvg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lwn088bN;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1DEF606A320;
-	Mon, 30 Nov 2026 22:29:52 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lwn088bN
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796077792;
-	b=g7ILmfnlYV/I1HokGGSUegoEzRtNAHdOij7zutz1wIikFnshumRfjZ3dlOsNssX02gWT
-	 RwmpHyBcMmxsHvEHNDU+F867v33fzWojF8DilrZBS5+FDQ/PVn5EsitA8H/iI9pmrM1PH
-	 ozxi1ScflLTWXwv+RC2ygUaFbexaJduQlyeN5IYJyiw+gXuFef6Suq7Eamo+O9zLDREu/
-	 gulAnDWkJ+UkZWWSBbuRvWmZNnEonlO0QsTbMrLKMRmH1MgAP4L7vYItYhDPVpaMDtbx0
-	 Rr2z/Pd/PZgCGcaPPq3e2ZhxM4QNKMjRXEVmD25ZBxx2lxmNCurHWt86yU8vVH6mkoA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796077792;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=KiQH7ck1PR0OlOe8W3DId2hza9PP2/T4eVDClZHqTHU=;
-	b=lHOgZAo5y8dBRp12wy9Qzlm2T4kef1ElaFHUndp6S/KjFCLj7W7rNgIWxFI45yA8qEir
-	 fismGT5AvFxeMQpwTurWp4hkv5qgUYtj8dMxyEEqApVtDgFWJDTpMuJZS/2kLeKm0uFui
-	 WcCHrPR/u54L+cqye1FdQXNTFY0setkTa4y50FEtpZH2IpGubzO2k3RRL57ytAtlDqaM5
-	 KdUK703fFK0RHDSAC/K1Nw9qCW65pKCa0+yv+amL2+P2+iA5zuSrJzgJKxxRLmPfEPJpY
-	 ditpQrz+2lrTSum8q4uYrbpcRN0TFG/FSbxfKpc+eIKvhKyxvv+c5ZdpUZvI+9F8J8g==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.40
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796085311;
+	b=pQZQstnRavJVhRhTEIKd75+Em59gvvCr5IPIEc8w89+pvsyX1XPHhgKZDt8JaLjrMvWZ
+	 MtVvmM/SQVgWXOJ5oMYphJhXcmAMmBCMDtR+tMqjiitcxWvCaQHIpNU9K8diOws48PXhz
+	 N11Ay3TgLNlamhs/OHaZHYyV/6TPGeA9AnZYjA1sKjKSx8qoPLvPIfiiSrx+Gbo+jMwJa
+	 JRmzNTC2R7tcDz7LrcUvAouUglUtX+fXXHLoDgOnW+1MYvEStOTzuJ9dWKffECTrdEAP+
+	 CsMU0Y/TTbrr2pfl2LHKlQP3Itpb4MISX4lW0FWi70odQ38zQnw0uHmcLi9q4nOX1oQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796085311;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Rspamd-Queue-Id;
+	bh=bxMItI+pnc+Qx9pUzWVIooOD4FdCdL85Yydk279dOqc=;
+	b=cpknX2OXka0LbML3UAcU6QRFSgAve2hqLyZidJywD0H/uL0WVXf5p4J2m9HWMPaftEyx
+	 sv7a6X7FWAuN2tLzYtE2bbDOONJkL4DerSeCiC9lQUUR5Yv+dzGZX8n9OH0oifOq12yD4
+	 zRcBtUcgk9hZ7QH4tk+WNaAcsLOa641GBwXdBxMlvUm/AcAajPlJdPFd0tnaREYhvztvH
+	 kIY8zJ2YRoTJooudKVOeB5ip2sILkMj17s8n8s/9dyFt3oy9Ytna2TaZPEaIoBIv4MiQU
+	 rJzxuUBnOUSI5vwMPR1vx1PB9bGBz217VcVUyiegWdphW1zCLQbms8JPR9q9zEDG6kQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=mandelbit.com;
+	spf=pass smtp.mailfrom=mandelbit.com;
+	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b="RvebpbA/";
+	arc=none smtp.remote-ip=195.10.208.40
+Received: from mout-b-210.mailbox.org (mout-b-210.mailbox.org [195.10.208.40])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 65EAB1F00919;
-	Mon, 30 Nov 2026 22:29:45 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796077792;
-	bh=KiQH7ck1PR0OlOe8W3DId2hza9PP2/T4eVDClZHqTHU=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=Lwn088bNjCPKm6BW+xjxV9N1njoC0ITSJLWQYt7/1sYDJOlvHW/HdsxTpGa9w6HES
-	 rl/KxWdWdnVYSpCES57LoxKbV+2Rv03NLV8hl6Sgt7JeNPaxiSQqOmOd2oxwkAYhSQ
-	 QfANVPawD00IEY1sE4Ul5AFUWRlsRMsHXoa02cdUifjvYwV+pD8HUoe5G17rH10jhg
-	 kvMOpPlIuNwz87sxQCwpDpufiYdUNdx6TXoWVemYyKCAQdeLVtVsCiyEC1L6jUUCi5
-	 vvD3JFqD5hnIAnIu6r/T8oi8Dz4FGomkWZa/eQmIwsesT4whE8OrWS96bCx0z7hunW
-	 3MtyJCR9XF2aQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id EDC524EA8A;
-	Mon, 30 Nov 2026 22:29:44 +0000 (UTC)
-From: Arina Kharlamova via B4 Relay <devnull+arina.kharlamova.mbzuai.ac.ae@kernel.org>
-Date: Tue, 01 Dec 2026 02:29:42 +0400
-Subject: [PATCH v3] slab: fix the kernel-doc of kmalloc_flex() on counter
- overflow
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEB33606A325;
+	Tue,  1 Dec 2026 00:35:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BEB33606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mandelbit.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mandelbit.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=RvebpbA/
+Received: from smtp1.mailbox.org (smtp1.mailbox.org [IPv6:2001:67c:2050:b231:465::1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-b-210.mailbox.org (Postfix) with ESMTPS id 4jdhk12jMDzFqXl;
+	Tue, 01 Dec 2026 01:35:05 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mandelbit.com;
+	s=MBO0001; t=1796085305;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=bxMItI+pnc+Qx9pUzWVIooOD4FdCdL85Yydk279dOqc=;
+	b=RvebpbA/Vs1AewWdK0NYTCqSr+219PqgEeciHaujqxShXeGsi5MS27DWUDUx97z0TAb3gY
+	4GV3Yo8M2my2fIj/seLWDTzhzEzxIBKk96hdCRFXIMk/ufraE+qPSI3gxndOvoWBVuPGOB
+	QIDZMPWDDLcB6IIyW3v2LCWFN7YZ6Z+BVgRvoY1FQNVqOzdosPPvXOowGZfbkq2eLXU6R4
+	XKD/4zhUegHuG+jXNmvNYPXid0omWT+1pT0/nq1yhOHKS1/j4bBxSfsp2+JlM/phiXQx1d
+	iz5/gigS+F9eWpD9fseWgj7pFlQ+xcnWLSttppIVwtNBl3M3qJrvYntinQaQgQ==
+Authentication-Results: outgoing_mbo_mout;
+	dkim=none;
+	spf=pass (outgoing_mbo_mout: domain of antonio@mandelbit.com designates 2001:67c:2050:b231:465::1 as permitted sender) smtp.mailfrom=antonio@mandelbit.com
+From: Antonio Quartulli <antonio@mandelbit.com>
+To: Omar Ramadan <omar@blockcast.net>
+Cc: Antonio Quartulli <antonio@mandelbit.com>,
+	Taehee Yoo <ap420073@gmail.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@google.com>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	michael.chan@broadcom.com,
+	pavan.chebbi@broadcom.com,
+	saeedm@nvidia.com,
+	leon@kernel.org,
+	tariqt@nvidia.com,
+	mbloch@nvidia.com,
+	brett.creeley@amd.com,
+	sgoutham@marvell.com,
+	anthony.l.nguyen@intel.com,
+	przemyslaw.kitszel@intel.com,
+	intel-wired-lan@lists.osuosl.org,
+	Ido Schimmel <idosch@nvidia.com>,
+	Satish Kharat <satishkh@cisco.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	Simon Horman <horms@kernel.org>,
+	Shuah Khan <shuah@kernel.org>,
+	Kees Cook <kees@kernel.org>,
+	"Gustavo A. R. Silva" <gustavoars@kernel.org>,
+	linux-kselftest@vger.kernel.org,
+	linux-hardening@vger.kernel.org
+Subject: Re: [RFC PATCH net-next 0/9] amt: relay replication offload provider contract (RFC, not for merge, seeking a provider)
+Date: Tue,  1 Dec 2026 01:34:47 +0100
+Message-ID: <20261201003458.3731956-1-antonio@mandelbit.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261107184437.2783174-1-omar@blockcast.net>
+References: <20261107184437.2783174-1-omar@blockcast.net>
 X-Mailing-List: linux-hardening@vger.kernel.org
 List-Id: <linux-hardening.vger.kernel.org>
 List-Post: <mailto:linux-hardening@vger.kernel.org>
@@ -83,143 +99,104 @@ List-Unsubscribe: <mailto:linux-hardening+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hardening+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261201-slab-doc-v3-1-e4c8ba976456@mbzuai.ac.ae>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/22NQQ7CIBQFr9KwlgYowdaV9zAu6OdjMdoaaIna9
- O5C3TTG5SRv5s0koHcYyKGYicfoghv6BNWuINDp/oLUmcREMKE4F5KGm26pGYDyupGgmTSMKZL
- mD4/WPdfU6fzlMLVXhDH7edG5MA7+tX5Fnnd/spFTThvLpbGAcg/18d6+J+1KDaVGkstRbN1m4
- 4rkKqU0ahAWoPpxl2X5AMBUd9nxAAAA
-X-Change-ID: 20261124-slab-doc-1894ca04d006
-To: Jonathan Corbet <corbet@lwn.net>, 
- Shuah Khan <skhan@linuxfoundation.org>, 
- Randy Dunlap <rdunlap@infradead.org>, Kees Cook <kees@kernel.org>, 
- "Gustavo A. R. Silva" <gustavoars@kernel.org>, 
- Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>, 
- Hao Li <hao.li@linux.dev>, Christoph Lameter <cl@gentwo.org>, 
- David Rientjes <rientjes@google.com>, 
- Roman Gushchin <roman.gushchin@linux.dev>
-Cc: workflows@vger.kernel.org, linux-doc@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-hardening@vger.kernel.org, 
- linux-mm@kvack.org, Manuel Ebner <manuelebnerli@mailbox.org>, 
- Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796077783; l=5017;
- i=arina.kharlamova@mbzuai.ac.ae; s=20261123; h=from:subject:message-id;
- bh=Jrgj+eUt+w0IYW6f5GUHLG6XPaXv9nnJ1P3hHErAsJw=;
- b=wCDwuxwSAa6xehI69FDM0dBmXxJlphq4A/HKopau3faNvvHDX+GBuWAjMFsabOUpWr9R7s1cr
- KLRYqyhY8gLDKAs1TIPxIf8AIgisPSpoOlYhFPWuYhAuXyCbAMQbGo/
-X-Developer-Key: i=arina.kharlamova@mbzuai.ac.ae; a=ed25519;
- pk=DzQWwMpUtJvSDuzprqvRdbrC72n4Sq8dW6cq3NRt2Mk=
-X-Endpoint-Received: by B4 Relay for arina.kharlamova@mbzuai.ac.ae/20261123
- with auth_id=1625
-X-Original-From: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
-Reply-To: arina.kharlamova@mbzuai.ac.ae
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: quoted-printable
+X-Rspamd-Queue-Id: 4jdhk12jMDzFqXl
 
-From: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
-
-Commit fa5c82f4d2bb ("slab.h: disable completely broken overflow handling
-in flex allocations") removed the counter overflow check from
-__alloc_flex(), but the kernel-doc and deprecated.rst still say that the
-allocation fails if COUNT does not fit in the __counted_by() counter.
-
-Update them to match the code. While at it, fix the Returns: line of
-overflows_flex_counter_type(), where true and false are swapped, and
-mark gfp and GFP_KERNEL in the same paragraph of deprecated.rst, as
-Manuel Ebner proposed.
-
-Fixes: fa5c82f4d2bb ("slab.h: disable completely broken overflow handling in flex allocations")
-Link: https://lore.kernel.org/all/20260909141255.1367539-2-manuelebnerli@mailbox.org/
-Reviewed-by: Manuel Ebner <manuelebnerli@mailbox.org>
-Signed-off-by: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
----
-Found by checks derived from the spec2patch kernel API specifications,
-with the help of an AI coding assistant (Claude); I reviewed the
-analysis and the fix.
----
-Changes in v3:
-- Mark gfp and GFP_KERNEL in deprecated.rst (Manuel Ebner)
-- Add Reviewed-by from Manuel Ebner
-- Link to v2: https://patch.msgid.link/20261129-slab-doc-v2-1-666aeac2fcc3@mbzuai.ac.ae
-
-Changes in v2:
-- Shorten the changelog and the comments (Harry Yoo)
-- Rebase on slab/for-next
-- Link to v1: https://patch.msgid.link/20261124-slab-doc-v1-1-9f14dfce47c8@mbzuai.ac.ae
----
- Documentation/process/deprecated.rst |  9 ++++-----
- include/linux/overflow.h             |  5 +++--
- include/linux/slab.h                 | 10 ++++------
- 3 files changed, 11 insertions(+), 13 deletions(-)
-
-diff --git a/Documentation/process/deprecated.rst b/Documentation/process/deprecated.rst
-index 22a5e62c92ea..09c6e45210b8 100644
---- a/Documentation/process/deprecated.rst
-+++ b/Documentation/process/deprecated.rst
-@@ -404,8 +404,7 @@ become, respectively::
- 	ptr = kmalloc_flex(*ptr, flex_member, count [, gfp] );
- 	__auto_type ptr = kmalloc_obj(struct foo [, gfp] );
- 
--The argument gfp is optional, the default value is GFP_KERNEL.
--If `ptr->flex_member` is annotated with __counted_by(), the allocation
--will automatically fail if `count` is larger than the maximum
--representable value that can be stored in the counter member associated
--with `flex_member`.
-+The argument `gfp` is optional, the default value is `GFP_KERNEL`.
-+If `ptr->flex_member` is annotated with __counted_by(), the caller must
-+make sure that `count` fits in the counter member associated with
-+`flex_member`.
-diff --git a/include/linux/overflow.h b/include/linux/overflow.h
-index d0f04436343e..2eb5490c2f2c 100644
---- a/include/linux/overflow.h
-+++ b/include/linux/overflow.h
-@@ -566,8 +566,9 @@ static __always_inline size_t __must_check size_sub(size_t minuend, size_t subtr
-  * @FAM: Member name of the FAM within @TYPE.
-  * @COUNT: Value to check against the __counted_by annotated @FAM's counter.
-  *
-- * Returns: true if @COUNT can be represented in the @FAM's counter. When
-- * @FAM is not annotated with __counted_by(), always returns true.
-+ * Returns: true if @COUNT cannot be represented in the @FAM's counter.
-+ * When @FAM is not annotated with __counted_by(), @COUNT is checked
-+ * against size_t.
-  */
- #define overflows_flex_counter_type(TYPE, FAM, COUNT)		\
- 	(overflows_type(COUNT, typeof_flex_counter(((TYPE *)NULL)->FAM)))
-diff --git a/include/linux/slab.h b/include/linux/slab.h
-index ad645967a3ee..5d67144c5a81 100644
---- a/include/linux/slab.h
-+++ b/include/linux/slab.h
-@@ -1092,9 +1092,8 @@ void *kmalloc_nolock(size_t size, gfp_t gfp_flags, int node);
-  * @COUNT: how many @FAM elements to allocate space for.
-  *
-  * Returns: Newly allocated pointer to @TYPE with @COUNT-many trailing
-- * @FAM elements, or NULL on failure or if @COUNT cannot be represented
-- * by the member of @TYPE that counts the @FAM elements (annotated via
-- * __counted_by()).
-+ * @FAM elements, or NULL on failure. @COUNT is not checked against the
-+ * type of the __counted_by() counter of @FAM.
-  */
- #define __alloc_flex(KMALLOC, GFP, TYPE, FAM, COUNT)			\
- ({									\
-@@ -1137,9 +1136,8 @@ void *kmalloc_nolock(size_t size, gfp_t gfp_flags, int node);
-  * @...: optional GFP flags for the allocation (GFP_KERNEL when not specified).
-  *
-  * Returns: newly allocated pointer to @VAR_OR_TYPE on success, NULL on
-- * failure. If @FAM has been annotated with __counted_by(), the allocation
-- * will immediately fail if @COUNT is larger than what the type of the
-- * struct's counter variable can represent.
-+ * failure. If @FAM has been annotated with __counted_by(), the caller
-+ * must make sure that @COUNT fits in the struct's counter variable.
-  */
- #define kmalloc_flex(VAR_OR_TYPE, FAM, COUNT, ...) \
- 	__alloc_flex(kmalloc, default_gfp(__VA_ARGS__), typeof(VAR_OR_TYPE), FAM, COUNT)
-
----
-base-commit: 0b0985aeb9979c5fa5c3b872cecdf97ed4ed2b3e
-change-id: 20261124-slab-doc-1894ca04d006
-
-Best regards,
---  
-Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
-
-
+Hi Omar,=0D
+=0D
+On Sat, Nov 07, 2026 at 06:44:28PM +0000, Omar Ramadan wrote:=0D
+> This is an RFC and is NOT for merge. We are posting it to find a=0D
+> provider: a Linux-attached device (DPU, SmartNIC, switch ASIC or P4=0D
+> target) whose driver would implement the contract below. We will not=0D
+> post a for-merge version until one in-tree driver with a named=0D
+> maintainer implements it, [...]=0D
+=0D
+Per-patch comments are in the replies to each patch. Summary here.=0D
+=0D
+I built your amt-offload-rfc-v1 branch: W=3D1 is clean, and the amt KUnit=0D
+suite passes 29/29 under KASAN and lockdep, with IPV6=3Dy and =3Dn.=0D
+amt_offload.sh was not run, because it needs your unreleased iproute2 (?)=0D
+patch.=0D
+=0D
+Series-level points:=0D
+=0D
+- The series does not apply to net-next, so it got no automated review:=0D
+  Sashiko skipped it [1], and NIPA can't build or test it. Reviewers=0D
+  have to rebuild your base by hand. Could you please post the prerequisite=
+s=0D
+  first, or rebase onto net-next?=0D
+=0D
+- The contract fixes a lot of policy in the core for an interface with=0D
+  no users: per-packet generations, epochs, an op budget, ENOSPC=0D
+  hysteresis, timeout/flush/replay, and an unimplemented ingress path.=0D
+  Most of the bugs below live in that policy. I'd shrink it to=0D
+  "member added/removed" notifications plus an offloaded state, and=0D
+  leave retry and capacity decisions to the driver...if that makes=0D
+  sense.=0D
+=0D
+- The performance section measures an unposted change on a 6.18=0D
+  out-of-tree driver...Technically it tells us nothing about this series,=0D
+  so it can probably go.=0D
+=0D
+> 1. This RFC registers providers in a registry keyed by the lower=0D
+>    netdev and adds nothing to struct net_device or net_device_ops.=0D
+>    Once a real driver exists, would you rather see a struct net_device=0D
+>    field or an ndo instead?=0D
+=0D
+I think an ops pointer in struct net_device under IS_ENABLED(CONFIG_AMT),=0D
+like macsec_ops, xfrmdev_ops and tlsdev_ops, would do.=0D
+That removes the registry, the -EEXIST case, the registration lost on a=0D
+netns move (see 1/9 and 2/9), and the provider's link dependency on amt.ko.=
+=0D
+=0D
+> 2. Is netdevsim the right home for the reference provider, given it=0D
+>    has no ingress classifier to simulate and so can only exercise the=0D
+>    TX path?=0D
+=0D
+As a test vehicle next to a real driver, yes - it makes ense, and opt-in=0D
+per device (see 7/9). On its own it only validates a contract shaped around=
+ it.=0D
+=0D
+> 3. Is an in-kernel provider contract for a single tunnel driver=0D
+>    acceptable at all, or would you want it expressed through an=0D
+>    existing offload framework? We did not find one that models=0D
+>    one-to-N unicast replication with per-destination encapsulation.=0D
+=0D
+TC flower with N tunnel_key + mirred actions is one-to-N replication=0D
+with per-destination encap, and it is offloaded through flow_offload=0D
+today.=0D
+VXLAN head-end replication with MDB offload via switchdev is=0D
+another "close" model.=0D
+=0D
+Please explain in the cover letter why neither fits.=0D
+=0D
+The possible gap I see is that AMT tunnels aren't netdevs and AMT isn't=0D
+a known encap type, but that should be argued, not assumed?=0D
+=0D
+> 4. The per-relay offload state and counters are exposed in a sysfs=0D
+>    offload/ group on the amt device for this RFC. We expect to move=0D
+>    them to netlink (link xstats) for a for-merge version, and would=0D
+>    like guidance on that.=0D
+=0D
+As per your statement, I agree you should go netlink only:=0D
+- the mode as an attribute with a policy range;=0D
+- bound state and path as read-only attributes in fill_info;=0D
+- counters through IFLA_STATS_LINK_XSTATS;=0D
+- hardware counters through IFLA_STATS_LINK_OFFLOAD_XSTATS;=0D
+- provider health and capacity through the driver's own devlink.=0D
+=0D
+No sysfs group and no module parameters should be required at that=0D
+point.=0D
+=0D
+Please also describe the attributes in=0D
+Documentation/netlink/specs/rt-link.yaml: a linkinfo-amt-attrs set and=0D
+an "amt" entry in linkinfo-data-msg, as ovpn and the other link kinds=0D
+have. amt has no entry there today, while with one, YNL can create and=0D
+inspect relays, and the selftest doesn't have to wait for iproute2=0D
+(see 5/9 and 8/9).=0D
+=0D
+[1] https://sashiko.dev/#/patchset/20261107184437.2783174-1-omar%40blockcas=
+t.net=0D
+=0D
+Best Regards,=0D
+Antonio=0D
