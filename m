@@ -1,56 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.61
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796085323;
-	b=rvdIidKzLK97J6y+o1c3Fd7X+iRekMJyIO1GABMDTBjmagOFkFipP+g002YrsuJNuLr7
-	 1hzD3SceK86yD5Oq7ejtuB98fsTwUFR7n0Y3O6W74bwXaya/flkAUSacn2L5PHiAXgHIe
-	 rS46MmNhmiY6hZorp/94sdpWBeZL9jUqyMZbWB9mHDGrh0IO0oddmevzck+/vmCfLyr6Q
-	 aYpQ1/6ImEJ0Dcxg8Ci2lTDFgN3O9BNqE4SjVX7ZqIU78ehKo3QeGAzQD1QIIMhnePMcR
-	 AnBAOOBoKaTf2lohWaO+MXufprwsNEZGH1o/ndAQocyu6ziPVjgW2G469/zIfSXsGyA==
+	t=1796085331;
+	b=aQ3J8EeRW/7+Jpuy5CIq2BgaGxvIjcyhuX+QSai1BLVks1RbQp1iASHNL/B6ylwwScGh
+	 61W3B/FhHkcYj1LXUdM+SGakw/gkI/GqB8HCzH9oQCUknKorZfoUZoIXgDR6wYnbfPCmz
+	 ScqWAZZg8uA03BbVpYUFI7FT4BEQ3V9uEumWXNbCkGDCtCNGT51hnrml7vaW2TTVCaNPc
+	 tSAlPGGsRaj41rteBAL4dwIPJ/jlfwAhqn4rsUNlvwNPzPzqDXZ5VZA1GsDLhpzymSAgq
+	 wimx5ggYMVWbw1jOQELYVy7CHxBHm/kKls8QgZbCtjP416gPuipzpUgjs+mLM/U9AGw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796085323;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796085331;
 	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-Rspamd-Queue-Id;
-	bh=zFb46/6SNsEhk1LXRs73fCfpZzD/3yTI6XaWMWIIpX0=;
-	b=azTYFWfFF5kpJ1RrL+Udv0SqJQ0d4zlSnpfeFpYGMtad0sCuPM4lY0GbejyJRiytbdUZ
-	 41T4m8RDHP9/6hZWKqlvRoMI1ESGoCMm7BXal9+HJ6iDaUCtxQGJ/6/5Fy/rzkBIooAl3
-	 2vt1sstpshOxZBsK2f1TljGWoIvn1AGIS9Av3hSSXIDsmL6RIhqujki9JwXyqMF9Qaeim
-	 SKdHK44sXAGrqwAjHYPyGXEo2vVm0vcIzony/EA1x11a5AYQgyh1wsXd2pY3Q8SBf3o/7
-	 KctXibxGHh6SXMlpw71TY74aB3d4O5Ata4k5cU+okLd3Kr60GZhrRIl8tQLgKT2WmdA==
+	bh=+PojH85xrNjMuK74jWlt0hHbzZkzJMOJnISP2yBQbl8=;
+	b=lOQ+OAyGV4YeJXPGxb4LKnhHA5YzJPav6ikXZaswGIA9ZAZ8XvXkNc+Hstft7ITR5Aa7
+	 eT4NW/GXtccWz/yjQMNa9kxys8oPvuRhH/GmfCDqnc5MZ/DAxkhfxyh/I4VpUngzfSa4j
+	 Q7Q/iF0lY6T98gXNn/LlYMkV4clhoTlt7eValDAs3GMZEyPJrNOs0b8KIlZDVwZMocIQz
+	 6LPufWCE1lYsG5Gtkm7rduJG0GVLIjlJIvkzQgb/wMvsurqmaYjRXjJ4vGRRc9a2Epb/P
+	 1EGV2qOFFwqkInMyW9161gSebLNG9CJ40OteTco5WwerpEFMMvqhrpt3+sUzQmGpOMg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=mandelbit.com;
 	spf=pass smtp.mailfrom=mandelbit.com;
-	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=V68iE7tH;
-	arc=none smtp.remote-ip=195.10.208.50
-Received: from mout-b-105.mailbox.org (mout-b-105.mailbox.org [195.10.208.50])
+	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b="b/wARj/o";
+	arc=none smtp.remote-ip=195.10.208.61
+Received: from mout-b-201.mailbox.org (mout-b-201.mailbox.org [195.10.208.61])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52905606A684;
-	Tue,  1 Dec 2026 00:35:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 52905606A684
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64F1A60A260D;
+	Tue,  1 Dec 2026 00:35:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 64F1A60A260D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mandelbit.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mandelbit.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=V68iE7tH
+	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=b/wARj/o
 Received: from smtp1.mailbox.org (smtp1.mailbox.org [IPv6:2001:67c:2050:b231:465::1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mout-b-105.mailbox.org (Postfix) with ESMTPS id 4jdhkH6Txtz9tN6;
-	Tue, 01 Dec 2026 01:35:19 +0100 (CET)
+	by mout-b-201.mailbox.org (Postfix) with ESMTPS id 4jdhkR1kp6zLlxJ;
+	Tue, 01 Dec 2026 01:35:27 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mandelbit.com;
-	s=MBO0001; t=1796085319;
+	s=MBO0001; t=1796085327;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=zFb46/6SNsEhk1LXRs73fCfpZzD/3yTI6XaWMWIIpX0=;
-	b=V68iE7tHxyDSRyI+iuudawnNCHs3Dkow/0cY3WLVa+fWohRjYgchkIkVb5xm/lWVmFo0i9
-	g68App3nHkb626W3tMxY9Oj0IxmAnjBN2EMFlbGZ3YGcVQYuslsJdVZRc0sz+8THjF7AKc
-	ahCdUmmod8JJonTFyLVwamwAGtJ7mkNPdjxFpfq29KtaXQMehVwJDMt98aUr97ms7dWUaD
-	4+Y5E8+IwVNL0sqsCJQ1Gj8XwTBVs4jeZD0VKUaT5C5JTv9wajRq0uYUibjyRLPYEpp2ac
-	9SZZZ6xvEB6T079fLfIsjNKtp/j0/2SxdYZWN+sArgHVPCQemxUng8yYi2Ofhw==
+	bh=+PojH85xrNjMuK74jWlt0hHbzZkzJMOJnISP2yBQbl8=;
+	b=b/wARj/oBK/RZdcrnvRSE/lu+l057ZjcH8EJmx7TDwzKQAX0r72wY67LX36HdxbTmaeiQA
+	BfPtqnWiAsNe/0H019q42LjmeTPNMoVuF/fLG0yRgyz5YhXWv7/oVsj3Z8phyESRN2slig
+	kjFdaBcLy+qdKOZthdOpBhkGMNGPsO24OdQg7hgvQ444yIhbakPbIgS3gwFemdjiWQLodI
+	1MRmeE+XJILfR8usVsUsoijlffTnFFYVPiQEhvrg33XN32dgDQJvz0DWFCM5w4YQW9v2Jf
+	W2RD+8Oy+penScojd3mFN/Ep6Ue9I4jozPKE70829NPPWb9m/xYzS8NsK4dBOw==
 Authentication-Results: outgoing_mbo_mout;
 	dkim=none;
 	spf=pass (outgoing_mbo_mout: domain of antonio@mandelbit.com designates 2001:67c:2050:b231:465::1 as permitted sender) smtp.mailfrom=antonio@mandelbit.com
@@ -84,12 +84,12 @@ Cc: Antonio Quartulli <antonio@mandelbit.com>,
 	"Gustavo A. R. Silva" <gustavoars@kernel.org>,
 	linux-kselftest@vger.kernel.org,
 	linux-hardening@vger.kernel.org
-Subject: Re: [RFC PATCH net-next 6/9] amt: KUnit cases for the offload contract
-Date: Tue,  1 Dec 2026 01:34:53 +0100
-Message-ID: <20261201003458.3731956-7-antonio@mandelbit.com>
+Subject: Re: [RFC PATCH net-next 9/9] MAINTAINERS: amt: cover the offload header and netdevsim provider
+Date: Tue,  1 Dec 2026 01:34:56 +0100
+Message-ID: <20261201003458.3731956-10-antonio@mandelbit.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261107184437.2783174-7-omar@blockcast.net>
-References: <20261107184437.2783174-1-omar@blockcast.net> <20261107184437.2783174-7-omar@blockcast.net>
+In-Reply-To: <20261107184437.2783174-10-omar@blockcast.net>
+References: <20261107184437.2783174-1-omar@blockcast.net> <20261107184437.2783174-10-omar@blockcast.net>
 X-Mailing-List: linux-hardening@vger.kernel.org
 List-Id: <linux-hardening.vger.kernel.org>
 List-Post: <mailto:linux-hardening@vger.kernel.org>
@@ -100,37 +100,15 @@ List-Owner: <mailto:linux-hardening+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: quoted-printable
-X-Rspamd-Queue-Id: 4jdhkH6Txtz9tN6
+X-Rspamd-Queue-Id: 4jdhkR1kp6zLlxJ
 
 On Sat, Nov 07, 2026 at 06:44:28PM +0000, Omar Ramadan wrote:=0D
->  drivers/net/amt.c | 2062 +++++++++++++++++++++++++++++++++++++++++++++=0D
+> +F:	drivers/net/netdevsim/amt.c=0D
+> +F:	include/net/amt_offload.h=0D
 =0D
-This puts 2062 lines of tests into amt.c, which grows to about 8.6k=0D
-lines, roughly a quarter of them test code.=0D
-Please move the suite to its own file and use=0D
-VISIBLE_IF_KUNIT / EXPORT_SYMBOL_IF_KUNIT for the internals it needs,=0D
-if cannot be avoided.=0D
-=0D
-As built today it also breaks the link. With AMT=3Dy and KUNIT=3Dm,=0D
-AMT_KUNIT_TEST is m, and the built-in amt.o references symbols that=0D
-exist only in kunit.ko:=0D
-=0D
-  ld: amt.c: undefined reference to `kunit_binary_assert_format'=0D
-  ld: amt.c: undefined reference to `__kunit_activate_static_stub'=0D
-  ld: amt.c: undefined reference to `kunit_kmalloc_array'=0D
-=0D
-The Kconfig entry comes from one of your dependency series, but this=0D
-patch adds most of the code that trips it. Make the option bool, or=0D
-for example make it depend on KUNIT=3Dy || AMT=3Dm.=0D
-=0D
-With KUNIT_ALL_TESTS=3Dm, as some distributions build, the fake provider=0D
-and the suite ship inside the production amt.ko and run at modprobe.=0D
-They change module-global state there: the provider list and the=0D
-refused counter.=0D
-=0D
-Patch 3 also puts KUNIT_STATIC_STUB_REDIRECT into four production=0D
-helpers. Since amt_ofl_op_overran() is one of them, I think the=0D
-timing logic it implements is never exercised by these tests.=0D
+Please fold each line into the patch that adds the file (1/9 and 7/9).=0D
+checkpatch flags those patches, and the series is easier to bisect that=0D
+way! :)=0D
 =0D
 Regards,=0D
 Antonio=0D
