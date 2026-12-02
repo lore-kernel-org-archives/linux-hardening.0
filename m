@@ -1,106 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.207.212.86
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796192126;
-	b=uCwke1CrU02A+E1YT1HksD1maYQmQdLiHxkLiopJeCSRIwTS3p1RVzUZ6hGLCF3FxTFY
-	 eaFQ+uRDkfMAA8oeCoBdeEpaSjwdlVDruc6MApflaSb78MGFADgNRZXLNVRap14AJbyAc
-	 blcQH6zUDXQJv8V8ELGrziXuoIIMlVW0BkL0gqohr1mIWPzhvk99gA7Ech7YMzewKylYF
-	 regWp2QuxWP+7IjQUiulhDtvf4XFtXDoYST2SwJdilZ4kDHLIQaQ/HMLasWsGdrexQNDh
-	 4pjGwhPnGV5S6zgaHy+VS3ETfRJoKj9n6JK4ccjtw6ibkPnWkbBSG66kobaP/doxqhQ==
+	t=1796193342;
+	b=V1YOP0ACCFo+2isEbfhr0IzaHI0FO9kc7Uc5xrvtBla70gs9Xffaji3qBzSlGGfBLTZ+
+	 g41jvwlTY4VpqFYSABmyC9cVDgBaLgqTroLSJh271fhVWpq/nteeuh7GoEKtfjJZHLhKd
+	 plXqM0qiE1DQqyPnNmKkArsXjJOUAISjXbR8HwB2fXqlkHEZGWFoQzw6AMHUYtZFzFXl1
+	 5GLCu8hVFWlNgtgCQNc/n6f6ZJK5psRRuqV4o4DGetaVy4OHYRdVh+m6krsWMlbkT2IkM
+	 MdQIuP3HNt34qKJkUL9izJNr0pactPhNsztCSeHalfyDNn+SZdNLPtRuBKMDY0uc7Nw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796192126;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=UNOCd8iNvzrHLl5ZAdKS6Mb8n5GNh9vWhXxQ5p0rqqU=;
-	b=OqFU+Tef2KauG2MJEBgA2miVyeJrpFs8f4cmjaRjpdVbOGipq6zoOXGir9f0ZcPhWOkA
-	 9SGWH4pxfZYN8ug0usOkNtZsp0eyShhTappiPtvdJh5XLoTT1h9Kfcpb0ltPjxkqx6Cay
-	 mfHfDOEmz7lXBPHlCtZaOQyUetCt5rq0OBpaTieWX0xhG0yZujtHN65r0fpbK+Ia/JPRu
-	 Sviuhk2R/IP47rXP4ysctOmxgLcExuyBBsMcr0i55bJek0n5dfZyhQbdNW+XOSxtcPqIz
-	 Ai4bghSKzMCnwHrHEuVluq4TktNIDrSH+za00mMLH0lQnvG3E24Cwd5+fm4j0oRtL3g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796193342;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:From:Date:
+	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-ID:References:In-Reply-To:To:CC:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Originating-IP:
+	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info;
+	bh=ce5JvCWjxkbLgLwIua+N1v3pyOdandUPeaQMGVLon3o=;
+	b=rFmar/6seRFw4mrj9P+pJnMgaBtAn2zxty2kptNaFLX1qetrd3Q+tGgjwJ9gyLaawouS
+	 92c8un/xsT9vlucuC/4xUpwXu9i0aHYzIP8kyYpzl+5NeIrogDxnGMKEVcKkDbgyRiqVN
+	 GGsDPTfPeq2EQilEheVdtgP72B0XizWaov6mSogM7w6tJgw6vfIEtygdzmkYPDMrl9UUm
+	 GjynKu9gT7RYmAfcOFQUmGyrHmJQP90KPHs2yVzVLkiBaCk3uPzANhPbQe6B/nqnAwuEq
+	 cGzFjJ3yaFd9Ib1LOYdXnXHn0qJU1dkq7CpPo6iTJ/YLgiEZMgP2tO2aKgFEmkGRjOg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RsIaGzYd;
-	arc=none smtp.remote-ip=74.125.82.46
-Received: from mail-dl1-f46.google.com (mail-dl1-f46.google.com [74.125.82.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=imgtec.com;
+	spf=pass smtp.mailfrom=imgtec.com;
+	dkim=pass header.d=imgtec.com header.i=@imgtec.com header.a=rsa-sha256 header.s=dk201812 header.b=cwabSXqC;
+	arc=none smtp.remote-ip=91.207.212.86
+Received: from mx08-00376f01.pphosted.com (mx08-00376f01.pphosted.com [91.207.212.86])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D934B606A325
-	for <linux-hardening@vger.kernel.org>; Wed,  2 Dec 2026 06:15:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D934B606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88AD7606A31A;
+	Wed,  2 Dec 2026 06:35:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 88AD7606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=imgtec.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=imgtec.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RsIaGzYd
-Received: by mail-dl1-f46.google.com with SMTP id a92af1059eb24-1a2af4c8d00so2082180c88.0
-        for <linux-hardening@vger.kernel.org>; Tue, 01 Dec 2026 22:15:25 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796192125; x=1796796925; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=UNOCd8iNvzrHLl5ZAdKS6Mb8n5GNh9vWhXxQ5p0rqqU=;
-        b=RsIaGzYdKtbkNgx6+EPVYj824BHhwnJu3+bKj4MeGuEQY/rhL0tCBgvvz/0S9j50q5
-         Wh4fa+n+jYv4Aw8EQUsfZQf3l6mpoP8nDXjzoq+eHIaZmyhVRG0jt2DvH96Th6ZJ8p3p
-         VUPEJkyzasew1cYdQWPpX9QnE8x+UJjuA1iF1f9ROAT6KOYK1XlAw+E7QvhoDaUjcFnU
-         Yqm98+DTRDI9qPhciwaUEVq/4WemhnNu1omnKfAL24BYdp2uEwqlNhVXMeKVuUFp8OA4
-         KCL0BF5WBPMA9Hu/fy92ipIFSi8ZoJP0dcrsfk7GTF10hYZLUsK+Bq5nX2KQQHj4331T
-         1llw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796192125; x=1796796925;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=UNOCd8iNvzrHLl5ZAdKS6Mb8n5GNh9vWhXxQ5p0rqqU=;
-        b=FLG9VgmTnNTwgCZ/k+WCRWf/hLYC+aSnDByezPBRA9QZrFM1mz70zotXwHX/5iPoOJ
-         PJQBRFBFmK7ZeE2FKxy4bCY7uNcqc/FEv4oiJixsH/l7Rj/LYcHWWBt9bZfW6++RLYH0
-         5AJdjf5C6UwpNLNW0JOJ9ThF1rLjU5foznq45CefTfJLRqt0h0IuiQgk5ZDemVd4Qf++
-         9ufX+b9rWbyuYMSL3x/zbsm7UM4rEdiVVZuAtAaSddjV96+GtM2PrGjsZSzOVKKnHavr
-         0FIPDvONVSL2KbL6zXmYaniXpTrrLPUYd9m3ub004emh+FG1lqyL9+4R98n0goRFY/fI
-         6B8A==
-X-Forwarded-Encrypted: i=1; AL+hErGwbEEr0mYKd4LNHy5eiPituvRQ5O7UPuTMFYzhRBViFNAHU1vuyytfxqVEdq/q4UJPQUCMkXWJVk2MdYYYjpI=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8yxGA2sJm439tBFpAI6leCMdUS/sSi33pWziuE9Y6/xRs0WJux
-	fQ1+A5XkA3yYZffsZomCSArY8mYTjQdoA0rnyhTkb3hOEvwZBpzlM79n
-X-Gm-Gg: AZFdTZe41yRA+YG1x3B9T+kW9QIQ0g0ufC3ZDjlh2EhTPaM8/HxtiHSxYAu463oQs5O
-	Kl6NGWjwGYiB4Mwa/AtVCy+ab21Y+w40/jy90X7m6+9Be7xFUTsTbgI79Wd08qbATBedgGGE9EY
-	r9mvv6t5+RubYXI+HcXrJvprNC1bX2RFb4fAW8Ye1abeh0wHZ353TVag6DwlpTf/TcVk/2vDr3j
-	u7atB/PZS7YsptDVuwnqYu/H0d/P5EVF90qLqXeCJQJJPp97et1AlCz9BipDwinYTGIxTQVTnZe
-	kqpkYjn2frpeZTv1U/F9Zlpedi50H3EipHqJ6gd+xEIafMpivjPlB8IlUYxDDGNLHoe8HeL3bNd
-	OzNsMEPyJIAuVw6gP+Qe0vSxdlZJNbBdB5l1R+ZAjjbAd/G72gb/pr2fbZT1P85Hhr/nAfokGmm
-	5JFMkUtKdWaZhm7yK05VSaXJyxkXSmgJdVD9gR4LGqLf5sGXKw7xkbc3DbTq0AF8t1tyJlbzpwh
-	2uv390e17rBVZYbGWV7ZlPVLD9iijXWEhI1OqEeWzDRdJvoOX5ewtTKSs6t23WMTF1oyybnsHU+
-	WdgNZ8I0isbG1DmMHG2JNBhlJMPchqwBtmLO9m+g
-X-Received: by 2002:a05:7022:3f0d:b0:1b5:58d:fd9b with SMTP id a92af1059eb24-1b5568f03b6mr41492952c88.31.1796192124800;
-        Tue, 01 Dec 2026 22:15:24 -0800 (PST)
-Received: from localhost.localdomain ([204.13.155.101])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b55682d301sm93006059c88.10.2026.12.01.22.15.14
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Tue, 01 Dec 2026 22:15:24 -0800 (PST)
-From: Lian Wang <lianux.mm@gmail.com>
-To: Chris Li <chrisl@kernel.org>
-Cc: linux-mm@kvack.org,
-	linux-kernel@vger.kernel.org,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Nhat Pham <nphamcs@gmail.com>,
-	Baoquan He <baoquan.he@linux.dev>,
-	Barry Song <baohua@kernel.org>,
-	Youngjun Park <youngjun.park@lge.com>,
-	Kemeng Shi <shikemeng@huaweicloud.com>,
-	Kairui Song <kasong@tencent.com>,
-	Jihan LIN <linjh22s@gmail.com>,
-	Kunwu Chan <kunwu.chan@linux.dev>,
-	Kees Cook <kees@kernel.org>,
-	"Gustavo A. R. Silva" <gustavoars@kernel.org>,
-	Thomas Gleixner <tglx@kernel.org>,
-	linux-hardening@vger.kernel.org
-Subject: Re: [PATCH v5 00/19] mm/swap: introduce priority queues for swap device allocation
-Date: Wed,  2 Dec 2026 14:14:54 +0800
-Message-ID: <20261202061502.89284-1-lianux.mm@gmail.com>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <CACePvbUV+EDwwmjeER3AHrr=CgdFiGd-hRyqNqKr-MUp4VR5Uw@mail.gmail.com>
-References: <cover.1795439990.git.lianux.mm@gmail.com> <CACePvbUV+EDwwmjeER3AHrr=CgdFiGd-hRyqNqKr-MUp4VR5Uw@mail.gmail.com>
+	dkim=pass (2048-bit key) header.d=imgtec.com header.i=@imgtec.com header.a=rsa-sha256 header.s=dk201812 header.b=cwabSXqC
+Received: from pps.filterd (m0168888.ppops.net [127.0.0.1])
+	by mx08-00376f01.pphosted.com (8.18.1.12/8.18.1.12) with ESMTP id 6B25fvCh3318226;
+	Wed, 2 Dec 2026 06:35:13 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=imgtec.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=dk201812; bh=c
+	e5JvCWjxkbLgLwIua+N1v3pyOdandUPeaQMGVLon3o=; b=cwabSXqC5kiV4X0Fd
+	/dGhGNw1O15Gv9jRyYv5+bxuxczxjtHdyovA1//zBHTTF0TWHj1e4lEjvOp2eJW7
+	2MuRCQraLpMA9N+aerovW9uASFOSJkwChqRXOO0en6AxjbATczON6fzF73ZH+oFf
+	UUSXzMEaqqx7ApsWUDRyiWnYUznbALOcSlFlT8vS7km4Wb+Mgwej20YVWSUILWPy
+	wmWBBVJXDxkkZUOiljZshSGZl+k4XFhYRDjyqV8Hf8cPVjLTWOjrqAZRBN95TwIo
+	F4EqtQ1JD4dqTAvxJWiJlRdcRU4OvRiyJrxBd+XAGXk/FQ2hu55Ix/PDlFp02A92
+	Gbt+w==
+Received: from hhmail01.hh.imgtec.org (83-244-153-141.cust-83.exponential-e.net [83.244.153.141])
+	by mx08-00376f01.pphosted.com (PPS) with ESMTPS id 4j7p3utp7p-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT key_exchange=secp384r1);
+	Wed, 02 Dec 2026 06:35:13 +0000 (GMT)
+Received: from [127.0.1.1] (172.25.10.203) by HHMAIL01.hh.imgtec.org
+ (10.100.10.19) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Wed, 2 Dec
+ 2026 06:35:11 +0000
+From: Alexandru Dadu <alexandru.dadu@imgtec.com>
+Date: Wed, 2 Dec 2026 08:34:42 +0200
+Subject: [PATCH v2 1/6] drm/imagination: Remove get_fw_obj_gpu_addr()
 X-Mailing-List: linux-hardening@vger.kernel.org
 List-Id: <linux-hardening.vger.kernel.org>
 List-Post: <mailto:linux-hardening@vger.kernel.org>
@@ -110,15 +69,99 @@ List-Unsubscribe: <mailto:linux-hardening+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hardening+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-ID: <20261202-b4-commonize-fw-segment-loading-v2-1-45fd5153c040@imgtec.com>
+References: <20261202-b4-commonize-fw-segment-loading-v2-0-45fd5153c040@imgtec.com>
+In-Reply-To: <20261202-b4-commonize-fw-segment-loading-v2-0-45fd5153c040@imgtec.com>
+To: Alessio Belle <alessio.belle@imgtec.com>,
+        Luigi Santivetti
+	<luigi.santivetti@imgtec.com>,
+        Maarten Lankhorst
+	<maarten.lankhorst@linux.intel.com>,
+        Maxime Ripard <mripard@kernel.org>,
+        Thomas Zimmermann <tzimmermann@suse.de>,
+        David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+        Paul Walmsley <pjw@kernel.org>, "Palmer
+ Dabbelt" <palmer@dabbelt.com>,
+        Albert Ou <aou@eecs.berkeley.edu>, "Alexandre
+ Ghiti" <alex@ghiti.fr>,
+        Kees Cook <kees@kernel.org>,
+        "Gustavo A. R. Silva"
+	<gustavoars@kernel.org>
+CC: <imagination@lists.freedesktop.org>, <dri-devel@lists.freedesktop.org>,
+        <linux-kernel@vger.kernel.org>, <linux-riscv@lists.infradead.org>,
+        <linux-hardening@vger.kernel.org>,
+        Alexandru Dadu
+	<alexandru.dadu@imgtec.com>,
+        Matt Coster <opensource@mtcoster.net>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796193308; l=1492;
+ i=alexandru.dadu@imgtec.com; s=20260304; h=from:subject:message-id;
+ bh=8iH000nnA3gLzcQQjDaJ6UCxN6ehPOwjRAQyE4EjKEM=;
+ b=dRnrI+looCWDOeHL60xu+LT12a5pPMKpGaRZSewehyXZrwiKSE3Z64BPl7UsHhgpD5RAXC72P
+ YD3K3Wq3GitDNfBHHKAHQdN20W7gFgdywrq33cewm4m2Xy52MvbB/1k
+X-Developer-Key: i=alexandru.dadu@imgtec.com; a=ed25519;
+ pk=FU07SyNrYGwhahqSxbWEuzyXlUh47xBXvLvOR7UA6+U=
+X-Proofpoint-ORIG-GUID: AGGPO3bkPec0rUg4EvAH84i38A0_YCsr
+X-Authority-Analysis: v=2.4 cv=HItWhYtv c=1 sm=1 tr=0 ts=6b0fbc21 cx=c_pps
+ a=AKOq//PuzOIrVTIF9yBwbA==:117 a=AKOq//PuzOIrVTIF9yBwbA==:17
+ a=4EFqt8Tv61wA:10 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=kQ-hrUj2-E3RCbRHssb7:22 a=qZQ2PDNLMSdLoqI-hfl9:22
+ a=r_1tXGB3AAAA:8 a=IP9JAmHCEJnWvg-4tKgA:9 a=QEXdDO2ut3YA:10
+ a=t8nPyN_e6usw4ciXM-Pk:22
+X-Proofpoint-GUID: AGGPO3bkPec0rUg4EvAH84i38A0_YCsr
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDAyNSBTYWx0ZWRfXw/Ijw5O7h9dA
+ D7X2Cxzr6vfJKgdywrUjxLriWTkuzrPXrKHY6Ew9C0PQlkJqOUDAxUZ6VjoNpxlcQtekLKFEtMV
+ kz9g0Oz8TFxUzjbmihTcUxJ9y9RZhp3BKmatDbD1FhzB4vbTo8CvgUrwNUzM/OlWml3LI3dE/Hn
+ DOxJLHPQw7kvUPOT6wtEbLtb5uALR0ow5CKz9D7Ou2+F5sbKndEioyP6vV1Q8CyuRtpaj8ZYhWn
+ 3pwbcbO+Orq+9lvEoW9iyfKWHCfrlhv1JvyMBeLR6GyrpgUpZceOPWdanqa0qaj+zzRo6CBPRn4
+ W8BKb7ecIO/A022YGdOqi4IjAaxSqSH10EQm4vybNpS+D41LdM0gtOOTw+5rfQ+Qc7YL4BpmYhU
+ 28hiDPMGFAOJyuhDNQ0CNl/RO2HQOrSeREXrvSwdhvjC7umYyJGoigsEFFcJ6H41pQavOnvn5HH
+ 0K668f3lIomBPR24Q2A==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDAyNSBTYWx0ZWRfX5wGhe7Zgspr4
+ JamCPme1zMpmnPjlyGmzCkjc9zbtScgKyNioDcVadtRvz56vT+6F/SXFLaWJT7c853WslfHq5Gk
+ thLj7yUva0rpS48YbLAfrGmeMIwNPJY=
 
-On Mon, 30 Nov 2026 08:50:32 -0800 Chris Li <chrisl@kernel.org> wrote:
+From: Matt Coster <matt.coster@imgtec.com>
 
-> 1. Replace the two-level structure with a single, statically
-> allocated, priority-sorted array of swap devices.
+This is just a duplicate of pvr_fw_obj_get_gpu_addr(); use that instead.
 
-Thanks, Chris. I really like the idea of a flat, priority-sorted array
-with per-CPU rotation. I'll implement that in v6 and work in your other
-suggestions as well.
+Signed-off-by: Matt Coster <matt.coster@imgtec.com>
+Signed-off-by: Alexandru Dadu <alexandru.dadu@imgtec.com>
+---
+ drivers/gpu/drm/imagination/pvr_fw_meta.c | 10 +---------
+ 1 file changed, 1 insertion(+), 9 deletions(-)
 
-Lian
+diff --git a/drivers/gpu/drm/imagination/pvr_fw_meta.c b/drivers/gpu/drm/imagination/pvr_fw_meta.c
+index 38a91dcb66cb..74a0e4d255c3 100644
+--- a/drivers/gpu/drm/imagination/pvr_fw_meta.c
++++ b/drivers/gpu/drm/imagination/pvr_fw_meta.c
+@@ -357,14 +357,6 @@ configure_seg_id(u64 seg_out_addr, u32 seg_base, u32 seg_limit, u32 seg_id,
+ 	*boot_conf_ptr = boot_conf;
+ }
+ 
+-static u64 get_fw_obj_gpu_addr(struct pvr_fw_object *fw_obj)
+-{
+-	struct pvr_device *pvr_dev = to_pvr_device(gem_from_pvr_gem(fw_obj->gem)->dev);
+-	struct pvr_fw_device *fw_dev = &pvr_dev->fw_dev;
+-
+-	return fw_obj->fw_addr_offset + fw_dev->fw_heap_info.gpu_addr;
+-}
+-
+ static void
+ configure_seg_mmu(struct pvr_device *pvr_dev, u32 **boot_conf_ptr)
+ {
+@@ -384,7 +376,7 @@ configure_seg_mmu(struct pvr_device *pvr_dev, u32 **boot_conf_ptr)
+ 		 */
+ 		if (layout_entries[i].type == FW_DATA) {
+ 			u32 seg_id = ROGUE_FW_SEGMMU_DATA_ID;
+-			u64 seg_out_addr = get_fw_obj_gpu_addr(pvr_dev->fw_dev.mem.data_obj);
++			u64 seg_out_addr = pvr_fw_obj_get_gpu_addr(pvr_dev->fw_dev.mem.data_obj);
+ 
+ 			seg_out_addr += layout_entries[i].alloc_offset;
+ 			seg_out_addr |= seg_out_addr_top;
+
+-- 
+2.43.0
+
