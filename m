@@ -1,101 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.170
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796160477;
-	b=hfSQs3WH1f61S7J2TdVUIIw4ph/Dcv8YZthWj0F6KWMa2a2Lue0Mr3Un4cRvrdeQa5XI
-	 qjkQDkvntlDNvCVVD7OWfD2ErD1QDIIyYN7X1MvK3Tw7oGxqOcEcOZdUmwT2IZQ/LMsEP
-	 HMBQNdzsyWOQ/fTHRUHtjrDa9RIylbWLO2RYYyS4beIL/j3lGK/bXRibDvC4lEynESx+O
-	 b5/zIPTsoUj4iVRETnQqLr+FOCDmi1ZhEyEkFYiNdCJMKLnDYxk3eDqw6rdop04qWqWc0
-	 r5qUl0lz+U/NPmkj2Hwxe/07QEyUIb+4Fz3fuc/qrJgtQIAnoqiza9tMD1TJ7vevN5Q==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796160477;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=bN3rEzkb9DTJW/qzlwcI0LaAxhoChSGnGzmsSonYbWw=;
-	b=qgLvfkHdOixkfBnjBJGP/aXUnar3iTaPeIv+Dc+cLS2IkcGi9OYpkzCXEmU9pxJihkA+
-	 0/OOgoWVPh7HMyRtkBhTqj0hrrrxK7NHwlSIeLd+lkCGsO/kRIbQRhv0/ph64TtHUoTIr
-	 dcUjl5DYhEENy1BCLu0A8PuSYbJXJ0pwn9vslA+6mMxe7woS6vQBhc8sxzItMabu5VaNM
-	 28XXmDjOpdXqfsVeyHdR0fUEGkqEF4EYjLlMG9rOJRERj0IXh1MnHEr/LX5B1r+raSm7a
-	 1k3zFyx/XWG+VIEi+ldDuzKIcZrn3OUczzt+u46CzVLLpmjY13eA0go0qELAN6k1IGA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bJX76FR4;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.170
-Received: from mail-pf1-f170.google.com (mail-pf1-f170.google.com [209.85.210.170])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=96.67.55.147
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796175793;
+	b=YpsSPBPJwHJ8wDnxvXY4/9jFAwLeVQFDSmCYlUMA2ni+t76mLo2cfiuLYRihYVZ3RBCg
+	 yMDspu/LRP6zU5PQcbBsncJwn67Nm/di9vTYS09jOWst/5S89o51CqFe0On7kRe0+sm6z
+	 +CtoAoVRn2U9UEnazt3d6RcfkzeZRuJKN2uw4QsqxOovwVa72hfqlk5BI2WD+rlnSpzc1
+	 C2JbMA13/JdjHibPEi4zoOxRaKE2RkvbMuuqVidEWrgCPEgDXHaBpfx59kLfEv0ArL5W1
+	 VzpMnTeVI1Jc1tH4JcV/n3YzxcrKxyZNdzB9oPuiXIEbGvgjrcB298tJGc+Ms1jeC5A==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796175793;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
+	 Date:In-Reply-To:References:Autocrypt:Content-Type:
+	 Content-Transfer-Encoding:User-Agent:MIME-Version;
+	bh=zwngex7tNsLbAf2I3CuE9ZOU8rbQaC0sGITlu77T5k8=;
+	b=lIAPB3P24rOWRZYwWKi7NxNoIUV9TY+0ftzppHWhPtJBwBqmQ0E06QkwtHkT61fp/m4E
+	 IgK0pLSZeD5SiDVqKiK5EKgKtZ4LPfCv9igy8LxErEydkcRwKYJmYKlz3sBZHG8QgwJ4J
+	 c/FMsX7w8yHVZhQF76VW0m6FykNYHL/aZVOjE9AL5Vl4E/dFeujID76u8doKXpBemHoeN
+	 xOcN+7m9MpqxHIr2yK63LZRFvwduS2pxFRMTQj2+fYPfdS8RJhsLLp6RyzMK9VRwJdzcs
+	 i0kNFHQwbXRIr3mb/z3MWG4J2R3PAv6j0dUgultd3z/NcnD1LJQTi20ECbz3kw50Pdw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=surriel.com;
+	spf=pass smtp.mailfrom=surriel.com;
+	dkim=pass header.d=surriel.com header.i=@surriel.com header.a=rsa-sha256 header.s=mail header.b=QLQgUEKw;
+	arc=none smtp.remote-ip=96.67.55.147
+Received: from shelob.surriel.com (shelob.surriel.com [96.67.55.147])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FECF606A320
-	for <linux-hardening@vger.kernel.org>; Tue,  1 Dec 2026 21:27:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7FECF606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7DFA8606A31A;
+	Wed,  2 Dec 2026 01:43:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7DFA8606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=surriel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=surriel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bJX76FR4
-Received: by mail-pf1-f170.google.com with SMTP id d2e1a72fcca58-8a05b210703so5775456b3a.0
-        for <linux-hardening@vger.kernel.org>; Tue, 01 Dec 2026 13:27:57 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796160477; cv=none;
-        d=google.com; s=arc-20260327;
-        b=Z6Tkz/fGCL8Pret3PKsr03yctjZEgdf7m8DxmWTy22bJkIsQ+2vSS2ZIh1x1Yt5WIu
-         SVnkGTbtUfMYH2jpenqT2oW0/ZpP2q3mnGEfRt9cqX0aSV1oTESGVty5F+aEc4s+0vrO
-         rGmoB38ceHwdC8TJZctChyvtZKFEz1trMmNbDgw10b/gO7L3EVpS6LZsTJB75zq9u5Yg
-         zcgxsarptiJ2P+8/r54MmY09STlApSIJ36BRtbxK+CDM18gRyNM1n9zEvLEEScmB5Ogb
-         V00o1lohehFcQzaRVdO1bEioTFeqb7W38sUJyb7SV7vYezsZu5W3icUKxwX/Pqp6tqbu
-         OJHQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=bN3rEzkb9DTJW/qzlwcI0LaAxhoChSGnGzmsSonYbWw=;
-        fh=dwK/M01C4NFYThrKi8A/l+LvU2jF3ibfVCaoEX6i4b0=;
-        b=GYzqB4xieM+ChlWQ+7v/Najri/fEEtH3N7q9ljV2MgmEeLwamZCHecM3feeFbsUT/d
-         UjWQIkZ4ZbXUTeIX932ePd+yUuJlfhLBScAQ9ssMW9+pxdfDxPiqU2BtgeAr/zoUm7Pz
-         a4XQLyZDQxb0P3YIwjn0nAsI2DZv4BTGBJ01IaWicK+xQTDctW2KG5gEj1VXAYYpi1rY
-         448pvcxbxpmwUz67M+SN7pWr0oo1a+MwyjvrwOMIKKiSMFw8XFhpEQSJLjzUMrljfEnI
-         /X10s56DNr07XgCe9l6WbCtsO4keoeWhdNR3xDVPElld9r7ssr1+rJBbDvae1ZsAz95l
-         g+sQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796160477; x=1796765277; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=bN3rEzkb9DTJW/qzlwcI0LaAxhoChSGnGzmsSonYbWw=;
-        b=bJX76FR4NJo1eL6k2gkg4C9X6v0eNgpkJiQjuHTY/Zvyoh4cCBK5UDaipZavMqxULN
-         6KxFhln/xd/B87uTXPCKKRBoXeTHnOKgnSXokWU/PFRJ+dQ1GINv9NQg1W+NTJo8LvWb
-         Z06LHg/vf8qrtZwSi7zXiClEPZbIUkw1Jt1dRSoTBfYyLHY2ynbbBENhvihWBvYEzLau
-         tvl8ismI8nHgWWJry4d309KJMWWcyAvokciA9gG4aBp138g8YPll/xNuYIfR1kJhc2I3
-         uY5Xv0oghp7wEjBh1gdqU7m/Xcym+4J/qnO1oIcOgvQeLdqTe3GjY5mbv9teznXEuAWp
-         Bmcw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796160477; x=1796765277;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=bN3rEzkb9DTJW/qzlwcI0LaAxhoChSGnGzmsSonYbWw=;
-        b=ZBxcR9DxSY1U94Lgwwz0gvCRQI2eYlg9nuIvV41rmU4XwsAK1Ny58ulUJTXUVV8eeB
-         bxC0iXdh7Wc5FqOYQsiEOuBi1ukaHXZGUChmNBagIrCtgM5Y6D8Q3Fb1wel3VgMlqqCH
-         hfzVFULir/4fPQfrwuacvtpUDp2IEApTitoDPW4cTC5ZzD8iwKYUkIv4jx5fNyfq5AHg
-         LeYV70mdpDp7M0GO3KGTz4XuHT1tq4JxxzRGpNUdtfHMZ6jbqzlmn7tnEQ7UnsyL5hcY
-         XZ76Ns0hNd8vq08Wi8p+BurkFZNGqEGqzOU5Cx3V48Z2lJkRfhf3CLyRjjK5mCl76A33
-         Hgsw==
-X-Forwarded-Encrypted: i=1; AL+hErFJM9i0TxcqK8OmiUHgh7pGCxuXBGBPxg8UAl1lfotpHHOCIIxlgd8mjaH7OHz1+prZctqXLzZq20ewNuqIGzY=@vger.kernel.org
-X-Gm-Message-State: APuU4Z80TKVYqiynvLBAl3Da1q8NkFCWrLAIZAIC4dcS2AlKlVj/p1yJ
-	1RoqfvqEGcXSVrQxsauRxgYFcjMNUxN6yiPwp2mykc6xPtVlPOjVuugFQttzElR5Myu1tPrz+FB
-	IWFJEXA/0j2jPd8MQU8JR7bhF0+sLbrQ=
-X-Gm-Gg: AZFdTZe8MEh/c8zUwgvkSjcGMbA/e6ogA8nM3fYUWZnd8fKC4HCsyhNSej6mXmHgbu9
-	K0Jl+YMNiHCvT9r/oUPQzLd0XC0XiSVmwjlsEP4fhmSdOxkmChqyOJ+sQnDqlXlGP0vdu2c1Zop
-	o9PYXo1HOJbHfwbDToRjQzhWh6xl4GPNWVtXZqyhFsoEMA5jS83sMZ42G53m+mxbuqVTyj8fEhh
-	yy9LHZk9Kfeo1FU+LqHPXk/gc39FOase3NDi3l/ob5vAwOOWD3O53eEIwLp5qKAVH1htPbm9RGY
-	XWU9LGeoIE09kGp6e+NShroM2qrq3Xj04eKkJRVh6FcEUz5mKQ2yqrNkvhzxNZyAYtbF1r+8HaD
-	tjCrrsrge5zLY5W0sRQj+Hx0xRKHA9dsAVi6AGVIUpbiOGC5N/PzWX8fmS6q530IKWggec58UZV
-	eayR8aVKkzvval+fiwXGZl1HxEswrAnV4Mn1Y=
-X-Received: by 2002:a05:6a00:b43:b0:878:38af:1970 with SMTP id
- d2e1a72fcca58-8c87dce532cmr38173401b3a.60.1796160476748; Tue, 01 Dec 2026
- 13:27:56 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=surriel.com header.i=@surriel.com header.a=rsa-sha256 header.s=mail header.b=QLQgUEKw
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=surriel.com
+	; s=mail; h=MIME-Version:Content-Transfer-Encoding:Content-Type:References:
+	In-Reply-To:Date:Cc:To:From:Subject:Message-ID:Sender:Reply-To:Content-ID:
+	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
+	:Resent-Message-ID; bh=zwngex7tNsLbAf2I3CuE9ZOU8rbQaC0sGITlu77T5k8=; b=QLQgUE
+	KwQSnPPb8J+oB7CvtCJLVGN6FiS1zAUFgdeW//utjWTNAAM0dLHVUlVAcglE/8pS6Y7TvAns6HIzf
+	Gw1vVwytyE7cS3FsdtRva5OE3Buk938BWfaZ1nTzFZJo6LmF/4dWqACLWY7FCsye/9xZxeIpjC6fc
+	FvRR+pm4lLu+XcShCpj7mmcz0+Tyhh2HOGbyJ5Hdr5N6GeLqmSS3GQUnaN1Q0aG805J+3BvXThsoF
+	oN2p85ZTYAiJNX+KW0Mk01e3rmDfTzbKgtJqEYrsM6xmgZP7ZxPqxekdF5hoR+d14JrgLPi1tuq/k
+	WeZuj7BhbLLUSHymjg97lOQjOm0Q==;
+Received: from [2601:18c:8100:a0e0:5a47:caff:fe78:8708]
+	by shelob.surriel.com with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
+	(Exim 4.99.5)
+	(envelope-from <riel@surriel.com>)
+	id 1xYZML-00000001jC8-2fnx;
+	Wed, 02 Dec 2026 01:42:13 +0000
+Message-ID: <c4d5915a76f96a9f68613510e4647e93f10e1b8f.camel@surriel.com>
+Subject: Re: [PATCH 1/2] exec: randomize the argument block's offset within
+ its page
+From: Rik van Riel <riel@surriel.com>
+To: Brian Witte <brianwitte@mailfence.com>, Kees Cook <kees@kernel.org>
+Cc: Alexander Viro <viro@zeniv.linux.org.uk>, Christian Brauner	
+ <brauner@kernel.org>, Jan Kara <jack@suse.cz>, Lorenzo Stoakes
+ <ljs@kernel.org>,  Jann Horn <jannh@google.com>, Helge Deller
+ <deller@gmx.de>, Justin Stitt <justinstitt@google.com>,  Daniel Micay
+ <danielmicay@gmail.com>, Shuah Khan <shuah@kernel.org>,
+ linux-fsdevel@vger.kernel.org, 	linux-mm@kvack.org,
+ linux-hardening@vger.kernel.org, 	linux-kselftest@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Date: Tue, 01 Dec 2026 20:42:13 -0500
+In-Reply-To: <20261023015345.1594514-2-brianwitte@mailfence.com>
+References: <20261023015345.1594514-1-brianwitte@mailfence.com>
+	 <20261023015345.1594514-2-brianwitte@mailfence.com>
+Autocrypt: addr=riel@surriel.com; prefer-encrypt=mutual;
+ keydata=mQENBFIt3aUBCADCK0LicyCYyMa0E1lodCDUBf6G+6C5UXKG1jEYwQu49cc/gUBTTk33A
+ eo2hjn4JinVaPF3zfZprnKMEGGv4dHvEOCPWiNhlz5RtqH3SKJllq2dpeMS9RqbMvDA36rlJIIo47
+ Z/nl6IA8MDhSqyqdnTY8z7LnQHqq16jAqwo7Ll9qALXz4yG1ZdSCmo80VPetBZZPw7WMjo+1hByv/
+ lvdFnLfiQ52tayuuC1r9x2qZ/SYWd2M4p/f5CLmvG9UcnkbYFsKWz8bwOBWKg1PQcaYHLx06sHGdY
+ dIDaeVvkIfMFwAprSo5EFU+aes2VB2ZjugOTbkkW2aPSWTRsBhPHhV6dABEBAAG0HlJpayB2YW4gU
+ mllbCA8cmllbEByZWRoYXQuY29tPokBHwQwAQIACQUCW5LcVgIdIAAKCRDOed6ShMTeg05SB/986o
+ gEgdq4byrtaBQKFg5LWfd8e+h+QzLOg/T8mSS3dJzFXe5JBOfvYg7Bj47xXi9I5sM+I9Lu9+1XVb/
+ r2rGJrU1DwA09TnmyFtK76bgMF0sBEh1ECILYNQTEIemzNFwOWLZZlEhZFRJsZyX+mtEp/WQIygHV
+ WjwuP69VJw+fPQvLOGn4j8W9QXuvhha7u1QJ7mYx4dLGHrZlHdwDsqpvWsW+3rsIqs1BBe5/Itz9o
+ 6y9gLNtQzwmSDioV8KhF85VmYInslhv5tUtMEppfdTLyX4SUKh8ftNIVmH9mXyRCZclSoa6IMd635
+ Jq1Pj2/Lp64tOzSvN5Y9zaiCc5FucXtB9SaWsgdmFuIFJpZWwgPHJpZWxAc3VycmllbC5jb20+iQE
+ +BBMBAgAoBQJSLd2lAhsjBQkSzAMABgsJCAcDAgYVCAIJCgsEFgIDAQIeAQIXgAAKCRDOed6ShMTe
+ g4PpB/0ZivKYFt0LaB22ssWUrBoeNWCP1NY/lkq2QbPhR3agLB7ZXI97PF2z/5QD9Fuy/FD/jddPx
+ KRTvFCtHcEzTOcFjBmf52uqgt3U40H9GM++0IM0yHusd9EzlaWsbp09vsAV2DwdqS69x9RPbvE/Ne
+ fO5subhocH76okcF/aQiQ+oj2j6LJZGBJBVigOHg+4zyzdDgKM+jp0bvDI51KQ4XfxV593OhvkS3z
+ 3FPx0CE7l62WhWrieHyBblqvkTYgJ6dq4bsYpqxxGJOkQ47WpEUx6onH+rImWmPJbSYGhwBzTo0Mm
+ G1Nb1qGPG+mTrSmJjDRxrwf1zjmYqQreWVSFEt26tBpSaWsgdmFuIFJpZWwgPHJpZWxAZmIuY29tP
+ okBPgQTAQIAKAUCW5LbiAIbIwUJEswDAAYLCQgHAwIGFQgCCQoLBBYCAwECHgECF4AACgkQznneko
+ TE3oOUEQgAsrGxjTC1bGtZyuvyQPcXclap11Ogib6rQywGYu6/Mnkbd6hbyY3wpdyQii/cas2S44N
+ cQj8HkGv91JLVE24/Wt0gITPCH3rLVJJDGQxprHTVDs1t1RAbsbp0XTksZPCNWDGYIBo2aHDwErhI
+ omYQ0Xluo1WBtH/UmHgirHvclsou1Ks9jyTxiPyUKRfae7GNOFiX99+ZlB27P3t8CjtSO831Ij0Ip
+ QrfooZ21YVlUKw0Wy6Ll8EyefyrEYSh8KTm8dQj4O7xxvdg865TLeLpho5PwDRF+/mR3qi8CdGbkE
+ c4pYZQO8UDXUN4S+pe0aTeTqlYw8rRHWF9TnvtpcNzZw==
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
 X-Mailing-List: linux-hardening@vger.kernel.org
 List-Id: <linux-hardening.vger.kernel.org>
 List-Post: <mailto:linux-hardening@vger.kernel.org>
@@ -105,40 +102,37 @@ List-Unsubscribe: <mailto:linux-hardening+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hardening+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <610167b27c7b303afe9650a950161becf890b48f.1796103100.git.jamie.bainbridge@gmail.com>
-In-Reply-To: <610167b27c7b303afe9650a950161becf890b48f.1796103100.git.jamie.bainbridge@gmail.com>
-From: Xin Long <lucien.xin@gmail.com>
-Date: Tue, 1 Dec 2026 16:27:44 -0500
-X-Gm-Features: Aa3M54qNCgAf3bXpjoEKvHEwAcaUdkfFZwDfErlLKevqjmEuFW3oLGvjjR0ONRc
-Message-ID: <CADvbK_d9ZcdX-3ZNMBRynG0FC0LLPJceXGSfYv0+TtGcGs16aA@mail.gmail.com>
-Subject: Re: [PATCH net-next] sctp: improve memory allocation patterns
-To: Jamie Bainbridge <jamie.bainbridge@gmail.com>
-Cc: Marcelo Ricardo Leitner <marcelo.leitner@gmail.com>, "David S. Miller" <davem@davemloft.net>, 
-	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, Kees Cook <kees@kernel.org>, 
-	"Gustavo A. R. Silva" <gustavoars@kernel.org>, linux-sctp@vger.kernel.org, netdev@vger.kernel.org, 
-	linux-hardening@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-On Tue, Dec 1, 2026 at 12:42=E2=80=AFAM Jamie Bainbridge
-<jamie.bainbridge@gmail.com> wrote:
->
-> Much of SCTP was written before helpers such as kmalloc_flex() for
-> safely allocating structs with Flexible Array Members.
->
-> There are also some instances of allocating an object using the object's
-> literal type as the size, rather than dereferencing the object type.
->
-> Use modern alloc wrappers and dereference types where appropriate.
->
-> Annotate sctp_auth_bytes.data[] with __counted_by() to enable checking.
->
-> Use a macro instead of magic number in endpoint hashtable creation.
-> Only set the global hashsize if allocating the hashtable succeeded.
->
-> Tested under KASAN with tests confirmed by gcov to exercise this code.
->
-> Signed-off-by: Jamie Bainbridge <jamie.bainbridge@gmail.com>
+On Fri, 2026-10-23 at 03:54 +0200, Brian Witte wrote:
+> bprm->p starts one word below STACK_TOP_MAX, and setup_arg_pages()
+> moves the stack only by whole pages, so the argv, envp and execfn
+> strings sit at the same offset within their page on every exec. Three
+> execs on x86_64 put argv[0] at 0x7ffeee30af9f, 0x7ffdf3709f9f and
+> 0x7ffc871e0f9f.
+>=20
+> Lower bprm->p by a random amount under a page before the strings are
+> copied: about 12 bits of entropy with 4K pages and 16 with 64K.
+> bprm->argmin is derived from bprm->p, so the argument size limit is
+> unchanged, but up to a page of RLIMIT_STACK is used.
+>=20
+> ADDR_NO_RANDOMIZE disables the offset; PF_RANDOMIZE cannot be used,
+> since load_elf_binary() sets it after the strings are copied.
+> PER_CLEAR_ON_SETID also clears the flag for set-id execs only after
+> the
+> copy, and moving the strings then would mean copying them all. So
+> bprm_fill_uid()'s set-id checks are repeated early, without its
+>=20
+I still had to do a little git archeology to
+figure out exactly why that test is that way
+in bprm_fill_uid(), but a little digging made
+it all clear!
 
-Acked-by: Xin Long <lucien.xin@gmail.com>
+>=20
+> Suggested-by: Daniel Micay <danielmicay@gmail.com>
+> Link: https://github.com/KSPP/linux/issues/283
+> Signed-off-by: Brian Witte <brianwitte@mailfence.com>
+
+Reviewed-by: Rik van Riel <riel@surriel.com>
+
+--=20
+All Rights Reversed.
