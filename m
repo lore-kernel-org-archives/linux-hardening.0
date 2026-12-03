@@ -1,123 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796294809;
-	b=pUaIBlyO55RxHdFgggu2sQDWu2HVgjFcj8JX1/CK2qLrfQ9FA26KQawyyjOnerLlfrp2
-	 pGKvwXIQnIqIBf81qJWMr2GcPIGIUnYMNinhWWObHhfh8kNI/q5qmI2Z6YbhUY5I4cd4L
-	 4c7DPHfONVnUGaNX6N5Hn7nFVe/TtXupqbieWBRnHQDLQ2RjQZVxu9zV6KbhCLYWLivw+
-	 Pb/iBt3d1/NHMWFLmg+oxiNjRJm0O3zVPc2jCfrX50UAZp9sUacSCUwYgyKbFV4MkTTnP
-	 B+8dPYFWjT4MPc1sfgZjRw02kFSphXju1f2BLImkn8ArF+TCcT21eXD+5KvsdmrsW+w==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796294809;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
-	 Subject:In-Reply-To:References:User-Agent:Date:Message-ID:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Last-TLS-Session-Version;
-	bh=FXFIt1ZcNiolGFAfGp2fXz1N2/eeEFstnTi03NpC18A=;
-	b=hsGjT226Myn4ol3qY6ugIteUaQSMIgSkBpQWWM9gaZ1XtWx+Wwg1WZCLzRm8W1KcHc6b
-	 yMXystdM/5Qoyq30/8gjK3v2WEFoYkVHpMCJ/fUyXlzabZqSJBPzkhXJfnleiCai6096R
-	 cee9G8NP3myw5w1ey3ksyh8+bUlNO6ZUqQ0cCEeoPckwly3TwuoDrNwe0S4eiSmQGNy6E
-	 sg9FfbzRYNcfPiYm+jQ0SDqA+PmncQL7ZB5tFlp/Useiw/bKB85CyBoZySHfD622xJpvM
-	 jfSZwnzdVb28zFmxZ7UFwgJFe2mBR4X4Pvjzszhj4Tt1HCUSkR8zOY17z0Tn0vmuOig==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=UybTi4ef;
-	arc=none smtp.remote-ip=185.171.202.116
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.179
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796296542;
+	b=a6pxm8zAhrF7I7mdzmDFjSmcJtG8UwY6songoSmVM9uE8GuIyg8v1w4GVUZP+GGN0MLD
+	 qGj4FTIBe2gUrn+s/fsNwTJ4ZhQJrAFtVdCU+6axMgLaV8rUxTj5LaS66wz12LhYAcjMw
+	 RSBSLz7Vo58DBvqtWzTqti010bnnnVYUO6PB7/zBFCNdSYgwtkb8ytiWc9S0rNVfVkm8M
+	 4iS+tS1MVBjyh39aqqFi1yJEHamB54JrsJsKeEh9ik3mOcbu0OlsFmWxTeJqAO8RMLmg7
+	 y0bfd79XLOUjuqLpmnxJSYkUokELKk214uhQYtsXGBKHOhBtRqJwYW2yQWXDSny2/2A==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796296542;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=YlEVzWB36HJRddkTzRxVTfBDkbbf83Gn8bYLKTW9YRU=;
+	b=2HMnfZdn5jPh4tbGOsYhB0ju6i7qMB5QiCxn4WMZlW7Bh2C6zUH/5JdJupkikGZez5xL
+	 8di5ldUnVSaOhoBEwg30xB/9vQC4Py2eXNvofudAGhEgbDeSVyPHLLuEfeNyJ6VCgYa5A
+	 VD2tWaio9J44SWKOticqUAmCJ55f+C7hlyl8LfeOW0WoFcoXgCB0k8EaVsZ4K18w400/Y
+	 w9Z7AASDgeCklen+kNrXujZWWSeeKFnKP3nEQ04n4aXBDLrbHzjJnuiiXhjpxrthHPenq
+	 BrAX/m7+12fIKb9IXr7Ql/V8Dy04wS0BfGx+6Rtvy2IVpt5/YLiZJ64TRCCIpXwKrkw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pELKH6Zs;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.179
+Received: from mail-lj1-f179.google.com (mail-lj1-f179.google.com [209.85.208.179])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 350EF606A339;
-	Thu,  3 Dec 2026 10:46:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 350EF606A339
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06FA2606A687
+	for <linux-hardening@vger.kernel.org>; Thu,  3 Dec 2026 11:15:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 06FA2606A687
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=UybTi4ef
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id E3DBCC0133F;
-	Thu,  3 Dec 2026 10:46:56 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 665A660767;
-	Thu,  3 Dec 2026 10:46:45 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id CC87211EA04BD;
-	Thu, 03 Dec 2026 11:46:07 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796294801; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=FXFIt1ZcNiolGFAfGp2fXz1N2/eeEFstnTi03NpC18A=;
-	b=UybTi4eflF4xsfECjYh6vCkjYLQITA5rta8x3XuKmefafr+0DD8i3a5/1hP5waYHwFfSXB
-	zh7uzunl54rxPvCZPlhu5/GvAMJ0nK0nr56uWH5rqLB8DEbhXHiB19T8b/f7JnOx+E13jx
-	KwWYuOyQS+zAwP1GD/yLI6eQIbP+gJVQUE1/9w88M6IGhkmE5cNJbV6N9l6pGpl4H0qH9b
-	LUpbIkJU2J0EtIGjjYyoWZCEOfVUl/fA+xi/y8MdkamEfi18CXqWNGJI80bI74Q+GkRgus
-	qM+dK7QcFIgUlLQ/NV2+tS+6OtPaNb/iPe8yR2voeFPEnHvVS0Npmn/rzFbPDA==
-From: Miquel Raynal <miquel.raynal@bootlin.com>
-To: James Hilliard <james.hilliard1@gmail.com>
-Cc: Richard Weinberger <richard@nod.at>,  Vignesh Raghavendra
- <vigneshr@ti.com>,  linux-mtd@lists.infradead.org,
-  linux-kernel@vger.kernel.org,  Greg Kroah-Hartman
- <gregkh@linuxfoundation.org>,  Srinivas Kandagatla <srini@kernel.org>,
-  Tze Yee Ng <tze.yee.ng@altera.com>,  Richard Cochran
- <richardcochran@gmail.com>,  Jonathan Lemon <jonathan.lemon@gmail.com>,
-  Vadim Fedorenko <vadim.fedorenko@linux.dev>,  Yuqiang Sun
- <izaiahsun@gmail.com>,  Amit Kumar Mahapatra
- <amit.kumar-mahapatra@amd.com>,  Luca Ceresoli
- <luca.ceresoli@bootlin.com>,  Bernhard Frauendienst
- <kernel@nospam.obeliks.de>,  "Gustavo A. R. Silva"
- <gustavoars@kernel.org>,  Kees Cook <kees@kernel.org>,
-  linux-hardening@vger.kernel.org,  Arseniy Krasnov
- <AVKrasnov@sberdevices.ru>,  Boris Brezillon <bbrezillon@kernel.org>,
-  Brian Norris <computersforpeace@gmail.com>,  Jernej Skrabec
- <jernej.skrabec@gmail.com>,  linux-arm-kernel@lists.infradead.org,
-  linux-sunxi@lists.linux.dev,  Samuel Holland <samuel@sholland.org>,
-  Chen-Yu Tsai <wens@kernel.org>,  David Woodhouse <dwmw2@infradead.org>,
-  Thomas Gleixner <tglx@kernel.org>,  Vitaly Wool <vitalywool@gmail.com>,
-  David Woodhouse <David.Woodhouse@intel.com>,  Russell King
- <rmk+kernel@arm.linux.org.uk>,  Mike Rapoport <rppt@kernel.org>,
-  Alexandre Torgue <alexandre.torgue@foss.st.com>,  Christophe Kerello
- <christophe.kerello@st.com>,  Maxime Coquelin <mcoquelin.stm32@gmail.com>,
-  Jason Roberts <jason.e.roberts@intel.com>,  Boris Brezillon
- <boris.brezillon@collabora.com>,  Michal Simek <michal.simek@amd.com>,
-  Mason Yang <masonccyang@mxic.com.tw>,  Ramuthevar Vadivel Murugan
- <vadivel.muruganx.ramuthevar@linux.intel.com>,  Lucas Stach
- <dev@lynxeye.de>,  Dmitry Osipenko <digetx@gmail.com>,  Jonathan Hunter
- <jonathanh@nvidia.com>,  linux-tegra@vger.kernel.org,  Stefan Agner
- <stefan@agner.ch>,  Thierry Reding <thierry.reding@kernel.org>,
-  AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-  Jorge Ramirez-Ortiz <jorge.ramirez@oss.qualcomm.com>,
-  linux-mediatek@lists.infradead.org,  Matthias Brugger
- <matthias.bgg@gmail.com>,  Heiko Stuebner <heiko@sntech.de>,
-  linux-rockchip@lists.infradead.org,  Yifeng Zhao
- <yifeng.zhao@rock-chips.com>,  Alexandre Belloni
- <alexandre.belloni@bootlin.com>,  Claudiu Beznea
- <claudiu.beznea@tuxon.dev>,  Nicolas Ferre <nicolas.ferre@microchip.com>,
-  Keguang Zhang <keguang.zhang@gmail.com>,  linux-mips@vger.kernel.org,
-  Shan-Chun Hung <schung@nuvoton.com>,  Jacky Huang <ychuang3@nuvoton.com>,
-  Fabio Estevam <festevam@gmail.com>,  Frank Li <Frank.Li@nxp.com>,
-  imx@lists.linux.dev,  Pengutronix Kernel Team <kernel@pengutronix.de>,
-  Sascha Hauer <s.hauer@pengutronix.de>,  Han Xu <han.xu@nxp.com>,
-  linux-renesas-soc@vger.kernel.org,  Wolfram Sang
- <wsa+renesas@sang-engineering.com>,  Jerome Brunet <jbrunet@baylibre.com>,
-  Kevin Hilman <khilman@baylibre.com>,  Liang Yang
- <liang.yang@amlogic.com>,  linux-amlogic@lists.infradead.org,  Martin
- Blumenstingl <martin.blumenstingl@googlemail.com>,  Neil Armstrong
- <neil.armstrong@linaro.org>,  linux-arm-msm@vger.kernel.org,  Manivannan
- Sadhasivam <mani@kernel.org>,  Broadcom internal kernel review list
- <bcm-kernel-feedback-list@broadcom.com>,  Kamal Dasu
- <kamal.dasu@broadcom.com>,  Piotr Wojtaszczyk
- <piotr.wojtaszczyk@timesys.com>,  Vladimir Zapolskiy <vz@mleia.com>,
-  Harvey Hunt <harveyhuntnexus@gmail.com>,  Paul Cercueil
- <paul@crapouillou.net>,  Maxim Levitsky <maximlevitsky@gmail.com>
-Subject: Re: [PATCH v5 00/58] mtd: rawnand: retain chip and controller state
- across removal
-In-Reply-To: <CADvTj4opS_oL0AZjL=eBArgpbqtyH-MQxxSC1KdTxDm88OXpKw@mail.gmail.com>
-	(James Hilliard's message of "Sat, 21 Nov 2026 13:41:14 -0700")
-References: <20261115-submit-rawnand-retained-handle-lifetime-v1-v5-0-cbc49c5c5e74@gmail.com>
-	<87v75tc7i5.fsf@bootlin.com>
-	<CADvTj4opS_oL0AZjL=eBArgpbqtyH-MQxxSC1KdTxDm88OXpKw@mail.gmail.com>
-User-Agent: mu4e 1.12.12; emacs 30.2
-Date: Thu, 03 Dec 2026 11:46:07 +0100
-Message-ID: <878q26k5g0.fsf@bootlin.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pELKH6Zs
+Received: by mail-lj1-f179.google.com with SMTP id 38308e7fff4ca-3adfb0c9e3cso12884161fa.3
+        for <linux-hardening@vger.kernel.org>; Thu, 03 Dec 2026 03:15:41 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796296540; cv=none;
+        d=google.com; s=arc-20260327;
+        b=JrPlo8ZlcwhqGJjAte5RhcpXsacFZaklyVrCNBn7nputCHHlkug1KzbZnaOOvcCEhP
+         WhrV26Q3Do79HMuOOkVHtvyMq2kR0TRM6nZ//7QhikcesSJ4JXQNQKsOGhTLymxthktr
+         +nOyhT5Lpar2sUZ9UwoLoPM9iYpCy+2sA4gFHp+sb27OP8dr4FsexWLjtUUAFrNwzyht
+         GZXIR0XpWC4ImE0Q/PIT7/+94appKEPmRz8hg945rs4mOlacYFVzZNg4bNWa4KgsFpx6
+         mDoG36Nltd8L2uzVj2E/yMjZr4s7j8mHNdgwL0PbeZICh7nHLARInuyvOLJ94kAdAuFk
+         NkDw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=YlEVzWB36HJRddkTzRxVTfBDkbbf83Gn8bYLKTW9YRU=;
+        fh=3gPW+pe7Am+Tr75NPUGtjr7CuxcxZxb6ggZauaNvqxc=;
+        b=XIzkbmo172iFp6dGQd5OlPdXDhELXcpAbmsGV98WOZSZN8ZJbrNLO/aCDcQK493kdU
+         8EIfNZaYnkMHdWCiBIrIxgI10LHjaAPIZgb/yeudvzgtQRTDp9ImLUYT6vb7MmpXfVks
+         +FHcm4Qik7sRkf93v71byskt3/EbJ2jWb1enl6vFGiGhjMYe2Dnzk3qaBDqgy2Tvfy7Y
+         mekSScZwfOTYxDDmjpk7qcjs5AgerNItyyB/SGo21WrspYGt9K5DtCnCBW8c5kQxDSVH
+         rodZiTf3EopxlQhtuUSyd52QHM+IXpGYUeozeOfLQoFTDOLdTVzrZ8VQnFoqH2cEZilW
+         8sJg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796296540; x=1796901340; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=YlEVzWB36HJRddkTzRxVTfBDkbbf83Gn8bYLKTW9YRU=;
+        b=pELKH6ZsRLMaihk+znibkNsdCNC0umGqMYtLP7rDvsH3W//zGEtmxR6Z1k337MZ3iw
+         9XcpNpuGoXlIql+K6p0RwqS4rmIIPis2UEX3pzAF7qYPKqk1e7Tq968d9e9PC37y9Hz7
+         5dlmdxbb0TylbVHjljCp9DPb9uQrzfPiMzCwZndWhtGL9hYwYEc2MaGhTpRBQc0jzZB5
+         xK56GTFf7VjEWfAkE0AhH1XS3Ha31PE9/t5PgSnYuuVy5cf8bn9qx1ZfJLcrK16mfFyb
+         iNcwX19/feVX6tehR2Nqu3zpuitw3SSllQ31K5DCKX9aRE1V80VJC3cdN42a8uiQSALo
+         Cfzw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796296540; x=1796901340;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=YlEVzWB36HJRddkTzRxVTfBDkbbf83Gn8bYLKTW9YRU=;
+        b=VaaCeVKN817wYqrByLQEDR/HeZWtsQqSwG5wpkLsi90dalJN2O7h1pS3xGdSu7upPm
+         TKANzrLen8t9tON87rhu73/wWdZaj7OzNVlS7Tb1SZn/tctRIAE2l6/Z4YCbdh+vZKFk
+         Mw0tEpfSqsbS+TXVHmWd6cTCaYqHTpHJNB3Wy0Tm3FsF20A/uh+RSKpy4QJvpB7N6kbe
+         LELDlhnzIrGb+OUWf+K+cRrs0P/MU6euwMK6ClbM0YD0KxU2KXH4gAmcN5xq2ESRqwvF
+         iEP2aYTbmys+0PuH1Ry+sgXEM8H5hRPwvttlETtqiUSGmcGyHxARWItDXHEyGFk/ez5u
+         l2vQ==
+X-Forwarded-Encrypted: i=1; AL+hErHzvK+znFskwUen62j3sF+YSy1wc5CfGwMyZQBm/hujHrAKgHiLnhPuXELIkfkGjONjfm2wCbyBnT2aMBrMOck=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/ywEVDOaiV2IOsWBeyF78tUXSq4IWzAadLTrNRLyfIJFMmcO4f
+	6b0HRbNWBbxZYb2Vk3W6E7p7ZZpGGQSurwDZ3pIvEu5zw2M6Afvfzfownk56HbOSq+QV/FYm2QD
+	XQs2U8o6azjHhq4HPrBd0QLyyVYFVwtk=
+X-Gm-Gg: AZFdTZcun3gOpDnHd7gdcE01FI15stWjbX22cZmGhihDGRV5DuYID1ulMlsHEytfvoQ
+	clEx/C9bIUHgwOMuRmd7q8GfwhXEUdRVl8ofyxg7HDTRVJ3m60qktnc0QLxaFZ8c6CZLftfXxHC
+	sJF1UhDRViStL4DyXRtQU9yHSiiQyHbePLIJEAckAw1kXbidjs3O+KK39xrzZNYg5BNYh+ztfiy
+	cWbKA3zvIfyMNSFJogt/4yPpCGCoY6m5dwpRIppOq16ceO6J81uFHTD5wfbV5kzZjjnTLrQWm5L
+	6YbCGgHkinrMa0DdH4InC47uprpOjn543onDyBQ0OmqJJOs3dxAW6wXGuCr7NzduteYEiZRwJgr
+	PF1qYWGQqRkaA+UMf9cx6WkkwZkixuRPuV7h59bpiJY3ApWzRJPWbiU4gVsEx7J2q2+sXpL0NJa
+	h10jug3Cr+jTMcemC+/FKueFUGzC4yK6GXzx+q//42uwqWv/Exqqu+mwbu+TjNB2sbfR4B5LNsX
+	zBGIz1s/O+CqqaQRUtw99L86gWQK0We84hnji+NHUaCiepN27tUtqpHg1Pp2O2cy1G/rwPo
+X-Received: by 2002:a05:6512:3d1e:b0:5c1:57b9:90b2 with SMTP id
+ 2adb3069b0e04-5c37b103562mr593420e87.1.1796296540287; Thu, 03 Dec 2026
+ 03:15:40 -0800 (PST)
 X-Mailing-List: linux-hardening@vger.kernel.org
 List-Id: <linux-hardening.vger.kernel.org>
 List-Post: <mailto:linux-hardening@vger.kernel.org>
@@ -127,63 +106,60 @@ List-Unsubscribe: <mailto:linux-hardening+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hardening+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+References: <20260518130157.362555-1-stijn@linux-ipv6.be>
+In-Reply-To: <20260518130157.362555-1-stijn@linux-ipv6.be>
+From: Miguel Ojeda <miguel.ojeda.sandonis@gmail.com>
+Date: Thu, 3 Dec 2026 12:15:28 +0100
+X-Gm-Features: Aa3M54o1BgW3b_SWqSKyFJUpP03mJhKGNsgUtnKcUFd0dpDwhy-HrkIq_CQMpT4
+Message-ID: <CANiq72m8318m+hfAQYby-SpWRHfCK=Es-Mu=_n3PrvR-jTJ3bg@mail.gmail.com>
+Subject: Re: [PATCH v2] rust: bindgen: disable GCC latent entropy plugin
+To: stijn@linux-ipv6.be, Kees Cook <kees@kernel.org>, Emese Revfy <re.emese@gmail.com>, 
+	"Jason A. Donenfeld" <Jason@zx2c4.com>, "Theodore Ts'o" <tytso@mit.edu>, Nathan Chancellor <nathan@kernel.org>, 
+	Nicolas Schier <nsc@kernel.org>
+Cc: ojeda@kernel.org, rust-for-linux@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-hardening@vger.kernel.org, 
+	Linux Crypto Mailing List <linux-crypto@vger.kernel.org>, 
+	Linux Kbuild mailing list <linux-kbuild@vger.kernel.org>, Boqun Feng <boqun@kernel.org>, 
+	Gary Guo <gary@garyguo.net>, =?UTF-8?Q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
+	Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
+	Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>, 
+	Danilo Krummrich <dakr@kernel.org>, Daniel Almeida <daniel.almeida@collabora.com>, 
+	Tamir Duberstein <tamird@kernel.org>, Alexandre Courbot <acourbot@nvidia.com>, 
+	=?UTF-8?Q?Onur_=C3=96zkan?= <work@onurozkan.dev>
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
-X-Last-TLS-Session-Version: TLSv1.3
 
-Hi,
-
->> Maybe the problem is MTD refcounting? Maybe the problem is the devm_
->> orderging? I don't know, I haven't looked in depth at all the
->> patches. But the current approach is clearly not acceptable.
+On Mon, May 18, 2026 at 3:02=E2=80=AFPM <stijn@linux-ipv6.be> wrote:
 >
-> The issue is what the MTD reference owns. The change in [1] defers MTD
-> core cleanup until the last reference is dropped. In raw NAND, though,
-> the mtd_info is embedded in the nand_chip. An MTD reference doesn't
-> keep the driver's allocation containing that chip alive. Reordering
-> devres cleanup can't protect a close that happens after detach.
+> When CONFIG_GCC_PLUGIN_LATENT_ENTROPY and CONFIG_RUST are enabled, rust
+> bindgen fails due to latent_entropy being undeclared:
 >
-> One way to keep the fix in the core would be to give consumers an MTD
-> object whose storage is separate from the chip. At unregister, the core
-> could disconnect that object from the driver and drain operations that
-> already have access to it, much like NVMEM does for provider operations
-> [2]. The driver could then free its private state. Reads and writes on
-> the old file would return -ENODEV, and close would drop the reference
-> without calling the driver. The main change for raw NAND is that it
-> could no longer recover the chip from the consumer's mtd_info by
-> assuming one is embedded in the other.
-
-We already have helpers (nand_to_mtd, mtd_to_nand) doing that, so the
-transition could be rather smooth. But storing the framework device in
-the driver data is very common practice, so there must be another way to
-handle the problem.
-
-> The other way to free the chip at removal is to keep the current layout
-> and have every consumer drop its MTD pointer at unregister.
-
-There is already an mtd_unregister* call, so that would be pretty self
-contained.
-
-> That could
-> work for mtdchar, but it would also have to cover in-kernel consumers
-> such as UBI. Fixing the close path alone wouldn't be enough.
+>   BINDGEN rust/bindings/bindings_generated.rs
+> ./include/linux/random.h:24:39: error: use of undeclared identifier 'late=
+nt_entropy'
+> ./include/linux/random.h:24:62: error: use of undeclared identifier 'late=
+nt_entropy'
+> Unable to generate bindings: clang diagnosed error: ./include/linux/rando=
+m.h:24:39: error: use of undeclared identifier 'latent_entropy'
+> ./include/linux/random.h:24:62: error: use of undeclared identifier 'late=
+nt_entropy'
 >
-> A shared allocation helper or a per-provider reference, as proposed for
-> SPI NOR [3], would keep the allocation until the last put. That's not a
-> permanent leak, but an idle file could still pin driver-private memory
-> indefinitely.
-
-What's the problem? Isn't that normal behavior? If there is an user,
-there is an user. I don't get why that's a problem.
-
-> Waiting for the last put during removal would instead let
-> the same file block removal indefinitely.
+> Fix this by adding DISABLE_LATENT_ENTROPY_PLUGIN to
+> bindgen_extra_c_flags.
 >
-> Would it make sense to pursue the core-owned MTD object, so an open
-> file can survive removal without keeping any driver-private memory
-> alive?
+> Fixes: f1385dc670fe ("init/Kconfig: Only block on RANDSTRUCT for RUST")
+> Signed-off-by: Stijn Tintel <stijn@linux-ipv6.be>
 
-You can try, but I will definitely discard v1's idea.
+Applied to `rust-next` -- thanks!
 
-Thanks,
-Miqu=C3=A8l
+    [ Made author match the Signed-off-by one. - Miguel ]
+
+Some months have passed, and I didn't hear complaints (or anything,
+really) about this one from the Cc's I did in v1. Taking a look again,
+it seems like we can't really break something else with this, but I am
+Cc'ing again here a few more folks just in case they don't want this.
+
+Please shout if needed.
+
+Cheers,
+Miguel
