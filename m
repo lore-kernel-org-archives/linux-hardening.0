@@ -1,49 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=180.181.231.80
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796360429;
-	b=rn6H6z1HdxNjJFgZptMDkSytNzhUq0tGefCDzzsiiHHW40KZTusEKIaPY59mxjtLTcGZ
-	 mg8njeLq52YooB2EFxgygj37AkrB/evRp8uV01bEM++WpwYWAR4Dp79c0hNeQ18NPhKDP
-	 8Yq9mobT6LSkq5ccqvSdXzXWTaxcxOegONsCw+RTqMhpTm8TsNMJRxid2qU1U1ZocqEDB
-	 F469sFwOYjSv8Zh6/CDXkznzK2m6WdK25Z4umD0rhKtit8EtqMBtCkLjuGctab5EXfUNQ
-	 /p+PQs+G9jT36/mCs3BYgShj4SYs6mgwDtOuKz+PtSIJPnSQNxhZIFhxBk72goCHgcg==
+	t=1796363424;
+	b=NgTkpDDIGUxXatih8gu/W0DyTONx1waoYmfuCmJwaDc8I5Pf8BYg6Rg83vU/i4jH672r
+	 skOkKXyhOATVNryezoforo4vCMYxAET2zmpxZ9s6y5x23TM5utnrLwkCXQHlLMLwmUiDQ
+	 fASMqzx1eXVbRhKv4V1Aqd1Z+cQJKpvixp014df7ryReb006TNjWKWkUUnecr/bXS6Sz8
+	 qapGXUaFNU5gVuaKWiMgzL78SmZTJIUDssi+NEk5YKKkiO+3Um4s8PzCXV/BZYPpphiyT
+	 FLD1v+AfMhus7FwLaD1XBPAHEXCsZeJJyB7w+kVZuxnh221gcgwAcDXwdpaaSyvDhVg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796360429;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=FU7LMdhr0LBywtcHmD3nXIB5ez8LpG+jeXplY05T87M=;
-	b=m/oYxdYIgTA4kMYlsf2wLWGJH+syVIOUt+kKpzbPPGaq4bzZ47sZwz5po7fiUOBGR18B
-	 rTp1cQiGaQpUG4mcvv1oozgGEEGp+gpUZMT9FT2XN5582JYfBaby+cqngJuGzqFcszmhE
-	 VAUqnBrMVrGHOdUIKzjb/QjQaev1vIn3ORSqz63dJaqlkvTQPEkywWnFwAsORS6YeQor9
-	 kbSddf/Pxp47SQwLdFNki2yY7miGDzi/kFwLYzPrQ4mq7ZHWNqZnaXQ+UTxHW1g8+25HT
-	 D9t8NZxg2zmlutC9G4WWQ0JfK0KqWkkW9AC4bTv/SC2w2iLOnMwokooqMK2Zr1yBRbw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796363424;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-Newsgroups;
+	bh=T+Kc2EbtEBmm4L6qRfrlzE9JigbiSXidGNsKo5qI6gg=;
+	b=fQPR6coDd/ar2h0DGffUZlo8GVaGmIRHQDME0X24ZKnoGlhdnxAEPPM4s/YY//dIY3OB
+	 4yiHC+ISTd5FEl9wBfp8jGLsqakjWfTwI3BlTefocylzL92mvoSQAkjYUEfI3E89hCnsR
+	 GqCSto+JFCorPAlTWfYoIotyekPepGFXdo6Aeruy0WEnJRxYRJ+oaZfxrlB3nhpVzOz5y
+	 UmMOcZ604/U9VeQiWBojr5URJfWZ6f1YDk4QeUTbW4PyVKStAnsHmQ3JRisUYoyuO4QHH
+	 vQgH7d14qTdrPSvCa+V3cYvPDm9HlfuiOfM6S2NEevjcbJxjhBOVrbK5MpPPPYYCICA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kHaXoIgF;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=gondor.apana.org.au;
+	spf=pass smtp.mailfrom=gondor.apana.org.au;
+	dkim=pass header.d=gondor.apana.org.au header.i=@gondor.apana.org.au header.a=rsa-sha256 header.s=h01 header.b=IMrZNI0f;
+	arc=none smtp.remote-ip=180.181.231.80
+Received: from abb.hmeau.com (abb.hmeau.com [180.181.231.80])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95493606A6A2;
-	Fri,  4 Dec 2026 05:00:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1115C606A322;
+	Fri,  4 Dec 2026 05:50:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1115C606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=gondor.apana.org.au
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gondor.apana.org.au
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kHaXoIgF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 297671F00933;
-	Fri,  4 Dec 2026 05:00:29 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796360429;
-	bh=FU7LMdhr0LBywtcHmD3nXIB5ez8LpG+jeXplY05T87M=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=kHaXoIgFKXeip5yrHvstD6XpWqxNwtvJS+ntu3H99RKypnuU16uPtf5NPQd1J6+92
-	 V03Ad3W8tqK68iqzQWpVSDUd3S7cKv0+mo1NXKclWX+d5pXvRMconG3yAMEcyrf+tJ
-	 kPuhXBbRacxgwzzzyc7wT6JSe861nM7ptgvzA2SAG/HIHePTAWZpzKJqYA98uUyDlJ
-	 XtzDv2J5UwOio95lNI7SRtWV33wwjXCAqgV5EpFtL2g6/oHSZCLJ8BzB03jn3N1YUP
-	 6B4wQjLM1kVnvV4M2vT+gmn48/5b9+6M0EKjmOkaZqnzqKI2YpfE6JRoq5hSooTxTp
-	 p4kDtQydW7fiQ==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 1CB8B3924A7A;
-	Fri,  4 Dec 2026 05:00:29 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	dkim=pass (2048-bit key, unprotected) header.d=gondor.apana.org.au header.i=@gondor.apana.org.au header.a=rsa-sha256 header.s=h01 header.b=IMrZNI0f
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=gondor.apana.org.au; s=h01; h=In-Reply-To:Content-Type:MIME-Version:
+	Message-ID:Subject:Cc:To:From:Date:cc:to:subject:message-id:date:from:
+	content-type:references:reply-to;
+	bh=T+Kc2EbtEBmm4L6qRfrlzE9JigbiSXidGNsKo5qI6gg=; b=IMrZNI0fLEan8GFX5JjGuTmggZ
+	EJDXMnvgrk4GT5FUKwuXOTj6hsWr7r/w7eq7KUeBVO7CgZZsykM8gI3wU+ePb6Ln9vWOisc4/zprE
+	q/gQCbfT6gffLG7asdGtu+usVV6b4TAJWbjwoCrKDttP0Hl1gU2awQNxRZlFVoSPLJBM8P/WhWzLJ
+	1GVNvnLlQZWVJuNxik29EiZRrccaWo4LStcS1vlqZ4DxaW1AojBN6pYV2CixalmoO6k46v6CFs7Iv
+	nBmF+Ozj1gR607rjua8+2Yb5WkbMFt3z7QBjjP5/ovNXuBrvhM8aseTX3H5Q3zrmcQiIqk/uIilN5
+	L5uu50nw==;
+Received: from loth.rohan.me.apana.org.au ([192.168.167.2])
+	by formenos.hmeau.com with smtp (Exim 4.100.1 #2 (Debian))
+	id 1xZMBX-00000005EoO-4Ar9;
+	Fri, 04 Dec 2026 13:50:21 +0800
+Received: by loth.rohan.me.apana.org.au (sSMTP sendmail emulation); Fri, 04 Dec 2026 13:50:19 +0800
+Date: Fri, 4 Dec 2026 13:50:19 +0800
+From: Herbert Xu <herbert@gondor.apana.org.au>
+To: Jack Wallner <jackwallner@gmail.com>
+Cc: kees@kernel.org, linux-hardening@vger.kernel.org,
+	linux-kernel@vger.kernel.org, davem@davemloft.net,
+	linux-crypto@vger.kernel.org
+Subject: Re: [PATCH 1/8] crypto: gcm, ccm - Derive the rfc4106/rfc4309 IV
+ from the request context
+Message-ID: <axJUm6FG_lJS4voP@gondor.apana.org.au>
 X-Mailing-List: linux-hardening@vger.kernel.org
 List-Id: <linux-hardening.vger.kernel.org>
 List-Post: <mailto:linux-hardening@vger.kernel.org>
@@ -53,46 +66,58 @@ List-Unsubscribe: <mailto:linux-hardening+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hardening+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net-next] sctp: improve memory allocation patterns
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179636042765.834438.7023894799623343687.git-patchwork-notify@kernel.org>
-Date: Fri, 04 Dec 2026 05:00:27 +0000
-References: 
- <610167b27c7b303afe9650a950161becf890b48f.1796103100.git.jamie.bainbridge@gmail.com>
-In-Reply-To: 
- <610167b27c7b303afe9650a950161becf890b48f.1796103100.git.jamie.bainbridge@gmail.com>
-To: Jamie Bainbridge <jamie.bainbridge@gmail.com>
-Cc: marcelo.leitner@gmail.com, lucien.xin@gmail.com, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
- horms@kernel.org, kees@kernel.org, gustavoars@kernel.org,
- linux-sctp@vger.kernel.org, netdev@vger.kernel.org,
- linux-hardening@vger.kernel.org
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261129085612.22266-2-jackwallner@gmail.com>
+X-Newsgroups: apana.lists.os.linux.cryptoapi,apana.lists.os.linux.kernel
 
-Hello:
-
-This patch was applied to netdev/net-next.git (main)
-by Willem de Bruijn <willemb@google.com>:
-
-On Tue,  1 Dec 2026 16:39:37 +1100 you wrote:
-> Much of SCTP was written before helpers such as kmalloc_flex() for
-> safely allocating structs with Flexible Array Members.
+Jack Wallner <jackwallner@gmail.com> wrote:
+> crypto_rfc4106_crypt() and crypto_rfc4309_crypt() keep the IV for the
+> child request in the space that follows the child's request context.
+> They find that space by starting from "subreq + 1", where subreq points
+> to the subreq member of the request context structure.
 > 
-> There are also some instances of allocating an object using the object's
-> literal type as the size, rather than dereferencing the object type.
+> "subreq + 1" is one past the end of that member, so as far as the
+> compiler can tell, everything stored through a pointer derived from it
+> lies outside the member: with GCC,
+> __builtin_dynamic_object_size(iv, 1) is 0. The memcpy() calls that fill
+> in the IV are spared a FORTIFY_SOURCE "field-spanning write" warning
+> only because PTR_ALIGN() casts the pointer to an integer and back, which
+> makes the compiler forget where it came from.
 > 
-> Use modern alloc wrappers and dereference types where appropriate.
+> A later patch in this series makes PTR_ALIGN() keep the object size.
+> With it, a kernel built with GCC 13.3 reports this from the crypto
+> self-tests, which is how I found these two callers:
 > 
-> [...]
+>  memcpy: detected field-spanning write (size 4) of single field "iv" at crypto/gcm.c:483 (size 0)
+>  memcpy: detected field-spanning write (size 8) of single field "iv + 4" at crypto/gcm.c:484 (size 0)
+> 
+> Start from "rctx + 1" instead, as crypto_rfc4543_crypt() in gcm.c already
+> does. crypto_rfc4106_init_tfm() and crypto_rfc4309_init_tfm() size the
+> request from sizeof() of the request context structure, so "rctx + 1"
+> is also the address that calculation is based on. subreq is the last
+> member of both structures and nothing follows it, so the address does
+> not change. I checked that with a temporary build-time assertion of
+> sizeof() against offsetofend() of subreq, on x86-64, i386, arm, arm64,
+> riscv and powerpc.
+> 
+> No functional change. With this patch and the PTR_ALIGN() one applied,
+> the self-tests run without the warning. Nothing in my test boot
+> instantiates rfc4309, so for ccm.c I have no runtime report, only the
+> same construct and the same compile-time finding.
+> 
+> The change and this changelog were written by an AI coding assistant
+> (Claude, run in Claude Code) at my direction. See the cover letter for
+> how it was used and tested.
+> 
+> Signed-off-by: Jack Wallner <jackwallner@gmail.com>
+> ---
+> crypto/ccm.c | 2 +-
+> crypto/gcm.c | 2 +-
+> 2 files changed, 2 insertions(+), 2 deletions(-)
 
-Here is the summary with links:
-  - [net-next] sctp: improve memory allocation patterns
-    https://git.kernel.org/netdev/net-next/c/2bd980c0dac3
-
-You are awesome, thank you!
+Acked-by: Herbert Xu <herbert@gondor.apana.org.au>
 -- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
-
-
+Email: Herbert Xu <herbert@gondor.apana.org.au>
+Home Page: http://gondor.apana.org.au/~herbert/
+PGP Key: http://gondor.apana.org.au/~herbert/pubkey.txt
