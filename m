@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.72
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.71
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796413095;
-	b=G2U6uCZiYc1NOEkYTuUG9nDrIGK1hnVvrZNa02KEyUUMXr/J7lQTugfE4efO3B4sk7Yo
-	 m6B9CVJ+vBICS/JhtNMXHiBdkIcZB4wnSaCOdyDHGCcfbeDWmS5xN8lY5YgEfT2l7VE8J
-	 t1WaPi8+FAqKPqYpbiSbk/EpJlSr5SuktgXcVOuO2NEqXTHJMRBeQIiCLAGjJNIQ0K3OH
-	 c/nujdjMPcC6+2R2uGYKVsNfDxujUokpV2e5wa9MEph61rEE9Wg70YEZV0ljYumfmS/fy
-	 UVMTz6evFlzvP0pSNI2SWLWf1sOSlZ1HNDyvhQ3aGVmxmyfNPaiHqmSoGMWagF0bD6g==
+	t=1796413143;
+	b=E6FD2UFpli2VZeb7m7aGVoKHBO/MvblorbRMrr250dZnwQqghqOumbIuJ9Ettxkwadr7
+	 FbAp63eY7CriaOWThQi8PBL2VD+vKek+A4A3UjUJKXt6IYvapaH9ATk6/R9RgUpJUY1Hu
+	 +pjGLAH/dCGsngUYBQg/Fq7MyC+8iDs3ckuHYCqGQv3JGkTirN7g/SCB3axwMemjCgz0E
+	 UosHRC8+X24mDrPPwQG0MuBPKKVb9G0sellLubgZCwWANUcgEINXpq/TiAZi2xv2guQgm
+	 aG9a3nsFMRlDJ4wE6jyI/NhH+Hkn4WlCCFeTOhM9leRQopaYBls0pINTYrq2WDQ4/kg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796413095;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796413143;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=OOX0KKXnEd5i6gOeEnOeIrpGhn1IrMdmC2gcu8tKbcE=;
-	b=u3F/YxuQvuNuXoA2bIMZLLmZqv6kMgAIa+ly3kmLosUyswoLgxvRzesc+i5ahYKv8ggP
-	 1cDojgOu9AHOGhbhXX+Ty+q3jJFkBA+IFGjRB3NpR2KhaInhYngVBR3FvE53PaQFvwObI
-	 7JBQgPOLL2xDSSl/tZVYe0DG0DkzLgKf9IGzoXvs7fEFd+SfVQnODTDwLsf5aieMsBVk2
-	 CEbDJR0yzqjYBYtOZmLKcPvGn/lejbEo7OXSgR3ax/Sp0CKt4C2MTEr6KtacEqazzI40M
-	 XqTUqaxuiiRl+Qyx7+7r7Rz+gVkB1oBvOmgN4C4tJ1J9W3dtgvryqZRwhv3kg+92g1w==
+	bh=UrNpBmfONNhXcMAx0C7yOAlZ1FIhvM+giHax68+f7CY=;
+	b=F0Cr/A19Tzw9W8P5N4TjgHQtimIU6HPa6XQ9+qPD/iTZKL536S9zTEZDSHlqubf9CHkR
+	 oFrelJhLwSR80iCk+OTu3Ee0ypZuCQP9UzsnHaEsUiO4A2ng0C5NRIJTd7ejLy5eWhHx3
+	 +sg1yKB4x97mkNOS1K3X+towUNHnbLbtB49g/sANETmxwKRwYv8kKvNVArTEUUA6Tn3t2
+	 VxU12yeIA7UxCwKAVSK54wJXAv7ja5/Tkd92CUVUnJPfMrG/nB3kgO3HVXtCp4Rkqg8QH
+	 lOHXQmI43bdh1/LKM4dJPE3CttnnT9uUO8EG7FOoK7sG1ltdb0TgN4IcQwk/s8YKRhQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--justinstitt.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=NOJpOOdz;
-	arc=none smtp.remote-ip=209.85.160.72
-Received: from mail-oa1-f72.google.com (mail-oa1-f72.google.com [209.85.160.72])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=NABwvjba;
+	arc=none smtp.remote-ip=209.85.210.71
+Received: from mail-ot1-f71.google.com (mail-ot1-f71.google.com [209.85.210.71])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 222D5606A322
-	for <linux-hardening@vger.kernel.org>; Fri,  4 Dec 2026 19:38:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 222D5606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6F5B606A32F
+	for <linux-hardening@vger.kernel.org>; Fri,  4 Dec 2026 19:39:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E6F5B606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--justinstitt.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=NOJpOOdz
-Received: by mail-oa1-f72.google.com with SMTP id 586e51a60fabf-451d80641efso1284294fac.2
-        for <linux-hardening@vger.kernel.org>; Fri, 04 Dec 2026 11:38:14 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=NABwvjba
+Received: by mail-ot1-f71.google.com with SMTP id 46e09a7af769-8615bdcc5cfso1796108a34.3
+        for <linux-hardening@vger.kernel.org>; Fri, 04 Dec 2026 11:39:01 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796413094; x=1797017894; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1796413141; x=1797017941; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=OOX0KKXnEd5i6gOeEnOeIrpGhn1IrMdmC2gcu8tKbcE=;
-        b=NOJpOOdzhVNi4N1WCdul8NU+Ysif96RcsWX3QUahfULI4gX9L81CVx/xGXuU4pZeld
-         2JEzRdqpqcQAXqTWw1u4ImmKibXEkImWqtnaj2VJJpAMNk6ThWzMxtfb0pYEDU+mQ8O+
-         5SXrq7xkAarXz9R0AC3G+K1iJR5oOdJ2InY7WEMw7oKd4iW5beQzsMJ5nOiCI4qdZNRW
-         ZdaXaQPBTrcsx6+LZbzbS2KMqKh1SRIEFqrpJlccQbh67F0xmOY8rtIcu2nxImHetf5V
-         VRvv+kwu9U+irRWPciFG063sLaAAbeenm5Z77wYqPN0mDTPR+JhabXSNeiOBSn1np5/8
-         dRKQ==
+        bh=UrNpBmfONNhXcMAx0C7yOAlZ1FIhvM+giHax68+f7CY=;
+        b=NABwvjbaEl1r9Ixt26BQaq6w3iLuooc4DowY9xCgVez4qV5PtF4mA3vUQ01Upg4AuW
+         96XtUY2atIEzKLh1K+MzWfUihUOeXhAU/f4i/FOjfN/LnoQgAgYv/K1kfSQAxSm/Tzmx
+         JLiEJlif5rxytOpIzCzEjj0/JdFv5gh2a7KdxLg5xHy3oP5YTl8hwUih5lhVWDyZ/1/1
+         wfl6oYZ0boi55hcQIdd00Yuo3ZdZCkZsEBvWB2XlAatIBRMVat5S3Qzqd9ZFO1jQG8CX
+         84dS25BtpucxY69zSEbmatkjDHQSgntPRv9bE60eoqxm7KRmMo5fVQauc5TRlXKdzats
+         WV0g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796413094; x=1797017894;
+        d=1e100.net; s=20260707; t=1796413141; x=1797017941;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=OOX0KKXnEd5i6gOeEnOeIrpGhn1IrMdmC2gcu8tKbcE=;
-        b=Yzy1RosBgsk8q236vhmiiSwWK8IKcfkOyeAoKg0WUmptLe7QH48yrBhLgQnTOXCEAM
-         qnIAGrNa6rZ+kxSjvZV0uH2vtNZ8qbYRA6qBwMGngMJjxQwVSbW2i7xWgW7TSEE/Th9D
-         NQDyqrxhdbn3UBi2wU52V1ld4Tm67lKcEFog4RqwDh188BGWrEQsY+4xps86RqBiDxgh
-         npqIzG+HZCdgb8eEG1iEn7U5wqcGxu+zhlN1PM3B6b/u3nibXx14F8bfYI0MRw3oopAT
-         KWOu5NXPWCkZpuHzkR0KsE5cUuNTuQ2R4m2wb2VfNfrbQHF6EP7ZXxKtp/EF0lytrGio
-         UNLg==
-X-Forwarded-Encrypted: i=1; AL+hErEgjTkaZHNVSMeer4icDpF8j9sj745PXluL03W/cSTR+XI5XJDkIqMx8MLwzd1pjiKl/G89+a2U4i2amxqtDCY=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9So2k3iQOS7TxIC/QD9VtergHHiwEbc6wO21h5bEx1psJST/Yp
-	LnGrX+DyOGGsR0U421i/6V3PojK7b/zaI8coEg2Yf5UhhJDqo3siYZ/XO/CxMRCRba5/ACCeJp/
-	+C18WSzQx0GiEIPeGU37yBHIgfw==
-X-Received: from iojj9.prod.google.com ([2002:a05:6602:8209:b0:9ea:3f2b:3781])
+        bh=UrNpBmfONNhXcMAx0C7yOAlZ1FIhvM+giHax68+f7CY=;
+        b=TDpunhrH3Lr57symYJ7UERGEPlcx1lBNofQe1ZW/h2cJ72pWOlS+ruuolav6sSeKW4
+         fOcuI2nzBZDyHU23HQZ9qKjGi4K9EIuVlJGLdKYI3RGOUzuKbrEIZR7jEZ/g2hEOG4jr
+         bm4pHcG8Ihp2DeK+e3wAnBulk7Zb8U/zUXRhysqx8HJkO4Hsqefz7ACay3rNBpLcdD3I
+         +u5c2AMjkIJ2cu6gieQwmhiI886XcupiSpK0YchKogHwMz+bTTnSijlqGO4xGsBbTR7a
+         kRacnEEv4vlsMX54mJDXBOqAq1xfzm3g7ZoGoc5oREPszDDrM+/HVisJfQaAHZjqpmcP
+         mdOg==
+X-Forwarded-Encrypted: i=1; AL+hErGtRkElGHXksriaITwZgPtKH3XYiB4JQB6X1UrJtYC68ywcn1nY3I8FFPwvRHh55S4E40pfPUpZLjXiHNRGw6s=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8ga6DyiNYAewtK76fGDCCDb1iU1atpifSnBiBtsq8MM77rXMDR
+	ACrPRmPk2TYbGU6p68L1FB1RVz5d0QKvO38pqpm/BmhHGaD76Zfi/m67jAFfVWgQ4mN6Sp/uadx
+	LpB9jtDlvv1DbUmgljNcNSYRLLg==
+X-Received: from iocrb20-n2.prod.google.com ([2002:a05:6602:a594:20b0:9cb:4cd1:ccdf])
  (user=justinstitt job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6820:c74b:b0:71a:ee17:febc with SMTP id 006d021491bc7-71bf20a00b1mr2060632eaf.76.1796413093818;
- Fri, 04 Dec 2026 11:38:13 -0800 (PST)
-Date: Fri, 4 Dec 2026 11:38:13 -0800
-In-Reply-To: <20261203-clk-onecell-count-order-v1-9-2b0e4e8d9ea6@cressey.dev>
+ 2002:a05:6820:339b:10b0:71b:c1a8:c924 with SMTP id 006d021491bc7-71bf2072031mr2175134eaf.19.1796413140797;
+ Fri, 04 Dec 2026 11:39:00 -0800 (PST)
+Date: Fri, 4 Dec 2026 11:39:00 -0800
+In-Reply-To: <20261203-clk-onecell-count-order-v1-10-2b0e4e8d9ea6@cressey.dev>
 X-Mailing-List: linux-hardening@vger.kernel.org
 List-Id: <linux-hardening.vger.kernel.org>
 List-Post: <mailto:linux-hardening@vger.kernel.org>
@@ -78,9 +78,9 @@ List-Unsubscribe: <mailto:linux-hardening+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hardening+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
-References: <20261203-clk-onecell-count-order-v1-0-2b0e4e8d9ea6@cressey.dev> <20261203-clk-onecell-count-order-v1-9-2b0e4e8d9ea6@cressey.dev>
-Message-ID: <axMWnAbOaOtzf1YE@google.com>
-Subject: Re: [PATCH 09/11] clk: bm1880: Size .hws by the highest clock id
+References: <20261203-clk-onecell-count-order-v1-0-2b0e4e8d9ea6@cressey.dev> <20261203-clk-onecell-count-order-v1-10-2b0e4e8d9ea6@cressey.dev>
+Message-ID: <axMWxg9wmKA5DvQs@google.com>
+Subject: Re: [PATCH 10/11] clk: bm1880: Assign .num before accessing .hws
 From: Justin Stitt <justinstitt@google.com>
 To: Ben Cressey <ben@cressey.dev>
 Cc: Junhui Liu <junhui.liu@pigmoral.tech>, Manivannan Sadhasivam <mani@kernel.org>, 
@@ -99,53 +99,43 @@ Content-Type: text/plain; charset="us-ascii"
 
 Hi,
 
-On Thu, Dec 03, 2026 at 04:15:47PM -0800, Ben Cressey wrote:
-> bm1880_clk_probe() sizes hws[] by the sum of the five clock tables, but
-> the array is indexed by clock id. The sum is 68 while the ids in the
-> tables run from 1 to 68. BM1880_CLK_AXI6 is stored one element past the
-> end of hws[], which CONFIG_UBSAN_BOUNDS can report, and
-> of_clk_hw_onecell_get() rejects its index.
+On Thu, Dec 03, 2026 at 04:15:48PM -0800, Ben Cressey wrote:
+> hws[] is annotated with __counted_by(num), but bm1880_clk_probe() fills
+> it before it sets num. The count is still zero with Clang 20 and 21,
+> where devm_kzalloc_flex() does not set it, and on v6.6 to v7.3, which
+> use devm_kzalloc(). With __counted_by enabled, CONFIG_UBSAN_BOUNDS
+> reports the accesses and CONFIG_UBSAN_TRAP makes the first one trap
+> during probe.
 > 
-> Size hws[] by the highest clock id plus one. Keep that count in the
-> driver rather than use BM1880_NR_CLKS from the binding header, as in
-> commit 26ec588063d9 ("clk: nuvoton: ma35d1: Keep the clock count in the
-> driver").
+> Set num before the loop that fills hws[].
 > 
-> Found by an LLM-assisted review of __counted_by users.
+> Found by an LLM-assisted check of __counted_by users.
 > 
-> Fixes: 1ab4601da55b ("clk: Add common clock driver for BM1880 SoC")
+> Fixes: f316cdff8d67 ("clk: Annotate struct clk_hw_onecell_data with __counted_by")
 > Cc: stable@vger.kernel.org
 > Signed-off-by: Ben Cressey <ben@cressey.dev>
 > ---
->  drivers/clk/clk-bm1880.c | 8 +++-----
->  1 file changed, 3 insertions(+), 5 deletions(-)
+>  drivers/clk/clk-bm1880.c | 3 +--
+>  1 file changed, 1 insertion(+), 2 deletions(-)
 > 
 > diff --git a/drivers/clk/clk-bm1880.c b/drivers/clk/clk-bm1880.c
-> index da8ff672ee0f9..dc13d90bdd919 100644
+> index dc13d90bdd919..e2511991eeea2 100644
 > --- a/drivers/clk/clk-bm1880.c
 > +++ b/drivers/clk/clk-bm1880.c
-> @@ -53,6 +53,8 @@
->  #define BM1880_CLK_DIV27	0xac
->  #define BM1880_CLK_DIV28	0xb0
+> @@ -893,12 +893,11 @@ static int bm1880_clk_probe(struct platform_device *pdev)
 >  
-> +#define BM1880_CLK_COUNT	(BM1880_CLK_AXI6 + 1)
-> +
->  #define to_bm1880_pll_clk(_hw) container_of(_hw, struct bm1880_pll_hw_clock, hw)
->  #define to_bm1880_div_clk(_hw) container_of(_hw, struct bm1880_div_hw_clock, hw)
+>  	clk_data->pll_base = pll_base;
+>  	clk_data->sys_base = sys_base;
+> +	clk_data->hw_data.num = num_clks;
 >  
-> @@ -883,11 +885,7 @@ static int bm1880_clk_probe(struct platform_device *pdev)
->  	if (IS_ERR(sys_base))
->  		return PTR_ERR(sys_base);
+>  	for (i = 0; i < num_clks; i++)
+>  		clk_data->hw_data.hws[i] = ERR_PTR(-ENOENT);
 >  
-> -	num_clks = ARRAY_SIZE(bm1880_pll_clks) +
-> -		   ARRAY_SIZE(bm1880_div_clks) +
-> -		   ARRAY_SIZE(bm1880_mux_clks) +
-> -		   ARRAY_SIZE(bm1880_composite_clks) +
-> -		   ARRAY_SIZE(bm1880_gate_clks);
-> +	num_clks = BM1880_CLK_COUNT;
->  
->  	clk_data = devm_kzalloc_flex(dev, *clk_data, hw_data.hws, num_clks);
->  	if (!clk_data)
+> -	clk_data->hw_data.num = num_clks;
+> -
+>  	bm1880_clk_register_plls(bm1880_pll_clks,
+>  				 ARRAY_SIZE(bm1880_pll_clks),
+>  				 clk_data);
 > 
 > -- 
 > 2.56.0
