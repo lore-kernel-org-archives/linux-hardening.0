@@ -1,66 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796387355;
-	b=WVOeOT7tTfr3vpHWx109GW8Ps25cUsHyMu+mh5OKMdauxePYx75EnvdRJr3IupveRaQl
-	 JbX6jccWMECt3ZM08cErswGvuDoJj6U8DEBBMhpX48n/0ZW1kEtZZm4KWiBMMXw8wI0gW
-	 feb2/FefN5MZE/ay5fOv9KFJHcL16J+DD9L9pB5SbHbcacPruQ4cnKm4i4e4/n1pHk3Vf
-	 TxOBGF4B0X7cpRBjOmuol0Z3EcBK/E6scaRajtbBSGPJ30AgcYpGbvzI3kW0Kp+jeCmhK
-	 uvTf5016nul0Tb5lEed5v2IZ8uCCShZAi/YN0y0noFEiNELNJhy/CfDWNmg2Uiwtlpw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796387355;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=H4qz7o8SZzaR1t8TVl+EmJodiiZIRlmhMZn31zJY50M=;
-	b=0OwVW+yiBWINNqkGlKa1TUnXWhs+IrBjyreEW3idSQ73OdobLAw2CT/QHT4cwAWzikbD
-	 wjPlLxIH/1bxFizPDlCLCTw4t2kEQYS6bDVLfHGRVKTqX5dhds6tOU8isxcplGXX6Z8Ya
-	 w6PKsIjaG8DCbNyHOeemSDwXLgcTN9ZhUs78mqihQIGjG8foTnhG/EToACt7cGeLKSdBX
-	 rtaLqXk8zXfYLRWumq+K/NcYw49a6UPOU5iZyEpjGNBDGkaPytpQ9PjkG9idJRjLr4Ies
-	 /36kDMFowstCDr1a5wXntxpMoYXt3RYMZieavjKQzAPnKFNZKBiN15BesSvA0nUElUw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ndau03EL;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.112
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796389949;
+	b=ycfiT9yKRg61eQQnGbXJRS6TS8UgJt+vWhvslUND+tTkzV3zXa/yX+5HrBv0P0otE7TN
+	 07KfLB047D/Ku6mumMhVHzCrNgSRBbJl4Ztn9xf9bdI+I9MfoElrvXdxJ3VTi6lgYApkv
+	 yJ6SY6IZQqsiKLfdLaZBKwyq9HdxglTjxaNfRVyP/8oCISTA/LEwWEte22zuDfZH/+rMd
+	 m3S/WHMnhXtH3evU/rG/6jwvrzYlU4hfqcnRFrhXozXh7l8HIimGuTFuL45rs4rXDNpb8
+	 ciWO3saFFHJV0fnX3RCYdR8mQx58//J5/LD7uQ8f9kpZzEXARv/3PQxrVGMJFXHvI2A==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796389949;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ZohoMailClient;
+	bh=ggY/iu/F/4PmkpyRpJGyW4ACewsy8O7S5bnYgpuD0Mo=;
+	b=GxujMe+68ZBQdtaYb1J47lnAGh0ohJ2cvIBzk4XrEHX9B8JAC8vYNrqgL+DFwJTIWILF
+	 mnyO0nGpj5t1DstJql28SSV2dGHSpCKxLLXjiSW1oVw1vMWe7r/enVSiWLefTZBZ1ii+u
+	 nMFd/PjjVcyKku31k/XEXzE7dW9rvYauVtQwp7EMNiKbhGlN8Ys8if0s0q9yEiEGpSZwC
+	 +flLqHKpp3c4fNBAGkV3IOy/BVH1Eui84/J2ghZTuQwtYfc1splsPiviP7Zh3O9AwK/0U
+	 C419r9PJTXKcznElqfvIFICZ8xsw+LGQzSsWUhfORHkLuN/CQXopByK4NrL94yh3jGQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=collabora.com;
+	spf=pass smtp.mailfrom=collabora.com;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=GdanrM+H;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.112
+Received: from sender5-pp-f112.zoho.com (sender5-pp-f112.zoho.com [165.173.182.112])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44D45606A322;
-	Fri,  4 Dec 2026 12:29:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09F6B606A322;
+	Fri,  4 Dec 2026 13:12:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 09F6B606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ndau03EL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 01DDD1F00897;
-	Fri,  4 Dec 2026 12:29:08 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796387355;
-	bh=H4qz7o8SZzaR1t8TVl+EmJodiiZIRlmhMZn31zJY50M=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Ndau03EL/BaXLo6IXtLjOEVknx+Gyn9QtfM0TQOQTEPg85BG/UkoYMw/wFerMtTB8
-	 flNm62dnnRNQvSLkCkmoZ8PgGiBalFGGCnMsAvOH9mlN+rbx4grHRDMASCZLsV75K6
-	 dDy1pydTmz3pVgBMR3DWOkJvyv9I+Dsa/qkBlaZaaMKEK06HzB20uyE+l9KhyNGjnj
-	 KhLSwoddx7puprDOpPxVdJbpC5cOrKT8Pv36xPSmpmt6eAa4Ppu3UFgOsTftcbr6B6
-	 SPLMI9Gpdgzk/x5ddqeE0GN2fez+gZTTWUeKhIW+SF7iiuxjlfici1Aedc8n9YvPh/
-	 LMOl7pylXgEsQ==
-Date: Fri, 4 Dec 2026 13:29:07 +0100
-From: Alejandro Colomar <alx+linux-hardening@kernel.org>
-To: Alejandro Colomar <alx@kernel.org>, Andy Shevchenko <andy@kernel.org>, 
-	Kees Cook <kees@kernel.org>
-Cc: linux-hardening@vger.kernel.org, Krzysztof Kozlowski <krzk@kernel.org>, 
-	"Maciej W. Rozycki" <macro@orcam.me.uk>, Geert Uytterhoeven <geert@linux-m68k.org>, 
-	Andreas Schwab <schwab@linux-m68k.org>, Andy Shevchenko <andy@kernel.org>, 
-	Bartosz Golaszewski <brgl@kernel.org>, Daniel Scally <djrscally@gmail.com>, 
-	Danilo Krummrich <dakr@kernel.org>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
-	Hans Verkuil <hverkuil-cisco@xs4all.nl>, Heikki Krogerus <heikki.krogerus@linux.intel.com>, 
-	Joe Perches <joe@perches.com>, Johan Hovold <johan@kernel.org>, Kees Cook <kees@kernel.org>, 
-	Laurent Pinchart <laurent.pinchart@ideasonboard.com>, Len Brown <lenb@kernel.org>, 
-	Linus Torvalds <torvalds@linux-foundation.org>, Linus Walleij <linusw@kernel.org>, 
-	Namhyung Kim <namhyung@kernel.org>, "Rafael J. Wysocki" <rafael@kernel.org>, 
-	Rob Herring <robh@kernel.org>, Sakari Ailus <sakari.ailus@linux.intel.com>, 
-	Saravana Kannan <saravanak@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
-	Tom Zanussi <zanussi@kernel.org>, linux-acpi@vger.kernel.org, driver-core@lists.linux.dev, 
-	linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, linux-gpio@vger.kernel.org
-Subject: Re: [PATCH v8 0/4] Add strprefix() and fix a bug with it
-Message-ID: <axKxwhUiNoSqZ4kt@devuan>
-References: <cover.1793876837.git.alx@kernel.org>
- <cover.1795695151.git.alx@kernel.org>
+	dkim=pass (1024-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=GdanrM+H
+ARC-Seal: i=1; a=rsa-sha256; t=1796389929; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=YBfwB9xiGt2LpiXtaRGLXsqqgM97lLz/5ChHH9Oa6bEFGured5ejG0ze6MO+BzkwhWUnaOxheGHyX2E+4sNkA5/hLgBh9jh4bQxZFFMEAR7Vc+ic+EMwooTjN0LKqcAyajcEvTKJ8KG85iAy5PMeqAIpbddDqo1+Bo5myeu6rFI=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1796389929; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=ggY/iu/F/4PmkpyRpJGyW4ACewsy8O7S5bnYgpuD0Mo=; 
+	b=FEqDX5gKR8F28SVBOSLPA2Mh6RCztmXxHiEQ2zXWAljmFvfzzLMgT3LXCzxOS126K/t5XdzGHM2XFcHnYqOhBdfAOusRmPHTq4nKE3npuCprTajbkXaKKePDLmjtM4SKhlGVAAJxsUaDcuMsLR2yLumN6Z+5BK84js9BCC+/7FY=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=collabora.com;
+	spf=pass  smtp.mailfrom=michael.riesch@collabora.com;
+	dmarc=pass header.from=<michael.riesch@collabora.com>
+DKIM-Signature: a=rsa-sha256; b=GdanrM+HTuHxMZJp78wqLtveJTum8nrA2hZVjDJoF4fOyGcK8OoKsPxuBy80AHElKIYr+3tBUWekeA//9r856U90KM+mlG4mMwUaTg8Bsp8GnFV7kE9KJ5ogy7Suc9caWAFikTJ7gOX6tSut+Wpclrw7VKEJEZa2zkCZzsRJMkw=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=ggY/iu/F/4PmkpyRpJGyW4ACewsy8O7S5bnYgpuD0Mo=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1796389926100918.541904905727;
+	Fri, 4 Dec 2026 05:12:06 -0800 (PST)
+Message-ID: <3c7168d4-db76-4b51-867a-3ffff99be5e0@collabora.com>
+Date: Fri, 4 Dec 2026 14:12:00 +0100
 X-Mailing-List: linux-hardening@vger.kernel.org
 List-Id: <linux-hardening.vger.kernel.org>
 List-Post: <mailto:linux-hardening@vger.kernel.org>
@@ -70,229 +58,132 @@ List-Unsubscribe: <mailto:linux-hardening+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hardening+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="rix3gpwvwznkhjfj"
-Content-Disposition: inline
-In-Reply-To: <cover.1795695151.git.alx@kernel.org>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH RFC v2 00/16] media: Fault-Tolerant V4L2
+To: Hans Verkuil <hverkuil+cisco@kernel.org>,
+ Mattijs Korpershoek <mkorpershoek@kernel.org>,
+ Laurent Pinchart <laurent.pinchart@ideasonboard.com>,
+ Kieran Bingham <kieran.bingham@ideasonboard.com>,
+ Sakari Ailus <sakari.ailus@linux.intel.com>,
+ Mauro Carvalho Chehab <mchehab@kernel.org>,
+ Andy Walls <awalls@md.metrocast.net>, Kees Cook <kees@kernel.org>,
+ "Gustavo A. R. Silva" <gustavoars@kernel.org>
+Cc: Nicolas Dufresne <nicolas.dufres@collabora.com>,
+ Hans de Goede <hansg@kernel.org>,
+ Dave Stevenson <dave.stevenson@raspberrypi.com>,
+ Maxime Ripard <mripard@kernel.org>, linux-media@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-hardening@vger.kernel.org,
+ Laurent Pinchart <laurent.pinchart+renesas@ideasonboard.com>
+References: <20261118-v4l2-sensor-detect-v2-0-1bb1a445b556@kernel.org>
+ <87ea11b5-54f1-4c61-9707-9ce0d0b2d0fa@kernel.org>
+Content-Language: en-US
+From: Michael Riesch <michael.riesch@collabora.com>
+In-Reply-To: <87ea11b5-54f1-4c61-9707-9ce0d0b2d0fa@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-ZohoMailClient: External
 
+Hi Mattijs and Hans,
 
---rix3gpwvwznkhjfj
-Content-Type: text/plain; protected-headers=v1; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-From: Alejandro Colomar <alx+linux-hardening@kernel.org>
-To: Alejandro Colomar <alx@kernel.org>, Andy Shevchenko <andy@kernel.org>, 
-	Kees Cook <kees@kernel.org>
-Cc: linux-hardening@vger.kernel.org, Krzysztof Kozlowski <krzk@kernel.org>, 
-	"Maciej W. Rozycki" <macro@orcam.me.uk>, Geert Uytterhoeven <geert@linux-m68k.org>, 
-	Andreas Schwab <schwab@linux-m68k.org>, Andy Shevchenko <andy@kernel.org>, 
-	Bartosz Golaszewski <brgl@kernel.org>, Daniel Scally <djrscally@gmail.com>, 
-	Danilo Krummrich <dakr@kernel.org>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
-	Hans Verkuil <hverkuil-cisco@xs4all.nl>, Heikki Krogerus <heikki.krogerus@linux.intel.com>, 
-	Joe Perches <joe@perches.com>, Johan Hovold <johan@kernel.org>, Kees Cook <kees@kernel.org>, 
-	Laurent Pinchart <laurent.pinchart@ideasonboard.com>, Len Brown <lenb@kernel.org>, 
-	Linus Torvalds <torvalds@linux-foundation.org>, Linus Walleij <linusw@kernel.org>, 
-	Namhyung Kim <namhyung@kernel.org>, "Rafael J. Wysocki" <rafael@kernel.org>, 
-	Rob Herring <robh@kernel.org>, Sakari Ailus <sakari.ailus@linux.intel.com>, 
-	Saravana Kannan <saravanak@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
-	Tom Zanussi <zanussi@kernel.org>, linux-acpi@vger.kernel.org, driver-core@lists.linux.dev, 
-	linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, linux-gpio@vger.kernel.org
-Subject: Re: [PATCH v8 0/4] Add strprefix() and fix a bug with it
-Message-ID: <axKxwhUiNoSqZ4kt@devuan>
-References: <cover.1793876837.git.alx@kernel.org>
- <cover.1795695151.git.alx@kernel.org>
-MIME-Version: 1.0
-In-Reply-To: <cover.1795695151.git.alx@kernel.org>
+Thanks for this interesting work.
 
-Hi,
+If I may chime in here:
 
-Here's a gentle ping on this patch set.
+On 12/3/26 11:36, Hans Verkuil wrote:
+> [...]
+>> This has been tested on a SK-AM69 board on top of the following series:
+>> * https://lore.kernel.org/all/20260824121451.3348583-1-sakari.ailus@linux.intel.com/
+>> * https://lore.kernel.org/all/20261104-j721e-csi2rx-crash-sd-enable-streams-v1-1-b77ee38c8dcf@kernel.org/
+> 
+> Sorry for the late reply, I was ill for a bit, then very busy.
+> 
+> So what I really want to see is an RFC post explaining the outlines of how this
+> feature is designed.
+> 
+> So not a patch series, that comes next. Just a high-level design document. And not
+> just explaining the design, but also the reasons for making the choices that went
+> into that design. I.e.: 'I decided to choose this method, because...'.
+> 
+> The cover letter goes some way into that direction, but it is lacking the reasoning
+> behind the choices. It also seems geared towards failing sensors. But what if a CSI
+> bridge fails? A camera flash chip? A lens driver?
+> 
+> A practical real-life example is also with FPGA devices where part of the video pipeline
+> is implemented inside the FPGA. What happens if the FPGA is unloaded, for example to
+> save power when the device goes into standby? Can this uAPI be used to signal that it is
+> gone, and when the FPGA is reloaded later, that it is back?
+> 
+> In other words, think big. And it is fine if we decide not to support certain use-cases,
+> either 'at all' or 'not yet'. But what I want to see is that someone thought about it.
+> 
+> I have loads of questions: what about critical devices that must be present for the
+> device to work? Who decides what is critical and what failures can be tolerated? If a
+> device does not come up, how long do you wait before deciding it is broken? Can that
+> be implemented in the media core or is that userspace that decides?
 
+With any recent camera/video capture hardware there are several
+different use cases with different hardware requirements. To make this
+future proof, we need to accept that only the user space knows which
+devices are relevant and what (if any) the plan B is when plan A does
+not have all the hardware it requires.
 
-Have a lovely day!
-Alex
+If we accept the above, we don't have to try to be super smart about
+which device is relevant in the kernel. All the kernel can do (and
+should do) is offer the available hardware (where the availability
+status may be distinguished, e.g., "present in DT + module loaded",
+"hardware actually present", ...) and notify the user space about any
+changes. Anything hardware related is still the kernel's job.
 
-> Date: 2026-11-26 13:17:12+0100
-> From: Alejandro Colomar <alx@kernel.org>
->
-> Hi!
->=20
-> str_has_prefix() is based on sizes and lengths, which means it must
-> overload the valid length 0 to mean not found.  This is a typical
-> consequence of choosing to design an API around sizes and lengths, and
-> vanishes when moving to pointer-based similar APIs.
->=20
-> According to its author (Steven R.), str_has_prefix() was never meant to
-> accept an empty prefix, but that's not documented, and there's no
-> obvious reason why that would be acceptable for a generic string
-> function (as opposed to a function very specific to its original use).
-> Anyway, as suggested by Steven, I've added a WARN_ON_ONCE() to catch
-> such uses, and also added documentation stating this limitation.
->=20
-> If the function had been named something like strprefix_len(), that
-> design would have made sense, but being called str_has_prefix(), the
-> obvious way to call it will result in bugs, because the name contradicts
-> its intended use.
->=20
-> Users of strings need a function whose behavior extends naturally to the
-> empty string, and we can do better, by returning a pointer.  And indeed,
-> users have ended up using str_has_prefix() with empty prefix, expecting
-> it to work (as is natural of a generic string API with that name).
->=20
-> This patch set adds strprefix(), and uses strprefix() in one place to
-> fix a bug reported by Bartosz.
->=20
-> It also adds streq(3), just because it simplifies the tests, and is also
-> a nice interface.
->=20
-> This patch set doesn't include the sibling strsuffix(), and also doesn't
-> replace any other cases which would benefit from strprefix(), to allow
-> merging it quickly.  I'll work on a follow-up patch, including the
-> patches from v6 that have been dropped in this v7, after this has been
-> applied.
->=20
->=20
-> Have a lovely day!
-> Alex
->=20
->=20
-> Changes in v8
-> ~~~~~~~~~~~~~
->=20
-> -  [*/4]
->    -  Add Tested-by and Reviewed-by tags.
-> -  [4/4]
->    -  Remove Message-ID tags.  [Andy, Geert, Bartosz]
->=20
-> See the range-diff and interdiff below.
->=20
-> v1: <https://lore.kernel.org/linux-hardening/cover.1793876837.git.alx@ker=
-nel.org/>
-> v2: <https://lore.kernel.org/linux-hardening/cover.1793882260.git.alx@ker=
-nel.org/>
-> v3: <https://lore.kernel.org/linux-hardening/cover.1794323750.git.alx@ker=
-nel.org/>
-> v4: <https://lore.kernel.org/linux-hardening/cover.1794425425.git.alx@ker=
-nel.org/>
-> v5: <https://lore.kernel.org/linux-hardening/cover.1794574496.git.alx@ker=
-nel.org/>
-> v6: <https://lore.kernel.org/linux-hardening/cover.1794667407.git.alx@ker=
-nel.org/>
-> v7: <https://lore.kernel.org/linux-hardening/cover.1795639368.git.alx@ker=
-nel.org/>
->=20
-> Testing
-> ~~~~~~~
->=20
-> Since there are no code changes since v7, I haven't tested again.
-> See the link for v7 above to see the testing of v7.  Bartosz also
-> tested v7.
->=20
->=20
-> Alejandro Colomar (4):
->   string: Add streq()
->   string: Add strprefix()
->   string: Document corner-case misbehavior in str_has_prefix() for empty
->     prefix
->   device property: Fix fwnode_name_eq() for empty node names
->=20
->  drivers/base/property.c            |  5 +---
->  drivers/clk/socfpga/clk-gate-a10.c |  2 --
->  drivers/clk/socfpga/clk.h          |  1 -
->  include/linux/string.h             | 42 +++++++++++++++++++++++++++---
->  lib/tests/string_kunit.c           | 22 ++++++++++++++++
->  5 files changed, 61 insertions(+), 11 deletions(-)
->=20
-> Interdiff against v7:
-> Range-diff against v7:
-> 1:  ad8500a6eb0a ! 1:  8f3840fa232e string: Add streq()
->     @@ Commit message
->     =20
->          This removes some driver-specific definitions of streq(3).
->     =20
->     +    Tested-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm=
-=2Ecom>
->     +    Reviewed-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualco=
-mm.com>
->          Signed-off-by: Alejandro Colomar <alx@kernel.org>
->     =20
->       ## drivers/clk/socfpga/clk-gate-a10.c ##
-> 2:  b32d70163fb4 ! 2:  a688f0a1c20a string: Add strprefix()
->     @@ Commit message
->     =20
->          Closes: https://lore.kernel.org/linux-hardening/20261104-fwnode-=
-for-each-prop-v1-1-6e28fe1c72c4@oss.qualcomm.com/
->          Reported-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualco=
-mm.com>
->     +    Tested-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm=
-=2Ecom>
->     +    Reviewed-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualco=
-mm.com>
->          Signed-off-by: Alejandro Colomar <alx@kernel.org>
->     =20
->       ## include/linux/string.h ##
-> 3:  c4131a109098 ! 3:  fb24c7a543f8 string: Document corner-case misbehav=
-ior in str_has_prefix() for empty prefix
->     @@ Commit message
->     =20
->          Closes: https://lore.kernel.org/linux-hardening/20261104-fwnode-=
-for-each-prop-v1-1-6e28fe1c72c4@oss.qualcomm.com/
->          Reported-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualco=
-mm.com>
->     +    Tested-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm=
-=2Ecom>
->     +    Reviewed-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualco=
-mm.com>
->          Signed-off-by: Alejandro Colomar <alx@kernel.org>
->     =20
->       ## include/linux/string.h ##
-> 4:  396395e1d02c ! 4:  5c23d229235a device property: Fix fwnode_name_eq()=
- for empty node names
->     @@ Commit message
->          Closes: https://lore.kernel.org/linux-hardening/20261104-fwnode-=
-for-each-prop-v1-1-6e28fe1c72c4@oss.qualcomm.com/
->          Reported-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualco=
-mm.com>
->          Reviewed-by: Sakari Ailus <sakari.ailus@linux.intel.com>
->     -    Message-ID: <avrSUUM3HMgxTNpl@kekkonen.localdomain>
->          Reviewed-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualco=
-mm.com>
->     -    Message-ID: <nat4ilqmzzpuyrjbuahl367ip22tfnmjorydlppuwqiscxaujo@=
-kf63j4lb3flk>
->          Tested-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm=
-=2Ecom>
->     -    Message-ID: <nat4ilqmzzpuyrjbuahl367ip22tfnmjorydlppuwqiscxaujo@=
-kf63j4lb3flk>
->          Signed-off-by: Alejandro Colomar <alx@kernel.org>
->     =20
->       ## drivers/base/property.c ##
-> --=20
-> 2.55.0
->=20
+With this in mind, the answers to your questions are
+ - The kernel does not distinguish between critical and uncritical
+   devices.
+ - User space.
+ - This likely depends on the hardware and thus is up to the device
+   driver.
+ - User space.
 
+> What happens when a device breaks after bring up: who decides when it is broken? And
+> what can be tolerated and what failure is critical?
 
+ - The device driver.
+ - This likely depends on the use case and thus is up to the user space.
 
---=20
-<https://www.alejandro-colomar.es>
+> And of course how to enable this mechanism. You chose a module parameter for the
+> mc module, but that will enable it for all drivers that use the mc. I don't think
+> that's right. It should be specific to the top-level bridge driver. A module parameter
+> for that driver makes sense, and it can pass that on to the media device when it is
+> created.
 
---rix3gpwvwznkhjfj
-Content-Type: application/pgp-signature; name="signature.asc"
+Looking at the current situation, I would agree that this should be
+something specific to the media device. Which AFAIK corresponds to the
+"top-level bridge driver".
 
------BEGIN PGP SIGNATURE-----
+However, please let us stop thinking about such a top-level bridge. The
+assumption that there is always a thing like that in any recent hardware
+does not hold. What entity would be the top-level bridge driver in e.g.
+the RK3588 VICAP/ISP hardware? See the shared media controller
+discussion that we had in Nice earlier this year. Let's expect e.g. the
+rkcif driver and the rkisp2 driver to share a media device in the
+future. Which module param would win in this case?
 
-iQIzBAABCgAdFiEES7Jt9u9GbmlWADAi64mZXMKQwqkFAmsSshIACgkQ64mZXMKQ
-wql5GA/9Hsw90/6ZXHUiJgh15ujBXY6Cwrg3FYvuafTrJQWUDzSn2QFajAnEp2bs
-x3zt6GthmXnVOfjMSc7ughVyKoKTg/RGoJF861I++FtLnZ5Y6lZLZJ5UV80dRs/t
-tQpBRUuKrkH3rnasWcfkmBvz2gJFMWu/e4ugk8KOXirnYPEhAQWzgFJUUkNBkMrG
-G3VWCN6qmUG1suR0EABFBzHPk89jiZ+2UhbjMSAOndqR345A40H9xX65X3kgSCix
-V/olDL1p0J24ydsHvtIh7b/azpT9MumDwswXd9XcKNZDtwAmMor/+zJmAX+KdG1I
-g+l19syGqkUhbVrH5w87I01klHtQa1punSOfwz8qs1VLDvqJzraG28uhnTxM5hVH
-shE9NxMXBYsXZP8U/IXEVoBYS0y6KvkQ8gAof1AHaTvPw/jqFHGvloEOjtIBM79R
-eUf0l6ZQ7VKcmENv+g+2pYHQb/mxOsT1OCM2OhslnNdao5xwd95L0LhsulUu6xfn
-zZxPs1mJuehaI425Y5Qom5Mmxfxia3PCDNlDIJstDqsW9McwnuNXPDAjwmggCM5H
-aZozkVjkfjAoDAmQrb7t6Yion6VlreFKeXZ7yHS30mqIuAsq3LY/A1nTWQZWtIh/
-UsaZKPsKwNx2Js7KL2Uvtg8+bJ6qFfsfI32KggyjFyRkIVpC6oI=
-=flwD
------END PGP SIGNATURE-----
+Let us hide this behind a module parameter for MC, or a kernel config
+option, or both. Default to non-tolerant behavior, naturally. And if
+someone enables the fault tolerant magic, trust them to handle it
+properly in user space.
 
---rix3gpwvwznkhjfj--
+> 
+> I wonder if it has to be even more granular, i.e. select it for a specific instance
+> of a bridge driver device. That might be overkill.
+> 
+> Regards,
+> 
+> 	Hans
+> 
+>>
+>> Thanks,
+>> Mattijs
+>>[...]
+
+Best regards,
+Michael
+
