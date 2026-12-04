@@ -1,75 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.60
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=121.127.44.73
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796343488;
-	b=1I2OBjeUQstAvFhcyDoYyN09tJtMz1NGuxL18lKmHsGYXFZWn0XwKTZmUqRrzwLzdPaA
-	 gyAEv4pPuH/9BspOQ+NaBdNIq3TOetxjFNZ/YacxMG+QNbiVbqRjbr6Inn3Ax3WfPRuh4
-	 WSfpyCqMDhjgVdzRi+mveTXVYwdUH3vj9eOn/b/vu+lV5mH95AoCjnwoxw/Xgg3WOmg0e
-	 IWAN0W0wPkx7VKq+ViaiM/BHI6ExD6a6q0r2tseK96jOBF6gcGteR2j9ssBC9uiMAwSoP
-	 8WBc1yh7YZztPhs4SRO01Q6MWZfgP0OVsy+7D/XnYk1FfhS7/2Wix64nDkxuxQOcXKw==
+	t=1796351871;
+	b=YH8XENd2ypNbyvQZDyLjk+kvc5vLqcTf5hqVlFiI4RhwmrWEJRgXtVIQF7jcaqfH+KhZ
+	 hVIavn4FHpx+KWbnwgP+jqnpbTLCGZOCavTEuN/LZDIWCrjW0+5Eod9Vbh1Bdsj9AhzE6
+	 3Qk0MdsK5FjwF3LFbOjKpAbbg6kY37q6+3ePYs6Q2gnQmdqHZYNBbg0Xe2eOEywsqy3uo
+	 J2QlhiQeBbOaiejBmTVmTbRkb1XKmYHkzzkO9vMVCXBp1+qGddKTnbJoR8UoX+VXmg2yz
+	 iSPzEAB1icYxu9AJanmj+dTwnbaY9uxq/DHP7k/tzw8HwhPXFVZIjtmaRQmjRn4sh5Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796343488;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:Subject:To:Cc:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Date:Message-Id:
-	 In-Reply-To:References;
-	bh=IN5oX0cDWCH3S7V5E3zkoJXEGmhbTbd+IaJ1IZew/AY=;
-	b=SDDWsY0TFt8p6isFIsGFb+7wNWtTMMJq1Oag714HhhenZpZc35ZRNqCa9drwpSwTJ/IG
-	 2sCJ7HpSHDzYZZOYburxjzbHc7TEAj4BGXdCDtcnsVOatGd6w+5NHIx2Y6+Gvf0wJDpbr
-	 I8pekFWAuwa26PZeZYaUnxBtNPOaZbJHEiOO7HcBvhoqasgy+dM+DjuMOnpzlx6Y2gdJI
-	 6m8f9wWUPNwq0HPsm+oFWYp+rYUbgfnQaQRJ4FGonx7nJ9myNq9PcDrFUSZlZHMXIe6PW
-	 bOeysTiAlgJw8Pl+wsSu35bQNNNb0JNPbdqRw+cW+hNulwcK6ScB2YsxlgI1Ib+w+kA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796351871;
+	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:CFBL-Feedback-ID:
+	 CFBL-Address:X-Forward-Email-ID:X-Forward-Email-Sender:
+	 X-Forward-Email-Version:X-Forward-Email-Website:X-Complaints-To:
+	 X-Report-Abuse:X-Report-Abuse-To:Message-ID:Subject:From:To:Cc:Date:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 User-Agent:MIME-Version;
+	bh=vrk9i7MDlSfmIU6WRtHnBJ61NS/nmDoSMiBBcTrJgQw=;
+	b=4+HW4hj9quzNl2PdNTVJ7zi2A0FuYibCHqDvyUbdFqKwS/DEM+twaw3xggjJ9moePOwO
+	 jtUbhvi/ddnRDlDliMWcavTIjNwykuq9b+cu/EQovRKN2/KN5CPC4ZcG5yaPyCN0Zj2no
+	 JTJ7xdt1EMO1o8a1tpVobGbwIPMgruqIJzqEutZHUYHVDfyNOE4O9exKPXyFeROvI+SBx
+	 GeaEmy/Y15CBNiRHt04bBc2NPZikOiLxiqmBh1IU90BOIKRFXISW6+7AEucAt55YCs7Xd
+	 yB5yAHktQ5gTaVqiREdbi+kcbszqHjpVzlZEk1Ss4zgVfT82GZAHYvnmvW4aHAlWL9w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cressey.dev;
-	spf=pass smtp.mailfrom=cressey.dev;
-	dkim=pass header.d=cressey.dev header.i=@cressey.dev header.a=rsa-sha256 header.s=key1 header.b=lVXjk2qt;
-	arc=none smtp.remote-ip=95.215.58.60
-Received: from mta1.migadu.com (out-60.mta1.migadu.com [95.215.58.60])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=maintainer.cc;
+	spf=pass smtp.mailfrom=fe-bounces.maintainer.cc;
+	dkim=pass header.d=maintainer.cc header.i=@maintainer.cc header.a=rsa-sha256 header.s=fe-54a0ea1b23 header.b=UkBvSebE;
+	dkim=pass header.d=forwardemail.net header.i=@forwardemail.net header.a=rsa-sha256 header.s=default header.b=eVPEvLhh;
+	arc=none smtp.remote-ip=121.127.44.73
+Received: from smtp.forwardemail.net (smtp.forwardemail.net [121.127.44.73])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CDE0606A322
-	for <linux-hardening@vger.kernel.org>; Fri,  4 Dec 2026 00:18:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8CDE0606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=cressey.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cressey.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4949606A322
+	for <linux-hardening@vger.kernel.org>; Fri,  4 Dec 2026 02:37:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C4949606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=maintainer.cc
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fe-bounces.maintainer.cc
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=cressey.dev header.i=@cressey.dev header.a=rsa-sha256 header.s=key1 header.b=lVXjk2qt
-X-Envelope-To: linux-hardening@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=4nnbaKxQaTLgvYoCPNe6XbdCFGSlfEhNBKtagRMP1ls=;
- c=simple/simple; d=cressey.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796343485; v=1; x=1796948285;
- b=lVXjk2qtw4oIW/0hmhzMXcL1EDW7hUIuf3IrQ7xlj/uEjns24LTszFqquHsXEQWhWDSrzuXB
- iDFsssnyVsBtFF5UkgAohWfESMSc0x5cTADj6Rw6J17JepdKNqZ/YrB58KOwBCkNB9GP2H9dzq9
- aGep8UyEPX0vazY0feHUnS165hzpdDdEKA3HGrqzUysHQKVz7sAq/pEloaXjMnal9yHlLpoeCul
- vY/sEEfJ/JeX4qKO7cxxvACo8zKrSBGDZ88aFrghrVWH++NPn778ua7HSQ0JcOIQ2oiU2FltxZu
- hZG2wLWRRvRF0Wcz4u3DHQFqwAvMJCJtwS+BEGguBh//w==
-X-Envelope-To: linux-hardening@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id b78d2cd71d4e1bf4;
-	Fri, 04 Dec 2026 00:18:05 +0000
-X-Mizu-Trace-ID: b78d2cd71d4e1bf4
-X-Migadu-Flow: FLOW_OUT
-From: Ben Cressey <ben@cressey.dev>
-Subject: [PATCH 11/11] clk: zynqmp: Assign .num before accessing .hws
-To: Junhui Liu <junhui.liu@pigmoral.tech>, 
- Manivannan Sadhasivam <mani@kernel.org>, 
- Nobuhiro Iwamatsu <nobuhiro.iwamatsu.x90@mail.toshiba>, 
- Michal Simek <michal.simek@amd.com>, Stephen Boyd <sboyd@kernel.org>, 
- Brian Masney <bmasney+clk@redhat.com>, 
- Jerome Brunet <jbrunet+clk@baylibre.com>, Paul Walmsley <pjw@kernel.org>, 
- Samuel Holland <samuel.holland@sifive.com>, 
- Emil Renner Berthing <kernel@esmil.dk>, 
- Hal Feng <hal.feng@starfivetech.com>, Nathan Chancellor <nathan@kernel.org>, 
- Kees Cook <kees@kernel.org>
-Cc: Nick Desaulniers <ndesaulniers@google.com>, 
- Bill Wendling <morbo@google.com>, Justin Stitt <justinstitt@google.com>, 
- "Gustavo A. R. Silva" <gustavoars@kernel.org>, 
- linux-arm-kernel@lists.infradead.org, linux-clk@vger.kernel.org, 
- linux-riscv@lists.infradead.org, llvm@lists.linux.dev, 
- linux-hardening@vger.kernel.org, Harry Austen <hpausten@protonmail.com>, 
- Changhuang Liang <changhuang.liang@starfivetech.com>, 
- stable@vger.kernel.org
-X-Mailer: b4 0.15.2
+	dkim=pass (1024-bit key) header.d=maintainer.cc header.i=@maintainer.cc header.a=rsa-sha256 header.s=fe-54a0ea1b23 header.b=UkBvSebE;
+	dkim=pass (1024-bit key, unprotected) header.d=forwardemail.net header.i=@forwardemail.net header.a=rsa-sha256 header.s=default header.b=eVPEvLhh
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=maintainer.cc;
+ h=MIME-Version: Content-Transfer-Encoding: Content-Type: References:
+ In-Reply-To: Date: Cc: To: From: Subject: Message-ID: CFBL-Address:
+ CFBL-Feedback-ID; q=dns/txt; s=fe-54a0ea1b23; t=1796351870;
+ bh=vrk9i7MDlSfmIU6WRtHnBJ61NS/nmDoSMiBBcTrJgQw=;
+ b=UkBvSebEev2X1QvDlSeiWScbrkGjav2FaGttYa1Pguc1l3fEpntKX9BLdi1gfx5Bbyp2hIgDb
+ M0D5PWZd+KoT9EsSWQiII8pDqMO+Hxc1cy1Cy3TajOoK0rvTyvO4wYX2miH2kc1xeJtQv++p7a6
+ M5CYCqXKTgDPIC0bF2PkfeU=
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=forwardemail.net;
+ h=MIME-Version: Content-Transfer-Encoding: Content-Type: References:
+ In-Reply-To: Date: Cc: To: From: Subject: Message-ID: CFBL-Address:
+ CFBL-Feedback-ID; q=dns/txt; s=default; t=1796351870;
+ bh=vrk9i7MDlSfmIU6WRtHnBJ61NS/nmDoSMiBBcTrJgQw=;
+ b=eVPEvLhhg+TtKj379ksNh6wOpr41lH4l4fJeiohpcUywkasNeRMJPANCeMRV27p8HoyNMOUim
+ MEAIJhr4Ybbwrd6P83oj0xrKgmZloPIPo/ze+UY7MGvpVhnySk7j3TssxxqdI2BHqmbgSy7K1Rx
+ KWKNJ/p+xGO+VyaUhtfky8I=
+CFBL-Feedback-ID: 6b12277bd6840ded548fe9cf:91f430839a31b80ab0a6f5ec91fa09c9
+CFBL-Address: abuse@forwardemail.net; report=arf
+X-Forward-Email-ID: 6b12277bd6840ded548fe9cf
+X-Forward-Email-Sender: rfc822; lyude.paul@maintainer.cc,
+ smtp.forwardemail.net, 121.127.44.73
+X-Forward-Email-Version: 2.19.47
+X-Forward-Email-Website: https://forwardemail.net
+X-Complaints-To: abuse@forwardemail.net
+X-Report-Abuse: abuse@forwardemail.net
+X-Report-Abuse-To: abuse@forwardemail.net
+Message-ID: <e56926b90b6deb4de4b507cce463e68182999ee5.camel@maintainer.cc>
+Subject: Re: [PATCH] drm/nouveau/gsp: Set the registry value length before
+ copying it
+From: Lyude Paul <lyude.paul@maintainer.cc>
+To: arina.kharlamova@mbzuai.ac.ae, Danilo Krummrich <dakr@kernel.org>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard
+ <mripard@kernel.org>, Thomas Zimmermann	 <tzimmermann@suse.de>, David
+ Airlie <airlied@gmail.com>, Simona Vetter	 <simona@ffwll.ch>, Kees Cook
+ <kees@kernel.org>, "Gustavo A. R. Silva"	 <gustavoars@kernel.org>, Timur
+ Tabi <ttabi@nvidia.com>
+Cc: dri-devel@lists.freedesktop.org, nouveau@lists.freedesktop.org, 
+	linux-hardening@vger.kernel.org, stable@vger.kernel.org
+Date: Thu, 03 Dec 2026 21:37:46 -0500
+In-Reply-To: <20261129-s2p-c18-v1-1-d4809e8f064b@mbzuai.ac.ae>
+References: <20261129-s2p-c18-v1-1-d4809e8f064b@mbzuai.ac.ae>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.58.3 (3.58.3-2.fc43) 
 X-Mailing-List: linux-hardening@vger.kernel.org
 List-Id: <linux-hardening.vger.kernel.org>
 List-Post: <mailto:linux-hardening@vger.kernel.org>
@@ -79,52 +91,68 @@ List-Unsubscribe: <mailto:linux-hardening+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hardening+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Date: Thu, 03 Dec 2026 16:15:49 -0800
-Message-Id: <20261203-clk-onecell-count-order-v1-11-2b0e4e8d9ea6@cressey.dev>
-In-Reply-To: <20261203-clk-onecell-count-order-v1-0-2b0e4e8d9ea6@cressey.dev>
-References: <20261203-clk-onecell-count-order-v1-0-2b0e4e8d9ea6@cressey.dev>
 
-hws[] is annotated with __counted_by(num), but zynqmp_register_clocks()
-fills it before zynqmp_clk_setup() sets num. The count is still zero
-with Clang 20 and 21, where kzalloc_flex() does not set it, and on v6.6
-to v6.19, which use kzalloc(). With __counted_by enabled,
-CONFIG_UBSAN_BOUNDS reports the accesses and CONFIG_UBSAN_TRAP makes the
-first one trap during probe.
+Reviewed-by: Lyude Paul <lyude.paul@maintainer.cc>
 
-Set num right after the allocation.
+Will push to drm-misc-next in a moment
 
-Found by an LLM-assisted check of __counted_by users.
-
-Fixes: f316cdff8d67 ("clk: Annotate struct clk_hw_onecell_data with __counted_by")
-Cc: stable@vger.kernel.org
-Signed-off-by: Ben Cressey <ben@cressey.dev>
----
- drivers/clk/zynqmp/clkc.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/drivers/clk/zynqmp/clkc.c b/drivers/clk/zynqmp/clkc.c
-index d62f1901d0ab5..88d1281c284b8 100644
---- a/drivers/clk/zynqmp/clkc.c
-+++ b/drivers/clk/zynqmp/clkc.c
-@@ -762,6 +762,7 @@ static int zynqmp_clk_setup(struct device_node *np)
- 	zynqmp_data = kzalloc_flex(*zynqmp_data, hws, clock_max_idx);
- 	if (!zynqmp_data)
- 		return -ENOMEM;
-+	zynqmp_data->num = clock_max_idx;
- 
- 	clock = kzalloc_objs(*clock, clock_max_idx);
- 	if (!clock) {
-@@ -772,7 +773,6 @@ static int zynqmp_clk_setup(struct device_node *np)
- 	zynqmp_get_clock_info();
- 	zynqmp_register_clocks(np);
- 
--	zynqmp_data->num = clock_max_idx;
- 	return of_clk_add_hw_provider(np, of_clk_hw_onecell_get, zynqmp_data);
- }
- 
-
--- 
-2.56.0
-
+On Sun, 2026-11-29 at 11:27 +0400, Arina Kharlamova via B4 Relay wrote:
+> From: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+>=20
+> binary[] in struct registry_list_entry is annotated
+> __counted_by(vlen),
+> but add_registry() copies the value into it before vlen is set, and
+> the
+> entry comes from kmalloc(). With FORTIFY_SOURCE and a compiler that
+> supports counted_by, the memcpy() is checked against an uninitialized
+> length and can trigger a fortify panic for string entries given with
+> NVreg_RegistryDwords.
+>=20
+> Set vlen right after the allocation.
+>=20
+> Fixes: b58a0bc904ff ("nouveau: add command-line GSP-RM registry
+> support")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+> ---
+> Found by checks derived from the spec2patch kernel API
+> specifications,
+> with the help of an AI coding assistant (Claude); I reviewed the
+> analysis and the fix.
+> ---
+> =C2=A0drivers/gpu/drm/nouveau/nvkm/subdev/gsp/rm/r535/gsp.c | 3 ++-
+> =C2=A01 file changed, 2 insertions(+), 1 deletion(-)
+>=20
+> diff --git a/drivers/gpu/drm/nouveau/nvkm/subdev/gsp/rm/r535/gsp.c
+> b/drivers/gpu/drm/nouveau/nvkm/subdev/gsp/rm/r535/gsp.c
+> index fe590a045d70..e10e41879639 100644
+> --- a/drivers/gpu/drm/nouveau/nvkm/subdev/gsp/rm/r535/gsp.c
+> +++ b/drivers/gpu/drm/nouveau/nvkm/subdev/gsp/rm/r535/gsp.c
+> @@ -426,6 +426,8 @@ static int add_registry(struct nvkm_gsp *gsp,
+> const char *key,
+> =C2=A0	if (!reg)
+> =C2=A0		return -ENOMEM;
+> =C2=A0
+> +	reg->vlen =3D length;
+> +
+> =C2=A0	switch (type) {
+> =C2=A0	case REGISTRY_TABLE_ENTRY_TYPE_DWORD:
+> =C2=A0		reg->dword =3D *(const u32 *)(data);
+> @@ -443,7 +445,6 @@ static int add_registry(struct nvkm_gsp *gsp,
+> const char *key,
+> =C2=A0
+> =C2=A0	memcpy(reg->key, key, nlen);
+> =C2=A0	reg->klen =3D nlen;
+> -	reg->vlen =3D length;
+> =C2=A0	reg->type =3D type;
+> =C2=A0
+> =C2=A0	list_add_tail(&reg->head, &gsp->registry_list);
+>=20
+> ---
+> base-commit: 25faec9ce61c01fb45abf812a222c5b43c3cd5c5
+> change-id: 20261129-s2p-c18-0874cdd482b1
+>=20
+> Best regards,
+> --=C2=A0=20
+> Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+>=20
