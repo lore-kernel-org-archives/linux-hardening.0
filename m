@@ -1,53 +1,66 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796386798;
-	b=sc/g1WJ3fCLae4A9c9PotDu6TVwFNsO3BO3mQtRc0SEJ4zpZCkqrXRcLIOLASG7EpbTV
-	 0MCSy6VDuKbiS+9RRPce2EbIGfWI8suf1fDGXDpKDgd0Q+iC9pQNp+iU8EIqge+eRoAU/
-	 HfMRvi4dRdPdyZp2q3mZGIWArBWHhVez8mR9oK00R+JGqqdgNA2CoQzMiCYkZwHuKuCLw
-	 CCf8ExYmkgC9/bHgkGYEYk1WGb5q1DM+aR39FSFPjLqS2iYnqhf7dZ/wJVSmCOOTqWkGi
-	 0OMOSNvMxeWhi4WA3EkI70QrIpsxfIFFQxk0TSoImjhjbp9Jz/hvzPIez9JIxQVGcMw==
+	t=1796387355;
+	b=WVOeOT7tTfr3vpHWx109GW8Ps25cUsHyMu+mh5OKMdauxePYx75EnvdRJr3IupveRaQl
+	 JbX6jccWMECt3ZM08cErswGvuDoJj6U8DEBBMhpX48n/0ZW1kEtZZm4KWiBMMXw8wI0gW
+	 feb2/FefN5MZE/ay5fOv9KFJHcL16J+DD9L9pB5SbHbcacPruQ4cnKm4i4e4/n1pHk3Vf
+	 TxOBGF4B0X7cpRBjOmuol0Z3EcBK/E6scaRajtbBSGPJ30AgcYpGbvzI3kW0Kp+jeCmhK
+	 uvTf5016nul0Tb5lEed5v2IZ8uCCShZAi/YN0y0noFEiNELNJhy/CfDWNmg2Uiwtlpw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796386798;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796387355;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=RwniX2FrjXmxO97mxdLpcHCp9grpysG7WRJCL2E1iIo=;
-	b=Zbd2PQvG2Y4tn3H0Dn5hMbfEKdZur5P2mwr0Lq5qH/rI+QeDF2ksthAsukUoRQYkDeI6
-	 Mp1eH1wroaXb0FXXOpDGZm5cjG/5/rGalBYUKn0Vs9OGBpAKSSgTfc+zkKdO2BnUcKu1H
-	 X47uKJhQigMWl0p944c8FSvuRo8UgzRP+o+YeocoG9rhIYrOpZMgTwHpRSHG4yhlAz41/
-	 aABGfl4sP9XFd9hsUUanXoalBLPfuCN3T0I8KoQtEQcE9Cf9DxLqjuJODSb/OynWddNGN
-	 16gTj9nz+1Isr+22qOiCzgZySGFkkjTFO5CWIkete/NXRXt3+Ups3TJyBVoSERaQJgw==
+	bh=H4qz7o8SZzaR1t8TVl+EmJodiiZIRlmhMZn31zJY50M=;
+	b=0OwVW+yiBWINNqkGlKa1TUnXWhs+IrBjyreEW3idSQ73OdobLAw2CT/QHT4cwAWzikbD
+	 wjPlLxIH/1bxFizPDlCLCTw4t2kEQYS6bDVLfHGRVKTqX5dhds6tOU8isxcplGXX6Z8Ya
+	 w6PKsIjaG8DCbNyHOeemSDwXLgcTN9ZhUs78mqihQIGjG8foTnhG/EToACt7cGeLKSdBX
+	 rtaLqXk8zXfYLRWumq+K/NcYw49a6UPOU5iZyEpjGNBDGkaPytpQ9PjkG9idJRjLr4Ies
+	 /36kDMFowstCDr1a5wXntxpMoYXt3RYMZieavjKQzAPnKFNZKBiN15BesSvA0nUElUw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ixc5pVry;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ndau03EL;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 683A1606A322;
-	Fri,  4 Dec 2026 12:19:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44D45606A322;
+	Fri,  4 Dec 2026 12:29:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ixc5pVry
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 14A601F0092C;
-	Fri,  4 Dec 2026 12:19:56 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ndau03EL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 01DDD1F00897;
+	Fri,  4 Dec 2026 12:29:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796386798;
-	bh=RwniX2FrjXmxO97mxdLpcHCp9grpysG7WRJCL2E1iIo=;
+	s=k20260515; t=1796387355;
+	bh=H4qz7o8SZzaR1t8TVl+EmJodiiZIRlmhMZn31zJY50M=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=ixc5pVry0xrf5LorCFprHf/oOruFngMHZtoSJhVKV5UdO5mRKGAG+5no/wunL5Pgk
-	 aBb7uOVsuxTS8VAAyaVCUQpIeeFFjekThZUmZxUlF5qUT02lLbkUpkV6LpOamkx6Z5
-	 8nZOuVVvA/R7AaVIRIvzHC7LGL6KQ6TaGIZEud90hyyIVybQpEHG4kTV8pie49lkkm
-	 J3qOCW6fTDYEnUCrxNYd/11pmL8+9AQH8C7SWVs+lZ1am5GSbUBKb4ZRtRtgvqwROT
-	 GCjnNps8PZ2dXsN0BysLB4Yq5twqk7+sJDHDA+YKlvwbF3/u0jT3sLqzINvL5ESkjf
-	 CzRNlX4wOzm+Q==
-Date: Fri, 4 Dec 2026 13:19:53 +0100
+	b=Ndau03EL/BaXLo6IXtLjOEVknx+Gyn9QtfM0TQOQTEPg85BG/UkoYMw/wFerMtTB8
+	 flNm62dnnRNQvSLkCkmoZ8PgGiBalFGGCnMsAvOH9mlN+rbx4grHRDMASCZLsV75K6
+	 dDy1pydTmz3pVgBMR3DWOkJvyv9I+Dsa/qkBlaZaaMKEK06HzB20uyE+l9KhyNGjnj
+	 KhLSwoddx7puprDOpPxVdJbpC5cOrKT8Pv36xPSmpmt6eAa4Ppu3UFgOsTftcbr6B6
+	 SPLMI9Gpdgzk/x5ddqeE0GN2fez+gZTTWUeKhIW+SF7iiuxjlfici1Aedc8n9YvPh/
+	 LMOl7pylXgEsQ==
+Date: Fri, 4 Dec 2026 13:29:07 +0100
 From: Alejandro Colomar <alx+linux-hardening@kernel.org>
-To: Anggara Putra <anggaraputra87.ap@gmail.com>
-Cc: linux-pm@vger.kernel.org, rafael@kernel.org, viresh.kumar@linaro.org, 
-	linux-hardening@vger.kernel.org
-Subject: Re: [PATCH] cpufreq: Allow a terminator after a full-length driver
- name
-Message-ID: <axKvq9eRSB865SmT@devuan>
-References: <CALo22m0A=hEDO3uopK3-gn9LOpJweOPVvPLOFqv=h0G5PkMQPw@mail.gmail.com>
+To: Alejandro Colomar <alx@kernel.org>, Andy Shevchenko <andy@kernel.org>, 
+	Kees Cook <kees@kernel.org>
+Cc: linux-hardening@vger.kernel.org, Krzysztof Kozlowski <krzk@kernel.org>, 
+	"Maciej W. Rozycki" <macro@orcam.me.uk>, Geert Uytterhoeven <geert@linux-m68k.org>, 
+	Andreas Schwab <schwab@linux-m68k.org>, Andy Shevchenko <andy@kernel.org>, 
+	Bartosz Golaszewski <brgl@kernel.org>, Daniel Scally <djrscally@gmail.com>, 
+	Danilo Krummrich <dakr@kernel.org>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+	Hans Verkuil <hverkuil-cisco@xs4all.nl>, Heikki Krogerus <heikki.krogerus@linux.intel.com>, 
+	Joe Perches <joe@perches.com>, Johan Hovold <johan@kernel.org>, Kees Cook <kees@kernel.org>, 
+	Laurent Pinchart <laurent.pinchart@ideasonboard.com>, Len Brown <lenb@kernel.org>, 
+	Linus Torvalds <torvalds@linux-foundation.org>, Linus Walleij <linusw@kernel.org>, 
+	Namhyung Kim <namhyung@kernel.org>, "Rafael J. Wysocki" <rafael@kernel.org>, 
+	Rob Herring <robh@kernel.org>, Sakari Ailus <sakari.ailus@linux.intel.com>, 
+	Saravana Kannan <saravanak@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
+	Tom Zanussi <zanussi@kernel.org>, linux-acpi@vger.kernel.org, driver-core@lists.linux.dev, 
+	linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, linux-gpio@vger.kernel.org
+Subject: Re: [PATCH v8 0/4] Add strprefix() and fix a bug with it
+Message-ID: <axKxwhUiNoSqZ4kt@devuan>
+References: <cover.1793876837.git.alx@kernel.org>
+ <cover.1795695151.git.alx@kernel.org>
 X-Mailing-List: linux-hardening@vger.kernel.org
 List-Id: <linux-hardening.vger.kernel.org>
 List-Post: <mailto:linux-hardening@vger.kernel.org>
@@ -58,124 +71,228 @@ List-Owner: <mailto:linux-hardening+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="5qxke7jtpgy7b2o3"
+	protocol="application/pgp-signature"; boundary="rix3gpwvwznkhjfj"
 Content-Disposition: inline
-In-Reply-To: <CALo22m0A=hEDO3uopK3-gn9LOpJweOPVvPLOFqv=h0G5PkMQPw@mail.gmail.com>
+In-Reply-To: <cover.1795695151.git.alx@kernel.org>
 
 
---5qxke7jtpgy7b2o3
+--rix3gpwvwznkhjfj
 Content-Type: text/plain; protected-headers=v1; charset=utf-8
 Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
 From: Alejandro Colomar <alx+linux-hardening@kernel.org>
-To: Anggara Putra <anggaraputra87.ap@gmail.com>
-Cc: linux-pm@vger.kernel.org, rafael@kernel.org, viresh.kumar@linaro.org, 
-	linux-hardening@vger.kernel.org
-Subject: Re: [PATCH] cpufreq: Allow a terminator after a full-length driver
- name
-Message-ID: <axKvq9eRSB865SmT@devuan>
-References: <CALo22m0A=hEDO3uopK3-gn9LOpJweOPVvPLOFqv=h0G5PkMQPw@mail.gmail.com>
+To: Alejandro Colomar <alx@kernel.org>, Andy Shevchenko <andy@kernel.org>, 
+	Kees Cook <kees@kernel.org>
+Cc: linux-hardening@vger.kernel.org, Krzysztof Kozlowski <krzk@kernel.org>, 
+	"Maciej W. Rozycki" <macro@orcam.me.uk>, Geert Uytterhoeven <geert@linux-m68k.org>, 
+	Andreas Schwab <schwab@linux-m68k.org>, Andy Shevchenko <andy@kernel.org>, 
+	Bartosz Golaszewski <brgl@kernel.org>, Daniel Scally <djrscally@gmail.com>, 
+	Danilo Krummrich <dakr@kernel.org>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+	Hans Verkuil <hverkuil-cisco@xs4all.nl>, Heikki Krogerus <heikki.krogerus@linux.intel.com>, 
+	Joe Perches <joe@perches.com>, Johan Hovold <johan@kernel.org>, Kees Cook <kees@kernel.org>, 
+	Laurent Pinchart <laurent.pinchart@ideasonboard.com>, Len Brown <lenb@kernel.org>, 
+	Linus Torvalds <torvalds@linux-foundation.org>, Linus Walleij <linusw@kernel.org>, 
+	Namhyung Kim <namhyung@kernel.org>, "Rafael J. Wysocki" <rafael@kernel.org>, 
+	Rob Herring <robh@kernel.org>, Sakari Ailus <sakari.ailus@linux.intel.com>, 
+	Saravana Kannan <saravanak@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
+	Tom Zanussi <zanussi@kernel.org>, linux-acpi@vger.kernel.org, driver-core@lists.linux.dev, 
+	linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, linux-gpio@vger.kernel.org
+Subject: Re: [PATCH v8 0/4] Add strprefix() and fix a bug with it
+Message-ID: <axKxwhUiNoSqZ4kt@devuan>
+References: <cover.1793876837.git.alx@kernel.org>
+ <cover.1795695151.git.alx@kernel.org>
 MIME-Version: 1.0
-In-Reply-To: <CALo22m0A=hEDO3uopK3-gn9LOpJweOPVvPLOFqv=h0G5PkMQPw@mail.gmail.com>
+In-Reply-To: <cover.1795695151.git.alx@kernel.org>
 
-Hi Anggara,
+Hi,
 
-> Date: 2026-12-04 10:38:08+0700
-> From: Anggara Putra <anggaraputra87.ap@gmail.com>
->
-> "kirkwood-cpufreq" fills all 16 bytes of the driver name. The
-> scaling_driver attribute formats it with %s, and its 17-byte
-> output limit leaves room for only 16 characters and the NUL.
->=20
-> Reserve a byte for the driver's name terminator and use sysfs_emit()
-> to fit the complete name and newline. Governor names keep their
-> existing size.
->=20
-> OpenAI Codex assisted with the patch, commit message, and local tests
-> using the public KSPP compiler diagnostics.
->=20
-> Fixes: 2a4bd9f0db24 ("cpufreq: kirkwood: Add a cpufreq driver for
-> Marvell Kirkwood SoCs")
-> Link: https://github.com/KSPP/linux/issues/374
-> Signed-off-by: Anggara Putra <anggaraputra87.ap@gmail.com>
-> ---
-> The Kirkwood driver and CPUfreq core built for ARM. In the rebuilt
-> driver object, the 17-byte name field contains "kirkwood-cpufreq"
-> followed by its terminating NUL.
-> The scaling_driver attribute was not read on Kirkwood hardware.
->=20
->  drivers/cpufreq/cpufreq.c | 2 +-
->  include/linux/cpufreq.h   | 4 +---
->  2 files changed, 2 insertions(+), 4 deletions(-)
->=20
-> diff --git a/drivers/cpufreq/cpufreq.c b/drivers/cpufreq/cpufreq.c
-> index 4332cb1..a6885e1 100644
-> --- a/drivers/cpufreq/cpufreq.c
-> +++ b/drivers/cpufreq/cpufreq.c
-> @@ -841,7 +841,7 @@
->   */
->  static ssize_t show_scaling_driver(struct cpufreq_policy *policy, char *=
-buf)
->  {
-> -       return scnprintf(buf, CPUFREQ_NAME_PLEN, "%s\n", cpufreq_driver->=
-name);
-> +       return sysfs_emit(buf, "%s\n", cpufreq_driver->name);
-
-How does this know the buffer size?  Won't this overflow the buffer
-given a too-long string?
+Here's a gentle ping on this patch set.
 
 
 Have a lovely day!
 Alex
 
->  }
+> Date: 2026-11-26 13:17:12+0100
+> From: Alejandro Colomar <alx@kernel.org>
+>
+> Hi!
 >=20
->  /*
-> diff --git a/include/linux/cpufreq.h b/include/linux/cpufreq.h
-> index be1eaa4..0f6c0f5 100644
-> --- a/include/linux/cpufreq.h
-> +++ b/include/linux/cpufreq.h
-> @@ -31,8 +31,6 @@
->  #define CPUFREQ_DEFAULT_TRANSITION_LATENCY_NS  NSEC_PER_MSEC
+> str_has_prefix() is based on sizes and lengths, which means it must
+> overload the valid length 0 to mean not found.  This is a typical
+> consequence of choosing to design an API around sizes and lengths, and
+> vanishes when moving to pointer-based similar APIs.
 >=20
->  #define CPUFREQ_NAME_LEN               16
-> -/* Print length for names. Extra 1 space for accommodating '\n' in print=
-s */
-> -#define CPUFREQ_NAME_PLEN              (CPUFREQ_NAME_LEN + 1)
+> According to its author (Steven R.), str_has_prefix() was never meant to
+> accept an empty prefix, but that's not documented, and there's no
+> obvious reason why that would be acceptable for a generic string
+> function (as opposed to a function very specific to its original use).
+> Anyway, as suggested by Steven, I've added a WARN_ON_ONCE() to catch
+> such uses, and also added documentation stating this limitation.
 >=20
->  struct cpufreq_governor;
+> If the function had been named something like strprefix_len(), that
+> design would have made sense, but being called str_has_prefix(), the
+> obvious way to call it will result in bugs, because the name contradicts
+> its intended use.
 >=20
-> @@ -353,7 +351,7 @@ __ATTR(_name, 0644, show_##_name, store_##_name)
+> Users of strings need a function whose behavior extends naturally to the
+> empty string, and we can do better, by returning a pointer.  And indeed,
+> users have ended up using str_has_prefix() with empty prefix, expecting
+> it to work (as is natural of a generic string API with that name).
+>=20
+> This patch set adds strprefix(), and uses strprefix() in one place to
+> fix a bug reported by Bartosz.
+>=20
+> It also adds streq(3), just because it simplifies the tests, and is also
+> a nice interface.
+>=20
+> This patch set doesn't include the sibling strsuffix(), and also doesn't
+> replace any other cases which would benefit from strprefix(), to allow
+> merging it quickly.  I'll work on a follow-up patch, including the
+> patches from v6 that have been dropped in this v7, after this has been
+> applied.
 >=20
 >=20
->  struct cpufreq_driver {
-> -       char            name[CPUFREQ_NAME_LEN];
-> +       char            name[CPUFREQ_NAME_LEN + 1];
->         u16             flags;
->         void            *driver_data;
+> Have a lovely day!
+> Alex
 >=20
+>=20
+> Changes in v8
+> ~~~~~~~~~~~~~
+>=20
+> -  [*/4]
+>    -  Add Tested-by and Reviewed-by tags.
+> -  [4/4]
+>    -  Remove Message-ID tags.  [Andy, Geert, Bartosz]
+>=20
+> See the range-diff and interdiff below.
+>=20
+> v1: <https://lore.kernel.org/linux-hardening/cover.1793876837.git.alx@ker=
+nel.org/>
+> v2: <https://lore.kernel.org/linux-hardening/cover.1793882260.git.alx@ker=
+nel.org/>
+> v3: <https://lore.kernel.org/linux-hardening/cover.1794323750.git.alx@ker=
+nel.org/>
+> v4: <https://lore.kernel.org/linux-hardening/cover.1794425425.git.alx@ker=
+nel.org/>
+> v5: <https://lore.kernel.org/linux-hardening/cover.1794574496.git.alx@ker=
+nel.org/>
+> v6: <https://lore.kernel.org/linux-hardening/cover.1794667407.git.alx@ker=
+nel.org/>
+> v7: <https://lore.kernel.org/linux-hardening/cover.1795639368.git.alx@ker=
+nel.org/>
+>=20
+> Testing
+> ~~~~~~~
+>=20
+> Since there are no code changes since v7, I haven't tested again.
+> See the link for v7 above to see the testing of v7.  Bartosz also
+> tested v7.
+>=20
+>=20
+> Alejandro Colomar (4):
+>   string: Add streq()
+>   string: Add strprefix()
+>   string: Document corner-case misbehavior in str_has_prefix() for empty
+>     prefix
+>   device property: Fix fwnode_name_eq() for empty node names
+>=20
+>  drivers/base/property.c            |  5 +---
+>  drivers/clk/socfpga/clk-gate-a10.c |  2 --
+>  drivers/clk/socfpga/clk.h          |  1 -
+>  include/linux/string.h             | 42 +++++++++++++++++++++++++++---
+>  lib/tests/string_kunit.c           | 22 ++++++++++++++++
+>  5 files changed, 61 insertions(+), 11 deletions(-)
+>=20
+> Interdiff against v7:
+> Range-diff against v7:
+> 1:  ad8500a6eb0a ! 1:  8f3840fa232e string: Add streq()
+>     @@ Commit message
+>     =20
+>          This removes some driver-specific definitions of streq(3).
+>     =20
+>     +    Tested-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm=
+=2Ecom>
+>     +    Reviewed-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualco=
+mm.com>
+>          Signed-off-by: Alejandro Colomar <alx@kernel.org>
+>     =20
+>       ## drivers/clk/socfpga/clk-gate-a10.c ##
+> 2:  b32d70163fb4 ! 2:  a688f0a1c20a string: Add strprefix()
+>     @@ Commit message
+>     =20
+>          Closes: https://lore.kernel.org/linux-hardening/20261104-fwnode-=
+for-each-prop-v1-1-6e28fe1c72c4@oss.qualcomm.com/
+>          Reported-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualco=
+mm.com>
+>     +    Tested-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm=
+=2Ecom>
+>     +    Reviewed-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualco=
+mm.com>
+>          Signed-off-by: Alejandro Colomar <alx@kernel.org>
+>     =20
+>       ## include/linux/string.h ##
+> 3:  c4131a109098 ! 3:  fb24c7a543f8 string: Document corner-case misbehav=
+ior in str_has_prefix() for empty prefix
+>     @@ Commit message
+>     =20
+>          Closes: https://lore.kernel.org/linux-hardening/20261104-fwnode-=
+for-each-prop-v1-1-6e28fe1c72c4@oss.qualcomm.com/
+>          Reported-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualco=
+mm.com>
+>     +    Tested-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm=
+=2Ecom>
+>     +    Reviewed-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualco=
+mm.com>
+>          Signed-off-by: Alejandro Colomar <alx@kernel.org>
+>     =20
+>       ## include/linux/string.h ##
+> 4:  396395e1d02c ! 4:  5c23d229235a device property: Fix fwnode_name_eq()=
+ for empty node names
+>     @@ Commit message
+>          Closes: https://lore.kernel.org/linux-hardening/20261104-fwnode-=
+for-each-prop-v1-1-6e28fe1c72c4@oss.qualcomm.com/
+>          Reported-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualco=
+mm.com>
+>          Reviewed-by: Sakari Ailus <sakari.ailus@linux.intel.com>
+>     -    Message-ID: <avrSUUM3HMgxTNpl@kekkonen.localdomain>
+>          Reviewed-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualco=
+mm.com>
+>     -    Message-ID: <nat4ilqmzzpuyrjbuahl367ip22tfnmjorydlppuwqiscxaujo@=
+kf63j4lb3flk>
+>          Tested-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm=
+=2Ecom>
+>     -    Message-ID: <nat4ilqmzzpuyrjbuahl367ip22tfnmjorydlppuwqiscxaujo@=
+kf63j4lb3flk>
+>          Signed-off-by: Alejandro Colomar <alx@kernel.org>
+>     =20
+>       ## drivers/base/property.c ##
+> --=20
+> 2.55.0
+>=20
+
+
 
 --=20
 <https://www.alejandro-colomar.es>
 
---5qxke7jtpgy7b2o3
+--rix3gpwvwznkhjfj
 Content-Type: application/pgp-signature; name="signature.asc"
 
 -----BEGIN PGP SIGNATURE-----
 
-iQIzBAABCgAdFiEES7Jt9u9GbmlWADAi64mZXMKQwqkFAmsSr+AACgkQ64mZXMKQ
-wqlxhg//XttifXzNqrQ3DP5wHb8A2SmN764lLhNNNOINX+6HUkqkBkncmnDZ/VUo
-fXC4IAD+IxSTiL9E9asgm+kAvO6MNX78FeoSQKh9YMw9f3eqzEHqo9tcAgiXvxyV
-uL1r4VTfuQcmxP2XuUVV9Hhj5+5yNTAQAjPGu06iZhHLO+oJSSkHcjNxsLUOkSFo
-4jypfMkxaDBvsP5CQR0TI0beJjdhOP1MDtqcSnRRmefvzZLgHVfNGsnZb5WYpIJJ
-djLmFAARjFaYPJGirOcgrxYcrKXSV/s2LrfSR3Z4AOWCdHLDk6F3EY8FNZvvokks
-/7emT0Hr/M18WqZk9HBdw+TCvOIBLwqmRqMNOK0ruHgQIuPnl4JCwwEwd8GAkbPV
-DsJGI2kYt+Bx0BgvNoTMqMFIXlKpHnhbwCHgbDJLvwg2fspxrW4AGlPw5p8DD+pE
-q/uk3U7TSPtWOvKKziDS4Y5ae8V8Y0bHIV1ia5PxsfkwVlqyl0PFQFfz4qlewa8H
-WJ9hn1clAYPOLmBqShyEQQL8WIMXJhK4eL4/lm7qxW6Vlco98ySMRgmvXMbRJ6d/
-Hkxc5K4DQuaGjRZq22WFPBODKGjsnU3vV8evXiiZXOhX/sLqJldyGdqSn9Aj4B/7
-jGnaL1aBo9TKP0kj0y1h9uaX5GvthJshglc0ifN+ydliWzeNJsM=
-=nAnO
+iQIzBAABCgAdFiEES7Jt9u9GbmlWADAi64mZXMKQwqkFAmsSshIACgkQ64mZXMKQ
+wql5GA/9Hsw90/6ZXHUiJgh15ujBXY6Cwrg3FYvuafTrJQWUDzSn2QFajAnEp2bs
+x3zt6GthmXnVOfjMSc7ughVyKoKTg/RGoJF861I++FtLnZ5Y6lZLZJ5UV80dRs/t
+tQpBRUuKrkH3rnasWcfkmBvz2gJFMWu/e4ugk8KOXirnYPEhAQWzgFJUUkNBkMrG
+G3VWCN6qmUG1suR0EABFBzHPk89jiZ+2UhbjMSAOndqR345A40H9xX65X3kgSCix
+V/olDL1p0J24ydsHvtIh7b/azpT9MumDwswXd9XcKNZDtwAmMor/+zJmAX+KdG1I
+g+l19syGqkUhbVrH5w87I01klHtQa1punSOfwz8qs1VLDvqJzraG28uhnTxM5hVH
+shE9NxMXBYsXZP8U/IXEVoBYS0y6KvkQ8gAof1AHaTvPw/jqFHGvloEOjtIBM79R
+eUf0l6ZQ7VKcmENv+g+2pYHQb/mxOsT1OCM2OhslnNdao5xwd95L0LhsulUu6xfn
+zZxPs1mJuehaI425Y5Qom5Mmxfxia3PCDNlDIJstDqsW9McwnuNXPDAjwmggCM5H
+aZozkVjkfjAoDAmQrb7t6Yion6VlreFKeXZ7yHS30mqIuAsq3LY/A1nTWQZWtIh/
+UsaZKPsKwNx2Js7KL2Uvtg8+bJ6qFfsfI32KggyjFyRkIVpC6oI=
+=flwD
 -----END PGP SIGNATURE-----
 
---5qxke7jtpgy7b2o3--
+--rix3gpwvwznkhjfj--
