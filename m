@@ -1,88 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.135
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796436281;
-	b=GPyzwL/UoGLdZNJDQyo+qaQeJ/pl2NMS/PJgV6in5oG75TUBSHoY5vR3yTd/w5zciF65
-	 MPxYkI9Q909WshLnF0E3Us/jUeTpFZVTqVaYNsjrKZL5kSKQ3AY5yyFdwcP82UlMmr898
-	 9o031CJ5SwfoB7UxOI4+yTyojNzGtP84c6+Rv/SgXRajFC1p+HfE8t9g4eCT6MLepjvZ/
-	 0D2LzcoKD7Z3Cxj4vVKq8a57Lubt71cTEjl12hVlQjlUMTDQuggrlizRTPHcynUiINCJR
-	 KKcDS5xXZgBiNrGW+KGusykNaocLWVg6LQ109aTX2WMlbSNelvwbp6myglHLTntTdzw==
+	t=1796457712;
+	b=ktqvZlCFUK6JJt0C8ZSCjSn3DG7R6K3mvv5d/GKbex5IfTA22tpUCZt6fL4KROJm0WCJ
+	 IIMFhpEALor3qFq0gBG+nGiVW4IcdvB10S/NlTlzmRZKxa6D5Mn5N2F8flgNUWeitAlFs
+	 qHv9Jq457yGZZN2rtSwtChIQtLEoynts2CVPQwaMgDDre2tgDGTDZh3OYWpYiNX8LGh7K
+	 g37QZXINB4mcxQ9iuPjpLegQUkzKkWnY8sjRng/DV0jfWNlUP48e4+g/jDCLHq/SAV8AL
+	 YmNymSCV48RS2PVRIVYwEteG6ZQ+m9UWGhTpnzbPrgc85NrlZjg1nE3HYQBd1QUAXSQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796436281;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796457712;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:X-B4-Tracking:In-Reply-To:References:To:Cc:X-Mailer;
-	bh=UIZEvC6E24zm7zcailS0YjL15SkstqwszYSl73H39DM=;
-	b=tEwdVRbJtFGQk7kRbwBaKMCnDy6OTmEviC5yE3ERCCzGt3xJCfttj4uiCyVEa+7znzV1
-	 sHRTGQ8lSHEkeT+O/G4H3mynscIRv+i9wJku9kc6wV4blhNKUyrF9xlwi8XrHr+oscZvM
-	 6L3F7XZGsjmCI4B7sJMU5glW0y8AhSOOeiAU+I4Ccax3MwKDvl+oa03cnFZuvgH0q9uIb
-	 DPIw0dQ0neaY1CxK1jEWxYkZgunZt2HmQRFgma6f51BEOSDtGwV5m6iYKlrDI84fu7cx4
-	 YRqagu+7WDJe4iHUyySOe9zITBm3iE6BcNUVOx/4dc0BlDSlB4ZTpuTJ0FVWRUfzgYg==
+	 Date:From:To:Cc:Subject:In-Reply-To:References:Message-ID:
+	 MIME-Version:Content-Type:Content-Disposition:User-Agent;
+	bh=ZPSZySkF5pUO/9msF0qVa4Kx3hhO4gluHyEsPQIasyI=;
+	b=xqmP3RZBlPvbY2hpAtzLWN8HBVhGS5u07SdbzdDsFihKbnl509efmM8zamYdPiHlUFJY
+	 Mdkc1iyqWWqwKiXTxygdrOB0X8jqBK1l79XarV5eFNE70S+F8Mor/WUoVmzE6BdovZGMy
+	 PqH1zd+/HmqlUbWDb+S7/yLUTsspD0Jk3t8NJgpyPWV0JYbgk/ziNSGl31xhlD8mmDVBX
+	 Fvo7lqilgV+TOQcj0Y/sjgZd7uDudhgx4LNs7n9aFr8O1ZExF0kJDSahrEdr2g1TYv1SX
+	 udenslQA6JdSZzKoodYErnZjUoikGKDNKkZvhJuuHzA+Uu1PIrXxl7eqKlnBTsrQEuA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Byde+TFO;
-	arc=none smtp.remote-ip=74.125.82.41
-Received: from mail-dl1-f41.google.com (mail-dl1-f41.google.com [74.125.82.41])
+	dmarc=pass header.from=chrisdown.name;
+	spf=pass smtp.mailfrom=chrisdown.name;
+	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=JHsGxAbM;
+	arc=none smtp.remote-ip=74.125.224.135
+Received: from mail-yx2-f7.google.com (mail-yx2-f7.google.com [74.125.224.135])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17267606A32D
-	for <linux-hardening@vger.kernel.org>; Sat,  5 Dec 2026 02:04:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 17267606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11AF4606A330
+	for <linux-hardening@vger.kernel.org>; Sat,  5 Dec 2026 08:01:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 11AF4606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Byde+TFO
-Received: by mail-dl1-f41.google.com with SMTP id a92af1059eb24-170135e43c7so3552696c88.0
-        for <linux-hardening@vger.kernel.org>; Fri, 04 Dec 2026 18:04:39 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=JHsGxAbM
+Received: by mail-yx2-f7.google.com with SMTP id 956f58d0204a3-67a3d39e406so688794d50.1
+        for <linux-hardening@vger.kernel.org>; Sat, 05 Dec 2026 00:01:51 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796436279; x=1797041079; darn=vger.kernel.org;
-        h=cc:to:references:in-reply-to:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=UIZEvC6E24zm7zcailS0YjL15SkstqwszYSl73H39DM=;
-        b=Byde+TFOHY4PN4t/ZsgwzWD10zu/xNNuSzgMkoNAFy4jpAMki63OegtUK1guT37D43
-         JkY6cDD5+76Fb+mmcnq9/FDD6wnkbglo4ChP0Mt9dyVpz55+YBVkj1q/DmT5YYGp9gdY
-         siHMyAY34sXHPiCM7CvgaISJpYOlLIU+EHw+nPSGXR94LpoDyAOkchR0TFUKoWBG6KnD
-         rLVHHgPFjk7e4af+Zm+YeKq+j7J1qGrmvpEJsXbNI/WBcV/50OBRgHSKkwWk0nSHWh5R
-         m8LY72oPjHPgW+zYspZguXa6PWo4yoZtMnERJW3u+ek8q0vGCjKnkNCIc51F/gVA06aC
-         H9aQ==
+        d=chrisdown.name; s=google; t=1796457711; x=1797062511; darn=vger.kernel.org;
+        h=user-agent:content-disposition:content-type:mime-version:message-id
+         :references:in-reply-to:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=ZPSZySkF5pUO/9msF0qVa4Kx3hhO4gluHyEsPQIasyI=;
+        b=JHsGxAbM2tto+T9VyazInjHkb1Vr1ZK026UBaqqqwNbSzh3vQGvd+IZ9f90JyAOVwP
+         QRmcC+MLGf56+74KL0+hVkDPvfsZxJOXm5wmuy51qL2gqB5vb2Dr01a6MdacCeTXljlA
+         aaJkZwNs6kONmabhoTsYpmEsiKcMxrHKqfvQ4=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796436279; x=1797041079;
-        h=cc:to:references:in-reply-to:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
+        d=1e100.net; s=20260707; t=1796457711; x=1797062511;
+        h=user-agent:content-disposition:content-type:mime-version:message-id
+         :references:in-reply-to:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=UIZEvC6E24zm7zcailS0YjL15SkstqwszYSl73H39DM=;
-        b=vrQEYlKUP9XH3KoO5nBZxGmi+/dkvz3X6iOfEKhMlZtBPDPWrs1YgsxHjVeZlJcEgy
-         BAqs2wd20WiHpqrF4tGVWgyuxtZyAMj4D9JfsrHDcknLbGvxIepc4CBA5PQ61/4TocZf
-         etJ2zlUKYAgF0iGM6Z4E0kyEJlMX++P1g41LjflOXIkdM9UDu7Z50i9ej8J3eE9dhqQP
-         vB3HCk8fJw9GW4dSuYD2ODO/3qrJti0vgBMiQhbvyrpeGGecpx6EydHH1fxwnk38pDBX
-         nttqjDYUloLA7oulmMvbHgXtqfKdoAPC27ZG3lobTHMspjLVqa28o0eti/k+BTKkINNL
-         w/Ww==
-X-Forwarded-Encrypted: i=1; AL+hErEmq2dYTvv/7FNThP3GFdKKQa3apWwwy97ZmeLSOWHU+Edkp+Lh1w19bcbtVuvnBOReSQrJnRCiYPOEckPVSF8=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+qbRFxpCPHOREKWc0uCoMpIkRy/X8sckm/I06xYCHKGsXjsJXq
-	jxHe+pHSq7WKgt3cXsry77EGz9TTGlzX44MM8kLJ8g+ZS8so7n+i69/g
-X-Gm-Gg: AZFdTZc3OAbjcMzAdKmcCHes1Vdw/OTQ/ZvIsHvxHZQZK70JUT2rrCz75YOZsN0wq4u
-	l5InKuGQt5ga8lJrWjBqkHI3raNyXFiPfIwO9CFqczWxv+tJhHIneRJe1WiOdAItJhxBgeE644r
-	qNXdMoVLRW5/Vpz3S+J9+A+Il/c3lohn9fdD+qEJfNoDJl5bRh93H4rJKcTCSRhkk37Cvk8Yaln
-	tjwRddc20FjhoOp2/yjC2GJmshbYRrtRfPr8irajJe9RgyZWI+kHbpZMif8JpSymBZUXOIjVIin
-	qH1mF4SFRh0THXEpCLE9F+l3VVnl0Xw8gC99m5xbNpRw22HGgQhqzD9WvDHAFt+53/nyHM+s/WE
-	ujOoumnFBPJBBy1fKTx6VF+HrLdNqHdyqP6IDvpR1wQRUPOZZTa8vJp42Mdjl62gzqF86gjHx7j
-	hlnmy//ekPfGg6gj3QxLaWxD4hovGFaXZtsoITkXynDfSjxu4RFMkcIcaVfGFgAUKf3vI+0aLCr
-	fszr5Ue4ScoNqPMq3nqVoSaBeA35Y3mHURbE4cGMd+IvqQM66o90LAAGku5Pc5L2dBF4sZoAAsI
-	H5Y9eip/SFHn70iHbWsl3c0jm7UJ5flsu9YSm9N3dA==
-X-Received: by 2002:a05:7022:282:10b0:16d:1e24:5cc3 with SMTP id a92af1059eb24-1b5d70f1982mr3293018c88.19.1796436279097;
-        Fri, 04 Dec 2026 18:04:39 -0800 (PST)
-Received: from [127.0.1.1] ([2603:8002:ad40:56f0:1752:467f:bbe0:66f9])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d642de41sm10493155c88.3.2026.12.04.18.04.38
+        bh=ZPSZySkF5pUO/9msF0qVa4Kx3hhO4gluHyEsPQIasyI=;
+        b=WHghnaxJqRebsmR/9nH8k6eHfVVlF/oPRQY/FqwXX+VUaaStIoekmRmvR++v4AEnKE
+         f8G9t5jzazdCYFXX3ZixFftFpgZzcTz8j0zp//NyRx1SrdnKOHMXyJtKfIVzwggWgcJ0
+         edGIDuZIfogrsQ4hRmjh3iOe55ldnz91UIMNLNfHo1tcCyZFDsZhY4Y8loYN915hH2/r
+         Yx7gdpDNZ/C2Lvq0dGdbfXc4tsvBO32y79x28XB3zh89ejJZp9eFHhcU0GP9n9E3XCHE
+         FbWZ9VdKOvWtxftZ1Y6obkcOgOs/n8Dh3BweP3AHvf5qdZTN7xfnhiozxcOkR5ezzZJj
+         uP0A==
+X-Forwarded-Encrypted: i=1; AL+hErHpG5Sn805+j9O6BUPCqJDWMqJiqXyLrCaTYxc6yjAFRmNH5ltLw8Om5GG2oKu5eExDQNIaXB+GLAnTtqP0ixg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHRboIhC8EuqWrLXLhWuBRvkRgS0iXa65PxJLfNxYrcjdb1OLPM
+	2BVDOIKgj2jeYsG/0sVO93XJWxBWupHpUVyBCxbdqTqGeOHE5FwTzg9hToyqGFQCY/U=
+X-Gm-Gg: AZFdTZdKGFgNjuJdP4QZ8sz4m3ENRXrUL0RbUkQYH6uUZBrw+Fabu3CXT3mxZ14X/Ie
+	tLFBIqfMd2T0ze55Opo55jcTCiMw90DRkDEOZ9L7kzT4JM/sL8d2J/AXbHyjuvM0T6bw3+UXEgd
+	i5dkSz5LZnUZ/+BsAaR9Ha2GqGBQsbCQvH3XXxoUJE7PDFH2KNgtwwkJ4jQBFADBzzlEZ/E8B0f
+	aWXe49bt9AxBT8APKRh0owlvIssJNDHRfNtH0JINKzE6pZyExavkstn4SVvSg6o0Jc5HT3JIpBs
+	os71JKx0Zt8+NRMfvcx6FX+81IvnkBNtDSKIEo8kSj2S2fZw8CV4GMJCadwv3egTX7xUBsbliKX
+	fvrPFqf42GbkbLf01jsjkJHFJq+6xlAA69wwrRSQnddS89BBds6+RCTQ6U5IZxM/I4tZJHFB7aC
+	Bd37BOlfEWzKcL+dAs+MGNtC8/oadCRe0esPBQ3RMXZMZKA4mOUGVaUgVgIiOhlxzsXVIwikHxA
+	he45Fd7R91zMd7JIRvtOUhVMwIPVSu87AP2ss1eFkKPLq3LVqHvZn11us8LY+eosXkL3tVPXwhY
+	bptxy8OfVLJ6MwBOFw3CEQUaMA1KEyjjzKzlwtZhVvxMr7I1sXv6lxBiG7zTMdMklIrB7Mwhvzw
+	BYal8oxNKzFX45xGgsYAYAzaVUrZ2kp8y9tV95kOL9dPOjkeucMrDQ2Sr5rmHVmN7Bi5jNKPHF9
+	btqSjrkEI+pDk/uAbiVtex5yIHh22Sx68xAakoxTEafdvDtyHq7CoIOKeaBOPxVYb6Crf6q3mrO
+	RJd4vp7xPe+gzLvs7oOFKA=
+X-Received: by 2002:a05:690e:4894:10b0:67b:f414:d8a1 with SMTP id 956f58d0204a3-67f7241357fmr1627124d50.56.1796457710837;
+        Sat, 05 Dec 2026 00:01:50 -0800 (PST)
+Received: from [172.18.0.2] (c-73-207-185-9.hsd1.ga.comcast.net. [73.207.185.9])
+        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-67f0cd06396sm2134597d50.11.2026.12.05.00.01.48
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 18:04:38 -0800 (PST)
-From: Mariia Nikitash <nikitash.mariiaw@gmail.com>
-Date: Fri, 04 Dec 2026 18:03:33 -0800
-Subject: [PATCH v2] media: radio: Replace strlcat() with scnprintf() in TEA
- drivers
+        Sat, 05 Dec 2026 00:01:49 -0800 (PST)
+Date: Sat, 05 Dec 2026 00:01:46 -0800
+From: Chris Down <chris@chrisdown.name>
+To: Harry Yoo <harry@kernel.org>
+Cc: "Vlastimil Babka (SUSE)" <vbabka@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>, Hao Li <hao.li@linux.dev>,
+	Christoph Lameter <cl@gentwo.org>, David Rientjes <rientjes@google.com>,
+	Roman Gushchin <roman.gushchin@linux.dev>, Kees Cook <kees@kernel.org>,
+	Marco Elver <elver@google.com>, GONG Ruiqi <gongruiqi@huaweicloud.com>,
+	Jonathan Corbet <corbet@lwn.net>, linux-mm@kvack.org,
+	linux-hardening@vger.kernel.org, linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org, kernel-team@meta.com
+Subject: Re: [PATCH v3 0/6] mm/slab: Support selecting slab hardening features
+	at boot
+In-Reply-To: <axHy2fPB63lBBoGY@thinkstation>
+References: <cover.1794506262.git.chris@chrisdown.name>
+	<8b6e489a-eb73-4b2a-ac65-dfadc8c73bfc@kernel.org>
+	<awu2R73hy6gULDkz@chrisdown.name> <axHy2fPB63lBBoGY@thinkstation>
+Message-ID: <axPE6lO8DX_xBx5Q@chrisdown.name>
 X-Mailing-List: linux-hardening@vger.kernel.org
 List-Id: <linux-hardening.vger.kernel.org>
 List-Post: <mailto:linux-hardening@vger.kernel.org>
@@ -92,73 +106,46 @@ List-Unsubscribe: <mailto:linux-hardening+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hardening+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261204-strlcat-removal-tea-radio-v2-1-107a2e4c9d61@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAPRwE2sC/yWNyw6CMBBFf4V07ZA+oKgr/8OwmECBiZSaaYMaw
- r9bcXlOcs/dRHRMLoprsQl2K0UKSwZ9KkQ34TI6oD6z0FJbpaWBmHjuMAE7H1acITkExp4CnLE
- 2ykk5NNKKvH+yG+h9tO9t5oliCvw5rlb1s/+qklY2lTWXsqq1NRIULPSghHEqPTIRvm6jR5rLL
- njR7vv+BUp968q2AAAA
-In-Reply-To: <20261106074639.452630-1-nikitash.mariiaw@gmail.com>
-References: <20261106074639.452630-1-nikitash.mariiaw@gmail.com>
-To: Hans Verkuil <hverkuil@kernel.org>, 
- Mauro Carvalho Chehab <mchehab@kernel.org>
-Cc: linux-media@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-hardening@vger.kernel.org, Kees Cook <kees@kernel.org>, 
- Justin Stitt <justinstitt@google.com>, Bill Wendling <morbo@google.com>, 
- Alejandro Colomar <alx+linux-hardening@kernel.org>, 
- David Laight <david.laight.linux@gmail.com>, 
- Mariia Nikitash <nikitash.mariiaw@gmail.com>
-X-Mailer: b4 0.13.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
 
-In preparation for removing the deprecated strlcat() API[1],
-replace the strscpy() and strlcat() calls used to construct
-V4L2 card names in the TEA5777 and TEA575x radio drivers.
+Hi Harry,
 
-Construct each card name with a single scnprintf() call, preserving
-the original output and truncation behavior.
+Harry Yoo writes:
+>For SLAB_FREELIST_RANDOM and SLAB_FREELIST_HARDENED, unconditionally
+>compiling in the feature has negligible overhead so we could instead
+>let them determine default behaviour instead of introducing _DEFAULT_ON
+>configs.
 
-Link: https://github.com/KSPP/linux/issues/370 [1]
-Signed-off-by: Mariia Nikitash <nikitash.mariiaw@gmail.com>
----
-Changes in v2:
-- Use scnprintf() instead of seq_buf based on reviewer feedback.
----
- drivers/media/radio/radio-tea5777.c | 3 +--
- drivers/media/radio/tea575x.c       | 4 ++--
- 2 files changed, 3 insertions(+), 4 deletions(-)
+Do you mean that slab_hardening= should be able to switch these two as
+well? Since v2 the series only makes them default y and leaves them as
+build time options, because their cost didn't show up at the system level
+and so there didn't seem to be a reason to switch them per host. I'd
+prefer to keep it that way for now. If someone does need that later, the
+list syntax means they can be added to slab_hardening= then.
 
-diff --git a/drivers/media/radio/radio-tea5777.c b/drivers/media/radio/radio-tea5777.c
-index fb9de7bbcd19..63e7369bedad 100644
---- a/drivers/media/radio/radio-tea5777.c
-+++ b/drivers/media/radio/radio-tea5777.c
-@@ -257,8 +257,7 @@ static int vidioc_querycap(struct file *file, void  *priv,
- 	struct radio_tea5777 *tea = video_drvdata(file);
- 
- 	strscpy(v->driver, tea->v4l2_dev->name, sizeof(v->driver));
--	strscpy(v->card, tea->card, sizeof(v->card));
--	strlcat(v->card, " TEA5777", sizeof(v->card));
-+	scnprintf(v->card, sizeof(v->card), "%s TEA5777", tea->card);
- 	strscpy(v->bus_info, tea->bus_info, sizeof(v->bus_info));
- 	return 0;
- }
-diff --git a/drivers/media/radio/tea575x.c b/drivers/media/radio/tea575x.c
-index c37315226c42..9a91ccedcf30 100644
---- a/drivers/media/radio/tea575x.c
-+++ b/drivers/media/radio/tea575x.c
-@@ -223,8 +223,8 @@ static int vidioc_querycap(struct file *file, void  *priv,
- 	struct snd_tea575x *tea = video_drvdata(file);
- 
- 	strscpy(v->driver, tea->v4l2_dev->name, sizeof(v->driver));
--	strscpy(v->card, tea->card, sizeof(v->card));
--	strlcat(v->card, tea->tea5759 ? " TEA5759" : " TEA5757", sizeof(v->card));
-+	scnprintf(v->card, sizeof(v->card), "%s%s", tea->card,
-+		  tea->tea5759 ? " TEA5759" : " TEA5757");
- 	strscpy(v->bus_info, tea->bus_info, sizeof(v->bus_info));
- 	return 0;
- }
+>For SLAB_BUCKETS, Vlastimil is working on making it less expensive to
+>enable at runtime (which is inspired by your series)
+>https://lore.kernel.org/linux-mm/20261203-kmalloc-entry-rework-v2-0-d718dc4fd906@kernel.org
+>
+>  "If this is accepted, [1] should be rebased on it as it makes the
+>  slab_buckets boot-time handling really straightforward. In fact
+>  CONFIG_SLAB_BUCKETS could be repurposed to only control the default
+>  behavior, while the code is always compiled in."
 
----
-base-commit: 05441d697f7f9a927264f4058cbbc6a03dfcac9d
-change-id: 20261203-strlcat-removal-tea-radio-8a531e00f706
+Yes, that sounds good to me, and it's a lot nicer than adding another
+config option. I'll rebase v4 on top of Vlastimil's series and drop
+SLAB_HARDENING_DEFAULT_ON. I tried that on top of his v2, and it does
+make the buckets side a lot simpler.
 
+>For KMALLOC_PARTITION_CACHES I don't have strong opinion on having
+>_DEFAULT_ON flag for this, but I'd argue it's fairly reasonable to
+>assume it's on by default when it's compiled in, as compiling in the
+>feature has _some_ overhead already.
+
+Agreed, I'll keep it on by default when it's built in.
+
+Thanks!
+
+Chris
