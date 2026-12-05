@@ -1,127 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796433941;
-	b=fCiLhaVDJ/reuvpVwMv5U4S+xOP0/wvLAICygVoyH6B87G91JnXWRN9A5ck1CiAozPTS
-	 aU6eLFuqBvyezPiKCCfPaRikrwnul8L4jP6I22ql5DjriMv1Hi0MyTl3WF1zT2ujLP/MB
-	 E47ZKhOiKPOS30sCuFpWBqa+yMZ+UiSFGsouhxjQL6jcz1CHPIT+uT+RyLTCmkAl/WChF
-	 vXhkkbvVZ1JAbrp6CFZrSxxcBRtEKKB0VKKyBGRF1O6UtomiFMv9J7HN9TJKtkPS/tvOV
-	 9QgeHJeYWT1pDmmb2K6nnAbzL4lZoNyrfhCnzGKvKHJbVZnefTSvPNJG6uyB7bd91uQ==
+	t=1796436281;
+	b=GPyzwL/UoGLdZNJDQyo+qaQeJ/pl2NMS/PJgV6in5oG75TUBSHoY5vR3yTd/w5zciF65
+	 MPxYkI9Q909WshLnF0E3Us/jUeTpFZVTqVaYNsjrKZL5kSKQ3AY5yyFdwcP82UlMmr898
+	 9o031CJ5SwfoB7UxOI4+yTyojNzGtP84c6+Rv/SgXRajFC1p+HfE8t9g4eCT6MLepjvZ/
+	 0D2LzcoKD7Z3Cxj4vVKq8a57Lubt71cTEjl12hVlQjlUMTDQuggrlizRTPHcynUiINCJR
+	 KKcDS5xXZgBiNrGW+KGusykNaocLWVg6LQ109aTX2WMlbSNelvwbp6myglHLTntTdzw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796433941;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=hgAW9F3kP6RsP9Rju6onAbpDqS3OK9neHrvwtb4ab5s=;
-	b=WqSXk5TzuzyH3usufkDmNWt6yqqDD59bYDgyz1WMOpuWhdMshqlcjPlp1lgmHuwfJxf2
-	 rfYDDTiTXxZ/neLog3vB6qIVDQHQgUwyI7dcKXvO7sGrMIm6DAOnkQ5PgNUQ1DFKM78sG
-	 GsTc/iyGYb7tsotkvjF1O4lgwyfQGLYSrVFtRLtMGDg2V8uZO5UJqyILAMKSiPUK2QijG
-	 qqXJTrDdzyLxwj1+YXjFOfR5qYzzOC8nPR9c2DmegFZNbneOcpA2P4ViZGF1KJ0m8Rpyd
-	 cejybpeNeqfFnxWpWzGPlHFA1tRYK1t5hGsl4CuIkOr0gZ4Bru663JlaXz8fxS9F0vQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796436281;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:X-B4-Tracking:In-Reply-To:References:To:Cc:X-Mailer;
+	bh=UIZEvC6E24zm7zcailS0YjL15SkstqwszYSl73H39DM=;
+	b=tEwdVRbJtFGQk7kRbwBaKMCnDy6OTmEviC5yE3ERCCzGt3xJCfttj4uiCyVEa+7znzV1
+	 sHRTGQ8lSHEkeT+O/G4H3mynscIRv+i9wJku9kc6wV4blhNKUyrF9xlwi8XrHr+oscZvM
+	 6L3F7XZGsjmCI4B7sJMU5glW0y8AhSOOeiAU+I4Ccax3MwKDvl+oa03cnFZuvgH0q9uIb
+	 DPIw0dQ0neaY1CxK1jEWxYkZgunZt2HmQRFgma6f51BEOSDtGwV5m6iYKlrDI84fu7cx4
+	 YRqagu+7WDJe4iHUyySOe9zITBm3iE6BcNUVOx/4dc0BlDSlB4ZTpuTJ0FVWRUfzgYg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.alibaba.com;
-	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=nWVnJoXe;
-	arc=none smtp.remote-ip=115.124.30.131
-Received: from out30-131.freemail.mail.aliyun.com (out30-131.freemail.mail.aliyun.com [115.124.30.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Byde+TFO;
+	arc=none smtp.remote-ip=74.125.82.41
+Received: from mail-dl1-f41.google.com (mail-dl1-f41.google.com [74.125.82.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18063606A684;
-	Sat,  5 Dec 2026 01:25:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 18063606A684
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17267606A32D
+	for <linux-hardening@vger.kernel.org>; Sat,  5 Dec 2026 02:04:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 17267606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=nWVnJoXe
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1796433938; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=hgAW9F3kP6RsP9Rju6onAbpDqS3OK9neHrvwtb4ab5s=;
-	b=nWVnJoXe9GnMYKirvJmBNDI4qdaN5Yy0oICvmbB+hLjq0TnZy9MpTexqIMgekN7CIohX6JRGE3aYKggWwJuv2crMPNCaeIQk87gW0O/Db2vjFrELhNN6eWnugq5GcWnx5O3Hr8b7qxsHxJ8BCen75b8bIhMIfJhTh+DXgbVJz6c=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R161e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033071064103;MF=jiangtianfeng@linux.alibaba.com;NM=1;PH=DS;RN=73;SR=0;TI=SMTPD_---0XGISFDT_1796433926;
-Received: from h68d07384.sqa.eu95.tbsite.net(mailfrom:jiangtianfeng@linux.alibaba.com fp:SMTPD_---0XGISFDT_1796433926 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Sat, 05 Dec 2026 09:25:33 +0800
-From: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
-To: catalin.marinas@arm.com,
-	will@kernel.org,
-	akpm@linux-foundation.org,
-	rafael@kernel.org
-Cc: mark.rutland@arm.com,
-	james.morse@arm.com,
-	robin.murphy@arm.com,
-	nikumbh.adi@gmail.com,
-	tony.luck@intel.com,
-	guohanjun@huawei.com,
-	mchehab@kernel.org,
-	lenb@kernel.org,
-	xueshuai@linux.alibaba.com,
-	tongtiangen@huawei.com,
-	tianruidong@linux.alibaba.com,
-	tongweilin@linux.alibaba.com,
-	baolin.wang@linux.alibaba.com,
-	ashok.raj@oss.qualcomm.com,
-	jonathan.cameron@oss.qualcomm.com,
-	david@kernel.org,
-	liam@infradead.org,
-	vbabka@kernel.org,
-	rppt@kernel.org,
-	mhocko@suse.com,
-	ljs@kernel.org,
-	surenb@google.com,
-	shivankg@amd.com,
-	wangkefeng.wang@huawei.com,
-	xiangzao@linux.alibaba.com,
-	ying.huang@linux.alibaba.com,
-	linmiaohe@huawei.com,
-	nao.horiguchi@gmail.com,
-	ziy@nvidia.com,
-	tujinjiang@huawei.com,
-	mgorman@techsingularity.net,
-	kaitao.cheng@linux.dev,
-	chengkaitao@kylinos.cn,
-	muchun.song@linux.dev,
-	nico.pache@linux.dev,
-	ryan.roberts@arm.com,
-	dev.jain@arm.com,
-	baohua@kernel.org,
-	lance.yang@linux.dev,
-	usama.arif@linux.dev,
-	kas@kernel.org,
-	kees@kernel.org,
-	andreyknvl@gmail.com,
-	dvyukov@google.com,
-	glider@google.com,
-	ryabinin.a.a@gmail.com,
-	vincenzo.frascino@arm.com,
-	tglx@kernel.org,
-	mingo@redhat.com,
-	bp@alien8.de,
-	dave.hansen@linux.intel.com,
-	hpa@zytor.com,
-	maddy@linux.ibm.com,
-	mpe@ellerman.id.au,
-	npiggin@gmail.com,
-	chleroy@kernel.org,
-	ritesh.list@gmail.com,
-	sshegde@linux.ibm.com,
-	aneesh.kumar@kernel.org,
-	naveen.n.rao@linux.ibm.com,
-	linux-arm-kernel@lists.infradead.org,
-	linux-acpi@vger.kernel.org,
-	linux-mm@kvack.org,
-	linux-hardening@vger.kernel.org,
-	kasan-dev@googlegroups.com,
-	linuxppc-dev@lists.ozlabs.org,
-	x86@kernel.org,
-	linux-kernel@vger.kernel.org,
-	Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
-Subject: [PATCH v16 9/9] lib/tests: memcpy_kunit: add memcpy_mc() and memcpy_mc_large() test
-Date: Sat,  5 Dec 2026 09:24:34 +0800
-Message-ID: <20261205012435.1406255-10-jiangtianfeng@linux.alibaba.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261205012435.1406255-1-jiangtianfeng@linux.alibaba.com>
-References: <20261205012435.1406255-1-jiangtianfeng@linux.alibaba.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Byde+TFO
+Received: by mail-dl1-f41.google.com with SMTP id a92af1059eb24-170135e43c7so3552696c88.0
+        for <linux-hardening@vger.kernel.org>; Fri, 04 Dec 2026 18:04:39 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796436279; x=1797041079; darn=vger.kernel.org;
+        h=cc:to:references:in-reply-to:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=UIZEvC6E24zm7zcailS0YjL15SkstqwszYSl73H39DM=;
+        b=Byde+TFOHY4PN4t/ZsgwzWD10zu/xNNuSzgMkoNAFy4jpAMki63OegtUK1guT37D43
+         JkY6cDD5+76Fb+mmcnq9/FDD6wnkbglo4ChP0Mt9dyVpz55+YBVkj1q/DmT5YYGp9gdY
+         siHMyAY34sXHPiCM7CvgaISJpYOlLIU+EHw+nPSGXR94LpoDyAOkchR0TFUKoWBG6KnD
+         rLVHHgPFjk7e4af+Zm+YeKq+j7J1qGrmvpEJsXbNI/WBcV/50OBRgHSKkwWk0nSHWh5R
+         m8LY72oPjHPgW+zYspZguXa6PWo4yoZtMnERJW3u+ek8q0vGCjKnkNCIc51F/gVA06aC
+         H9aQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796436279; x=1797041079;
+        h=cc:to:references:in-reply-to:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=UIZEvC6E24zm7zcailS0YjL15SkstqwszYSl73H39DM=;
+        b=vrQEYlKUP9XH3KoO5nBZxGmi+/dkvz3X6iOfEKhMlZtBPDPWrs1YgsxHjVeZlJcEgy
+         BAqs2wd20WiHpqrF4tGVWgyuxtZyAMj4D9JfsrHDcknLbGvxIepc4CBA5PQ61/4TocZf
+         etJ2zlUKYAgF0iGM6Z4E0kyEJlMX++P1g41LjflOXIkdM9UDu7Z50i9ej8J3eE9dhqQP
+         vB3HCk8fJw9GW4dSuYD2ODO/3qrJti0vgBMiQhbvyrpeGGecpx6EydHH1fxwnk38pDBX
+         nttqjDYUloLA7oulmMvbHgXtqfKdoAPC27ZG3lobTHMspjLVqa28o0eti/k+BTKkINNL
+         w/Ww==
+X-Forwarded-Encrypted: i=1; AL+hErEmq2dYTvv/7FNThP3GFdKKQa3apWwwy97ZmeLSOWHU+Edkp+Lh1w19bcbtVuvnBOReSQrJnRCiYPOEckPVSF8=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+qbRFxpCPHOREKWc0uCoMpIkRy/X8sckm/I06xYCHKGsXjsJXq
+	jxHe+pHSq7WKgt3cXsry77EGz9TTGlzX44MM8kLJ8g+ZS8so7n+i69/g
+X-Gm-Gg: AZFdTZc3OAbjcMzAdKmcCHes1Vdw/OTQ/ZvIsHvxHZQZK70JUT2rrCz75YOZsN0wq4u
+	l5InKuGQt5ga8lJrWjBqkHI3raNyXFiPfIwO9CFqczWxv+tJhHIneRJe1WiOdAItJhxBgeE644r
+	qNXdMoVLRW5/Vpz3S+J9+A+Il/c3lohn9fdD+qEJfNoDJl5bRh93H4rJKcTCSRhkk37Cvk8Yaln
+	tjwRddc20FjhoOp2/yjC2GJmshbYRrtRfPr8irajJe9RgyZWI+kHbpZMif8JpSymBZUXOIjVIin
+	qH1mF4SFRh0THXEpCLE9F+l3VVnl0Xw8gC99m5xbNpRw22HGgQhqzD9WvDHAFt+53/nyHM+s/WE
+	ujOoumnFBPJBBy1fKTx6VF+HrLdNqHdyqP6IDvpR1wQRUPOZZTa8vJp42Mdjl62gzqF86gjHx7j
+	hlnmy//ekPfGg6gj3QxLaWxD4hovGFaXZtsoITkXynDfSjxu4RFMkcIcaVfGFgAUKf3vI+0aLCr
+	fszr5Ue4ScoNqPMq3nqVoSaBeA35Y3mHURbE4cGMd+IvqQM66o90LAAGku5Pc5L2dBF4sZoAAsI
+	H5Y9eip/SFHn70iHbWsl3c0jm7UJ5flsu9YSm9N3dA==
+X-Received: by 2002:a05:7022:282:10b0:16d:1e24:5cc3 with SMTP id a92af1059eb24-1b5d70f1982mr3293018c88.19.1796436279097;
+        Fri, 04 Dec 2026 18:04:39 -0800 (PST)
+Received: from [127.0.1.1] ([2603:8002:ad40:56f0:1752:467f:bbe0:66f9])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d642de41sm10493155c88.3.2026.12.04.18.04.38
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 04 Dec 2026 18:04:38 -0800 (PST)
+From: Mariia Nikitash <nikitash.mariiaw@gmail.com>
+Date: Fri, 04 Dec 2026 18:03:33 -0800
+Subject: [PATCH v2] media: radio: Replace strlcat() with scnprintf() in TEA
+ drivers
 X-Mailing-List: linux-hardening@vger.kernel.org
 List-Id: <linux-hardening.vger.kernel.org>
 List-Post: <mailto:linux-hardening@vger.kernel.org>
@@ -131,166 +92,73 @@ List-Unsubscribe: <mailto:linux-hardening+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hardening+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261204-strlcat-removal-tea-radio-v2-1-107a2e4c9d61@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAPRwE2sC/yWNyw6CMBBFf4V07ZA+oKgr/8OwmECBiZSaaYMaw
+ r9bcXlOcs/dRHRMLoprsQl2K0UKSwZ9KkQ34TI6oD6z0FJbpaWBmHjuMAE7H1acITkExp4CnLE
+ 2ykk5NNKKvH+yG+h9tO9t5oliCvw5rlb1s/+qklY2lTWXsqq1NRIULPSghHEqPTIRvm6jR5rLL
+ njR7vv+BUp968q2AAAA
+In-Reply-To: <20261106074639.452630-1-nikitash.mariiaw@gmail.com>
+References: <20261106074639.452630-1-nikitash.mariiaw@gmail.com>
+To: Hans Verkuil <hverkuil@kernel.org>, 
+ Mauro Carvalho Chehab <mchehab@kernel.org>
+Cc: linux-media@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-hardening@vger.kernel.org, Kees Cook <kees@kernel.org>, 
+ Justin Stitt <justinstitt@google.com>, Bill Wendling <morbo@google.com>, 
+ Alejandro Colomar <alx+linux-hardening@kernel.org>, 
+ David Laight <david.laight.linux@gmail.com>, 
+ Mariia Nikitash <nikitash.mariiaw@gmail.com>
+X-Mailer: b4 0.13.0
 
-From: Ruidong Tian <tianruidong@linux.alibaba.com>
+In preparation for removing the deprecated strlcat() API[1],
+replace the strscpy() and strlcat() calls used to construct
+V4L2 card names in the TEA5777 and TEA575x radio drivers.
 
-memcpy_mc() is the Machine-Check safe memcpy variant that returns the
-number of bytes NOT copied on a hardware memory error, or 0 on success.
+Construct each card name with a single scnprintf() call, preserving
+the original output and truncation behavior.
 
-Add two test cases modeled after the existing memcpy_test() and
-memcpy_large_test() implementations.
-
-Signed-off-by: Ruidong Tian <tianruidong@linux.alibaba.com>
-Signed-off-by: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
+Link: https://github.com/KSPP/linux/issues/370 [1]
+Signed-off-by: Mariia Nikitash <nikitash.mariiaw@gmail.com>
 ---
- lib/tests/memcpy_kunit.c | 121 ++++++++++++++++++++++++++++++++++++++-
- 1 file changed, 120 insertions(+), 1 deletion(-)
+Changes in v2:
+- Use scnprintf() instead of seq_buf based on reviewer feedback.
+---
+ drivers/media/radio/radio-tea5777.c | 3 +--
+ drivers/media/radio/tea575x.c       | 4 ++--
+ 2 files changed, 3 insertions(+), 4 deletions(-)
 
-diff --git a/lib/tests/memcpy_kunit.c b/lib/tests/memcpy_kunit.c
-index 8bcaaf9ab1ea..479fc9b880b3 100644
---- a/lib/tests/memcpy_kunit.c
-+++ b/lib/tests/memcpy_kunit.c
-@@ -554,6 +554,121 @@ static void copy_mc_page_test(struct kunit *test)
+diff --git a/drivers/media/radio/radio-tea5777.c b/drivers/media/radio/radio-tea5777.c
+index fb9de7bbcd19..63e7369bedad 100644
+--- a/drivers/media/radio/radio-tea5777.c
++++ b/drivers/media/radio/radio-tea5777.c
+@@ -257,8 +257,7 @@ static int vidioc_querycap(struct file *file, void  *priv,
+ 	struct radio_tea5777 *tea = video_drvdata(file);
+ 
+ 	strscpy(v->driver, tea->v4l2_dev->name, sizeof(v->driver));
+-	strscpy(v->card, tea->card, sizeof(v->card));
+-	strlcat(v->card, " TEA5777", sizeof(v->card));
++	scnprintf(v->card, sizeof(v->card), "%s TEA5777", tea->card);
+ 	strscpy(v->bus_info, tea->bus_info, sizeof(v->bus_info));
+ 	return 0;
  }
- #endif /* __HAVE_ARCH_COPY_MC_PAGE */
+diff --git a/drivers/media/radio/tea575x.c b/drivers/media/radio/tea575x.c
+index c37315226c42..9a91ccedcf30 100644
+--- a/drivers/media/radio/tea575x.c
++++ b/drivers/media/radio/tea575x.c
+@@ -223,8 +223,8 @@ static int vidioc_querycap(struct file *file, void  *priv,
+ 	struct snd_tea575x *tea = video_drvdata(file);
  
-+#ifdef __HAVE_ARCH_MEMCPY_MC
-+/*
-+ * memcpy_mc() is a Machine-Check safe memcpy variant.
-+ * Signature: unsigned long memcpy_mc(void *dst, const void *src, size_t len)
-+ * Returns:   0 on success, or number of bytes NOT copied on MC error.
-+ *
-+ * In the normal (no-poison) path it must behave identically to memcpy()
-+ * and always return 0.
-+ */
-+static void memcpy_mc_test(struct kunit *test)
-+{
-+#define TEST_OP "memcpy_mc"
-+	struct some_bytes control = {
-+		.data = { 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20,
-+			  0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20,
-+			  0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20,
-+			  0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20,
-+		},
-+	};
-+	struct some_bytes zero = { };
-+	struct some_bytes middle = {
-+		.data = { 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20,
-+			  0x20, 0x20, 0x20, 0x20, 0x00, 0x00, 0x00, 0x00,
-+			  0x00, 0x00, 0x00, 0x20, 0x20, 0x20, 0x20, 0x20,
-+			  0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20,
-+		},
-+	};
-+	struct some_bytes three = {
-+		.data = { 0x00, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20,
-+			  0x20, 0x00, 0x00, 0x20, 0x20, 0x20, 0x20, 0x20,
-+			  0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20,
-+			  0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20,
-+			},
-+	};
-+	struct some_bytes dest = { };
-+	unsigned long ret;
-+	int count;
-+	u8 *ptr;
-+
-+	/* Verify static initializers. */
-+	check(control, 0x20);
-+	check(zero, 0);
-+	compare("static initializers", dest, zero);
-+
-+	/* Verify assignment. */
-+	dest = control;
-+	compare("direct assignment", dest, control);
-+
-+	/* Verify complete overwrite. */
-+	ret = memcpy_mc(dest.data, zero.data, sizeof(dest.data));
-+	KUNIT_ASSERT_EQ(test, ret, 0);
-+	compare("complete overwrite", dest, zero);
-+
-+	/* Verify middle overwrite: 7 bytes at offset 12. */
-+	dest = control;
-+	ret = memcpy_mc(dest.data + 12, zero.data, 7);
-+	KUNIT_ASSERT_EQ(test, ret, 0);
-+	compare("middle overwrite", dest, middle);
-+
-+	/* Verify zero-length copy is a no-op. */
-+	dest = control;
-+	ret = memcpy_mc(dest.data, zero.data, 0);
-+	KUNIT_ASSERT_EQ(test, ret, 0);
-+	compare("zero length", dest, control);
-+
-+	/* Verify argument side-effects aren't repeated. */
-+	dest = control;
-+	ptr = dest.data;
-+	count = 1;
-+	ret = memcpy_mc(ptr++, zero.data, count++);
-+	KUNIT_ASSERT_EQ(test, ret, 0);
-+	ptr += 8;
-+	ret = memcpy_mc(ptr++, zero.data, count++);
-+	KUNIT_ASSERT_EQ(test, ret, 0);
-+	compare("argument side-effects", dest, three);
-+#undef TEST_OP
-+}
-+
-+static void memcpy_mc_large_test(struct kunit *test)
-+{
-+	init_large(test);
-+
-+	/* Sweep 1..1024 bytes x shifting offset to cover all template paths. */
-+	for (int bytes = 1; bytes <= ARRAY_SIZE(large_src); bytes++) {
-+		for (int offset = 0; offset < ARRAY_SIZE(large_src); offset++) {
-+			int right_zero_pos = offset + bytes;
-+			int right_zero_size = ARRAY_SIZE(large_dst) - right_zero_pos;
-+			int ret;
-+
-+			ret = memcpy_mc(large_dst + offset, large_src, bytes);
-+			KUNIT_ASSERT_EQ_MSG(test, ret, 0,
-+				"memcpy_mc returned %d with size %d at offset %d",
-+				ret, bytes, offset);
-+
-+			/* No write before copy area. */
-+			KUNIT_ASSERT_EQ_MSG(test,
-+				memcmp(large_dst, large_zero, offset), 0,
-+				"with size %d at offset %d", bytes, offset);
-+			/* No write after copy area. */
-+			KUNIT_ASSERT_EQ_MSG(test,
-+				memcmp(&large_dst[right_zero_pos], large_zero,
-+				       right_zero_size), 0,
-+				"with size %d at offset %d", bytes, offset);
-+			/* Byte-for-byte exact. */
-+			KUNIT_ASSERT_EQ_MSG(test,
-+				memcmp(large_dst + offset, large_src, bytes), 0,
-+				"with size %d at offset %d", bytes, offset);
-+
-+			memset(large_dst + offset, 0, bytes);
-+		}
-+		cond_resched();
-+	}
-+}
-+#endif /* __HAVE_ARCH_MEMCPY_MC */
-+
- static struct kunit_case memcpy_test_cases[] = {
- 	KUNIT_CASE(memset_test),
- 	KUNIT_CASE(memcpy_test),
-@@ -564,6 +679,10 @@ static struct kunit_case memcpy_test_cases[] = {
- 	KUNIT_CASE(copy_page_test),
- #ifdef __HAVE_ARCH_COPY_MC_PAGE
- 	KUNIT_CASE(copy_mc_page_test),
-+#endif
-+#ifdef __HAVE_ARCH_MEMCPY_MC
-+	KUNIT_CASE(memcpy_mc_test),
-+	KUNIT_CASE_SLOW(memcpy_mc_large_test),
- #endif
- 	{}
- };
-@@ -575,5 +694,5 @@ static struct kunit_suite memcpy_test_suite = {
- 
- kunit_test_suite(memcpy_test_suite);
- 
--MODULE_DESCRIPTION("test cases for memcpy(), memmove(), memset() and copy_page()");
-+MODULE_DESCRIPTION("test cases for memcpy(), memmove(), memset(), copy_page() and memcpy_mc()");
- MODULE_LICENSE("GPL");
--- 
-2.47.3
+ 	strscpy(v->driver, tea->v4l2_dev->name, sizeof(v->driver));
+-	strscpy(v->card, tea->card, sizeof(v->card));
+-	strlcat(v->card, tea->tea5759 ? " TEA5759" : " TEA5757", sizeof(v->card));
++	scnprintf(v->card, sizeof(v->card), "%s%s", tea->card,
++		  tea->tea5759 ? " TEA5759" : " TEA5757");
+ 	strscpy(v->bus_info, tea->bus_info, sizeof(v->bus_info));
+ 	return 0;
+ }
+
+---
+base-commit: 05441d697f7f9a927264f4058cbbc6a03dfcac9d
+change-id: 20261203-strlcat-removal-tea-radio-8a531e00f706
 
