@@ -1,108 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.100
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796612971;
-	b=0uty+px5zX69csLtYsL2zXGHrT6uJIbcuMF9Emg0zodWV/6WgfYY57FwFDp19aYNA48P
-	 9hgrVvef67hswnwUz5IgpYvMKVg73QfFEjat2RQM8/hARn/6Ts5qQbEriEHPYxFDHTjnL
-	 fXI1f4CNTuTI/wDl2pQ4EpJkJz0DqmPfo54tTu7nuosE8iRhouTqVTVFoeVowllnhdAq/
-	 ZZAlDgJpN4MD8w/weB4GYGNHUsN5IS6PDxbt1ZrS9SzOGF2loP4M7n3mtYe+sb5C0i1vL
-	 irFJ15WB+Y/nVh39wy/Y4Jx3ldS+s8bHqvZtjmpdBYLz2XxH7JZ8nlyGfhjW9UusnLA==
+	t=1796622255;
+	b=RRqUhJDDDKJqgxgW57pyjuZ9rY0oUyf4W85WdO7fZzI6U30reNsUOJ6qcbruhmZ5OQdc
+	 5VUEflKbTZKzwDZKjFQItjGYW1ZZtPqlsZYCs0dZHFb0gkq8ZDhgxIdBtcuOApR8sdzef
+	 1xgRgHDTtPeQ3+9BLTaB0koD2+T9zyjh72RkJfYazIHsV045vDch8zlHwqUTAeAmljtWs
+	 6QVdJ928YmY/djJ3SHE6lscX6Q6od86411+TyVZejMQy/Ioqn6xRFpS73lM71woVKgvIT
+	 MuJ4E22aCwmFsyGEUvOfg+vgBlLVPkfVgg3NGaFOe4GLizo3CIhJDJTzm9mMLXLeHEA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796612971;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:Message-ID:In-Reply-To:References:From:Subject:To:Cc:
-	 MIME-Version:Content-Type:Content-Disposition:User-Agent;
-	bh=IBCVw7ZIdG4mUiat0zbKmqu5ZIN6mHiScwWFfhmPwHY=;
-	b=ByQfQDikusTQaIY/X9TSnPCD4UUexuTnOR9PGLPnyX84qZdWQvUuur6s6zWvf3AlPy8B
-	 dKOrL8hMhC6JZ6o1Ib2nlCe0lvnTneKrsk4RVU/mpxzoq+DAsIDHC4pdegYB9mQios+HG
-	 VHOtESbd9371WiAql31BRwmYjPEfNV12ZYIKJAgfjpwi7DjO5OElMxLNpNlkM3IJhy9ib
-	 4Dv9bGWjXZU0ex6/sOGDIDstp/wGL7vpb+9sLWhTr8eGcwxQeJQ73A+p6UkAPf0xLoDOV
-	 X0tdtkbPj4HY+ERzEx9mPzT9fPrVCB3Z1w/y4sE6ErlV3MGMy5EFFYfEUn6kJls4oPQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796622255;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=0LDOpS2CwHVq7+lOXg0w3wQW93XczEi+Sv1kvNmXE5Y=;
+	b=yTUWVSxoRwFngGeqJhz7iTUVCR5SVL1Mzy2b2r0cCmaE2v6v5M8cW8A04UBC/hJazdQU
+	 hZRnMWFTsKQx06tAOjJi5qtAajSGGBJ999bApdlZjNwKk1gpyoqsE3w0FmZeHWo9hQoc4
+	 4AymCXi7TbTWcNMtWlr+e7D2oGoTC5jbJvXG6Ho3NPLHhd/+KnwHxusqw3PQ9C53Az6py
+	 5Rv1DmWJoj8JybN4+w7w5utQfsWn27xY3SvcqYY5ilBBiXfqDxzsgXbEBxu9Qs1CsfhQT
+	 rI1ry0Um1m/3jEJPHBZbjcw2ifdvwmplXH0TVsM63ZjMf96msh8pT1YmXvngDxBKPAw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chrisdown.name;
-	spf=pass smtp.mailfrom=chrisdown.name;
-	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=RQXInv0E;
-	arc=none smtp.remote-ip=209.85.128.181
-Received: from mail-yw1-f181.google.com (mail-yw1-f181.google.com [209.85.128.181])
+	dmarc=pass header.from=packett.cool;
+	spf=pass smtp.mailfrom=packett.cool;
+	dkim=pass header.d=packett.cool header.i=@packett.cool header.a=rsa-sha256 header.s=key1 header.b="MGaDU/+h";
+	arc=none smtp.remote-ip=95.215.58.100
+Received: from mta1.migadu.com (out-100.mta1.migadu.com [95.215.58.100])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9D93606A326
-	for <linux-hardening@vger.kernel.org>; Mon,  7 Dec 2026 03:09:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B9D93606A326
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF9EB606A31F
+	for <linux-hardening@vger.kernel.org>; Mon,  7 Dec 2026 05:44:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BF9EB606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=packett.cool
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=packett.cool
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=RQXInv0E
-Received: by mail-yw1-f181.google.com with SMTP id 00721157ae682-8b4d86f5328so18635127b3.0
-        for <linux-hardening@vger.kernel.org>; Sun, 06 Dec 2026 19:09:30 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chrisdown.name; s=google; t=1796612970; x=1797217770; darn=vger.kernel.org;
-        h=user-agent:content-disposition:content-type:mime-version:cc:to
-         :subject:from:references:in-reply-to:message-id:date:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=IBCVw7ZIdG4mUiat0zbKmqu5ZIN6mHiScwWFfhmPwHY=;
-        b=RQXInv0EmyAe+CHRKoxPYE61ivWRfSLHrwjVK344Hykc5zqcciesvNdhbn5WMUqJ+H
-         shTgrP9X9eE1CKnfBh3hNGUjz74m+xf64W1UN9w6SbnLa+4W/b3m7KgS4/bZotfIu38P
-         9qt8noDJLZpp+gP6kxkvJPe3xVroVQevXRwpA=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796612970; x=1797217770;
-        h=user-agent:content-disposition:content-type:mime-version:cc:to
-         :subject:from:references:in-reply-to:message-id:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=IBCVw7ZIdG4mUiat0zbKmqu5ZIN6mHiScwWFfhmPwHY=;
-        b=i0INVDCagDcLJsh1ckXO3e4HdZzlVlHIW4favgTedyxUB23L+uByJtmID6gFCF8hBV
-         nQPPQ0ZoZGrZVVtJJZw4hWaQHIqSvT2GyAFtYZ4Cg2XzHIS7mYJWNoZOKYaDk3BGN/m/
-         PS4/IXdzajA1re2KahDJG0rpGmJabud9/HHHAPp3NIT26iEQ6CLwnEEDz9WI9S+MqlwZ
-         Pu9MkT9sOVWkldWQZLT81uWjUFHVnUnZpT+kdSsuYduQcRVtCTau0zTORVQUotv2BaPS
-         MiaXpm/50ufcb1CLBsEEhQcVnVYJg9FFUxSCGz/G5d47HPASebC+7wPIQ2jb6kuPbnh9
-         L4oQ==
-X-Forwarded-Encrypted: i=1; AL+hErGMqfHFKg4G2ddBpd/vQnnwVJsIwbbcoJyl+UfYpdL5QXpwATeUjZLDhnMCBmEQC5sVSnkNoZgH/ntNdfSEAzg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGoMb5cgCEZoAftcHU+7gC4ZYiY4JF9x2kk/pK42TvIns5jFSyJ
-	tIewsV5m7mjOMFbkssMjbQnca7h/5y2CKP7vSqobeLyuLye4BnI0+6J6SMV5GO4UVTY=
-X-Gm-Gg: AZFdTZcREFaDXdcms6YJwPpIjP8x2AbjtAFnNF8KGwqrQOdop4tx4BtN/VBz5XJKKC/
-	ENemA9775XNhLqJQo+WNjV8FvSGwp2rdwYvNPj+qdE4UMjRWX+pPQ2tvPq7ejOiD3oDoP3npvpx
-	cKjzv3BuSl2TzA0ka9bSxDizkU+fMpp4HVfP24f7FHfSO/3qAaHkOa/CBbriO8QdrBzqfFGfWre
-	GfGN46PMsY7xNDbjVWhl/j4jWElhq9taE8dzTU64oNKcP7cSOJVUcUYMuxW4qdO5+RIGE+ZpYa8
-	FIb23IqGXLS4tfRMxSghU1pOe98tMMZfO7eHbT87uyYlUVZViQ/ECKRZGhC7tcWPF2WstUIuaiM
-	PqJOKbnzLoDQp63U8HyWor6COFuiakS/SlZEESSpaFzNsyXnMnowRRwDzH0kJhwQ8aDF+d7oj/0
-	rqsBbxpCgQd7zlKTHxQ5LFR5jUaonVSPs7HYneY6xjDs7fjVBu5O793j/gW1Zd0EOlbmBOk+YTX
-	FiF7CRn2wMAlkrIHwwsh3qgURUTuObuEC5PhQ07wNDa4zjkLj7Gv/JaGCRc8K9wz1ibGG8Rknyp
-	3o6G+E1KuJ7JqPOz92HN3ClBsvz1KNR1+WHw5YiJXAkhEno9xEusk9XEdl7oZ4/6JSNOckcGUsd
-	cHWzlsXsXmU9Wu5t+lOLW93dxbwcm1CAL5otbsmalUNWbU8Fk1TSLtDzx27U4hlmv3KHSdIGMf8
-	hni6N00hacqZiESxhG0RUrUO1wvOeZ+DB9MJ3FdEp7g7Xtqv9UIf5rwKJ63UmQu165Dxq94gKHW
-	KeUhEvJaEympE8Xhnyl664s1x7fLv2slMlzQcHS4mTz
-X-Received: by 2002:a05:690c:6207:b0:8b3:5121:3d57 with SMTP id 00721157ae682-8b660e13573mr37497777b3.63.1796612969958;
-        Sun, 06 Dec 2026 19:09:29 -0800 (PST)
-Received: from [172.18.0.2] (c-73-207-185-9.hsd1.ga.comcast.net. [73.207.185.9])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b660d59e7esm40363837b3.19.2026.12.06.19.09.28
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 06 Dec 2026 19:09:29 -0800 (PST)
-Date: Sun, 06 Dec 2026 19:09:26 -0800
-Message-ID: <fc642c2ac7003ef4da583c859f4f43d182a3877d.1796415960.git.chris@chrisdown.name>
-In-Reply-To: <cover.1796415960.git.chris@chrisdown.name>
-References: <cover.1796415960.git.chris@chrisdown.name>
-From: Chris Down <chris@chrisdown.name>
-Subject: [PATCH v4 6/6] slub_kunit: Add a test for disabling
- KMALLOC_PARTITION_CACHES at boot
-To: Vlastimil Babka <vbabka@kernel.org>,
-    Harry Yoo <harry@kernel.org>,
-    Andrew Morton <akpm@linux-foundation.org>
-Cc: Hao Li <hao.li@linux.dev>,
-    Christoph Lameter <cl@gentwo.org>,
-    David Rientjes <rientjes@google.com>,
-    Roman Gushchin <roman.gushchin@linux.dev>,
-    Kees Cook <kees@kernel.org>,
-    Marco Elver <elver@google.com>,
-    GONG Ruiqi <gongruiqi@huaweicloud.com>,
-    Jonathan Corbet <corbet@lwn.net>,
-    linux-mm@kvack.org,
-    linux-hardening@vger.kernel.org,
-    linux-doc@vger.kernel.org,
-    linux-kernel@vger.kernel.org,
-    kernel-team@meta.com,
-    sashiko-bot@kernel.org
+	dkim=pass (2048-bit key, unprotected) header.d=packett.cool header.i=@packett.cool header.a=rsa-sha256 header.s=key1 header.b=MGaDU/+h
+X-Envelope-To: linux-hardening@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=FfZxa+9XNmEQQpZTS2N0yLaN6mEXEE64t3WGFFM3u9c=;
+ c=simple/simple; d=packett.cool;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796622252; v=1; x=1797227052;
+ b=MGaDU/+hrAzwWaFVb/2R67tSBJd68XJXboyPvt/ImwXjp0VQWh15WxrNbE2Og5/2nE4QsZ3K
+ vb5/SjXmMvj6x1k2vDYYk4FGWGu9FsZc5psnjBb1kKIjM8bBxoFinqppSEsfiNskQVzkyAzZuy5
+ ml9oMBf9yHI5zppSBAqkUQkuRwMW5FNMRIM33H0HG+22wcs75TysRDOxDoCHYY3l1D1j8qKaZ95
+ WEz/9FZapz8ygcsPcsYOvTLzqDVkuYPf6g9a9h9WnFUuNs3ZaocaLmypJIuDq8o+zdZHfUKD+5G
+ e3CQb1MG9E9/ucQmvsqR0vb+VOq2Hp8+pl+9iZ10NfeQA==
+X-Envelope-To: linux-hardening@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id a2652ec0cbf2acd5;
+	Mon, 07 Dec 2026 05:44:12 +0000
+X-Mizu-Trace-ID: a2652ec0cbf2acd5
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <3b52c9ed-422d-44e1-a064-3d0946474fcb@packett.cool>
+Date: Mon, 7 Dec 2026 02:44:03 -0300
 X-Mailing-List: linux-hardening@vger.kernel.org
 List-Id: <linux-hardening.vger.kernel.org>
 List-Post: <mailto:linux-hardening@vger.kernel.org>
@@ -112,115 +60,50 @@ List-Unsubscribe: <mailto:linux-hardening+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hardening+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v9 2/3] platform: arm64: dell-xps-ec: new driver
+To: Aleksandrs Vinarskis <alex@vinarskis.com>,
+ Bjorn Andersson <andersson@kernel.org>,
+ Konrad Dybcio <konradybcio@kernel.org>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Hans de Goede <hansg@kernel.org>,
+ =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+ Bryan O'Donoghue <bryan.odonoghue@linaro.org>, Kees Cook <kees@kernel.org>,
+ "Gustavo A. R. Silva" <gustavoars@kernel.org>,
+ Abel Vesa <abelvesa@kernel.org>
+Cc: Liviu Nicoara <lnicoara@thinkoid.org>, linux-arm-msm@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+ platform-driver-x86@vger.kernel.org, Abel Vesa <abel.vesa@oss.qualcomm.com>,
+ Tobias Heider <tobias.heider@canonical.com>,
+ Neil Armstrong <neil.armstrong@linaro.org>,
+ Stephan Gerhold <stephan.gerhold@linaro.org>, linux-hardening@vger.kernel.org
+References: <20261207-dell-xps-9345-ec-v9-0-682283292169@vinarskis.com>
+ <20261207-dell-xps-9345-ec-v9-2-682283292169@vinarskis.com>
+Content-Language: en-US
+From: Val Packett <val@packett.cool>
+In-Reply-To: <20261207-dell-xps-9345-ec-v9-2-682283292169@vinarskis.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Check that the kmalloc partitions are separate caches by default, and
-alias the normal kmalloc caches when they're turned off with
-slab_hardening=nopartition. The test is skipped on kernels built without
-CONFIG_KMALLOC_PARTITION_CACHES.
 
-Make kmalloc_partition_enabled global and export it to KUnit so that
-the test can see it.
+On 12/7/26 12:07 AM, Aleksandrs Vinarskis wrote:
+> Introduce EC driver for Dell XPS 13 9345 (codename 'tributo') which may
+> partially of fully compatible with Snapdragon-based Dell Latitude,
+> Inspiron ('thena'). Primary function of this driver is unblock EC's
+> thermal management, specifically to provide it with necessary
+> information to control device fans, peripherals power.
+>
+> [..]
+> - Given similarities between 'tributo' and 'thena' platforms, including
+>    EC i2c address, driver can be potentially extended to support both.
+> [..]
 
-Signed-off-by: Chris Down <chris@chrisdown.name>
----
- lib/tests/slub_kunit.c | 45 ++++++++++++++++++++++++++++++++++++++++++
- mm/slab.h              |  1 +
- mm/slab_common.c       |  3 ++-
- 3 files changed, 48 insertions(+), 1 deletion(-)
+It **works as-is** on thena and doesn't seem to require any extension, 
+I've told you that already!
 
-diff --git a/lib/tests/slub_kunit.c b/lib/tests/slub_kunit.c
-index 30820e041d34..4409e727659a 100644
---- a/lib/tests/slub_kunit.c
-+++ b/lib/tests/slub_kunit.c
-@@ -359,6 +359,50 @@ static void test_slab_buckets(struct kunit *test)
- 	kfree(p);
- }
- 
-+/*
-+ * Each partition copy is a separate cache, unless the copies were disabled
-+ * with slab_hardening=nopartition: then they alias the KMALLOC_NORMAL caches.
-+ */
-+static void test_kmalloc_partition(struct kunit *test)
-+{
-+	enum kmalloc_cache_type type;
-+	struct kmem_cache *s;
-+	unsigned int idx;
-+	bool found;
-+	void *p;
-+
-+	if (!IS_ENABLED(CONFIG_KMALLOC_PARTITION_CACHES))
-+		kunit_skip(test, "requires CONFIG_KMALLOC_PARTITION_CACHES");
-+
-+	for (type = KMALLOC_PARTITION_START + 1; type <= KMALLOC_PARTITION_END; type++) {
-+		for (idx = 0; idx < ARRAY_SIZE(kmalloc_caches[type]); idx++) {
-+			struct kmem_cache *normal = kmalloc_caches[KMALLOC_NORMAL][idx];
-+			struct kmem_cache *part = kmalloc_caches[type][idx];
-+
-+			if (!kmalloc_partition_enabled) {
-+				KUNIT_EXPECT_PTR_EQ(test, part, normal);
-+			} else if (normal) {
-+				KUNIT_EXPECT_NOT_NULL(test, part);
-+				KUNIT_EXPECT_PTR_NE(test, part, normal);
-+			}
-+		}
-+	}
-+
-+	p = kmalloc(64, GFP_KERNEL);
-+	KUNIT_ASSERT_NOT_NULL(test, p);
-+	s = virt_to_slab(p)->slab_cache;
-+	idx = kmalloc_index(64);
-+	if (!kmalloc_partition_enabled) {
-+		KUNIT_EXPECT_PTR_EQ(test, s, kmalloc_caches[KMALLOC_NORMAL][idx]);
-+	} else {
-+		found = false;
-+		for (type = KMALLOC_PARTITION_START; type <= KMALLOC_PARTITION_END; type++)
-+			found |= s == kmalloc_caches[type][idx];
-+		KUNIT_EXPECT_TRUE_MSG(test, found, "allocated from %s", s->name);
-+	}
-+	kfree(p);
-+}
-+
- #if defined(CONFIG_PERF_EVENTS) || (defined(CONFIG_KPROBES) && defined(CONFIG_SMP))
- #define NR_ITERATIONS 1000
- #define NR_OBJECTS 1000
-@@ -553,6 +597,7 @@ static struct kunit_case test_cases[] = {
- 	KUNIT_CASE(test_leak_destroy),
- 	KUNIT_CASE(test_krealloc_redzone_zeroing),
- 	KUNIT_CASE(test_slab_buckets),
-+	KUNIT_CASE(test_kmalloc_partition),
- #ifdef CONFIG_PERF_EVENTS
- 	KUNIT_CASE_SLOW(test_kmalloc_nolock_and_friends_perf),
- #endif
-diff --git a/mm/slab.h b/mm/slab.h
-index 9fbbd6ea5755..179a82d52f8c 100644
---- a/mm/slab.h
-+++ b/mm/slab.h
-@@ -401,6 +401,7 @@ extern struct list_head slab_caches;
- extern struct kmem_cache *kmem_cache;
- 
- extern bool slab_buckets_enabled;
-+extern bool kmalloc_partition_enabled;
- 
- /* A table of kmalloc cache names and sizes */
- extern const struct kmalloc_info_struct {
-diff --git a/mm/slab_common.c b/mm/slab_common.c
-index ddae8721ba4c..bd966d8afcc6 100644
---- a/mm/slab_common.c
-+++ b/mm/slab_common.c
-@@ -422,8 +422,9 @@ static struct kmem_cache *kmem_buckets_cache __ro_after_init;
- bool slab_buckets_enabled __ro_after_init = IS_ENABLED(CONFIG_SLAB_BUCKETS);
- EXPORT_SYMBOL_IF_KUNIT(slab_buckets_enabled);
- 
--static bool kmalloc_partition_enabled __ro_after_init =
-+bool kmalloc_partition_enabled __ro_after_init =
- 	IS_ENABLED(CONFIG_KMALLOC_PARTITION_CACHES);
-+EXPORT_SYMBOL_IF_KUNIT(kmalloc_partition_enabled);
- 
- static void __init slab_hardening_set_all(bool on)
- {
--- 
-2.56.1
+It would be nice if you renamed it to something more generic like 
+dell-snapdragon-ec.
+
+
+~val
 
