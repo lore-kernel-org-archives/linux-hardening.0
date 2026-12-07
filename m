@@ -1,58 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.237
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796677669;
-	b=5KDA5Qz130+25fKLbwL5MaoSBMZsf0/K/f9f1zzuigmU+wgzdDBk4IomvGy7t45aFkad
-	 6WY0rMiYX7K7TlJkwDJB1stlRD6W0fzatYj96BC+qo9mhcU07DKeLXqsdj/dcU+AmsugF
-	 w+MTwyOnyJRYvLkRKnR9bvVcsaUI1WfkqsWGz32b20o49PV58q61N7S+P3/F+6qxS8kaK
-	 tTQyfIFewogMavNxdmKeaYbyPsqJzVVm5UE3Y8vmTK1vjzcOTqAFFvax0G43o+qUwfcPh
-	 ar0p7KZBwhss9nbrhRHqvXBpfglMeu2SF6PjsnJSW3ftg0sHOvMQX4eLOeB+BcfG39Q==
+	t=1796678153;
+	b=wizuf+FOoeMRu27Cg8E4ij414uyTMFAhhllrY2ipUs3RL8oG0FkL1Ccy0QkodmYklHp8
+	 MXv84GA7CZjVKQhJUNN1fAl/OsWdQjeh4mevVD0Vjre5GRCZv2uCiBg7XcGtGWCnbGzca
+	 a0oJ/wlrnVdtEn0GXsw8jMLpjwkj1ANWQQNd6rtTiMiMfL8EHkHzA5hgX5+xFac6uXKWc
+	 pvuccz4g4PvYmD8XoeC+FhN7Ru8Kj01cu4gIcohRqTdlUhz5RV505aL0msDyIt/Q/vJDO
+	 JykBfY9dtUsfZ2P2ii6eIRvMOTKiEfwVwE5784Q2iTjL3Atx6fhi8kpjkstgJX3oIKg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796677669;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Date:Message-Id:In-Reply-To:
-	 References;
-	bh=eOgVsz3TmRhHspC32atrT6buJTlgpMMLET5jtweEO/I=;
-	b=x1U3nVHUBhidS71c52ZWMbfRjDVp1YV0BKZa2eHpkdcEx38orJXBmor5s79kLrAWslDi
-	 a7Hc5NdJ/BWKfFlx+gcsXyRsSPfpJgxQR9hWxtObMGJ7xM9JezjAAVYmAFCvtb5XKJWEY
-	 XF0+asUZa6WT4+PDCsGXVv/4Bf+XUIZpVpcIRgoEKjQFmeAXDfeETzxz7iG46yK7SOP/s
-	 u+EeiTWaE6spmYFDfwLA/N1JudtPhD779P3mjWsuiJUEEY8wlDCflaJenbU0z96hJwjJN
-	 axZKIG5bMy1xhaAKwpQCfBk1KOwRSpPcR9BtNfY0gjd3DiWUJFp8vpj3gZABC67wwAg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796678153;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=ArhrhKQZhmZV/b7V+vc0zXQygdHL/iMqndWzCyNS63w=;
+	b=RsOd2+k4E088oc1kFLUI1SqYFXUE7R3P3vgsqNcfYK/wNie+3gvus/wsBrSijLx280Mc
+	 VmuZnx+J43EZMsZrvS4/PJJ4MTFDtuorv9h407n1oXfalggDQTqt/kSQy7H4VXPrQzzI/
+	 7/njs3qTvvtHXnUcfLQVSwqLV0aBJw1V0Q9ZUmBIjOXAbh6InZH0IOLfHfWlBzDuDgNzs
+	 HEpzIbR5HLXeH8iZBkwjKUnlMDNf/3cAod9d7ojaGeLFL2yPX5HcKjmiMYcNLZdyGkEXj
+	 kZWsaTKmO/7rEar5gWNQY1UkMKpaWvnsqvuHSt2lkbdMFhGhx3whmpgNZY8k+971ThQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cressey.dev;
-	spf=pass smtp.mailfrom=cressey.dev;
-	dkim=pass header.d=cressey.dev header.i=@cressey.dev header.a=rsa-sha256 header.s=key1 header.b=hZ1dvjIZ;
-	arc=none smtp.remote-ip=95.215.58.237
-Received: from mta1.migadu.com (out-237.mta1.migadu.com [95.215.58.237])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ka6FgWIe;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB980606A32F
-	for <linux-hardening@vger.kernel.org>; Mon,  7 Dec 2026 21:07:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CB980606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=cressey.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cressey.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DEAF0606A31C;
+	Mon,  7 Dec 2026 21:15:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=cressey.dev header.i=@cressey.dev header.a=rsa-sha256 header.s=key1 header.b=hZ1dvjIZ
-X-Envelope-To: linux-hardening@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=eOgVsz3TmRhHspC32atrT6buJTlgpMMLET5jtweEO/I=;
- c=simple/simple; d=cressey.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796677666; v=1; x=1797282466;
- b=hZ1dvjIZfUM75SIvHDNOM2HUf+MR9HFUys+DxUqOmP4JzlPwrdDdDR1Xe5qBZFUB8SDI6bwK
- QNubWCY2VkF58Nox3Lba9fXKzsdWdVQ25N1xWl73WRoyQDohINlBSI8gszMzn1NapgTvMWFE9/A
- dLW3bJqusM65HultkrDfgh3mmBRSHbkKx5UO5r86QRXhMQAVps2ack8ix05BIJRlyUWG6t49BZ9
- a+srf1ReUHLPAL6fySgntwZzEB/TwxN2ylyTZSruZtuwtKQdgP/5UTgkRKUg9Y0H42THLGBM1G5
- 3Wk71xXvQoZjYKTtzpsFWB1DvITVAqzR9O/K3xyryHsiw==
-X-Envelope-To: linux-hardening@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id fc18894c4aee3ff8;
-	Mon, 07 Dec 2026 21:07:34 +0000
-X-Mizu-Trace-ID: fc18894c4aee3ff8
-X-Migadu-Flow: FLOW_OUT
-From: Ben Cressey <ben@cressey.dev>
-To: Kees Cook <kees@kernel.org>
-Cc: Junhui Liu <junhui.liu@pigmoral.tech>, Manivannan Sadhasivam <mani@kernel.org>, Nobuhiro Iwamatsu <nobuhiro.iwamatsu.x90@mail.toshiba>, Michal Simek <michal.simek@amd.com>, Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, Jerome Brunet <jbrunet+clk@baylibre.com>, Paul Walmsley <pjw@kernel.org>, Samuel Holland <samuel.holland@sifive.com>, Emil Renner Berthing <kernel@esmil.dk>, Hal Feng <hal.feng@starfivetech.com>, Nathan Chancellor <nathan@kernel.org>, Nick Desaulniers <ndesaulniers@google.com>, Bill Wendling <morbo@google.com>, Justin Stitt <justinstitt@google.com>, "Gustavo A. R. Silva" <gustavoars@kernel.org>, linux-arm-kernel@lists.infradead.org, linux-clk@vger.kernel.org, linux-riscv@lists.infradead.org, llvm@lists.linux.dev, linux-hardening@vger.kernel.org, Harry Austen <hpausten@protonmail.com>, Changhuang Liang <changhuang.liang@starfivetech.com>, stable@vger.kernel.org
-Subject: Re: [PATCH 00/11] clk: Set __counted_by counts before filling the arrays
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ka6FgWIe
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5DD371F00936;
+	Mon,  7 Dec 2026 21:15:53 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796678153;
+	bh=ArhrhKQZhmZV/b7V+vc0zXQygdHL/iMqndWzCyNS63w=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=ka6FgWIelIpYwQSXJfrxvegV/CsVSxsGFnDVUGkv0ZjSHUroFtFmbrPxACQRuVwv+
+	 9qdCYtjIu0owRlIga8UmnERtj9ySmD+gKdqKoVY2E6KCyD4AbhXrfVOKtAM/3UV6HJ
+	 tvNT1tyglvMScNc5NURqbgN/O3nO78j4fgn4ksohfom0wwDZDm/su+6boLiIgSH2AC
+	 EKnuagmv8Phwg558NuP3tHpu/jX72dFSM+YSAmYmhf1Zqfm3kFSAhGZZv+gW7vNeDl
+	 hh7hbL/orEYAHtAgDOY8EahaD7nWcj0xbEtMgB2np3tcI+xLH7N515q+QbJhTJt4te
+	 aZS3+KPzWNmeQ==
+Date: Mon, 7 Dec 2026 21:15:51 +0000
+From: Eric Biggers <ebiggers@kernel.org>
+To: Anggara Putra <anggaraputra87.ap@gmail.com>
+Cc: netdev@vger.kernel.org, linux-hardening@vger.kernel.org
+Subject: Re: [PATCH net-next v2 RESEND] net: tcp: Mark TCP-AO key derivation
+ labels as nonstrings
+Message-ID: <20261207211551.GE1010416@google.com>
+References: <CALo22m1gHimbHb+-cf+C3ZfMszTssCNwAOfZpq-buE_w8tNeYw@mail.gmail.com>
+ <CALo22m2RcSLLg7iB6F_07SdgGZ10uuXSL_pGKs1crM3VMEW+MA@mail.gmail.com>
 X-Mailing-List: linux-hardening@vger.kernel.org
 List-Id: <linux-hardening.vger.kernel.org>
 List-Post: <mailto:linux-hardening@vger.kernel.org>
@@ -62,30 +57,28 @@ List-Unsubscribe: <mailto:linux-hardening+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hardening+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Date: Mon, 07 Dec 2026 13:07:13 -0800
-Message-Id: <20261207-re-5fb4b4278814@cressey.dev>
-In-Reply-To: <202612041547.9D0124861D@keescook>
-References: <20261203-clk-onecell-count-order-v1-0-2b0e4e8d9ea6@cressey.dev>
- <202612041547.9D0124861D@keescook>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <CALo22m2RcSLLg7iB6F_07SdgGZ10uuXSL_pGKs1crM3VMEW+MA@mail.gmail.com>
 
-Hi Kees,
+On Sun, Dec 06, 2026 at 05:22:38AM -0800, Anggara Putra wrote:
+> The IPv4 and IPv6 TCP-AO key derivation inputs each contain the
+> six-byte RFC 5926 label. The protocol uses all six bytes and does
+> not include a terminating NUL.
+> 
+> The kernel build currently suppresses GCC's
+> -Wunterminated-string-initialization warning. Enabling it flags both
+> label initializers. Mark the fields as __nonstring to document their
+> fixed width and avoid those warnings when the check is enabled.
+> The existing inputs are correct and their bytes do not change.
+> 
+> OpenAI Codex assisted with the patch, commit message, and local tests
+> using the public KSPP compiler diagnostics.
+> 
+> Link: https://github.com/KSPP/linux/issues/382
+> Link: https://github.com/KSPP/linux/issues/383
+> Signed-off-by: Anggara Putra <anggaraputra87.ap@gmail.com>
 
-On Fri, Dec 04, 2026 at 03:49:24PM -0800, Kees Cook wrote:
-> I was considering moving the Clang version support for counted_by up to
-> where counted_by_ref isn't broken, as that would "fix" this too, and be
-> "future proof". But it removes coverage for old Clang builds.
->
-> I'm fine either way: if the clk patches are tolerable, we can do that.
-> I'm just worried there will be more instances of this problem sneaking
-> in.
+Reviewed-by: Eric Biggers <ebiggers@kernel.org>
 
-Brian has applied the clk patches, but there is at least one more
-instance. I have the same fix for a dmaengine driver, where only Clang
-20 and 21 are affected.
-
-Should I send that fix, or would you rather raise the Clang minimum?
-
-Thanks,
-Ben
+- Eric
