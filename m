@@ -1,88 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796639047;
-	b=YUezukLtymq7yv0lWgAxugrl5hlqCOUpNUhoWtpX9+IQxScbCLnynusq7ofvMZBgrCeS
-	 YDRuDqmWFgoIm8t/laYdxL85ShXjkRmmAruI6VKKRfZo6oEVUHivVWxMlsR27TkYRUWNi
-	 SDgVrYdEyGfwN+CobBKqbRSZCYJ3BS9ghmd+95vle/FbeOBrqOyycje+tIWJxWEmeLrJ6
-	 kp9yv3IDY7iEpJ46rpXEJPMlHQRiP5k9CTxGqaCEF/3DrPxs3+8vpGTpaKxGW4NnPeS1V
-	 aMpnNVLQMbMnQzc1sqRYvRdS29loAqXX+J5azqNUyptwkk7r3v9MLi0pdsrMYAgHeiQ==
+	t=1796639056;
+	b=RXUUGnKrUFhcrUfO+V18V0bFXfh8wMDWKrE7Hchfke5uUPaMYQYx5Od4d1XE7qtZzLLN
+	 eXFzRbgFUkC8++N8978yXDa75M4sE3ZaqHXbLLftB9xLkwZ+OiC7vt7/aQrgmngdW5eKF
+	 ILPx5ll6ZJ7ZighTirZqcx05YN+D3PvT68uzFj9/H+MEoCqcm9OUbic9RfBYd7TF0FaVv
+	 NA1OEL1tNT3zZy8PLLWeAbRbZcEaaLi42SPGRBd6S0LQzORysk47PKZJbKhaS7jTzXkhS
+	 ZE+zjgrgr4hmk+iq04SHLiepZLKuVSD2TcdJDFfKpW4KUDiLgYHaftshygk+HtVK3Fg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796639047;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796639056;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
 	 Content-Language:From:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=Lo57cjm4M6YmQuK4skSDQZxmTCTUdaisvrAIa7XUe7M=;
-	b=YU59ruOZ6xNJaiNrYu2pv0Jpo4iln/50QDmTYF8EQWtd6FFgqQVQGpCKcMOS2/qJZUcb
-	 v54FOuj1rrxmpYTdgyt12XvSGRpm7anzxH3+DbVIHKozVKvBZ8a5Rqr1q9+K/cXR+aKDi
-	 7wGo9Pt5wNJr3lqDwyZwhtZfxYmjLqL9qj8lQrXUf66Kg7sgnc6EZzHF3I3yRjgbyzcbV
-	 riSfbDdLicxR1nJLgjASEISFeJZfO5Lbex2GGVl9taME5gz6pKiaIPVH0+F5dNFjD9KbO
-	 L/RmVx/1oiQ7t454mxjYIemP6H+2RcDTjojHR20lLjBCZOAr2QYQ6tm3PkjMdiy040w==
+	bh=NRrXbXlVuhizb8J17Gn40CYkt0gWPQVZMcK/F5ROGNs=;
+	b=LHlm4LMjO76KTYPwzbJlfeA4RlA9hTsMX51wyorIEtGvuZftN9iEfj80OdgHtR5KIE9o
+	 IFFweg6T72FRvZrljzE2+kslFcS5vd0JrUwnMKZvumAcfExFDoLo+oobiWV71JFaG3XX6
+	 hoQOnOw6GWx95fzlBbQwbOxWkhMXRnBBIqQKvGd072XM1HPpxckMGyBIYqxtLLM8IuwvC
+	 TMNOJ2u1Jlrb5j7XUuinfMMxmthKnGUXWL0r2WlOt6ZTNFYjxjfLN0DgJklbBhwZTxsrj
+	 Sajar4IhAQhyndHoCaPcD2hErc7THaiSr09/7VCc2myVJMF/0vJ7OZ0ksqLVvVk60Xg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RRN8AqxL;
-	arc=none smtp.remote-ip=209.85.221.52
-Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com [209.85.221.52])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WtWrR4jP;
+	arc=none smtp.remote-ip=209.85.221.47
+Received: from mail-wr1-f47.google.com (mail-wr1-f47.google.com [209.85.221.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02DE5606A322
-	for <linux-hardening@vger.kernel.org>; Mon,  7 Dec 2026 10:24:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 02DE5606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C31F606A321
+	for <linux-hardening@vger.kernel.org>; Mon,  7 Dec 2026 10:24:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4C31F606A321
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RRN8AqxL
-Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-4c84abcb549so2559061f8f.1
-        for <linux-hardening@vger.kernel.org>; Mon, 07 Dec 2026 02:24:06 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WtWrR4jP
+Received: by mail-wr1-f47.google.com with SMTP id ffacd0b85a97d-4ad6219f7d8so2662706f8f.0
+        for <linux-hardening@vger.kernel.org>; Mon, 07 Dec 2026 02:24:16 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796639045; x=1797243845; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796639055; x=1797243855; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=Lo57cjm4M6YmQuK4skSDQZxmTCTUdaisvrAIa7XUe7M=;
-        b=RRN8AqxL4Dw4jxkcMD3XKugfVPUqyQxQzFp/7i14jcH2gTUevoaUqyJTKB8vnEpTUJ
-         jR7FJUm8zVGx+dncBye/7DNWvxARGOxuke32F/B1UBbo180EWChvnZyIT1ESCQ0vhU3d
-         Hm+CZdq1+Uh6DQkYOMXgNgQLPI5d54GdF/LzO9B9Ayjek1G+n1j42TduKWNG88Je35A7
-         wdJu3F0b0Z1CQUjkcMcTBfxXQMdN5dWx8Aw5TMJE0QI/fGogZ6wx8gT5WA1/ur/jItZ/
-         4Z74A1drHKNRHvUXT0UNm7oUKrsKO/LwNo5qFmhdw4EnTegsoxDuqNBivu8XrjbvZpGu
-         /mhg==
+        bh=NRrXbXlVuhizb8J17Gn40CYkt0gWPQVZMcK/F5ROGNs=;
+        b=WtWrR4jPp3g/nu1pmpSqjcxiudi7HN9xCWVo2IT/bMDCoYsTuSNsIb3YAogrofvDPE
+         Hvab1PJceqihd4gbE1oUp4rnxsk3k/L+5gISlIpya6okMjk9eIkcQYmQN7PmNLNOIdS2
+         io1QB8SswwLDKK/80O1UGnK3dLk1ar3AxFa5/YsrZ7oUcRb2Kg1bAcnUsJi87gX1gA0c
+         gS/CDcitbMZyhZYh2wFzofN4+feBP5URGouKANstp+YMTRfep/rHehiP0gjm/RQpHDM6
+         v7aVg7a0ZW9T0dXHyndRGHI4/kKc8bgMCFuCmyCrCQVCVJrLi1hQHpcfjK72npd10plM
+         ocMw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796639045; x=1797243845;
+        d=1e100.net; s=20260707; t=1796639055; x=1797243855;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Lo57cjm4M6YmQuK4skSDQZxmTCTUdaisvrAIa7XUe7M=;
-        b=ivXjVmeajjYbLZbT/6l19IxWQIGYJWRiqKdGfytA1duw2LeCQPRjudHjRiTrSDgSc/
-         5z8HbBfxNSRnFFKpN6ffGMgjYP38stUO2T9wA9zD8d1P9563ZCBXPBVXlpPEuAL/5buq
-         C43FLlwZUulKZBzeyYInof1ksg0KVeTuhVN8lt2725lJxg6s2/ABmZo3LoCZqvdJvvnl
-         RtbFgeAPJ69PDvpE2vcaCECE62125UMAChR1z5aBc6WCWQtT/IY9H092QdwQKXPoXmxb
-         aH0IvOmRT5gQcqro1IlYXrKUaJeqVQJXfEmHBd0/R0lTnMOw+YpW/IsAKuo9YUQLeps4
-         sncA==
-X-Forwarded-Encrypted: i=1; AL+hErGcuwiXYQQT3LAHV13AAVp9A0NGs88PPB1VE32ZfzmDw+RqBTqjSJZFtSp4ubJTCLqkHSq1LCakWIl9IsGEtkg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uELyJtsKgJ05QBsCwQXDXFal1K+gJOEDG5YTDYUh2wJzDo6sYpp
-	080QODAk3zvBJXsfpYUYCGecX82kemwJs9C/o8o7PXHYQSGcM/n9+NaX
-X-Gm-Gg: AZFdTZeIRgmvmx4r4KX7y+LpQyohP8ufEWKCzoGbrHoE1YMgPuaAdBsXxNgPISdcn0t
-	9IxlVqE6+4hEjDhbJmm15T1JtpIe4SbgyF3TXb+kVZJvZocxH/jvfVZVlDgO8pilju+SkK0VvIQ
-	r+RFG2kzfXz2xJuwsIcivyvmcjAMAmtTKLgXtaaQpzsVtCQSWyQFoxZTlv5aZRBBxEVLZRLHTtb
-	5oKj+yT0EuoIj9gLSpfy4WmzxiDVuP4LRd7UkxSnZMS6VWf5GWUNt95vC9m7fedXOFLTD2hFRhx
-	gYAIRZ5eVgvODCK/fWSySYJBZ8wI1naPS5uUSr69h6DqseWjFctuUfiaL/FkRCFAOIh8DmoNaEQ
-	e6xhDNvfHOK0er9AfMlFi1zThk6C6P+gcHmcJpg8je/aAlCw1fKY7gprC6c9MpMXIKXLg/3C4oV
-	SMvJhWCvtG0TgKXKHyBwIQ17fJ5PDJbVME5RajMNuo3I0RDhWyoBspJ6kPnC/j0ukdcsVyoDW6v
-	7DynfEV6aN/O5aREmdWKAv43e811awveDkfYkm2N8ZX878weitSMi2jVrleNOO0hhUNKJe+/TVF
-	pf5XfgMd3CXoVim6/z9xwETwIe/zDm/lqZK+Sim2wcc1NEDH1RK+RrU=
-X-Received: by 2002:a5d:5d82:0:b0:493:f3f2:2241 with SMTP id ffacd0b85a97d-4d1e92857c1mr20227562f8f.23.1796639045341;
-        Mon, 07 Dec 2026 02:24:05 -0800 (PST)
+        bh=NRrXbXlVuhizb8J17Gn40CYkt0gWPQVZMcK/F5ROGNs=;
+        b=LSs4qdcBTRe1eFNIQraXbvTppFningIDYSn8lZdYypU7kpQyOFTUDEP6iw8TlJnWuj
+         nUH8wKiT7jaMRa74c+4/Ppr2vWQ9z38UthI9kdCQBV1OPR6k8NXkRG7hkmW3E2srNMJ7
+         FSa5JpUfTn3HjzQvcb0XsJxAZefT+w/C5rUhaKMw1vhGqM3dMcHQJstJWqwsfJ07LGFG
+         TzemkCETOw+ptnk4H2aoke2E0h7zG8Rp4YPFwbrYD0pyYtjN+eH7M47AO5JphkhJwhd/
+         ii+1ZnIZ5rWzX7eVvL+J+0cCVFVeG1gKuFBHucM26gzx27i1SceDOLG7N1wOQKV+ikV6
+         PJqQ==
+X-Forwarded-Encrypted: i=1; AL+hErFXWwSace2wllyN0WedxDmzvt/2jLjUytvHTsfjBLmlDCWbKS5Sm4d/we9iHDB+DjC6iNM4p5tVzscthaS8xQc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGc7Qeuz4XD57GoaDY5lUbKCiIO8UvBSJyehRPOL+PNaFpksYwt
+	uHBHGLPlLe/SCJGnGYlqknOY8w9cM9apb5QoWn8dUfyFbmhNBmGo+dBd
+X-Gm-Gg: AZFdTZeBUA31qGeafZqYBgWg3I140/Sh6O/dbSC1YGSVVPPZDXbWBnS3VghfTD0L37Z
+	Jc2M1+Elf60qKXaRE8j7BylYGwe1FAFjKxBsnDpJa0cvXTmf0n1RGqXRx5gzrLwHBs303rU2yqJ
+	Q8JhegG9iLJ2qTkcR46jBX8b0D0urKSdCWeqJJRw8dnK6o0GEQRM9p6bGBrsszo2qYr7qfw0kTH
+	/hwXrC/htipedk3d4xYCgPs4lXKJhJB6kAJtgj/tJUu3cS75734ec0OlrojJppu9HOUEkzJltGM
+	qB5ByaWTUjrQk/OMiEGHUwhmfIYu7oYEA2Q9JZe3sztzLNWeA7UqFP5J8QbF9Eve7tLCfm4m+Hr
+	dnZeoD2oxR+0dIN6N12AiTS67LXZ1Vl9QJsnFL/B5sJmrcU6HlxotmrpVAQx4/myzRF3UC5aZTN
+	jHATkvlqyEZg8ajHz3KEydfkPtd6xS+ou7zMmQiM9uhmBwlSsrmT03hrdn+i6fKHYiM/4GRqfba
+	09zOPEidTSHFmTHJNhp7GWurx+RFfZz+9svYP7ojVRLZaEgsmOS3ZIW9i7oS0JDxA29Tpu4yq8B
+	VMCvpS2ARVeqsbf/YGQBx3isltXlLCssyd7MVNN6JbSW/hQdyvtC6EE=
+X-Received: by 2002:adf:ea86:0:b0:48d:f996:1814 with SMTP id ffacd0b85a97d-4d1ec81dedfmr17126334f8f.57.1796639054672;
+        Mon, 07 Dec 2026 02:24:14 -0800 (PST)
 Received: from [192.168.1.22] ([83.231.69.9])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d17435e021sm22712243f8f.50.2026.12.07.02.24.03
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d1724ad151sm22799093f8f.15.2026.12.07.02.24.13
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 07 Dec 2026 02:24:04 -0800 (PST)
-Message-ID: <98e3b90e-5e4b-4a25-b106-26611ad39447@gmail.com>
-Date: Mon, 7 Dec 2026 11:24:02 +0100
+        Mon, 07 Dec 2026 02:24:14 -0800 (PST)
+Message-ID: <b971353e-396f-4d62-940c-3ecb13f66675@gmail.com>
+Date: Mon, 7 Dec 2026 11:24:12 +0100
 X-Mailing-List: linux-hardening@vger.kernel.org
 List-Id: <linux-hardening.vger.kernel.org>
 List-Post: <mailto:linux-hardening@vger.kernel.org>
@@ -93,7 +93,8 @@ List-Owner: <mailto:linux-hardening+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 3/6] mm/slab: Support selecting SLAB_BUCKETS at boot
+Subject: Re: [PATCH v4 5/6] mm/slab: Support disabling
+ KMALLOC_PARTITION_CACHES at boot
 To: Chris Down <chris@chrisdown.name>, Vlastimil Babka <vbabka@kernel.org>,
  Harry Yoo <harry@kernel.org>, Andrew Morton <akpm@linux-foundation.org>
 Cc: Hao Li <hao.li@linux.dev>, Christoph Lameter <cl@gentwo.org>,
@@ -104,41 +105,34 @@ Cc: Hao Li <hao.li@linux.dev>, Christoph Lameter <cl@gentwo.org>,
  linux-hardening@vger.kernel.org, linux-doc@vger.kernel.org,
  linux-kernel@vger.kernel.org, kernel-team@meta.com, sashiko-bot@kernel.org
 References: <cover.1796415960.git.chris@chrisdown.name>
- <eb48b4b725265420361362019100cabdd1d327fb.1796415960.git.chris@chrisdown.name>
+ <52dee5b5e00d5f469729485690e981800184b5ce.1796415960.git.chris@chrisdown.name>
 Content-Language: en-US
 From: "Jose A. Perez de Azpillaga" <azpijr@gmail.com>
-In-Reply-To: <eb48b4b725265420361362019100cabdd1d327fb.1796415960.git.chris@chrisdown.name>
+In-Reply-To: <52dee5b5e00d5f469729485690e981800184b5ce.1796415960.git.chris@chrisdown.name>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
 On 12/7/26 4:09 AM, Chris Down wrote:
-> SLAB_BUCKETS gives allocations with user-controlled size and contents,
-> like memdup_user() and msg_msg, their own set of kmalloc caches, at the
-> cost of the memory for those caches. It can only be chosen at build
-> time, so hosts which want it and hosts which would rather not pay for it
-> need separate kernels.
+> KMALLOC_PARTITION_CACHES creates several copies of each normal kmalloc
+> cache and spreads allocations across them. That costs a fair bit of
+> memory: Harry measured about 18 MiB more slab memory after boot on a 64
+> CPU, 64 GiB VM, mostly from under-used slabs [1]. It can only be chosen
+> at build time.
 > 
-> Add a slab_hardening= early parameter which takes a comma separated list
-> of options, so that the buckets can be turned on and off at boot with
-> slab_hardening=buckets and slab_hardening=nobuckets.
+> Add partition and nopartition options to slab_hardening=. Partitioning
+> is still enabled by default on kernels built with
+> CONFIG_KMALLOC_PARTITION_CACHES=y. When it's off, the copies alias the
+> normal caches rather than being created.
 > 
-> kmem_buckets_alloc() and friends now have their own entry points, so
-> building the buckets code no longer adds a parameter to the
-> kmalloc_node() family. So, let's always build it and have
-> CONFIG_SLAB_BUCKETS only set the default. Kernels built with
-> CONFIG_SLAB_BUCKETS=n still have the buckets off, but can now turn them
-> on at boot for the hosts which want them.
+> Unlike SLAB_BUCKETS, the config option still decides whether the code is
+> built, because with it every kmalloc() call passes a token and picks a
+> partition from it. Kernels built without it shouldn't have to pay for
+> that, so partitioning can only be turned on at boot where it's built in.
 > 
-> When the buckets are off, kmem_buckets_create() returns NULL, which
-> kmalloc_slab() already takes to mean the regular kmalloc caches, so
-> nothing on the allocation path has to check the setting. It no longer
-> returns ZERO_SIZE_PTR, which was only for kernels built without the
-> buckets code. Neither of its callers checks the return value.
+> Let's leave kmalloc_type() unchanged since each index simply resolves to
+> the same cache when partitioning is off.
 > 
-> slab_hardening= is intended to dictate every slab hardening feature
-> which can be selected at boot rather than only this one, so it also
-> takes "on" and "off" to switch all of them at once.
-> 
+> Link: https://lore.kernel.org/r/179312451613.474906.1475329637924619088@kernel.org [1]
 > Signed-off-by: Chris Down <chris@chrisdown.name>
 
 LGTM:
