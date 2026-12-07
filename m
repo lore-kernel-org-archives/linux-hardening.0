@@ -1,71 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=104.160.252.19
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796597733;
-	b=TjAWE44qATTOizsSakWQ/+Hae7vEAwXpdSW31/XGeMuJELGdrtK96lOYsXHxhwCCXoQf
-	 glnwCcmDDvKjSGdU2yfWBd/484hUKMyGmiY9AjxVaUNjRS7UoymEdw13VhmLYntiZw4BC
-	 emGejvNunt30uD1bb50vsnP3yVttYS44CKAur5d+XychBh/alizmxiojKsYVXXmu/qrJE
-	 /PqQPpkzpY5w6EWiByj/VGK+VCAT1C0m4BGnW/OfgUVdcrzWEpLcZXKYfRpW46HNtXZsH
-	 XHEJpSGr+30QJJk5vgr2DWPen9GouKBoNGo4Fx0N5dYyXNpNtfhFhCFSXI2MJwLpBAw==
+	t=1796612865;
+	b=wKaD0txe/NK97JXTZrZ1tWeJJ6rLL7uBU14p32HdEKJQEamY0c4+l6A8vqVRPYZnUkwt
+	 YAciCEPY0VeMTTdIM195rB+xKPV6XUY2+/7zH5eh7/Cqa0XL+qAzaILKnRVDgKqLxNswC
+	 Yw7b/yAd7PqIdvgVmnZUCwFc2mqJpXnJTsTDijooY+li4MfGim5KBpYwVU4S7dRZys+BC
+	 SAq1ts/jAyvN7WxAESPFQrUP6RrOXNuMltObHCeAEPeDWYQyUH2TcOFvkZToKm9k194d3
+	 clzD37J1bugtNXQcTnrNKb4O3WEBoXdXJItdsVey+eKIX0NEvVbNpBErK5A7w/ejpGQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796597733;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Date:From:To:Cc:
-	 Message-ID:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Originating-IP:X-Mailer:Thread-Index:
-	 Thread-Topic:X-Spamd-Bar:X-Spamd-Result:X-Rspamd-Action:
-	 X-Rspamd-Server:X-Rspamd-Queue-Id;
-	bh=B2ymLfFuqV9LFSm6Q/jQlaRfJu2Oo2pSz5szF9Frca4=;
-	b=c4mm9/rwui0swWwSkUprNI2HIjcok+4eugI9PzxdRLkojraw2TMtajtoYcAA+IyVp1pL
-	 F+KYpKhoEpY4l5ISkt1kA0HdAhU+e8dKnUkfsHMcRrTT6tfZzfGzI+kIhc6m9UTovx8Qe
-	 zMqDJIwj+hio+GfwisbLIfThpVy1xTks/kk2ZWXYgN8RZUfUiFEf19v3CqKm29yUCCwXn
-	 lBkKoeaBmxDLV4AGZlyme2NA+GX++aSh5F93Suj4jaDJ8aEiC28LqEJBb1fH3e3ilcVYf
-	 lTTj5+ndSb9ardNWcfmY4dCHLPjxd69qpQxV2EWHuLX0FhmvOb6HL3PiR+8VsU8CBLw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796612865;
+	h=DMARC-Filter:DKIM-Signature:X-Pm-Submission-Id:From:Subject:Date:
+	 Message-Id:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:
+	 X-Developer-Key;
+	bh=v3qYhvEpfgjE3c12l4yPdy3U2u46IlHtfLOe1Ujqx7c=;
+	b=Tnw9OsykHVvrzHb6Pz8a722ddFRCOtsiEKjctLB1XJcmlhv1bgMF7SogGv9sstecvUOb
+	 /0X/VoSm5PKkkNhED/JkHgzPXqq+3vFR63e+/fXQdu5qZa/nl2LUYZtSVHxoul53rb12S
+	 ozdCWvKgSdcUuJQhurf0BwJYgcKDWgYUJ8RjJiDy8OxIcLFRKFZKeFxNzd603YFaBIddw
+	 pvQ5aZuPiqi2GqTXBapR+6HmxcPdve4rB4lowCcRB83Q+TFZmUVab6C/rMFzLom7zRzAB
+	 huMpWQAn7V0WVUtiONGcOWjFVzXECAfhnGo+HJXqK1Ewk16cSb3PpvPlV4WdllG40TQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ncf.ca;
-	spf=pass smtp.mailfrom=ncf.ca;
-	dkim=pass header.d=ncf.ca header.i=@ncf.ca header.a=rsa-sha256 header.s=mail header.b=cdboYGzb;
-	arc=none smtp.remote-ip=104.160.252.19
-Received: from mx5.ncf.ca (mx5.ncf.ca [104.160.252.19])
+	dmarc=pass header.from=vinarskis.com;
+	spf=pass smtp.mailfrom=vinarskis.com;
+	dkim=pass header.d=vinarskis.com header.i=@vinarskis.com header.a=rsa-sha256 header.s=protonmail3 header.b=kmWB+Egr;
+	arc=none smtp.remote-ip=185.70.43.171
+Received: from mail-43171.protonmail.ch (mail-43171.protonmail.ch [185.70.43.171])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 330C1606A336
-	for <linux-hardening@vger.kernel.org>; Sun,  6 Dec 2026 22:55:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 330C1606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ncf.ca
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ncf.ca
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1198D606A31F;
+	Mon,  7 Dec 2026 03:07:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1198D606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=vinarskis.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=vinarskis.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=ncf.ca header.i=@ncf.ca header.a=rsa-sha256 header.s=mail header.b=cdboYGzb
-Received: from mail.ncf.ca (mail.ncf.ca [104.160.252.45])
-	(using TLSv1.2 with cipher AECDH-AES256-SHA (256/256 bits))
-	(No client certificate requested)
-	by mx5.ncf.ca (Postfix) with ESMTPS id 9555A1091A
-	for <linux-hardening@vger.kernel.org>; Sun,  6 Dec 2026 17:55:26 -0500 (EST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ncf.ca; s=mail;
-	t=1796597726;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=B2ymLfFuqV9LFSm6Q/jQlaRfJu2Oo2pSz5szF9Frca4=;
-	b=cdboYGzbJpfHpKxmpI+gZsIaVcTHW/+DCf4LFr79aRAycp8g5bS6sGW+6M46gcpg4cpt4q
-	hjylAhuoa/RTAqsjMoIUgeMfko2KGgfKDXxZ04WrohrFKp1N5POJojzoK/6DZJ5zqcKgdw
-	WpoQtjCyBGkFqjr+cWd2s4j5XJSrz+I=
-Authentication-Results: mx5.ncf.ca;
-	dkim=none;
-	spf=pass (mx5.ncf.ca: domain of SebTardif@ncf.ca designates 104.160.252.45 as permitted sender) smtp.mailfrom=SebTardif@ncf.ca;
-	dmarc=pass (policy=none) header.from=ncf.ca
-Received: from mail.ncf.ca (localhost [127.0.0.1])
-	by mail.ncf.ca (Postfix) with ESMTP id 4AD89626A0;
-	Sun,  6 Dec 2026 17:55:26 -0500 (EST)
-Date: Sun, 6 Dec 2026 17:55:26 -0500 (EST)
-From: Sebastien Tardif <SebTardif@ncf.ca>
-To: linux-security-module@vger.kernel.org
-Cc: mic@digikod.net, gnoack@google.com, corbet@lwn.net, 
-	skhan@linuxfoundation.org, rdunlap@infradead.org, 
-	paul@paul-moore.com, jmorris@namei.org, serge@hallyn.com, 
-	kees@kernel.org, gustavoars@kernel.org, linux-doc@vger.kernel.org, 
-	linux-kselftest@vger.kernel.org, linux-hardening@vger.kernel.org
-Message-ID: <509976246.97242029.1796597726247.JavaMail.zimbra@ncf.ca>
-Subject: [PATCH 0/2] landlock: exclude one child name from a directory allow
+	dkim=pass (2048-bit key, unprotected) header.d=vinarskis.com header.i=@vinarskis.com header.a=rsa-sha256 header.s=protonmail3 header.b=kmWB+Egr
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vinarskis.com;
+	s=protonmail3; t=1796612860; x=1796872060;
+	bh=v3qYhvEpfgjE3c12l4yPdy3U2u46IlHtfLOe1Ujqx7c=;
+	h=From:Subject:Date:Message-Id:To:Cc:From:To:Cc:Date:Subject:
+	 Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
+	b=kmWB+EgrYSAsM7i41RulPu0r6q0e402o9DzQ6x4onbt/rWZPvwDC++uv0ilr2LDOe
+	 JX2lrhEJnHsdL8phwBJuRnXUWouW1ayAn7U3UV4adgYJVHub4fdDIQK+Sfn/70K+XN
+	 qLcdOYQ2Pv9j2F173sTxcbVzqFfnMI3wPgzc2mAH/g+c0n27SU4v9I8aJShYUxNpCH
+	 tDtHr6SpnfQZI/TE2GQR+mIA8bFCsuR6AZEqEJNiFEpyGuzYErB6YcWcud0e63kARA
+	 kmyamLingT7OcBT/X8v2soz6t88lZKsDohvJ+o+IHpwgf548TTxsi/bu7MyIaZZyDs
+	 UrH31x7c2fn3A==
+X-Pm-Submission-Id: 4jjRq43SfJz1DDLh
+From: Aleksandrs Vinarskis <alex@vinarskis.com>
+Subject: [PATCH v9 0/3] Introduce EC driver for Snapdragon X1E based Dell
+ XPS 13 9345
+Date: Mon, 07 Dec 2026 12:07:09 +0900
+Message-Id: <20261207-dell-xps-9345-ec-v9-0-682283292169@vinarskis.com>
 X-Mailing-List: linux-hardening@vger.kernel.org
 List-Id: <linux-hardening.vger.kernel.org>
 List-Post: <mailto:linux-hardening@vger.kernel.org>
@@ -75,120 +60,194 @@ List-Unsubscribe: <mailto:linux-hardening+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hardening+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-X-Mailer: Zimbra 8.8.15_GA_4652 (ZimbraWebClient - GC158 (Mac)/8.8.15_GA_4652)
-Thread-Index: l2A2bqf8gW1tigJIdiqtbi9dSjbwNw==
-Thread-Topic: landlock: exclude one child name from a directory allow
-X-Spamd-Bar: /
-X-Spamd-Result: default: False [-0.80 / 20.00];
-	DMARC_POLICY_ALLOW(-0.50)[ncf.ca,none];
-	R_SPF_ALLOW(-0.20)[+ip4:104.160.252.0/24];
-	MIME_GOOD(-0.10)[text/plain];
-	MID_RHS_MATCH_FROM(0.00)[];
-	SUSPICIOUS_AUTH_ORIGIN(0.00)[];
-	RBL_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[104.160.252.45:from];
-	ASN(0.00)[asn:397168, ipnet:104.160.252.0/24, country:CA];
-	ARC_NA(0.00)[];
-	MIME_TRACE(0.00)[0:+];
-	RCVD_COUNT_ONE(0.00)[1];
-	R_DKIM_NA(0.00)[];
-	NEURAL_HAM(-0.00)[-0.996];
-	DKIM_SIGNED(0.00)[ncf.ca:s=mail];
-	DCC_FAIL(0.00)[failed to scan and retransmits exceed];
-	FROM_EQ_ENVFROM(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	RCPT_COUNT_TWELVE(0.00)[14];
-	TO_DN_NONE(0.00)[];
-	RCVD_TLS_LAST(0.00)[];
-	TO_MATCH_ENVRCPT_SOME(0.00)[];
-	HAS_XOIP(0.00)[];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[ncf.ca:mid,ncf.ca:email,digikod.net:email,checkpatch.pl:url,mail.ncf.ca:rdns,mail.ncf.ca:helo]
-X-Rspamd-Action: no action
-X-Rspamd-Server: mx5
-X-Rspamd-Queue-Id: 9555A1091A
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/4XSzWrDMAwH8FcpPs/D37F72nuMHWxZXs3atIuz0
+ FH67nMS2MIw9Cgb/fQX6EYKDhkL2e9uZMApl3zua+GedgQOvn9HmmOtiWDCMCk5jXg80uulUCe
+ VpggUdVIu8oDJcFLbLgOmfF3I17daH3IZz8P3MmHi8+uKKdbAJk4Z9clr8BCVC/gy5d4P5SOXZ
+ zifyAxOYouoBiIqAq7rQIL3lqcWIv8Q20wiK+KSCjFor6OPLURtEddAVEWslczEEKDzvoXoX4Q
+ z3kqiKyJ84ELbYBXwFmIeIWZBjPHSqIQdayHdBhGmgXTzOsICSsaDla6F2EeInZNoDgJCCmDgP
+ 3Jfj2jAz696juN6SST4grT+n/K43/V4HekyQjBVO+4/E3GloMgCAAA=
+X-Change-ID: 20260331-dell-xps-9345-ec-e5f49d1bef61
+To: Bjorn Andersson <andersson@kernel.org>, 
+ Konrad Dybcio <konradybcio@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Hans de Goede <hansg@kernel.org>, 
+ =?utf-8?q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
+ Bryan O'Donoghue <bryan.odonoghue@linaro.org>, Kees Cook <kees@kernel.org>, 
+ "Gustavo A. R. Silva" <gustavoars@kernel.org>, 
+ Abel Vesa <abelvesa@kernel.org>
+Cc: Liviu Nicoara <lnicoara@thinkoid.org>, linux-arm-msm@vger.kernel.org, 
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ platform-driver-x86@vger.kernel.org, Abel Vesa <abel.vesa@oss.qualcomm.com>, 
+ Tobias Heider <tobias.heider@canonical.com>, Val Packett <val@packett.cool>, 
+ Neil Armstrong <neil.armstrong@linaro.org>, 
+ Stephan Gerhold <stephan.gerhold@linaro.org>, 
+ linux-hardening@vger.kernel.org, 
+ Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>, 
+ Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>, 
+ Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=openpgp-sha256; l=7348; i=alex@vinarskis.com;
+ h=from:subject:message-id; bh=nF9eNmo8/JW/Yt4iQg6Qr5l2DNMjWEiReqj7XD1EsXw=;
+ b=owGbwMvMwCX2dl3hIv4AZgHG02pJDNliSu8jj5wuu3hxtZ9SZckSs/S6Dn3PnPyG+gKjCrYKw
+ 69vrH91lLIwiHExyIopsnT/+ZrWtWjuWobrGt9g5rAygQxh4OIUgIkUizP8U9VrX8zR/jbxrYf8
+ PqE9GetvOPxg2Pik/G7/p7ntGpvOz2f4K9p/2G7CWn5Vl71vLr7sLU85uM4gVWifuqG39Y+NN9f
+ t5gcA
+X-Developer-Key: i=alex@vinarskis.com; a=openpgp;
+ fpr=8E21FAE2D2967BB123303E8C684FD4BA28133815
 
-A directory path-beneath allow covers every descendant.  Issue 71
-asks for a way to keep that allow and exclude one child name,
-including a name created after landlock_restrict_self().
+This series adds Embedded Controller (EC) driver for Dell XPS 13 9345.
+While EC appears to control most of device's peripherals, particular
+driver addresses power and thermal managment issues. Key operational
+principle involves initial thermistor constants configuration followed
+by a periodic reporting of these onboard thermistor values from across
+the motherboard to the EC. The latter then handles fan ramp-up/
+ramp-down internally. Suspend/Resume must be likewise propagated to EC
+for power management.
 
-An inode exception cannot name a file that does not exist yet.
-Issue 60, a non-inheriting rule on the parent, would drop every
-other child and would not cover a later create.  The exclusion is
-the parent directory file descriptor plus the child name, the shape
-discussed on issue 69, used here to deny rather than to grant.
+The driver was developed primarily by analyzing ACPI DSDT's _DSM and
+i2c dumps of communication between SoC and EC during various stages of
+operation (bootup, suspend, resume).
 
-LANDLOCK_RULE_FS_EXCLUDE_NAME removes selected access rights for
-that one component and for everything beneath it.  A sibling stays
-allowed.  rename() and link() return EACCES when the source path is
-excluded or the new name is excluded, so the sandboxed process
-cannot reveal the object by moving it.
+With EC driver in place, the following issues are addressed:
+1. Fans were not properly cooling the laptop, would kick in late and
+   spin lazily, resulting in heavy throttling. With EC driver fans
+   start sooner and hit high RPM under heavy load.
+2. Fans were not stopping once SoC temperature dropped, they would keep
+   slowly spinning irrespective of suspend and/or closed lid until the
+   next powercycle. With EC driver shortly after SoC temperature drops,
+   thermistors temperature drops, and fans ramp-down.
+3. Keyboard and touch row backlight were not turning off during
+   suspend - only lid close would power off the touch row. With EC
+   driver behavior matches that of Windows, suspending device with lid
+   open powers off the peripherals.
 
-Creation and removal rights are stored on the parent directory.  The
-second patch starts those checks at the named child, so an excluded
-name cannot be created or removed when those rights are part of the
-exclusion.  A path-beneath allow on a file beneath the excluded name
-does not restore the removed rights: the walk keeps going until that
-ancestor name has been recorded.
+As thermistor readout depends on pmic's ADCs, this series introduces
+EC driver and its schema, adds missing ADC to hamoa-pmics, and finally
+adds thermistor and EC nodes to x1e80100-dell-xps13-9345.dts.
 
-A prefix such as auth* does not fall out of this attribute.  It
-stays in issue 71.  This series does not close issues 28, 60, or 69.
+Additional findings:
+- Max fan speed depends on Dell's power mode settings, configurable in
+  BIOS or using Windows app (relies on ACPI-WMI). It appears best
+  cooling performance is achieved under 'Ultra Performance' profile.
+- When the said power mode is changed using Windows app, EC IRQ is
+  triggered. Windows performs what appears to be thermistor contants
+  readout, though its not obvious what it is used for.
+- Given similarities between Dell XPS 13 series (codename 'tributo')
+  and Snapdragon-based Latitude, Inspiron ('thena'), including matching
+  EC address and response to suspend/resume command the EC driver can
+  be likely used for both, though in-depth testing on 'thena' is
+  required.
 
-This is ABI 13.  mic/next already uses ABI 12 for namespace and
-capability rules.
+This series depends on QCOM SPMI PMIC5 Gen3 ADC [1], which was added to
+`linux-next` for v7.1, but must be picked if this series to be backported.
 
-Base: 5288b149f412 ("selftests/landlock: Size the audit domain ID
-buffer for 16 hex digits"), branch next of
-https://git.kernel.org/pub/scm/linux/kernel/git/mic/linux.git
+[1] https://lore.kernel.org/all/20260209105438.596339-1-jishnu.prakash@oss.qualcomm.com/
 
-An LLM assistant drafted the series from issue 71 and those
-discussions.  Assisted-by: LLM is the tag required by
-Documentation/process/coding-assistants.rst.  Both commits carry
-Signed-off-by: Sebastien Tardif <SebTardif@ncf.ca>.
-
-Tests:
-- scripts/checkpatch.pl --strict on each commit diff, before the
-  message trailers: clean (0 errors, 0 warnings, 0 checks).
-- scripts/checkpatch.pl --strict on the formatted patches: no missing
-  Signed-off-by.  Each patch still warns that Assisted-by is a
-  non-standard signature and errors on the unrecognized address
-  "LLM".  checkpatch.pl in this tree has no Assisted-by pattern.
-- arm64 defconfig in a Debian bookworm container, after the second
-  patch: make security/landlock/ rebuilt with no compiler warnings
-  from those files.  fs_test compiled and linked.  The kselftest
-  binary was not executed.
-- The BLK* and fcntl macro redefinition warnings in fs_test.c come
-  from that file's existing includes.
-
-Not run:
-- The kselftests were not executed.  This host is macOS and has no
-  QEMU.  The container kernel is not this tree.
-
-Not sent.  scripts/get_maintainer.pl listed:
-  Micka=C3=ABl Sala=C3=BCn <mic@digikod.net>
-  G=C3=BCnther Noack <gnoack@google.com>
-  linux-security-module@vger.kernel.org
-  plus linux-doc, linux-kselftest, and linux-hardening because the
-  diff touches Documentation and the kselftest.
-
-Link: https://github.com/landlock-lsm/linux/issues/71
-Signed-off-by: Sebastien Tardif <SebTardif@ncf.ca>
+Signed-off-by: Aleksandrs Vinarskis <alex@vinarskis.com>
 ---
-Sebastien Tardif (2):
-  landlock: exclude one child name from a directory allow
-  landlock: apply name exclusions to create, remove, and lower allows
+Changes in v9:
+- Rebase on latest linux-next
+- Link to v8: https://lore.kernel.org/r/20261026-dell-xps-9345-ec-v8-0-251c2cbfbc6c@vinarskis.com
 
- Documentation/userspace-api/landlock.rst     |  34 +-
- include/uapi/linux/landlock.h                |  65 ++++
- security/landlock/domain.c                   |   7 +-
- security/landlock/fs.c                       | 280 ++++++++++++++-
- security/landlock/fs.h                       |   5 +
- security/landlock/ruleset.c                  | 212 +++++++++++
- security/landlock/ruleset.h                  |  57 ++-
- security/landlock/syscalls.c                 |  86 ++++-
- tools/testing/selftests/landlock/base_test.c |   2 +-
- tools/testing/selftests/landlock/fs_test.c   | 357 +++++++++++++++++++
- 10 files changed, 1085 insertions(+), 20 deletions(-)
+Changes in v8:
+- Fixed missing semicolon, broken title. Apologies for the noise :(
+  Relevant changelog in v7 below.
+- Link to v7: https://lore.kernel.org/r/20261026-dell-xps-9345-ec-v7-0-828ce301b839@vinarskis.com
 
---=20
-2.56.1
+Changes in v7:
+- Rebase on latest linux-next
+- Fixed 1st, 2nd channels from AMUX3_GPIO, AMUX4_GPIO to AMUX1_GPIO,
+  AMUX2_GPIO as per Michael Burch, Liviu Nicoara.
+- Fixed sys_therm0..sys_therm6 to sys_therm1..sys_therm7. Initial
+  convention was picked based on schematics. It is now changed to match
+  most of the existing device-trees.
+- Fixed dt-bindings schema to not use arch specific imports as per
+  Rob Herring, sashiko.
+- Adjusted thermistor label as per additional findings from reverse
+  engineering investigation.
+- Link to v6: https://lore.kernel.org/r/20261011-dell-xps-9345-ec-v6-0-2a66a364fe70@vinarskis.com
+
+Changes in v6:
+- Fix dts mistake due to rebase
+- Link to v5: https://lore.kernel.org/r/20261011-dell-xps-9345-ec-v5-0-2ab1258b84c1@vinarskis.com
+
+Changes in v5:
+- Rebase on latest linux-next
+- Re-schedule work if suspend fails as per Ilpo
+- Fix comments as per Ilpo
+- Link to v4: https://lore.kernel.org/r/20260809-dell-xps-9345-ec-v4-0-88306dbbc7aa@vinarskis.com
+
+Changes in v4:
+- Change to .data struct provided via compatible, which contains expected
+  thermistor arrangement and magic init sequence to make it easier to
+  support new systems as per Bryan
+- Change milicelsius spelling, add newline, return as per Bryan
+- Link to v3: https://lore.kernel.org/r/20260801-dell-xps-9345-ec-v3-0-9f4bdb5a5dad@vinarskis.com
+
+Changes in v3:
+- Rebase on latest linux-next
+- Add Neil, Stephan to CC, as they worked on ADC for PMK8550
+- Drop VADC for pmk8550 as it was already merged upstream
+- Rename PMK8550 registers to use newly upstreamed headers for ADC5_GEN3
+  in both dt-bindings, device-tree patches
+- Rename ADC labels to have meaningful for user names as per Bryan
+- Drop Dmitry's RB from last patch since it was almost completely changed
+  now
+- Link to v2: https://lore.kernel.org/r/20260404-dell-xps-9345-ec-v2-0-c977c3caa81f@vinarskis.com
+
+Changes in v2:
+- Update cover letter to indicate dependency on QCOM ADC series, only
+  relevant for backporting
+- Update description of dell_xps_ec_suspend: entering suspend does not
+  necessarily ramp down the fans, if thermistors still report high temps
+- Add die_temp/xo_therm to pmk8550 as per Konrad Dybcio
+- Add missing header imports as per Ilpo Järvinen
+- Add explanation for EC reset pin being reserved
+- Fix device-tree: minor issues as per Konrad Dybcio
+- Fix device-tree: alingment issues as per Konrad Dybcio
+- Fix driver: alingment issues as per Bjorn Andersson
+- Fix driver: handle temp value as 16bit register as per Ilpo Järvinen
+- Fix bindigs: description and example as per Krzysztof Kozlowski 
+- Link to v1: https://lore.kernel.org/r/20260401-dell-xps-9345-ec-v1-0-afa5cacd49be@vinarskis.com
+
+To: Aleksandrs Vinarskis <alex@vinarskis.com>
+To: Rob Herring <robh@kernel.org>
+To: Krzysztof Kozlowski <krzk+dt@kernel.org>
+To: Conor Dooley <conor+dt@kernel.org>
+To: Hans de Goede <hansg@kernel.org>
+To: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
+To: Bryan O'Donoghue <bryan.odonoghue@linaro.org>
+To: Kees Cook <kees@kernel.org>
+To: "Gustavo A. R. Silva" <gustavoars@kernel.org>
+To: Bjorn Andersson <andersson@kernel.org>
+To: Konrad Dybcio <konradybcio@kernel.org>
+To: Abel Vesa <abelvesa@kernel.org>
+Cc: devicetree@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org
+Cc: platform-driver-x86@vger.kernel.org
+Cc: linux-hardening@vger.kernel.org
+Cc: linux-arm-msm@vger.kernel.org
+
+---
+Aleksandrs Vinarskis (3):
+      dt-bindings: platform: introduce EC for Dell XPS 13 9345
+      platform: arm64: dell-xps-ec: new driver
+      arm64: dts: qcom: x1e80100-dell-xps13-9345: introduce EC
+
+ .../embedded-controller/dell,xps13-9345-ec.yaml    |  90 ++++++
+ MAINTAINERS                                        |   6 +
+ .../boot/dts/qcom/x1e80100-dell-xps13-9345.dts     |  42 ++-
+ drivers/platform/arm64/Kconfig                     |  12 +
+ drivers/platform/arm64/Makefile                    |   1 +
+ drivers/platform/arm64/dell-xps-ec.c               | 308 +++++++++++++++++++++
+ 6 files changed, 457 insertions(+), 2 deletions(-)
+---
+base-commit: 43e43ba26bd6085bf63c91fb6ea07fb4195b43ce
+change-id: 20260331-dell-xps-9345-ec-e5f49d1bef61
+
+Best regards,
+--  
+Aleksandrs Vinarskis <alex@vinarskis.com>
+
