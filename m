@@ -1,52 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.3.242.97
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796709853;
-	b=fkWxUsGdH6QnXmGy0M1Ycm4Xj/4dLhsHfkK4WTibWTctnE22evsRQEv2ei4kJmWkSTIx
-	 8t/k85HljjIMUDLvREpnM33txRKF+rxlnnuaEvJsF3k3yOGkAqR+Ig9JSAoVjD/AGnlck
-	 HIy88bpXkXetvQ9V8zUFl6Pjo5jlyQROuUfmgpZcnsvNRZbOm9LBWK3F55kv+G8U8QMyS
-	 n04P9lSxTFHTo4ZraOiBj6D5M0tf9dM4KnqTNLmtUrCDx/5NFgLtzcLgGoFfbwwg6k9Jl
-	 qPgnMmx6QNUmEdIaG80yh9k9Yh7mtnhxYEPL62mLRIB6TgGUjjzwu4h0tQRnRhpzGGg==
+	t=1796709856;
+	b=KLKO6CjmnaNgy8W/9ZM1IaMMQgS8uxBk/nUrLmsGyKtyHzlaDBYf73yFkAiSeIXT94Dh
+	 9UO9sIaUegvr6/9hwEnZClagn6cTjSvriMJ08CfJt4q3z6h3OUBztq7KwyWN+mUiDZ1yw
+	 Y1IEhpdrgBftScBO7SEARjs0j/g7bug+ySV8Ok/fgtl9xRsWet1pItI6hZMEvRwyHOu5y
+	 OD//nifWHaSmVUtFMTMil+gaI1lHm8mMD/fNlG+Av83FniOzxOtIaVyw49gK6iPv/etJn
+	 VEfnzUUjRyh+YEiNWkWkQ4iELqrCWyz/Y9z4X+GDbbYczGTa76Crt5EUurE/4ZjU/0Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796709853;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796709856;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-CO-INDEX;
-	bh=JKJKscm3hfUuCGLLa5TFslSAxjfaMr/jT6n9AHubg24=;
-	b=Am9BsDGzIl0V/v81HX1CGlw2iRiZrfVVzJ1dr9NgOnuehBS2LhSar59aqkR6iel5jzR7
-	 irQNliflY+A0X4025JVQ8asItAKk7XRzO/yvXPvnL+nxk3l8aX0w8RqTt1kK3HJ6qdt88
-	 ND1q4seJisfH82Ii3SFpCDwHVZFn2hFmfqOhLOkBWSMz7bHj8uLHhn0p8MXkO3KSEYJTW
-	 QB0J3KZ2gNtG3IUnq5a61f2XLrw7GmPe+DzymCV//GqWrIVID9I9PMYYBZe60SZbANjj0
-	 RSZ4CrGJrqsJSVw4R7EFlcJpsG+tPrljoR2Gi9ymuLkyuCNT23fz6ocTBiKdh6+ZvSA==
+	bh=QGBZLhgpbMUjniOImV8HFKZz2mnZAnZqYJkqd1pByg0=;
+	b=p1HD98saLn465kqt0nmCw498fBfq3tik5DOA1cm7TJ2LHqyOy+5bdMOdX/nKKNQRyklr
+	 KieiZW9sZMhLGLyn3rQj0imIMyIyhcJZru5Mw6SOMpsRg/viTepw9MVbfO6PVWBVOOJQM
+	 /juPjeliBb19h+AAtwq6Q/ueb0q6vvirxWbDe1TFxXW0Otmm7lmuXs2XozMi7RLkkSA16
+	 i2Pz/kNLo/PWHTMrwLFz4O6XrqvYZVAf+xeSGD6xokj+OP773/Ylajk0xfWF47+mpMmHV
+	 tHJltfYEMKlN8yegCLuAa6ELRAS4TasolQ7lhYwIBS4i4okp/5LJM+jwjpv0cbBWOOA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=mailfence.com;
 	spf=pass smtp.mailfrom=mailfence.com;
-	dkim=pass header.d=mailfence.com header.i=brianwitte@mailfence.com header.a=rsa-sha256 header.s=20240605-akrp header.b=m23dRm2N;
+	dkim=pass header.d=mailfence.com header.i=brianwitte@mailfence.com header.a=rsa-sha256 header.s=20240605-akrp header.b=IVThJPfF;
 	arc=none smtp.remote-ip=212.3.242.97
 Received: from mailout-l3b-97.contactoffice.com (mailout-l3b-97.contactoffice.com [212.3.242.97])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC2A9606A339;
-	Tue,  8 Dec 2026 06:04:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AC2A9606A339
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D34B606A334;
+	Tue,  8 Dec 2026 06:04:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2D34B606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailfence.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailfence.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=mailfence.com header.i=brianwitte@mailfence.com header.a=rsa-sha256 header.s=20240605-akrp header.b=m23dRm2N
+	dkim=pass (2048-bit key) header.d=mailfence.com header.i=brianwitte@mailfence.com header.a=rsa-sha256 header.s=20240605-akrp header.b=IVThJPfF
 Received: from smtpauth2.co-bxl (smtpauth2.co-bxl [10.2.0.24])
-	by mailout-l3b-97.contactoffice.com (Postfix) with ESMTP id 2454D638;
-	Tue,  8 Dec 2026 07:04:11 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; t=1796709848;
+	by mailout-l3b-97.contactoffice.com (Postfix) with ESMTP id A75E2638;
+	Tue,  8 Dec 2026 07:04:14 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; t=1796709852;
 	s=20240605-akrp; d=mailfence.com; i=brianwitte@mailfence.com;
 	h=Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From;
-	bh=JKJKscm3hfUuCGLLa5TFslSAxjfaMr/jT6n9AHubg24=;
-	b=m23dRm2NM6kX2qqWOhe2K3uQYNrZMeco5cr+jQUmDVktRfWPbsr5ikijQtoMeK8J
-	ESw39FdF4ElrE/QqX6AmLQtIqxwrCQxaA8izi5j0uPI8lKopF1qQgSK8diZpJdGgZQX
-	dkJvVp3i8lJUYlBwgiP8TuV8dbeL4HilnBmgAEez2vhqdDIIN6Bf407/Nc5F1BS2Uxc
-	rzn+DTBMVldgjlUlOrrFsSkqISs1uC6TGlJtStWm7f3siqsILxZxJHrBf5rmyJBj/pS
-	hnztmooHxwviHjlBY+wsAFD3NVPoieY+iy1+FZIW7LrvVqrfWSXxb1GrwCxcEYQaOrw
-	M2HBB1JIXA==
-Received: by smtp.mailfence.com with ESMTPSA ; Tue, 8 Dec 2026 07:04:07 +0100 (CET)
+	bh=QGBZLhgpbMUjniOImV8HFKZz2mnZAnZqYJkqd1pByg0=;
+	b=IVThJPfFKLV2082edqA1nYevw/s3HiG4t1ya8Bmq4om/bHLTFrAP8EDHzU8c/5c/
+	Grjcyyebz+/i/KojxOu0uCHp3Sv9ZB7qldpGjqo8xEVN5e3DQBkGws0l51Ja4m+l3PN
+	sYEG4TXQjVSUoxDdamagW3kdZWMJ1mfAUIlxfNasvwuo6/UspCmYG+gv2Mg5XOTXpmY
+	9LAeiHNhY7mKAwxC+Khjwh5wwaqO74QeM3mFxWVulYvDZ7CzENOriWO4y7A2RkYUpoQ
+	3urnz/mUn4yRkxWG8LqEBg+x08rvvZj/VrdnfOnHcH3ZNkWpx72Uujal4C+Kgdpdcms
+	mMw8n/D/+w==
+Received: by smtp.mailfence.com with ESMTPSA ; Tue, 8 Dec 2026 07:04:11 +0100 (CET)
 From: Brian Witte <brianwitte@mailfence.com>
 To: Kees Cook <kees@kernel.org>
 Cc: Rik van Riel <riel@surriel.com>,
@@ -64,9 +64,9 @@ Cc: Rik van Riel <riel@surriel.com>,
 	linux-hardening@vger.kernel.org,
 	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v2 2/3] exec: randomize the argument block's offset within its page
-Date: Tue, 8 Dec 2026 07:04:08 +0100 (CET)
-Message-ID: <20261208060257.644536-3-brianwitte@mailfence.com>
+Subject: [PATCH v2 3/3] selftests/exec: test the argument block's in-page offset
+Date: Tue, 8 Dec 2026 07:04:12 +0100 (CET)
+Message-ID: <20261208060257.644536-4-brianwitte@mailfence.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261208060257.644536-1-brianwitte@mailfence.com>
 References: <20261208060257.644536-1-brianwitte@mailfence.com>
@@ -80,107 +80,57 @@ List-Owner: <mailto:linux-hardening+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CO-INDEX: sKSqWbwSojDkQe8lYwU+XmbNcmCPzZg+2LdiRKnijgM=
+X-CO-INDEX: PCm1gBnHNfuvCCyl9NPA/MpYO/yRknbRfO+0INbL5lM=
 
-bprm->p starts one word below STACK_TOP_MAX, and setup_arg_pages()
-moves the stack only by whole pages, so the argv, envp and execfn
-strings sit at the same offset within their page on every exec. Three
-execs on x86_64 put argv[0] at 0x7fff78341e70, 0x7ffc25af5e70 and
-0x7ffcbdc93e70.
+The previous patch randomizes where the argv, envp and execfn strings
+sit within their page, under the same rules as the rest of the address
+space: random by default, fixed under ADDR_NO_RANDOMIZE unless the exec
+is set-id.
 
-Lower bprm->p by a random amount under a page before the strings are
-copied: about 12 bits of entropy with 4K pages and 16 with 64K.
-bprm->argmin is derived from bprm->p, so the argument size limit is
-unchanged, but up to a page of RLIMIT_STACK is used.
+Add the in-page offset of argv[0] as a region of the aslr test, so every
+case checks it as well. Without the previous patch, its
+random_by_default and setid_ignores_addr_no_randomize cases fail.
 
-ADDR_NO_RANDOMIZE disables the offset; PF_RANDOMIZE cannot be used,
-since load_elf_binary() sets it after the strings are copied.
-PER_CLEAR_ON_SETID also clears the flag for set-id execs only after the
-copy, and moving the strings then would mean copying them all.
-
-So bprm_fill_uid()'s set-id checks are repeated early, without its
-inode_lock(), and a set-id exec gets the offset regardless of the flag.
-A racing chmod or sysctl write can make the offset disagree with the ELF
-loader but never affects the credentials. The checks need bprm->file,
-so they run in bprm_mm_init(), not create_init_stack_vma().
-
-Only the file passed to execve() is checked: set-id interpreters, file
-capabilities and LSM transitions keep today's fixed offset under the
-flag. A set-id script does get the offset under the flag, although the
-kernel ignores a script's set-id bits; that only adds randomness.
-
-The idea comes from PaX RANDUSTACK; linux-hardened carries a version by
-Daniel Micay and Levente Polyak.
-
-Suggested-by: Daniel Micay <danielmicay@gmail.com>
-Link: https://github.com/KSPP/linux/issues/283
-Reviewed-by: Rik van Riel <riel@surriel.com>
 Signed-off-by: Brian Witte <brianwitte@mailfence.com>
 ---
- fs/exec.c | 36 ++++++++++++++++++++++++++++++++++++
- 1 file changed, 36 insertions(+)
+ tools/testing/selftests/exec/aslr.c | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
 
-diff --git a/fs/exec.c b/fs/exec.c
-index 8d2b14e1d455..2bd7fab69aaf 100644
---- a/fs/exec.c
-+++ b/fs/exec.c
-@@ -70,6 +70,7 @@
- #include <linux/user_events.h>
- #include <linux/rseq.h>
- #include <linux/ksm.h>
-+#include <linux/random.h>
- 
- #include <linux/uaccess.h>
- #include <asm/mmu_context.h>
-@@ -195,6 +196,37 @@ static bool valid_arg_len(struct linux_binprm *bprm, long len)
- 	return len <= MAX_ARG_STRLEN;
- }
- 
-+/*
-+ * Called before credentials exist: treat ADDR_NO_RANDOMIZE as cleared for
-+ * files bprm_fill_uid() will treat as set-id.
-+ */
-+static bool bprm_randomize_args(struct linux_binprm *bprm)
-+{
-+	struct file *file = bprm->file;
-+	const struct mnt_idmap *idmap = file_mnt_idmap(file);
-+	struct inode *inode = file_inode(file);
-+	/* bprm->cred, not yet set, will be in the caller's namespace. */
-+	struct user_namespace *ns = current_user_ns();
-+	umode_t mode;
-+
-+	if (!READ_ONCE(randomize_va_space))
-+		return false;
-+	if (!(current->personality & ADDR_NO_RANDOMIZE))
-+		return true;
-+	if (!mnt_may_suid(file->f_path.mnt) || task_no_new_privs(current))
-+		return false;
-+	mode = READ_ONCE(inode->i_mode);
-+	/*
-+	 * Setgid without group-exec once marked a file for mandatory
-+	 * locking, so bprm_fill_uid() only honors setgid with group-exec.
-+	 */
-+	if (!(mode & S_ISUID) &&
-+	    (mode & (S_ISGID | S_IXGRP)) != (S_ISGID | S_IXGRP))
-+		return false;
-+	return vfsuid_has_mapping(ns, i_uid_into_vfsuid(idmap, inode)) &&
-+	       vfsgid_has_mapping(ns, i_gid_into_vfsgid(idmap, inode));
-+}
-+
- #else
- 
- static inline void acct_arg_size(struct linux_binprm *bprm, unsigned long pages)
-@@ -279,6 +311,10 @@ static int bprm_mm_init(struct linux_binprm *bprm)
- 	err = create_init_stack_vma(bprm->mm, &bprm->vma, &bprm->p);
- 	if (err)
- 		goto err;
-+
-+	/* Randomize the strings' offset within their page; keep the top word. */
-+	if (bprm_randomize_args(bprm))
-+		bprm->p -= get_random_u32_below(PAGE_SIZE - sizeof(void *));
+diff --git a/tools/testing/selftests/exec/aslr.c b/tools/testing/selftests/exec/aslr.c
+index 8fa5929dc612..81d57179552f 100644
+--- a/tools/testing/selftests/exec/aslr.c
++++ b/tools/testing/selftests/exec/aslr.c
+@@ -45,7 +45,7 @@
+ #define ELF_RANDOMIZE	false
  #endif
  
+-enum region { EXECUTABLE, LDSO, HEAP, ARGV_PAGE };
++enum region { EXECUTABLE, LDSO, HEAP, ARGV_PAGE, ARGV_OFFSET };
+ 
+ struct sample {
+ 	unsigned long entry;	/* AT_ENTRY */
+@@ -94,6 +94,12 @@ FIXTURE_VARIANT_ADD(aslr, argv_page) {
+ 	.min_randomize_va_space = 1,
+ };
+ 
++/* The stack moves by whole pages; the strings move within their page. */
++FIXTURE_VARIANT_ADD(aslr, argv_offset) {
++	.region = ARGV_OFFSET,
++	.min_randomize_va_space = 1,
++};
++
+ static int read_randomize_va_space(void)
+ {
+ 	FILE *f = fopen("/proc/sys/kernel/randomize_va_space", "r");
+@@ -159,6 +165,8 @@ static unsigned long placement(const struct sample *s, enum region region)
+ 		return s->heap;
+ 	case ARGV_PAGE:
+ 		return s->argv0 / sysconf(_SC_PAGESIZE);
++	case ARGV_OFFSET:
++		return s->argv0 % sysconf(_SC_PAGESIZE);
+ 	}
  	return 0;
+ }
 -- 
 2.47.3
 
