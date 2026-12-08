@@ -1,53 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.136
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796757703;
-	b=nIrErkHP3ypw8UzQ6cuuR3MevRIxJ4fGzPDkxQJRg1/HYzYDEA1sYmnGvovcySjHjvir
-	 Wtodr5rfFht4de935M82OvsbYLKnxJkr0dsBa7NMvCMGXl+wNcijMxw451dUhwKEQDjpH
-	 5ASrAE7kTKtRq29zz2+0/Sg6As8Ul/PQI7zgBLFz4PlFdYntMk2phRjETvDbJPnV3mf8U
-	 +C290xikM84+tOoxL/imPnEoDBpJpKXvAPVlFGSG6L8ze4m155yVczimH2ChvSea02KEG
-	 csUbVYdv4Y/CUnlF1QCX5IcNtD1QIImXUNpgL//y9gaz3hsU0u4tMpx3ijTCYi2/7Nw==
+	t=1796759811;
+	b=3IQewGxmP+wUobNKOhck/KrIQiqaXpka+190bgrH7qmPDWOYS+gKXxPW+KARuQscpuon
+	 NWbGMcOhoJ/cv73vhbjvWqO6KHsO7Bb54mtl61a9g4ozwJrZtwCj5YaqHQYkyYi4HxxeL
+	 VuaNZTuAIF+qzu9GA+Dnegpk8v8F58IdHyYp3qFWPeP1yVmJ0MgZBlvaVKP+NP7qRxuC1
+	 ZkRWjes9mxTExTVCO2oKFZgwipl9kBGH85v/dcC9166lZvCq3/ngpJazAHUWyfgTifYVL
+	 HibtV2dkfkyDuOcF9UakdUhqY35yEsnXuxsbpFmuinUkmczpNSVGCweoaEyOiZw2SMQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796757703;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=8Vz9g7l2n/t98rwvj+9MHo5mmsLdG3t8hGMpnitUz9w=;
-	b=jr0X9KdMAQSYZMVvmvR0SrKvlh7vyJKYS6WNz2oNqjqBcRsT22iHuzG/N6LQbMgYCLbe
-	 sPnKIltDg523rZUCHfMyZy9r/q+UKHx7xvT5yf+unNOQ5pE8PkwDNbPTs5j9xrHCJ7toh
-	 jku/NXvcXZFCGLLcLDjRddKJK++D1HPW6I8H7HsaQstJfSLrm6lTCK+fuFWcGPm2Kxqwg
-	 gm8JHlAvOxoUZhefT+Hu4MQLp7jZbrOeJqIaxEB6VGvEsUR8sKPRuavYSv2w2LIY2Nc2Y
-	 SNgJo9tx/Z1pKIvuPEncbdTnJf5gI8JZx8MxEntWGOa4HppQbGUDoVSIGWvSOB3I0qA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796759811;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:Subject:X-Change-ID:To:Cc:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Date:Message-Id;
+	bh=tm594tK8nZWw80O0+004Rump+qjVXQc/u63R8qG0ggM=;
+	b=GI0e9YBUWvZ806S47C53VtP9s9viJKK1m/lBBrhAWJVXCf/Vr16SVteQOWZC4WY5cAQ5
+	 QvpzWpzPvI+iJ16zSbM3PcD51xhzBluQHnwluTg6HWtg9qRRKAQMZnfAUacYTWRY8bp93
+	 bUd/FapgH54jZ/UfuBOPuNRO+c0IuLQYJiA/TSADbYMY2icwhjGYmpRDDT66/FIvUuSBO
+	 2jj1KWLbKjrdKxotUKqF9NmL5BzYnnFS8oorpop5IXJj+NoJ4t+3FGsZMHIz6UWIiLyrq
+	 FOfN/q5g0x8tw4WjUJJIh0880lGiiYOv8kLFmhZfLZ40C3r6ovAY9UUVEBIqJpYMeEA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mVIhA00O;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=cressey.dev;
+	spf=pass smtp.mailfrom=cressey.dev;
+	dkim=pass header.d=cressey.dev header.i=@cressey.dev header.a=rsa-sha256 header.s=key1 header.b=FvsBfTKZ;
+	arc=none smtp.remote-ip=91.218.175.136
+Received: from mta0.migadu.com (out-136.mta0.migadu.com [91.218.175.136])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2CC81606A31D
-	for <linux-hardening@vger.kernel.org>; Tue,  8 Dec 2026 19:21:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C62E2606A32D
+	for <linux-hardening@vger.kernel.org>; Tue,  8 Dec 2026 19:56:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C62E2606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=cressey.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cressey.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mVIhA00O
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5855C1F0092B;
-	Tue,  8 Dec 2026 19:21:42 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796757703;
-	bh=8Vz9g7l2n/t98rwvj+9MHo5mmsLdG3t8hGMpnitUz9w=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=mVIhA00OolARJymaQFhTtELpyREjHwQpw2ryi1Ut1Nl8PywSm5mXUbnPGurKkItPW
-	 V0CLUFs3kblf6DEl090UWDyfQ10YOD/K+NGqjvS2CM2yZdIycB5NEjeYK7Xjt0TFUU
-	 HeRJzNtFCIYnuz9xA5AUJKhB0S9nEGDC5dv70pTAhNnY+la9dYsrg63TQfA9u3Ljmc
-	 sS0grfn5LslnQqVCRZrHD8hSeOIJIijfrZNnR2TKlhk5zHl7JPzj/EHeTBYungYi8B
-	 hnO5jE4Cn3qwWGFOqp8wy9Lhmziiy0d80lHxWfO7d8jcd//99Byeb9x5aePgOM9gIK
-	 kr6aiebwsvNTw==
-Date: Tue, 8 Dec 2026 20:21:38 +0100
-From: Alejandro Colomar <alx+linux-hardening@kernel.org>
-To: Anggara Putra <anggaraputra87.ap@gmail.com>
-Cc: linux-hardening@vger.kernel.org
-Subject: Re: [PATCH RESEND] riscv: kgdb: Use string prefixes for XML transfer
- requests
-Message-ID: <axhX_cfV2it2JaPw@devuan>
-References: <CALo22m1U85H5u18eH=RUt0bSb8qifamq=5ueGVJeHyxxwBR7Kw@mail.gmail.com>
- <CALo22m0xiyfG-oMK2Nh82V4FeMxUvX3iDAqypaaL=jiL-xaUBg@mail.gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=cressey.dev header.i=@cressey.dev header.a=rsa-sha256 header.s=key1 header.b=FvsBfTKZ
+X-Envelope-To: linux-hardening@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=DqIwZRVvp7M9euaTI+hPLiOYRoGBHBmvWqBD19mSAao=;
+ c=simple/simple; d=cressey.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796759808; v=1; x=1797364608;
+ b=FvsBfTKZfuW+WnVR4975r//uSGu1OlEIlBF6hoNwgANelev4pMcv/b2yV3e8d8I9oaPHUyH4
+ 1b5HXh7bhZp+Ck4u1Tpej7L9SGkTtnSHfcgg0Ydu2EwfzXLIjCKkR1x/tzVuU9C1wakEQ38CQbW
+ D0hdCqF7TnLpbYK9y9AAtJExstpSj3WtTo7GQm38EYm1PpaP4s21EvEgmCvOpWcCYsizSFLm5Ye
+ wvpuIAO9yCMvlEiHbvao0Fx5FBlJEr6FAlI7r6j2gr9fI5wxDQhNlWyeTRpCt/jvq/eY9K5qLZH
+ N7C3TD3VVDL/aGk90cMQB0njfpmIS80FXgfrDwRGl+y5g==
+X-Envelope-To: linux-hardening@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 24fdf377cd17f2a4;
+	Tue, 08 Dec 2026 19:56:48 +0000
+X-Mizu-Trace-ID: 24fdf377cd17f2a4
+X-Migadu-Flow: FLOW_OUT
+From: Ben Cressey <ben@cressey.dev>
+Subject: [PATCH] cred: annotate struct group_info with __counted_by
+X-Change-ID: 20261202-cred-group-info-counted-by-d79851da8c72
+To: Paul Moore <paul@paul-moore.com>, Kees Cook <kees@kernel.org>
+Cc: Serge Hallyn <sergeh@kernel.org>, 
+ "Gustavo A. R. Silva" <gustavoars@kernel.org>, 
+ linux-security-module@vger.kernel.org, linux-hardening@vger.kernel.org
+X-Mailer: b4 0.15.2
 X-Mailing-List: linux-hardening@vger.kernel.org
 List-Id: <linux-hardening.vger.kernel.org>
 List-Post: <mailto:linux-hardening@vger.kernel.org>
@@ -57,164 +65,59 @@ List-Unsubscribe: <mailto:linux-hardening+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hardening+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="j455hqdkvyq3wyuy"
-Content-Disposition: inline
-In-Reply-To: <CALo22m0xiyfG-oMK2Nh82V4FeMxUvX3iDAqypaaL=jiL-xaUBg@mail.gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Date: Tue, 08 Dec 2026 11:56:39 -0800
+Message-Id: <20261208-cred-group-info-counted-by-v1-1-11163d3c0bde@cressey.dev>
 
+groups_alloc() allocates gid[] with gidsetsize elements and stores the
+same number in ngroups. The static instance, init_groups, has no
+elements and a count of zero. Annotate gid[] with __counted_by(ngroups)
+so that CONFIG_UBSAN_BOUNDS can check indexes into the array at run
+time.
 
---j455hqdkvyq3wyuy
-Content-Type: text/plain; protected-headers=v1; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-From: Alejandro Colomar <alx+linux-hardening@kernel.org>
-To: Anggara Putra <anggaraputra87.ap@gmail.com>
-Cc: linux-hardening@vger.kernel.org
-Subject: Re: [PATCH RESEND] riscv: kgdb: Use string prefixes for XML transfer
- requests
-Message-ID: <axhX_cfV2it2JaPw@devuan>
-References: <CALo22m1U85H5u18eH=RUt0bSb8qifamq=5ueGVJeHyxxwBR7Kw@mail.gmail.com>
- <CALo22m0xiyfG-oMK2Nh82V4FeMxUvX3iDAqypaaL=jiL-xaUBg@mail.gmail.com>
-MIME-Version: 1.0
-In-Reply-To: <CALo22m0xiyfG-oMK2Nh82V4FeMxUvX3iDAqypaaL=jiL-xaUBg@mail.gmail.com>
+Signed-off-by: Ben Cressey <ben@cressey.dev>
+---
+At v7.4-rc5, searches of the tree find no writer of ngroups outside
+groups_alloc(), and no other struct with both __counted_by and
+__randomize_layout.
 
-Hi Anggara,
+With CONFIG_UBSAN_BOUNDS, groups_search() gains bounds checks, which
+slow faccessat2() calls that need a group search. With 16 groups, the
+largest slowdown for one search is from 204 to 211 ns per call. With
+65536 groups, it is from 232 to 242 ns. For a path that needs nine
+searches, it is from 522 to 552 ns with 16 groups, and from 661 to 725
+ns with 65536. The timings are from Clang 20 and 21 builds in KVM guests
+on a Xeon 8375C and Graviton4. GCC builds were not timed.
 
-> Date: 2026-12-06 05:20:05-0800
-> From: Anggara Putra <anggaraputra87.ap@gmail.com>
->
-> The RISC-V KGDB stub uses fixed-width arrays for two GDB packet
-> prefixes. The arrays omit the terminating NUL, which GCC diagnoses
-> when -Wunterminated-string-initialization is enabled. The existing
-> strncmp() calls compare only the prefix bytes.
->=20
-> Let the compiler size the arrays and use strstarts() to preserve that
-> prefix match, including when packet parameters follow the prefix.
->=20
-> OpenAI Codex assisted with the patch, commit message, and local tests
-> using the public KSPP compiler diagnostics.
->=20
-> Link: https://github.com/KSPP/linux/issues/373
-> Signed-off-by: Anggara Putra <anggaraputra87.ap@gmail.com>
+Tested under QEMU TCG with CONFIG_UBSAN_BOUNDS on x86-64, i386 (Clang
+20) and arm64 (Clang 22). The x86-64 builds included
+CONFIG_RANDSTRUCT_FULL with Clang 20 to 22 and GCC 15 and 16.
+setgroups() and getgroups() with 0 to 65536 groups drew no report.
+Neither did AUTH_SYS NFS loopback mounts on x86-64 and arm64. Some users
+of gid[], such as ksmbd and Ceph, were built but not run. Not booted on
+bare metal.
 
-Reviewed-by: Alejandro Colomar <alx@kernel.org>
+Code and text developed with LLM assistance.
+---
+ include/linux/cred.h | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-> ---
-> The kgdb object built for both RV32 and RV64.
->=20
->  arch/riscv/include/asm/gdb_xml.h | 6 +++---
->  arch/riscv/kernel/kgdb.c         | 6 ++----
->  2 files changed, 5 insertions(+), 7 deletions(-)
->=20
-> diff --git a/arch/riscv/include/asm/gdb_xml.h b/arch/riscv/include/asm/gd=
-b_xml.h
-> index 0934211..db7aa4a 100644
-> --- a/arch/riscv/include/asm/gdb_xml.h
-> +++ b/arch/riscv/include/asm/gdb_xml.h
-> @@ -6,10 +6,10 @@
->  const char riscv_gdb_stub_feature[64] =3D
->  			"PacketSize=3D800;qXfer:features:read+;";
->=20
-> -static const char gdb_xfer_read_target[31] =3D "qXfer:features:read:targ=
-et.xml:";
-> +static const char gdb_xfer_read_target[] =3D "qXfer:features:read:target=
-=2Exml:";
+diff --git a/include/linux/cred.h b/include/linux/cred.h
+index 49c26af373490..f37ed994b7aca 100644
+--- a/include/linux/cred.h
++++ b/include/linux/cred.h
+@@ -28,7 +28,7 @@ extern struct task_struct init_task;
+ struct group_info {
+ 	refcount_t	usage;
+ 	int		ngroups;
+-	kgid_t		gid[];
++	kgid_t		gid[] __counted_by(ngroups);
+ } __randomize_layout;
+ 
+ /**
 
-This transforms the non-string (it wasn't terminated) into a string.
-(Same with the two below).
+---
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+change-id: 20261202-cred-group-info-counted-by-d79851da8c72
 
-This is necessary for the transformation below to using strstarts().
-
-LGTM.
-
->=20
->  #ifdef CONFIG_64BIT
-> -static const char gdb_xfer_read_cpuxml[39] =3D
-> +static const char gdb_xfer_read_cpuxml[] =3D
->  			"qXfer:features:read:riscv-64bit-cpu.xml";
->=20
->  static const char riscv_gdb_stub_target_desc[256] =3D
-> @@ -61,7 +61,7 @@ static const char riscv_gdb_stub_cpuxml[2048] =3D
->  "<reg name=3D\""DBG_REG_CAUSE"\" bitsize=3D\"64\" type=3D\"int\"/>"
->  "</feature>";
->  #else
-> -static const char gdb_xfer_read_cpuxml[39] =3D
-> +static const char gdb_xfer_read_cpuxml[] =3D
->  			"qXfer:features:read:riscv-32bit-cpu.xml";
-
-I have also verified that nothing else is using these.
-
-	$ git grep gdb_xfer_read_cpuxml
-	arch/riscv/include/asm/gdb_xml.h:static const char gdb_xfer_read_cpuxml[39=
-] =3D
-	arch/riscv/include/asm/gdb_xml.h:static const char gdb_xfer_read_cpuxml[39=
-] =3D
-	arch/riscv/kernel/kgdb.c:       else if (!strncmp(remcom_in_buffer, gdb_xf=
-er_read_cpuxml,
-	arch/riscv/kernel/kgdb.c:                         sizeof(gdb_xfer_read_cpu=
-xml)))
-	$ git grep gdb_xfer_read_cpuxml
-	arch/riscv/include/asm/gdb_xml.h:static const char gdb_xfer_read_cpuxml[39=
-] =3D
-	arch/riscv/include/asm/gdb_xml.h:static const char gdb_xfer_read_cpuxml[39=
-] =3D
-	arch/riscv/kernel/kgdb.c:       else if (!strncmp(remcom_in_buffer, gdb_xf=
-er_read_cpuxml,
-	arch/riscv/kernel/kgdb.c:                         sizeof(gdb_xfer_read_cpu=
-xml)))
-
-LGTM.
-
->  static const char riscv_gdb_stub_target_desc[256] =3D
-> diff --git a/arch/riscv/kernel/kgdb.c b/arch/riscv/kernel/kgdb.c
-> index b833408..ae45a5b 100644
-> --- a/arch/riscv/kernel/kgdb.c
-> +++ b/arch/riscv/kernel/kgdb.c
-> @@ -264,11 +264,9 @@ noinline void arch_kgdb_breakpoint(void)
->  void kgdb_arch_handle_qxfer_pkt(char *remcom_in_buffer,
->  				char *remcom_out_buffer)
->  {
-> -	if (!strncmp(remcom_in_buffer, gdb_xfer_read_target,
-> -		     sizeof(gdb_xfer_read_target)))
-> +	if (strstarts(remcom_in_buffer, gdb_xfer_read_target))
->  		strscpy(remcom_out_buffer, riscv_gdb_stub_target_desc, BUFMAX);
-> -	else if (!strncmp(remcom_in_buffer, gdb_xfer_read_cpuxml,
-> -			  sizeof(gdb_xfer_read_cpuxml)))
-> +	else if (strstarts(remcom_in_buffer, gdb_xfer_read_cpuxml))
->  		strscpy(remcom_out_buffer, riscv_gdb_stub_cpuxml, BUFMAX);
-
-The uses of strstarts() are correct.
-
-LGTM.
-
-
-Have a lovely night!
-Alex
-
->  }
->=20
-
---=20
-<https://www.alejandro-colomar.es>
-
---j455hqdkvyq3wyuy
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQIzBAABCgAdFiEES7Jt9u9GbmlWADAi64mZXMKQwqkFAmsYWLwACgkQ64mZXMKQ
-wqmbkA//Uk2td7j7480uldQiOlOWgCqc5Xt9F08Nh6u2Aje55qw/qaUmkNl8MZ9j
-lGgU/xcs+8FrlYj11V/clySwYtJo2TuxLiIqCvFMqHzrl5tJnZDJT1kWuTvn0aHA
-FVJN/YN0R2akbzanKf2F/x3B37p/Wq4QZAO8HYGvuXt6Xm8T3But8yWTPnMVHhV0
-RJTFXB+vNRo7msd+QgusWp1SB/duhcrABXZswLK53oABm5bc1/8TFnAGeHruGTyz
-hpjUpmw8Rs9qdpd45gVtMoPIJdlXte5t4CcmF+XvZ8Lequy7asHeB9NuYgOPkGs9
-+/OIdegfziu0oS5e4VZ5NnWQ0WMIfqJa0s9Hfooh9CmnmOA8sN3tZhSsXcOen6rG
-1XUrMzFD9TeZjpk3uydoMThEfu2U2bi0SBIqnZb7TkQVMTL4ba8wXsvapSPo4vlr
-Ef0la2/Yod+mgB0WtDrb9nHMa/PXlUyYuF2JIlz+i8F2X5c3moz97YQjKnyJxZoY
-4LzKo8R7RtrSl5Z/zBwH5UQL6atZUo0NcucZZSrOjkqh9scEApS8+W7WlGhEYcCX
-tLN3Vr8cVzFlAb/RJHqPWxj806iO2hitZMlYQ5eGeyCH78zlndYkgpQy9C5Cqczv
-Yjm625v8ylTNwpi2eHYkNy3VtKxIw1eeBea40EASSJ8ya/ob8AA=
-=6ESS
------END PGP SIGNATURE-----
-
---j455hqdkvyq3wyuy--
