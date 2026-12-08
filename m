@@ -1,147 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.3.242.97
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796701577;
-	b=RweuM3s0noAzQUsNwp06Vk0uI/0Cr19hecnxMMPT0V6EetHwFC9wFIT6ZPa7UIuJ1HRi
-	 Fe8MUZSwtdnaYaMwc9uORECxQZQzO5xrO7oq7Dl/K0xbvbx+1nqQ4mn9DCf/NScslvwmA
-	 KojusC4BXUUM73JlJfI1+jGPS6cfEg2IdZbiXwO0A7wx0ph7TX9UAA2aGzjLb7skDaGVa
-	 mAUhp13K+BBpeN4wu/Y+JvBgob77SMlwhMHbkqgUIQaY07TpOQQnWZlK06RiPzALq77K0
-	 Ifd950B19oAH+0h7FZNJ8yOJcExI3AVuUHpHQvsBR6M1++a6S6feAhAEqXlPZY2Ko+g==
+	t=1796709849;
+	b=eAQqwanPid0C3shRbumpWqYHNmXtUIs9XuY+FnaxP+MBG6kfgA1UE5vDUEh8HGAJhnNh
+	 OR7AhSGIWDa+GQBDv7zukf3LTMP2cMrF+Ub5+95DDAsC5AzP4c9XVdFicyunN8L3mDMyg
+	 gmZwsFq0saOADjIDnfH6azprOifS7mCU/DRk1Uxt59m7LhCPbjED3sbY8pVKn9IjcUkEB
+	 VwcDDJz3MyrSch+xBB7+0y2/Oo+Jkk7Ax4E+Q/OaqKgPYau+s0sAqK+7Rv9JWVgLJi/Cg
+	 5FPCmX+QoIOFNSxfmWfAN5xUquGkwWrhdDNjOYPdjMHHKjsmbPJyPY/4FIdyICNPlDA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796701577;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:Message-ID:In-Reply-To:References:From:Subject:To:Cc:
-	 MIME-Version:Content-Type:Content-Disposition:User-Agent;
-	bh=Gga4/HsdR2/u/ii9kAQD0+xRANM8Uz+ZNUJk1j7DAX8=;
-	b=RCmdUZnivTk8wkW2P3szQC4g1/j2L/xg8xUUXIsJfLryFk/P5OWhc90l0MuU08H/V6zv
-	 Vl18npqzkKyRktXAep9MKWMRtizasCSSVEoWsoEPVq3t5xKhlYub6eLhIZMXUxkv+1PlH
-	 cX+5qNlowGm+9MzSLnK33Q43fyUruei9B6U33S6XRXgfJph8gxjxKkFQWKz3G0w6J9gzP
-	 j7bA+KMnOABAOlv3TXNuevl+bjbdO+pID/jGL3dn3rcfHnzRGUvPKljzqZXH3wL9ovUoL
-	 4daHZABZcSCBvybH0V2lwtWvl/nUxm2bBFR6vgJxy7Ltndtw1gc0NdjAK2ZVjb4AkyQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796709849;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-CO-INDEX;
+	bh=DJCHdj7UHe7JkRvl3ZwniIFl8B9rq8253Jj5VOhH+MI=;
+	b=vFaMpjlgxcNPm/lLtc3RunyUAYVzGLVKZmTiQGOFidjUIrEwpydQDEF/+6IKITx4zjfr
+	 PwFk99oI98ouD0J70c8cr3W3Y/wO59wmfxaHM4RxFNJfQoI/zM01xMCu08EQRm9E8GaJO
+	 IC2gWESfdTLartk+wedltcBnqpBJHh/7Q6qD8arBjxt1VNotF84xZaLwWBIAxBtjrqwFO
+	 On4VpBNCrz99ozJcmlrrNw3EWPddOhbs/p3/cSIj+6UrGJCq20Zjaj3QVgEd9jLF6R/gs
+	 d6MbvyRcE3bTfJofFfBNfF7CD23zlCA7uGyyDh2UM99Wd0HefjxAoSbkXtAsQKSRyDw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chrisdown.name;
-	spf=pass smtp.mailfrom=chrisdown.name;
-	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=ZUgLuuoE;
-	arc=none smtp.remote-ip=209.85.221.45
-Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=mailfence.com;
+	spf=pass smtp.mailfrom=mailfence.com;
+	dkim=pass header.d=mailfence.com header.i=brianwitte@mailfence.com header.a=rsa-sha256 header.s=20240605-akrp header.b=jawGkVyS;
+	arc=none smtp.remote-ip=212.3.242.97
+Received: from mailout-l3b-97.contactoffice.com (mailout-l3b-97.contactoffice.com [212.3.242.97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B7C0606A330
-	for <linux-hardening@vger.kernel.org>; Tue,  8 Dec 2026 03:46:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0B7C0606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9A27606A68A;
+	Tue,  8 Dec 2026 06:04:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C9A27606A68A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailfence.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailfence.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=ZUgLuuoE
-Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-4a9be758734so3261575f8f.1
-        for <linux-hardening@vger.kernel.org>; Mon, 07 Dec 2026 19:46:16 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chrisdown.name; s=google; t=1796701575; x=1797306375; darn=vger.kernel.org;
-        h=user-agent:content-disposition:content-type:mime-version:cc:to
-         :subject:from:references:in-reply-to:message-id:date:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=Gga4/HsdR2/u/ii9kAQD0+xRANM8Uz+ZNUJk1j7DAX8=;
-        b=ZUgLuuoEi73lIcAred1mS4SzrWxWUJM72TdZA5lOl926Kjsy0VenSIrTa6UvJVysLT
-         NpivbxgAW6+rDX/URWb4X+YPIyqR+qYZO0UnVFnAi4+j7aooHF4T1Yr5+0nrUrik/1Ig
-         5LwUmsG88JenczX4txVc8lcxNxIYe9l32Aa5I=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796701575; x=1797306375;
-        h=user-agent:content-disposition:content-type:mime-version:cc:to
-         :subject:from:references:in-reply-to:message-id:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Gga4/HsdR2/u/ii9kAQD0+xRANM8Uz+ZNUJk1j7DAX8=;
-        b=Ax/09qzVeU7a6uSpboFIWIJjhg9MGV8kVJduEuVTUeixRcD/5cHvrbeaINk6lseAob
-         sUPP1wcbupPD4A6n5jqcMvslwhyQpZEBJGFsNyRM+RbNZY/FcObmmlia9235Qxhb3wTX
-         kVzrCyqTDYP/KuUv7yjtZax9/TWmIfKqUlbjYr9GZCZo/g2qhLNaaLUjbUDy3+XRNgG/
-         NpH0AV3axxcsIx8c6lqLL8sTIQK6GEBf0xbUqfHkzxIxB3AkJXNdzgBTgpyT9tQ19aMQ
-         c1N8sCukCVXZBqKGWtdYzC/05suOtRIJ0s3+NSaTYTm48ngo8VPLG2HF+1cpvCLaVvHq
-         tkPQ==
-X-Forwarded-Encrypted: i=1; AL+hErHkzqvfqpDVs+NlaCtwCMD1NSBohJfSqvPOFal/Byj8gFs8z9nG3J4mPJNu0OvFDFrlHYOVZeu64aMpeKFAnRk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF980IUSpXfEpxI8AbmR9+mJv5FNxDwuuoUwU4rOgHE6ISrSE46
-	xrCnMipG+arSwpgY4lMF/4Evoje+CLp5B0/VWkbEXCAYcs1D6oKEs6JI7m4h/Zg7hFk=
-X-Gm-Gg: AZFdTZfwgoylEzwwaS8chYMSb3YzcIH6Juu8/c2s55BOfiOKMioLBmWkaG7purFtHXf
-	YdxI9dQMefs+rSI+wHcmat5jgGb7vRa90iwUIFVZrxXD4G8+YOUq7Fc85Y/52WoDVydvrm+J3XN
-	7ek06G4fmNep7enwIfKqHe/EGbIMtx72bnIabdQgDDfUJAIckqUzsx7/A0JneKPw7Q59mlTWfOq
-	5p26yuKaMMYf8JLb/5jhRYpYkn142iHXRuTmqrz26gci3eCE0NvStSFRx6y/lNYjS99wbJFm7OG
-	tvIPdRChYagJwNNnRmoayxoDUuQXN8739JuZgHIlzM6dhVLRtNT4+3r9yumpyzkfi56Gby3LSJi
-	dMgTWnZ4MEWu2gCufnqGyNwS74W29j3RwV/cZwAz5OGtcs1zow9k973wKLvDuwmH84X2FBu1XQw
-	YmnQxcPehHp/Tp5Lh0Nwx+DchamTJTzoB11SPjlyTQWU2GJhKGhzK+xLolBfimB4Kd/CL7vZPq/
-	tfUTm/aUbs4YoeYTAlEXQII9DPTvoZUC2D6IBadJiwaNvL8CoQf8+y7hurzrlFVKvHL2texbpRV
-	9/5Q9zCANpyVh2cAjovPfozSomIXlLRMFQ3hG656hB62eE9i9yAI2zamn+DHGM9ZfOkSWDxqMh+
-	eBOZ7cRiC0EEk/U4xz/Gq8fmdlZC0MbvStqerP4uFzvkalnzJiepu1gBQx7ELfVvY9KJ4lC+pUl
-	5Z8Ho7KV+3X8ZNpcU/6F6nXZ1A1KxUmB6HCa/MsLgZ4uqV6sAZA38CtdGaSUGa
-X-Received: by 2002:a5d:5888:0:b0:4cd:ce7d:f3c with SMTP id ffacd0b85a97d-4d1e8dbcc7bmr24127695f8f.9.1796701575279;
-        Mon, 07 Dec 2026 19:46:15 -0800 (PST)
-Received: from [172.18.0.2] ([37.120.207.180])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4dce37dc422sm4900297f8f.37.2026.12.07.19.46.04
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 07 Dec 2026 19:46:13 -0800 (PST)
-Date: Mon, 07 Dec 2026 19:46:02 -0800
-Message-ID: <fc20abc860f63154161465bcb7b0185ec90e1f59.1796692823.git.chris@chrisdown.name>
-In-Reply-To: <cover.1796692823.git.chris@chrisdown.name>
-References: <cover.1796692823.git.chris@chrisdown.name>
-From: Chris Down <chris@chrisdown.name>
-Subject: [PATCH v3 4/4] mm/mseal: add no_mseal_sys_mappings boot parameter
-To: Andrew Morton <akpm@linux-foundation.org>,
-    "Liam R. Howlett" <liam@infradead.org>,
-    Lorenzo Stoakes <ljs@kernel.org>
-Cc: Jeff Xu <jeffxu@google.com>,
-    David Hildenbrand <david@kernel.org>,
-    Vlastimil Babka <vbabka@kernel.org>,
-    Jann Horn <jannh@google.com>,
-    Pedro Falcato <pfalcato@suse.de>,
-    Mike Rapoport <rppt@kernel.org>,
-    Suren Baghdasaryan <surenb@google.com>,
-    Michal Hocko <mhocko@suse.com>,
-    Kees Cook <kees@kernel.org>,
-    Andrey Vagin <avagin@gmail.com>,
-    Alexander Mikhalitsyn <alexander@mihalicyn.com>,
-    Shuah Khan <shuah@kernel.org>,
-    Oleg Nesterov <oleg@redhat.com>,
-    Masami Hiramatsu <mhiramat@kernel.org>,
-    Peter Zijlstra <peterz@infradead.org>,
-    Jiri Olsa <jolsa@kernel.org>,
-    Thomas Gleixner <tglx@kernel.org>,
-    Ingo Molnar <mingo@redhat.com>,
-    Borislav Petkov <bp@alien8.de>,
-    Dave Hansen <dave.hansen@linux.intel.com>,
-    "H. Peter Anvin" <hpa@zytor.com>,
-    Andy Lutomirski <luto@kernel.org>,
-    Catalin Marinas <catalin.marinas@arm.com>,
-    Will Deacon <will@kernel.org>,
-    Mark Rutland <mark.rutland@arm.com>,
-    Huacai Chen <chenhuacai@kernel.org>,
-    WANG Xuerui <kernel@xen0n.name>,
-    Paul Walmsley <pjw@kernel.org>,
-    Palmer Dabbelt <palmer@dabbelt.com>,
-    Albert Ou <aou@eecs.berkeley.edu>,
-    Alexandre Ghiti <alex@ghiti.fr>,
-    Heiko Carstens <hca@linux.ibm.com>,
-    Vasily Gorbik <gor@linux.ibm.com>,
-    Alexander Gordeev <agordeev@linux.ibm.com>,
-    Christian Borntraeger <borntraeger@linux.ibm.com>,
-    Sven Schnelle <svens@linux.ibm.com>,
-    Vincenzo Frascino <vincenzo.frascino@arm.com>,
-    Paul Moore <paul@paul-moore.com>,
-    James Morris <jmorris@namei.org>,
-    "Serge E. Hallyn" <serge@hallyn.com>,
-    Jonathan Corbet <corbet@lwn.net>,
-    Randy Dunlap <rdunlap@infradead.org>,
-    linux-mm@kvack.org,
-    linux-hardening@vger.kernel.org,
-    linux-kselftest@vger.kernel.org,
-    linux-doc@vger.kernel.org,
-    linux-security-module@vger.kernel.org,
-    linux-trace-kernel@vger.kernel.org,
-    x86@kernel.org,
-    linux-arm-kernel@lists.infradead.org,
-    loongarch@lists.linux.dev,
-    linux-riscv@lists.infradead.org,
-    linux-s390@vger.kernel.org,
-    linux-kernel@vger.kernel.org,
-    kernel-team@meta.com
+	dkim=pass (2048-bit key) header.d=mailfence.com header.i=brianwitte@mailfence.com header.a=rsa-sha256 header.s=20240605-akrp header.b=jawGkVyS
+Received: from smtpauth2.co-bxl (smtpauth2.co-bxl [10.2.0.24])
+	by mailout-l3b-97.contactoffice.com (Postfix) with ESMTP id 46C4D665;
+	Tue,  8 Dec 2026 07:04:07 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; t=1796709844;
+	s=20240605-akrp; d=mailfence.com; i=brianwitte@mailfence.com;
+	h=Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From;
+	bh=DJCHdj7UHe7JkRvl3ZwniIFl8B9rq8253Jj5VOhH+MI=;
+	b=jawGkVySuQ5iLJSPSi0AoN0t9VBhc3QvbnxH8/WM0F509sAjVN1m7hfFyRIUL3we
+	XFFY509sFJLQYJE3IIOMxQy/fAFcKr0LUwemS3QVcuu6Rbgqgp5HKYrIpvZycOt7oCR
+	jK7If3xfG8T74g5fan18POb8PRXu4/Ggz8aAmVVw4G01fdJiPZZbyaHZQ7vtXTOrIMH
+	jUU4bEheZWn+C/Qvw1EKytYrPpLiThfsS9xHuqAsDEx0Ex+bmj2+do+1sdQKoHVH8o/
+	CdxOUoXLM1Oaj/jV5DyZbd94uV7Ibdswg1joDn1GTcEBh8PdkpnAGzxmX7HjNL9gsuE
+	/Wz7uGfqZg==
+Received: by smtp.mailfence.com with ESMTPSA ; Tue, 8 Dec 2026 07:04:02 +0100 (CET)
+From: Brian Witte <brianwitte@mailfence.com>
+To: Kees Cook <kees@kernel.org>
+Cc: Rik van Riel <riel@surriel.com>,
+	Alexander Viro <viro@zeniv.linux.org.uk>,
+	Christian Brauner <brauner@kernel.org>,
+	Jan Kara <jack@suse.cz>,
+	Lorenzo Stoakes <ljs@kernel.org>,
+	Jann Horn <jannh@google.com>,
+	Helge Deller <deller@gmx.de>,
+	Justin Stitt <justinstitt@google.com>,
+	Daniel Micay <danielmicay@gmail.com>,
+	Shuah Khan <shuah@kernel.org>,
+	linux-fsdevel@vger.kernel.org,
+	linux-mm@kvack.org,
+	linux-hardening@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v2 1/3] selftests/exec: add an address randomization test
+Date: Tue, 8 Dec 2026 07:04:04 +0100 (CET)
+Message-ID: <20261208060257.644536-2-brianwitte@mailfence.com>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261208060257.644536-1-brianwitte@mailfence.com>
+References: <20261208060257.644536-1-brianwitte@mailfence.com>
 X-Mailing-List: linux-hardening@vger.kernel.org
 List-Id: <linux-hardening.vger.kernel.org>
 List-Post: <mailto:linux-hardening@vger.kernel.org>
@@ -151,175 +79,456 @@ List-Unsubscribe: <mailto:linux-hardening+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hardening+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
+Content-Transfer-Encoding: 8bit
+X-CO-INDEX: ZASO+55Mc12TWlaEj5v6+lBxGbT/fK8gOrRBIZBYNig=
 
-CONFIG_MSEAL_SYSTEM_MAPPINGS seals each process' system mappings, such
-as the vDSO, when they are created. These are read-only or execute-only
-mappings which every process trusts, so sealing them means that a memory
-corruption bug which can pass a bad pointer to mprotect(), mremap() or
-munmap() can't be used to make them writable, or to move or replace
-them.
+No selftest checks that exec randomizes the address space. If the
+executable, ld.so, the heap or the stack stopped moving, programs would
+keep working and nothing would report it.
 
-However, sealing can only be chosen at build time, and it breaks
-software which moves or modifies these mappings. This is not ideal,
-since hosts which want sealing and hosts which run such software then
-can't share a kernel.
+Add one. A PIE helper, aslr-report, prints AT_ENTRY, AT_BASE, the
+distance from the end of its .bss to the heap, and the address of
+argv[0]. The heap moves with the executable, so the distance isolates
+the heap's own randomization, which only randomize_va_space=2 enables.
 
-For example, at Meta, we build sealing into the kernel for our VM hosts,
-and we'd like it on as much of the rest of the fleet as possible. The
-problem is that the rest of the fleet also runs things which it breaks.
-As one example among many, Reverie (which our deterministic execution
-tool, Hermit, is built on) patches the vDSO of the processes it traces
-by injecting an mprotect() [0]. So right now the hosts which want
-sealing need their own kernel image, and this option is one of the
-things which forces that.
+For each region the test execs the helper 64 times and counts distinct
+placements. Random placement needs at least 16, fixed placement exactly
+one. The least entropy a region can have is 5 bits (compat mmap on
+powerpc with 256K pages), and 64 samples of 32 values give fewer than 16
+distinct with probability 4e-13.
 
-So, to improve this, let's add no_mseal_sys_mappings. That way one
-kernel can be built with CONFIG_MSEAL_SYSTEM_MAPPINGS=y, keep sealing on
-by default, and turn it off only on the hosts which need it. Kernels
-built without the option are unchanged.
+The test expects every region to be random by default and fixed under
+ADDR_NO_RANDOMIZE. A set-user-ID copy of the helper clears that flag and
+is random again, except on a nosuid mount, under no_new_privs, or in a
+user namespace with no mapping for its owner.
 
-Since sealing can now be turned off at boot, MSEAL_SYSTEM_MAPPINGS also
-no longer needs to depend on !CHECKPOINT_RESTORE. The option is off by
-default and already documents that it breaks CRIU, so let's drop the
-dependency. For the same reason, the documentation no longer needs to
-say that it can't be enabled universally.
+Cases that expect randomization skip when randomize_va_space does not
+enable it. The executable, ld.so and heap cases also skip on
+architectures without ARCH_HAS_ELF_RANDOMIZE, where only the stack is
+known to move. The test clears an inherited ADDR_NO_RANDOMIZE, so it
+passes under setarch -R.
 
-Link: https://docs.rs/reverie-core/latest/reverie/vdso/index.html # [0]
-Reviewed-by: Jeff Xu <jeffxu@google.com>
-Signed-off-by: Chris Down <chris@chrisdown.name>
+It runs unprivileged. The nosuid case needs root to mount a nosuid
+tmpfs, unless the test directory is on a nosuid mount already, and
+skips otherwise.
+
+Suggested-by: Rik van Riel <riel@surriel.com>
+Signed-off-by: Brian Witte <brianwitte@mailfence.com>
 ---
- Documentation/admin-guide/kernel-parameters.txt |  7 +++++++
- Documentation/userspace-api/mseal.rst           |  9 +++++----
- mm/mseal.c                                      | 12 ++++++++++++
- mm/vma.h                                        |  5 ++++-
- security/Kconfig                                | 12 ++++++++----
- 5 files changed, 36 insertions(+), 9 deletions(-)
+ tools/testing/selftests/exec/.gitignore    |   3 +
+ tools/testing/selftests/exec/Makefile      |   7 +
+ tools/testing/selftests/exec/aslr-report.c |  27 ++
+ tools/testing/selftests/exec/aslr.c        | 328 +++++++++++++++++++++
+ 4 files changed, 365 insertions(+)
+ create mode 100644 tools/testing/selftests/exec/aslr-report.c
+ create mode 100644 tools/testing/selftests/exec/aslr.c
 
-diff --git a/Documentation/admin-guide/kernel-parameters.txt b/Documentation/admin-guide/kernel-parameters.txt
-index dce9b8f3ae98..3d01876de9d9 100644
---- a/Documentation/admin-guide/kernel-parameters.txt
-+++ b/Documentation/admin-guide/kernel-parameters.txt
-@@ -4606,6 +4606,13 @@ Kernel parameters
+diff --git a/tools/testing/selftests/exec/.gitignore b/tools/testing/selftests/exec/.gitignore
+index e42ecd4c908d..199028e039fc 100644
+--- a/tools/testing/selftests/exec/.gitignore
++++ b/tools/testing/selftests/exec/.gitignore
+@@ -9,6 +9,9 @@ execveat.ephemeral
+ execveat.denatured
+ non-regular
+ null-argv
++/aslr
++/aslr-report
++/aslr-tmp.*
+ /check-exec
+ /false
+ /inc
+diff --git a/tools/testing/selftests/exec/Makefile b/tools/testing/selftests/exec/Makefile
+index 91decfa8ff2c..a77f25888ce1 100644
+--- a/tools/testing/selftests/exec/Makefile
++++ b/tools/testing/selftests/exec/Makefile
+@@ -21,6 +21,11 @@ TEST_GEN_PROGS += recursion-depth
+ TEST_GEN_PROGS += null-argv
+ TEST_GEN_PROGS += check-exec
  
- 	nomodule	Disable module load
- 
-+	no_mseal_sys_mappings
-+			[KNL,EARLY] With CONFIG_MSEAL_SYSTEM_MAPPINGS, don't
-+			seal system mappings such as the vDSO. Sealing them
-+			breaks software which moves, unmaps or modifies them,
-+			such as CHECKPOINT_RESTORE (CRIU), UML, gVisor and rr.
-+			See Documentation/userspace-api/mseal.rst.
++# Each exec places the executable, ld.so, heap and stack at random unless
++# ADDR_NO_RANDOMIZE holds. The helper is PIE so the executable can move.
++TEST_GEN_PROGS += aslr
++TEST_GEN_FILES += aslr-report
 +
- 	nonmi_ipi	[X86] Disable using NMI IPIs during panic/reboot to
- 			shutdown the other cpus.  Instead use the REBOOT_VECTOR
- 			irq.
-diff --git a/Documentation/userspace-api/mseal.rst b/Documentation/userspace-api/mseal.rst
-index 060c9829306b..0efdc5469085 100644
---- a/Documentation/userspace-api/mseal.rst
-+++ b/Documentation/userspace-api/mseal.rst
-@@ -143,12 +143,13 @@ Use cases
- 
-   If supported by an architecture (CONFIG_ARCH_SUPPORTS_MSEAL_SYSTEM_MAPPINGS),
-   the CONFIG_MSEAL_SYSTEM_MAPPINGS seals all system mappings of this
--  architecture.
-+  architecture. The ``no_mseal_sys_mappings`` kernel command line parameter
-+  turns this off.
- 
-   WARNING: This feature breaks programs which rely on relocating
--  or unmapping system mappings. Known broken software at the time
--  of writing includes CHECKPOINT_RESTORE, UML, gVisor, rr. Therefore
--  this config can't be enabled universally.
-+  or unmapping system mappings. Software known to break with it
-+  at the time of writing includes CHECKPOINT_RESTORE, UML, gVisor
-+  and rr.
- 
- When not to use mseal
- =====================
-diff --git a/mm/mseal.c b/mm/mseal.c
-index 7a8ac66dc215..271b44e628c5 100644
---- a/mm/mseal.c
-+++ b/mm/mseal.c
-@@ -7,6 +7,7 @@
-  *  Author: Jeff Xu <jeffxu@chromium.org>
-  */
- 
-+#include <linux/init.h>
- #include <linux/mempolicy.h>
- #include <linux/minmax.h>
- #include <linux/mman.h>
-@@ -16,6 +17,17 @@
- #include <linux/sched.h>
- #include "internal.h"
- 
-+#ifdef CONFIG_MSEAL_SYSTEM_MAPPINGS
-+bool mseal_system_mappings_disabled __ro_after_init;
+ # binfmt_misc must not be reachable as an exec source or as a stacking layer,
+ # or an 'F' entry can pin the instance that owns it. Unprivileged, no bpf.
+ TEST_GEN_PROGS += binfmt_misc_selfpin
+@@ -96,6 +101,8 @@ $(OUTPUT)/load_address.0x%: load_address.c
+ $(OUTPUT)/load_address.static.0x%: load_address.c
+ 	$(CC) $(CFLAGS) $(LDFLAGS) -Wl,-z,max-page-size=$(lastword $(subst ., ,$@)) \
+ 		-fPIE -static-pie $< -o $@
++$(OUTPUT)/aslr-report: aslr-report.c
++	$(CC) $(CFLAGS) $(LDFLAGS) -fPIE -pie $< -o $@
+ $(OUTPUT)/false: false.c
+ 	$(CC) $(CFLAGS) $(LDFLAGS) -static $< -o $@
+ $(OUTPUT)/inc: $(CHECK_EXEC_SAMPLES)/inc.c
+diff --git a/tools/testing/selftests/exec/aslr-report.c b/tools/testing/selftests/exec/aslr-report.c
+new file mode 100644
+index 000000000000..415bacc30442
+--- /dev/null
++++ b/tools/testing/selftests/exec/aslr-report.c
+@@ -0,0 +1,27 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/*
++ * Helper for aslr: print where this exec placed the executable, ld.so, the
++ * heap and argv[0].
++ */
++#include <stdio.h>
++#include <sys/auxv.h>
++#include <unistd.h>
 +
-+static int __init early_no_mseal_sys_mappings(char *buf)
++/* End of .bss, set by the linker. */
++extern char end[];
++
++int main(int argc, char **argv)
 +{
-+	mseal_system_mappings_disabled = true;
++	/*
++	 * The heap starts a fixed distance past .bss unless the loader
++	 * randomized it, so report that distance: the executable's own
++	 * placement must not count. Read it before anything can call brk().
++	 */
++	char *brk = sbrk(0);
++
++	if (argc < 1)
++		return 1;
++	printf("%lx %lx %lx %lx\n", getauxval(AT_ENTRY), getauxval(AT_BASE),
++	       (unsigned long)(brk - end), (unsigned long)argv[0]);
 +	return 0;
 +}
-+early_param("no_mseal_sys_mappings", early_no_mseal_sys_mappings);
+diff --git a/tools/testing/selftests/exec/aslr.c b/tools/testing/selftests/exec/aslr.c
+new file mode 100644
+index 000000000000..8fa5929dc612
+--- /dev/null
++++ b/tools/testing/selftests/exec/aslr.c
+@@ -0,0 +1,328 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/*
++ * Each exec should place the executable, ld.so, the heap and the stack at
++ * random, unless ADDR_NO_RANDOMIZE is set and the exec is not set-id. Each
++ * case execs aslr-report repeatedly and counts the distinct placements of
++ * one region.
++ *
++ * Runs unprivileged: the set-user-ID copy is owned by the caller. The
++ * nosuid case usually needs root, to mount a nosuid tmpfs.
++ */
++#define _GNU_SOURCE
++#include <sched.h>
++#include <sys/personality.h>
++#include <sys/prctl.h>
++#include <sys/stat.h>
++#include <sys/statvfs.h>
++
++#include "binfmt_misc_common.h"	/* artifact_path(), copy_file() */
++#include "kselftest_harness.h"
++
++/*
++ * Random placement needs RANDOM_MIN distinct values in SAMPLES execs, fixed
++ * placement exactly one. The least entropy a region can have is 5 bits
++ * (compat mmap_rnd_bits on powerpc with 256K pages); 64 samples of 32
++ * values give fewer than 16 distinct with probability 4e-13.
++ */
++#define SAMPLES		64
++#define RANDOM_MIN	16
++
++/* How the helper is exec'd. */
++#define NO_RAND	0x1	/* under ADDR_NO_RANDOMIZE */
++#define NNP	0x2	/* under no_new_privs */
++#define USERNS	0x4	/* in a new user namespace with no mappings */
++
++/*
++ * Architectures that select ARCH_HAS_ELF_RANDOMIZE randomize where the
++ * executable, ld.so and heap go. Elsewhere only the stack is known to move.
++ */
++#if defined(__x86_64__) || defined(__i386__) || defined(__aarch64__) || \
++	defined(__arm__) || defined(__s390__) || defined(__hppa__) || \
++	defined(__powerpc__) || defined(__riscv) || defined(__mips__) || \
++	defined(__loongarch__) || defined(__csky__)
++#define ELF_RANDOMIZE	true
++#else
++#define ELF_RANDOMIZE	false
 +#endif
 +
- static bool range_contains_unmapped(unsigned long start, unsigned long end)
- {
- 	VMA_ITERATOR(vmi, current->mm, start);
-diff --git a/mm/vma.h b/mm/vma.h
-index f519d13e119b..82245fbdf250 100644
---- a/mm/vma.h
-+++ b/mm/vma.h
-@@ -799,9 +799,12 @@ static inline bool vma_is_sealed(struct vm_area_struct *vma)
- }
- #endif
- 
-+extern bool mseal_system_mappings_disabled;
++enum region { EXECUTABLE, LDSO, HEAP, ARGV_PAGE };
 +
- static inline bool mseal_system_mappings(void)
- {
--	return IS_ENABLED(CONFIG_MSEAL_SYSTEM_MAPPINGS);
-+	return IS_ENABLED(CONFIG_MSEAL_SYSTEM_MAPPINGS) &&
-+	       !mseal_system_mappings_disabled;
- }
- 
- #if defined(CONFIG_STACK_GROWSUP)
-diff --git a/security/Kconfig b/security/Kconfig
-index a773985726a3..3af1b94665fb 100644
---- a/security/Kconfig
-+++ b/security/Kconfig
-@@ -53,7 +53,6 @@ config MSEAL_SYSTEM_MAPPINGS
- 	bool "mseal system mappings"
- 	depends on 64BIT
- 	depends on ARCH_SUPPORTS_MSEAL_SYSTEM_MAPPINGS
--	depends on !CHECKPOINT_RESTORE
- 	help
- 	  Apply mseal on system mappings.
- 	  The system mappings includes vdso, vvar, vvar_vclock,
-@@ -64,13 +63,18 @@ config MSEAL_SYSTEM_MAPPINGS
- 	  No specific hardware features from the CPU are needed.
- 
- 	  WARNING: This feature breaks programs which rely on relocating
--	  or unmapping system mappings. Known broken software at the time
--	  of writing includes CHECKPOINT_RESTORE, UML, gVisor, rr. Therefore
--	  this config can't be enabled universally.
-+	  or unmapping system mappings. Software known to break with it
-+	  at the time of writing includes CHECKPOINT_RESTORE, UML, gVisor
-+	  and rr.
++struct sample {
++	unsigned long entry;	/* AT_ENTRY */
++	unsigned long ldso;	/* AT_BASE */
++	unsigned long heap;	/* heap start minus end of .bss */
++	unsigned long argv0;	/* address of argv[0] */
++};
 +
-+	  With this configuration option set, the feature can be disabled
-+	  with the no_mseal_sys_mappings boot parameter.
- 
- 	  For complete descriptions of memory sealing, please see
- 	  Documentation/userspace-api/mseal.rst
- 
-+	  If unsure, say N.
++FIXTURE(aslr) {
++	char report[PATH_MAX];	/* the helper */
++	char dir[32];		/* private directory for the set-id copy */
++	char setid[48];		/* set-user-ID copy of the helper */
++	char nosuid[48];	/* nosuid tmpfs inside dir, if mounted */
++	char nosuid_setid[64];	/* set-user-ID copy on a nosuid mount */
++	bool have_dir, have_setid, dir_nosuid;
++	int randomize_va_space;
++};
 +
- config SECURITY
- 	bool "Enable different security models"
- 	depends on SYSFS
++FIXTURE_VARIANT(aslr) {
++	enum region region;
++	int min_randomize_va_space;	/* lowest setting that randomizes it */
++	bool elf_randomize;		/* needs ARCH_HAS_ELF_RANDOMIZE */
++};
++
++FIXTURE_VARIANT_ADD(aslr, executable) {
++	.region = EXECUTABLE,
++	.min_randomize_va_space = 1,
++	.elf_randomize = true,
++};
++
++FIXTURE_VARIANT_ADD(aslr, ldso) {
++	.region = LDSO,
++	.min_randomize_va_space = 1,
++	.elf_randomize = true,
++};
++
++/* The heap only moves on its own with randomize_va_space=2. */
++FIXTURE_VARIANT_ADD(aslr, heap) {
++	.region = HEAP,
++	.min_randomize_va_space = 2,
++	.elf_randomize = true,
++};
++
++FIXTURE_VARIANT_ADD(aslr, argv_page) {
++	.region = ARGV_PAGE,
++	.min_randomize_va_space = 1,
++};
++
++static int read_randomize_va_space(void)
++{
++	FILE *f = fopen("/proc/sys/kernel/randomize_va_space", "r");
++	int v = -1;
++
++	if (f) {
++		if (fscanf(f, "%d", &v) != 1)
++			v = -1;
++		fclose(f);
++	}
++	return v;
++}
++
++FIXTURE_SETUP(aslr)
++{
++	struct statvfs sv;
++
++	ASSERT_EQ(artifact_path(self->report, sizeof(self->report),
++				"aslr-report"), 0);
++	self->randomize_va_space = read_randomize_va_space();
++
++	/* A private directory keeps the set-user-ID copy out of reach. */
++	strcpy(self->dir, "aslr-tmp.XXXXXX");
++	self->have_dir = mkdtemp(self->dir);
++	if (!self->have_dir)
++		return;
++	snprintf(self->setid, sizeof(self->setid), "%s/setid", self->dir);
++	self->have_setid = !copy_file(self->report, self->setid) &&
++			   !chmod(self->setid, 04755);
++	self->dir_nosuid = !statvfs(self->dir, &sv) && (sv.f_flag & ST_NOSUID);
++}
++
++FIXTURE_TEARDOWN(aslr)
++{
++	if (!self->have_dir)
++		return;
++	unlink(self->setid);
++	if (self->nosuid[0]) {
++		unlink(self->nosuid_setid);
++		umount2(self->nosuid, MNT_DETACH);
++		rmdir(self->nosuid);
++	}
++	rmdir(self->dir);
++}
++
++/* Does this kernel randomize the variant's region by default? */
++static bool is_randomized(const FIXTURE_VARIANT(aslr) *variant,
++			  int randomize_va_space)
++{
++	if (randomize_va_space < variant->min_randomize_va_space)
++		return false;
++	return ELF_RANDOMIZE || !variant->elf_randomize;
++}
++
++static unsigned long placement(const struct sample *s, enum region region)
++{
++	switch (region) {
++	case EXECUTABLE:
++		return s->entry;
++	case LDSO:
++		return s->ldso;
++	case HEAP:
++		return s->heap;
++	case ARGV_PAGE:
++		return s->argv0 / sysconf(_SC_PAGESIZE);
++	}
++	return 0;
++}
++
++/* Exec @path as @how says and parse what it reports. */
++static int sample(const char *path, int how, struct sample *s)
++{
++	int pfd[2], status;
++	char buf[128];
++	ssize_t n;
++	pid_t pid;
++
++	if (pipe(pfd))
++		return -1;
++	pid = fork();
++	if (pid < 0)
++		return -1;
++	if (pid == 0) {
++		char *argv[] = { (char *)path, NULL };
++		char *envp[] = { NULL };
++		int persona = personality(0xffffffff) & ~ADDR_NO_RANDOMIZE;
++
++		/* Inherited ADDR_NO_RANDOMIZE (setarch -R) must not leak in. */
++		if (how & NO_RAND)
++			persona |= ADDR_NO_RANDOMIZE;
++		if (personality(persona) < 0)
++			_exit(2);
++		if ((how & NNP) && prctl(PR_SET_NO_NEW_PRIVS, 1, 0, 0, 0))
++			_exit(2);
++		if ((how & USERNS) && unshare(CLONE_NEWUSER))
++			_exit(2);
++		dup2(pfd[1], STDOUT_FILENO);
++		execve(path, argv, envp);
++		_exit(3);
++	}
++	close(pfd[1]);
++	n = read(pfd[0], buf, sizeof(buf) - 1);
++	close(pfd[0]);
++	waitpid(pid, &status, 0);
++	if (n <= 0 || !WIFEXITED(status) || WEXITSTATUS(status))
++		return -1;
++	buf[n] = '\0';
++	return sscanf(buf, "%lx %lx %lx %lx", &s->entry, &s->ldso, &s->heap,
++		      &s->argv0) == 4 ? 0 : -1;
++}
++
++/* Exec @path SAMPLES times; the variant's region must move iff @random. */
++static void check(struct __test_metadata *_metadata,
++		  const FIXTURE_VARIANT(aslr) *variant, const char *path,
++		  int how, bool random)
++{
++	unsigned long seen[SAMPLES];
++	int i, j, distinct = 0;
++	struct sample s;
++
++	for (i = 0; i < SAMPLES; i++) {
++		ASSERT_EQ(sample(path, how, &s), 0)
++			TH_LOG("exec of %s failed", path);
++		seen[i] = placement(&s, variant->region);
++		for (j = 0; j < i && seen[j] != seen[i]; j++)
++			;
++		distinct += j == i;
++	}
++	if (random) {
++		EXPECT_GE(distinct, RANDOM_MIN)
++			TH_LOG("%d distinct placements in %d execs, expected random",
++			       distinct, SAMPLES);
++	} else {
++		EXPECT_EQ(distinct, 1)
++			TH_LOG("%d distinct placements in %d execs, expected fixed",
++			       distinct, SAMPLES);
++	}
++}
++
++/* Can this process create a user namespace? */
++static bool have_userns(void)
++{
++	int status;
++	pid_t pid = fork();
++
++	if (pid == 0)
++		_exit(unshare(CLONE_NEWUSER) ? 1 : 0);
++	return pid > 0 && waitpid(pid, &status, 0) == pid &&
++	       WIFEXITED(status) && !WEXITSTATUS(status);
++}
++
++/*
++ * Put a set-user-ID copy on a nosuid tmpfs in a private mount namespace,
++ * unless the private directory is on a nosuid mount already. Needs root.
++ */
++static bool setid_on_nosuid(FIXTURE_DATA(aslr) *self)
++{
++	if (self->dir_nosuid) {
++		strcpy(self->nosuid_setid, self->setid);
++		return true;
++	}
++	if (unshare(CLONE_NEWNS) ||
++	    mount(NULL, "/", NULL, MS_REC | MS_PRIVATE, NULL))
++		return false;
++	snprintf(self->nosuid, sizeof(self->nosuid), "%s/nosuid", self->dir);
++	if (mkdir(self->nosuid, 0700) ||
++	    mount("tmpfs", self->nosuid, "tmpfs", MS_NOSUID, NULL)) {
++		rmdir(self->nosuid);
++		self->nosuid[0] = '\0';
++		return false;
++	}
++	snprintf(self->nosuid_setid, sizeof(self->nosuid_setid), "%s/setid",
++		 self->nosuid);
++	return !copy_file(self->report, self->nosuid_setid) &&
++	       !chmod(self->nosuid_setid, 04755);
++}
++
++/* By default the region is random. */
++TEST_F(aslr, random_by_default)
++{
++	if (!is_randomized(variant, self->randomize_va_space))
++		SKIP(return, "not randomized with randomize_va_space=%d",
++		     self->randomize_va_space);
++	check(_metadata, variant, self->report, 0, true);
++}
++
++/* For an exec that is not set-id, ADDR_NO_RANDOMIZE keeps the region fixed. */
++TEST_F(aslr, fixed_under_addr_no_randomize)
++{
++	check(_metadata, variant, self->report, NO_RAND, false);
++}
++
++/* A set-id exec clears ADDR_NO_RANDOMIZE, so the region is random again. */
++TEST_F(aslr, setid_ignores_addr_no_randomize)
++{
++	if (!is_randomized(variant, self->randomize_va_space))
++		SKIP(return, "not randomized with randomize_va_space=%d",
++		     self->randomize_va_space);
++	if (!self->have_setid)
++		SKIP(return, "cannot create a set-user-ID copy");
++	if (self->dir_nosuid)
++		SKIP(return, "set-user-ID copy is on a nosuid mount");
++	check(_metadata, variant, self->setid, NO_RAND, true);
++}
++
++/* On a nosuid mount the exec gains nothing, so the flag holds. */
++TEST_F(aslr, setid_on_nosuid_stays_fixed)
++{
++	if (!self->have_setid || !setid_on_nosuid(self))
++		SKIP(return, "cannot put a set-user-ID copy on a nosuid mount");
++	check(_metadata, variant, self->nosuid_setid, NO_RAND, false);
++}
++
++/* no_new_privs makes the exec ignore the set-id bit. */
++TEST_F(aslr, setid_under_no_new_privs_stays_fixed)
++{
++	if (!self->have_setid)
++		SKIP(return, "cannot create a set-user-ID copy");
++	check(_metadata, variant, self->setid, NO_RAND | NNP, false);
++}
++
++/* The copy's owner has no mapping there, so the set-id bit is ignored. */
++TEST_F(aslr, setid_in_user_namespace_stays_fixed)
++{
++	if (!self->have_setid)
++		SKIP(return, "cannot create a set-user-ID copy");
++	if (!have_userns())
++		SKIP(return, "cannot create a user namespace");
++	check(_metadata, variant, self->setid, NO_RAND | USERNS, false);
++}
++
++TEST_HARNESS_MAIN
 -- 
-2.56.1
+2.47.3
 
