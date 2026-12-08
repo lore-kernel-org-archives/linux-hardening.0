@@ -1,61 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.136
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796759811;
-	b=3IQewGxmP+wUobNKOhck/KrIQiqaXpka+190bgrH7qmPDWOYS+gKXxPW+KARuQscpuon
-	 NWbGMcOhoJ/cv73vhbjvWqO6KHsO7Bb54mtl61a9g4ozwJrZtwCj5YaqHQYkyYi4HxxeL
-	 VuaNZTuAIF+qzu9GA+Dnegpk8v8F58IdHyYp3qFWPeP1yVmJ0MgZBlvaVKP+NP7qRxuC1
-	 ZkRWjes9mxTExTVCO2oKFZgwipl9kBGH85v/dcC9166lZvCq3/ngpJazAHUWyfgTifYVL
-	 HibtV2dkfkyDuOcF9UakdUhqY35yEsnXuxsbpFmuinUkmczpNSVGCweoaEyOiZw2SMQ==
+	t=1796761161;
+	b=X46CLpitz8diVhRpzOlTFzxtEkIvsP4oitlyyLx2LggzzYFdPF8AR2Ql7vBYa0BGtC4O
+	 21JFL2sPYptH6lq+acxPv10SF021QYQWlk0gYbhgHRa3i0Rajs/440B8leT5SV2xHEH4n
+	 Vw6Pxn0Eh7OHoeMkfm7N0QXg5gESIM1YSSyoqVI1IKerFGa1FuX0zOf1YCy/VjohCFbyk
+	 qInfP/mk5sXHuSk8JNHJAK/0J3BsovtiCLaLiWn+B5Oj4ozYV5WpWACmLkVJ2JKyKOimJ
+	 1Ityk++GVX8A0YofNb238Zd5xSsCQziTqF8vsitI6ZogsApKLFI69WsgoQ+5u2PMY+w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796759811;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:Subject:X-Change-ID:To:Cc:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Date:Message-Id;
-	bh=tm594tK8nZWw80O0+004Rump+qjVXQc/u63R8qG0ggM=;
-	b=GI0e9YBUWvZ806S47C53VtP9s9viJKK1m/lBBrhAWJVXCf/Vr16SVteQOWZC4WY5cAQ5
-	 QvpzWpzPvI+iJ16zSbM3PcD51xhzBluQHnwluTg6HWtg9qRRKAQMZnfAUacYTWRY8bp93
-	 bUd/FapgH54jZ/UfuBOPuNRO+c0IuLQYJiA/TSADbYMY2icwhjGYmpRDDT66/FIvUuSBO
-	 2jj1KWLbKjrdKxotUKqF9NmL5BzYnnFS8oorpop5IXJj+NoJ4t+3FGsZMHIz6UWIiLyrq
-	 FOfN/q5g0x8tw4WjUJJIh0880lGiiYOv8kLFmhZfLZ40C3r6ovAY9UUVEBIqJpYMeEA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796761161;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=dxJPhrDo8bOgaxB1qd6XJT4STfWGOCcUbeshANRx+6k=;
+	b=hUSmxiBXHilS8QDeEOJIdkifV3fesmviSKw3NZhMvFazld8We3AkwM+CMigEopH24oAK
+	 BaAMJQvYeulJi4LxVMRVItCyYMK6drRbBJKQ31zjWel2d0Vw+lOQDnNLcLlLzFiKT9Qy6
+	 ZKatyFr8Q/K35fKsgY+rj6XX84M1Su1slZjE7t8znd19BBVl1CQr2LR82HEpijHUQywKF
+	 7qc4Z1MSs5AddnN1WP/+QFrMMhHyOY1GdRrbN3prQg1LigrdPuDBJxvEQf56TnH61Ektj
+	 PzLX7gWSeB7F3Fq4oHLHml808vJl1AKgCPF860eprJ6UTpTutqVc3eWx8yRWurzlhUg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cressey.dev;
-	spf=pass smtp.mailfrom=cressey.dev;
-	dkim=pass header.d=cressey.dev header.i=@cressey.dev header.a=rsa-sha256 header.s=key1 header.b=FvsBfTKZ;
-	arc=none smtp.remote-ip=91.218.175.136
-Received: from mta0.migadu.com (out-136.mta0.migadu.com [91.218.175.136])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c4TM2yb8;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C62E2606A32D
-	for <linux-hardening@vger.kernel.org>; Tue,  8 Dec 2026 19:56:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C62E2606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=cressey.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cressey.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 465BE606A32D;
+	Tue,  8 Dec 2026 20:19:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=cressey.dev header.i=@cressey.dev header.a=rsa-sha256 header.s=key1 header.b=FvsBfTKZ
-X-Envelope-To: linux-hardening@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=DqIwZRVvp7M9euaTI+hPLiOYRoGBHBmvWqBD19mSAao=;
- c=simple/simple; d=cressey.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796759808; v=1; x=1797364608;
- b=FvsBfTKZfuW+WnVR4975r//uSGu1OlEIlBF6hoNwgANelev4pMcv/b2yV3e8d8I9oaPHUyH4
- 1b5HXh7bhZp+Ck4u1Tpej7L9SGkTtnSHfcgg0Ydu2EwfzXLIjCKkR1x/tzVuU9C1wakEQ38CQbW
- D0hdCqF7TnLpbYK9y9AAtJExstpSj3WtTo7GQm38EYm1PpaP4s21EvEgmCvOpWcCYsizSFLm5Ye
- wvpuIAO9yCMvlEiHbvao0Fx5FBlJEr6FAlI7r6j2gr9fI5wxDQhNlWyeTRpCt/jvq/eY9K5qLZH
- N7C3TD3VVDL/aGk90cMQB0njfpmIS80FXgfrDwRGl+y5g==
-X-Envelope-To: linux-hardening@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 24fdf377cd17f2a4;
-	Tue, 08 Dec 2026 19:56:48 +0000
-X-Mizu-Trace-ID: 24fdf377cd17f2a4
-X-Migadu-Flow: FLOW_OUT
-From: Ben Cressey <ben@cressey.dev>
-Subject: [PATCH] cred: annotate struct group_info with __counted_by
-X-Change-ID: 20261202-cred-group-info-counted-by-d79851da8c72
-To: Paul Moore <paul@paul-moore.com>, Kees Cook <kees@kernel.org>
-Cc: Serge Hallyn <sergeh@kernel.org>, 
- "Gustavo A. R. Silva" <gustavoars@kernel.org>, 
- linux-security-module@vger.kernel.org, linux-hardening@vger.kernel.org
-X-Mailer: b4 0.15.2
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c4TM2yb8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AE23F1F00A06;
+	Tue,  8 Dec 2026 20:19:20 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796761161;
+	bh=dxJPhrDo8bOgaxB1qd6XJT4STfWGOCcUbeshANRx+6k=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=c4TM2yb8F/X47OeSNLpW6PlEpzN7g5eIPUaKZa5Ba1nTMeKvTlKoJVfMIg19t82u/
+	 or+v3E+r/zY8o4O2OhC8U6gS/qKSo7WFwSd8ZgxrjpaOK13FKGYfoj4Rpm6BzGhihX
+	 drOP6tqiwULkREsOeUDL7rZSEzeCNO7cbsZNikIHsTn4tAAgxG8aJekHQnWgq45Env
+	 B7J283KoMHyvy8alm0RZsHnpd0KWg8tsHXsXn/BalWsCtinWDLVYFXVLXaFZIEWbTv
+	 8HrC7LQ3L/uJDJ8vXDREfFU8+lHsMXOzKS3qEAXSar1XcOGnbZsjPaBosShATqfqSf
+	 apDahqTxdwMfg==
+Date: Tue, 8 Dec 2026 14:19:19 -0600
+From: Rob Herring <robh@kernel.org>
+To: longzhao@ambarella.com, Bartosz Golaszewski <brgl@kernel.org>
+Cc: linux-gpio@vger.kernel.org, Linus Walleij <linusw@kernel.org>,
+	Michael Walle <mwalle@kernel.org>,
+	Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
+	Krzysztof Kozlowski <krzk@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Mika Westerberg <westeri@kernel.org>, devicetree@vger.kernel.org,
+	Long Zhao <zl020895@163.com>, linux-kernel@vger.kernel.org,
+	Conor Dooley <conor.dooley@microchip.com>,
+	Chanho Min <chanho.min@lge.com>, linux-acpi@vger.kernel.org,
+	Kees Cook <kees@kernel.org>, linux-hardening@vger.kernel.org
+Subject: Re: [PATCH v15 00/14] gpio: add Ambarella CV75 PL061 support
+Message-ID: <20261208201919.GA2397577-robh@kernel.org>
+References: <20261118-cv75-gpio-v15-0-e3c563673fe1@ambarella.com>
 X-Mailing-List: linux-hardening@vger.kernel.org
 List-Id: <linux-hardening.vger.kernel.org>
 List-Post: <mailto:linux-hardening@vger.kernel.org>
@@ -65,59 +66,83 @@ List-Unsubscribe: <mailto:linux-hardening+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hardening+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Date: Tue, 08 Dec 2026 11:56:39 -0800
-Message-Id: <20261208-cred-group-info-counted-by-v1-1-11163d3c0bde@cressey.dev>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261118-cv75-gpio-v15-0-e3c563673fe1@ambarella.com>
 
-groups_alloc() allocates gid[] with gidsetsize elements and stores the
-same number in ngroups. The static instance, init_groups, has no
-elements and a count of zero. Annotate gid[] with __counted_by(ngroups)
-so that CONFIG_UBSAN_BOUNDS can check indexes into the array at run
-time.
+On Wed, Nov 18, 2026 at 03:42:17PM +0800, Long Zhao via B4 Relay wrote:
+> Please take this series through the GPIO tree. The quirk, the PL061
+> conversion and the Ambarella layout belong together.
+> 
+> These patches convert the ARM PL061 data path to regmap, then add
+> the CV75 layout. They also request ACPI GPIO events for an external
+> irq domain, and remove the gpiochip before tearing down its irqchip.
+> 
+> The data path uses gpio-regmap with two layouts, ARM PrimeCell and
+> Ambarella. ARM PL061 sets GPIO_REGMAP_QUIRK_SET_AFTER_DIR. IRQ stays
+> a custom PL061 irqchip, attached through gpio-regmap. regmap-irq is
+> not used.
+> 
+> Tested with lockdep enabled on the CV75 EVK. The board boots.
+> gpio-hammer toggles gpiochip0 line 26 ten times, and gpio-event-mon
+> on line 27 records alternating rising and falling edges. unbind and
+> bind work; the chip re-registers and both tools work again after
+> the rebind. Holding line 27 as an edge IRQ and unbinding, without
+> blocking in read, no longer warns from remove_proc_entry().
+> 
+> The registration error-path leak fix is already applied in the GPIO
+> tree as 80415a6ff295 ("gpio: regmap: free the irqchip if adding the
+> irq domain fails"). Apply this series on top of that commit.
+> 
+> Changes in v15:
+> - gpio: pl061: call gpiolib irq helpers on the immutable chip. (Sashiko)
+> - lib/string_choices: collect Andy's Reviewed-by on the helper. (Andy)
+> - gpio: pl061: collect Andy's Reviewed-by on the string_choices use. (Andy)
+> - Link to v14: https://patch.msgid.link/20261110-cv75-gpio-v14-0-e586aad0467a@ambarella.com
+> 
+> Changes in v14:
+> - lib/string_choices: add str_rising_falling() and use it in pl061. (Andy)
+> - gpio: regmap: keep removing the gpiochip before the irqchip. (Sashiko)
+> - gpio: regmap: rename the SET_AFTER_DIR subject from gpiolib:. (Michael)
+> - gpiolib: collect Mika's Acked-by and move linux-acpi below ---. (Mika)
+> - gpio: pl061: collect Andy's Reviewed-by on the IRQ logging patch. (Andy)
+> - gpio: pl061: collect Linus's Reviewed-by on the parent local. (Linus)
+> - Link to v13: https://patch.msgid.link/20261102-cv75-gpio-v13-0-4f93114ea204@ambarella.com
+> 
+> To: Bartosz Golaszewski <brgl@kernel.org>
+> To: linux-gpio@vger.kernel.org
+> Cc: Linus Walleij <linusw@kernel.org>
+> Cc: Michael Walle <mwalle@kernel.org>
+> Cc: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+> Cc: Rob Herring <robh@kernel.org>
+> Cc: Krzysztof Kozlowski <krzk@kernel.org>
+> Cc: Krzysztof Kozlowski <krzk+dt@kernel.org>
+> Cc: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+> Cc: Conor Dooley <conor+dt@kernel.org>
+> Cc: Mika Westerberg <westeri@kernel.org>
+> Cc: devicetree@vger.kernel.org
+> Cc: Long Zhao <longzhao@ambarella.com>
+> Cc: Long Zhao <zl020895@163.com>
+> Cc: linux-kernel@vger.kernel.org
+> 
+> Signed-off-by: Long Zhao <longzhao@ambarella.com>
+> ---
+> Long Zhao (14):
+>       dt-bindings: gpio: pl061: add Ambarella CV75 variant
 
-Signed-off-by: Ben Cressey <ben@cressey.dev>
----
-At v7.4-rc5, searches of the tree find no writer of ngroups outside
-groups_alloc(), and no other struct with both __counted_by and
-__randomize_layout.
+Can at least this be applied. It is now warning in linux-next as the 
+.dts was applied.
 
-With CONFIG_UBSAN_BOUNDS, groups_search() gains bounds checks, which
-slow faccessat2() calls that need a group search. With 16 groups, the
-largest slowdown for one search is from 204 to 211 ns per call. With
-65536 groups, it is from 232 to 242 ns. For a path that needs nine
-searches, it is from 522 to 552 ns with 16 groups, and from 661 to 725
-ns with 65536. The timings are from Clang 20 and 21 builds in KVM guests
-on a Xeon 8375C and Graviton4. GCC builds were not timed.
-
-Tested under QEMU TCG with CONFIG_UBSAN_BOUNDS on x86-64, i386 (Clang
-20) and arm64 (Clang 22). The x86-64 builds included
-CONFIG_RANDSTRUCT_FULL with Clang 20 to 22 and GCC 15 and 16.
-setgroups() and getgroups() with 0 to 65536 groups drew no report.
-Neither did AUTH_SYS NFS loopback mounts on x86-64 and arm64. Some users
-of gid[], such as ksmbd and Ceph, were built but not run. Not booted on
-bare metal.
-
-Code and text developed with LLM assistance.
----
- include/linux/cred.h | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/include/linux/cred.h b/include/linux/cred.h
-index 49c26af373490..f37ed994b7aca 100644
---- a/include/linux/cred.h
-+++ b/include/linux/cred.h
-@@ -28,7 +28,7 @@ extern struct task_struct init_task;
- struct group_info {
- 	refcount_t	usage;
- 	int		ngroups;
--	kgid_t		gid[];
-+	kgid_t		gid[] __counted_by(ngroups);
- } __randomize_layout;
- 
- /**
-
----
-base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
-change-id: 20261202-cred-group-info-counted-by-d79851da8c72
-
+>       gpio: regmap: add GPIO_REGMAP_QUIRK_SET_AFTER_DIR
+>       gpio: regmap: remove gpiochip before tearing down irqchip
+>       gpio: pl061: drop redundant pending check in the IRQ handler
+>       gpio: pl061: convert register access to regmap
+>       gpio: pl061: use IRQ_TYPE_LEVEL_MASK and IRQ_TYPE_EDGE_BOTH
+>       gpio: pl061: use cleanup helpers for locks
+>       gpio: pl061: keep the parent device in a local
+>       gpiolib: request ACPI GPIO events for external IRQ domains
+>       gpio: pl061: switch data path to gpio-regmap
+>       gpio: pl061: add Ambarella register-layout variant
+>       gpio: pl061: tidy up IRQ trigger logging
+>       lib/string_choices: add str_rising_falling()
+>       gpio: pl061: use string_choices helpers for IRQ trigger logging
