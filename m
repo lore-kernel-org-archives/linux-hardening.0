@@ -1,88 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.48
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796815683;
-	b=2D8ybUq71Z1effwGBGdWkOc0FcerQ4TSZO3HnVVu4v+LkyP2QDbLykNjf+KmBxARJw/x
-	 ThSKDMtqhrlFeNo02HOmrozLpKVAhLdDrKlHsbf8NI1iDccErjUscw52Bzsw8BTKvEHm8
-	 Ah1oHVjhQ5lG5eCykZ6mIjeHXvLTCY3zEoksl0jckiF/GK6DPlAN/JMdyAy0cci5SC2D9
-	 DfxJV9e52kVnGqlSK7K7B93Y+0D+bzQcukbJ116XHZEJs241vA1rcKQY//Dlp1wZ2Od7L
-	 F2NLXdQWzFJULKEohK0q5hak5W6f2MhSVSxaENNM5OCyWYBp8+6VVu7SXKEFZK+gp7g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796815683;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=QzrfWB/u51EEUYoa180Dwggxg70pL4VshHrnORF5p84=;
-	b=gq9990SVSVj8UfoQaXn1F4RzMEvWX6XPtW2eUN444SWlamoDfdraRkZAY5mWZlPHYHIy
-	 gj7oH4yhQlh4mS00CNAosZ9VFbA0+Y0YUFeIz5Vq195xgy/7pN9dAov31OqQPa3z+q/tZ
-	 TbrQrNJ4jMxrJMMOPrjkScdlHjD+LH/qUvO+X67O3b/WvOEJ8GylXeZredIZYa7SEjy22
-	 uVx/24J1bT3ZwtIA4dLKwhh6UCr8hY89uKnRPRhMi0ixs0jZmYY+pwPsZN9dwpNU6eVpO
-	 swujxFpm+IhR1OHSl2AOZdoh00C5koxYa/Dj/bXgB/taJNdQaTvoA5/dSDOfIjz0FHQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=MAoN1EUr;
-	arc=none smtp.remote-ip=209.85.208.48
-Received: from mail-ed1-f48.google.com (mail-ed1-f48.google.com [209.85.208.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796823661;
+	b=NEid+aqpJMSqtgGwVavmCNbFAigwts163V+zvBpD66RxLp0bEIkRXeABmeY/WS5M6EuT
+	 xCXzz93rbgTGN2VWFkiJwWEFaQbhggyyB+CrzPZ3IgrrWJ7wssyJ0XnL7D6L7jIX7UYJR
+	 7d2WLAGQYLQs0xZ5rokr+Tv2rhChx3f/5falMCbE9sWih9/G6ISjAJgI3w4t0kMLYQgi8
+	 uh5FsUCCo2ByHXugexs8exwhqpgyjd9U04X+ASaVeHuxYQIqAtXZ2Fi+0FUcYN9AKO2ua
+	 dz9PV064Z9QlSm8114syAnjZbYXK+4idESgAMIxBIUNDpGBO3rfZoWIL580rCvHZhOA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796823661;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=ErffpqOtaC/0J+jqnVzihMrp0o6d5LeKet7segMnO88=;
+	b=gjQ1BEjnfrMyyEt95kGuIAIyZbLcN/+xQ5K8XSg5+Wucv/RVhkSVLBTbTTI+RpP9otXI
+	 UxARrf/NiH6C0SbBxwxTQTROQSLyopEP5T6eEcFajS4n2DDbcx0xPFYwNZKLCg9irNozd
+	 evebxx3/BVbH0nkyMWNMAS61ystS5Tly/4DxkLreRotl6+XcUcTia32WW1eDFB6dtVuwi
+	 kbnvlZmt36lYkd6g6vfQ7T8MUsfKsKw1WDFqoV5g0DFz+WdONOmrrop3L/fKesSTk+ipJ
+	 iwDf4ETRijbhYBOen0R1Sx4KPpODXaa1WiFNh5wtwVQFwBk1WFDbA5mJ3v/ABh19bcA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TQC8pTiU;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0427606A31D;
+	Wed,  9 Dec 2026 13:41:00 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TQC8pTiU
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796823660;
+	b=OAp9y33m7SMCmbhXGjr1EwK7wulLhIfbXKARorNCzjcnBGhIqDkRNiSCG+z10qBdwV9B
+	 /1+cw9o9iz33p6N80s0C1ziSbh0Bd4h0vHEWTzEbvV5/fgiMsIKpV0y9wEsutzt9ghC16
+	 z/pOIBjMRnJWqXfnoDjcdhT2Pf+hDCQxXvu6oFlD50u9RJq/dLQ3BY2EYH2pEOGc9ppK+
+	 R7s7hObmQKKFmQBg2uqErrDyXisS6mwUWnpetZ3DUtw73kSnCXgKVAyJK6JffOgIB7Tq9
+	 IqdZ+KI+SwyArxQQ+CmBNcOBU7HkEynpGcATaKCprwBl+aStGX4O/32mTZQtn6vsksw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796823660;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=ErffpqOtaC/0J+jqnVzihMrp0o6d5LeKet7segMnO88=;
+	b=P5RVAUfZYowitWAT5ItFZSVGik7J5VS/f7jLCoMnBdhOjjGdSHpXDpvNz1BF1KQ32Yp+
+	 sK/b6alBYhd2JN3JWxHUzYNDrh8r5c8U/BEnqRrsWOYtG0tyHBqvQa/hCqdw1/EmpXWR6
+	 6fcelb/a889opKpM9mlLglY1J7Rn4qmS+ePlDlW7Jg50VqbwSHJT6Ssgw+qmYtNWvq+fz
+	 Vq46qVvS/1431Ru0wJE4FXRr4L7sfppwxy7rB93QZWVJwHWzzQQfe8fNePetzRvXtQhGF
+	 O7mFkDgP57JzV+uIIZyw4Aw4GS6sNx9D5Mzequ4+CRFIkui1mQ46SWZ/NOt9tLPCBMg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33C2D606A686
-	for <linux-hardening@vger.kernel.org>; Wed,  9 Dec 2026 11:28:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 33C2D606A686
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=MAoN1EUr
-Received: by mail-ed1-f48.google.com with SMTP id 4fb4d7f45d1cf-6b8627e0eb2so1030226a12.2
-        for <linux-hardening@vger.kernel.org>; Wed, 09 Dec 2026 03:28:02 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796815681; x=1797420481; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=QzrfWB/u51EEUYoa180Dwggxg70pL4VshHrnORF5p84=;
-        b=MAoN1EUreL1KHIIt4WV32tsOFikEQpXldfln8fjvrPqNkJE8keENAyepo3mss/x7xx
-         mLFnWoaJLvvMs5wGDv7TMnoodcFwh8JqfAJTMfN6NkVqPQ1SWuvXKTt0/3CHMSaN8LPS
-         eL4WC4axrTF5xJzN0O7qYHiu+mOnZwiXvXzqYHCFLzfZOZ7+IGzD+rK+Vvp7AfVTIF4U
-         MUulUgv/kaOMbCGzp+Q75rjawhp1J48L/E6X+S/cZAfTIQy7jEymL4V741Fosee6UMsn
-         +M0hly3I/0KyQhjnGL+UedhusyeCCV0Ck+lOfkaPlcql/5b3E6rPhq5xml7HLAi2mORD
-         ayEw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796815681; x=1797420481;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=QzrfWB/u51EEUYoa180Dwggxg70pL4VshHrnORF5p84=;
-        b=WtyNL2nW0e6fDn1KR+7sJuSrotAAoBBCAIdFwV4FHMwp1FZvWSeoyt2L7xoe58L2eT
-         oVn1SIls2k5GXG6IdBHooELNtA2JgeCGsitKQTPRcml1RiluN9kvfoARpBSk0aI7dkXB
-         RzoX2yMd3N1qlE8FToQj+s+aBYTY/dVnsMvTocECiFa/YaTJxghJDg1uBhRfHbzhyBwe
-         AADDNx1rQ7Fi81a3sHxyBPwwQyqFYmRQ8lPiWzYBq1V+sxvKDS6ODhMxk6his4Brnlaq
-         SmS4+0qmq5zFCopaR1Ag/hPijKGyROt7pmUIIPH30BSFMTmHtbNt1OOxRaJ7oyE/n7Eq
-         M1DQ==
-X-Forwarded-Encrypted: i=1; AL+hErGfE5uzTdjR3O5i+OSD8uG3zkj8YyL3iSngzjC8HMP6K91SkRRpNHOYc965FjgfQWsDi+oBBYEKDwdwARnB2Vg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGLF3zH1/3os2xAx6KWtX74lzaKBgzN/6q7eFBPBgAV0OZU8eFI
-	foiqbg3W3OViaG4/p6jiZiOEYFydJ1DaR9nOBQqq7w3MXNgH2TLWidhcW65ahQ2sEPw=
-X-Gm-Gg: AZFdTZfRIO/1IA8XnSmB+F6OyfKXlUE3tlnlOUkzZ9yl58RZzk4Il+l/3H8CohVZOas
-	7BcgNMXpkJVQxoQ9u3oMdwx6Pt1/DxGsoduCwbZdR//usQvL5G8mTl4CS4dGcqlFqzkUNaxMrLH
-	U+qkSq75nawq8c8+78NI9MGFjF1+9ldoLyE27YGO9BHdMFIN7Rk7CE34b88ZNB3ceto5irtW50/
-	3NAMbiGKFs+/YWoCAo4d/29MxSUMkGM2OSvoA/WcZIHiQkLUO8OxvCwZ51rdQe2/k4waaT4JeMn
-	setDXW2ZI6qxe2/8WnbFQMrQ4Zkhv+FSFvwAqIbLBGpv2MGBdk0Hjo4el7secgQQ9kIRmRAGGyF
-	PoX16/nNQI8Q8ri6wHbZpWWFP8KL14W0LPMuHlII9t6GGUBpr1GrVBji8CCNKI+MNz/rY55jd29
-	sZs+bup4hQ89F5TU3ss1S644kKE77lqroT5yFpa4/s75WMwXWKXf6G5fG1vsN4zTo998TheJ6S2
-	63ijMpQLQA4UobhKgXBv0hdnXc2hzyOJZtrdggCmiIZRpffl+j8ukgVUYhPSMqkkJ42C3ZK9q76
-	9a7hniLf+368L7XVOItrdYGsFcO0UvEy8CZzCykEsqO8nOW3NB+gvm4U8XJsyR0R6pLtX6T1Y0N
-	K9vqa5oPkBfQByWDqCg==
-X-Received: by 2002:a05:6402:5c9:b0:6b7:6c8:70d5 with SMTP id 4fb4d7f45d1cf-6be5d67d805mr1317257a12.3.1796815680541;
-        Wed, 09 Dec 2026 03:28:00 -0800 (PST)
-Received: from puffmais2.c.googlers.com (226.124.90.34.bc.googleusercontent.com. [34.90.124.226])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6be69ce4d38sm609876a12.36.2026.12.09.03.28.00
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 03:28:00 -0800 (PST)
-From: =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>
-Date: Wed, 09 Dec 2026 11:27:54 +0000
-Subject: [PATCH v2 3/3] phy: samsung-ufs: use counted config tables
+	by smtp.kernel.org (Postfix) with ESMTPS id 309571F00936;
+	Wed,  9 Dec 2026 13:40:59 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796823660;
+	bh=ErffpqOtaC/0J+jqnVzihMrp0o6d5LeKet7segMnO88=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=TQC8pTiUMybj5CmBXIgdRAxhavZfVGBzkbgIORU3q3F7Gw+CXXTXhnmrZ2L/hpjTr
+	 7MDme35C5YsrAxlRdRMbDSwSRlCwhpp6+RTNkfACrvp0/sz/RQYTwoUeUUvplV7kkz
+	 HhOnyfWHAmt7CGLMHxPFzRD80h9oV7Fbcnd2DgWLK8pNiS0pzmUzsA7aE1ZQcATG53
+	 Qzw7XSb5oiIfDz+iXbSAHgVkuLcbxkCNJIm2Ed0nVpVpFDds7as0OZ3VATQgEYXGFI
+	 ACBRzZFRZuwx213Koi+pZoOO6S0Qqffpkz+8jnzcQRofdcCrWGkubt2ygtSA4GhFAG
+	 GvOds78dLOz3g==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 897E45196B;
+	Wed,  9 Dec 2026 13:40:58 +0000 (UTC)
+From: Alex Ainscow via B4 Relay <devnull+aainscow.uk.ibm.com@kernel.org>
+Subject: [PATCH 00/25] libceph: EC direct reads, pool migration and EC
+ pools over zones
+Date: Wed, 09 Dec 2026 13:40:43 +0000
+Message-Id: <20261209-libceph-ec-direct-reads-pool-migration-v1-0-855629aab191@uk.ibm.com>
 X-Mailing-List: linux-hardening@vger.kernel.org
 List-Id: <linux-hardening.vger.kernel.org>
 List-Post: <mailto:linux-hardening@vger.kernel.org>
@@ -93,463 +85,360 @@ List-Owner: <mailto:linux-hardening+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-Message-Id: <20261209-gs101-ufs-phy-oob-v2-3-ae799b9ac9a5@linaro.org>
-References: <20261209-gs101-ufs-phy-oob-v2-0-ae799b9ac9a5@linaro.org>
-In-Reply-To: <20261209-gs101-ufs-phy-oob-v2-0-ae799b9ac9a5@linaro.org>
-To: Peter Griffin <peter.griffin@linaro.org>, 
- Tudor Ambarus <tudor.ambarus@linaro.org>, Vinod Koul <vkoul@kernel.org>, 
- Neil Armstrong <neil.armstrong@linaro.org>, 
- Manivannan Sadhasivam <mani@kernel.org>, 
- Krzysztof Kozlowski <krzk@kernel.org>, 
- Alim Akhtar <alim.akhtar@samsung.com>
-Cc: Kees Cook <kees@kernel.org>, 
- "Gustavo A. R. Silva" <gustavoars@kernel.org>, 
- Nathan Chancellor <nathan@kernel.org>, 
- Nick Desaulniers <ndesaulniers@google.com>, 
- Bill Wendling <morbo@google.com>, Justin Stitt <justinstitt@google.com>, 
- Juan Yescas <jyescas@google.com>, kernel-team@android.com, 
- linux-arm-kernel@lists.infradead.org, linux-samsung-soc@vger.kernel.org, 
- linux-phy@lists.infradead.org, linux-hardening@vger.kernel.org, 
- llvm@lists.linux.dev, 
- =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>
-X-Mailer: b4 0.14.3
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/0WO2w6CMBBEf6Xps5uUBbn9iuGhLYuuisUWiAnh3
+ 61g9HGSmTNnkYE8U5C1WKSnmQO7RwzJQUh70Y8zAbcxS1SYJ6hKuLOxNFyALLTsyY7gSbcBBuf
+ u0PPZ6zEiQKPFY2HSwmapjLDBU8ev7ejU7DlM5hr3H/q34ek5RYNxr/0FavG9L8BkP4Oo624EG
+ xaOhIUhzFSp83rGD9DoQGBd3/NYi7SrVJYgVWVlZbOubyvCxoX5AAAA
+X-Change-ID: 20261208-libceph-ec-direct-reads-pool-migration-a2c257b37c43
+To: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>, 
+ Xiubo Li <xiubo.li@clyso.com>, Viacheslav Dubeyko <slava@dubeyko.com>
+Cc: Jeff Layton <jlayton@kernel.org>, Kees Cook <kees@kernel.org>, 
+ "Gustavo A. R. Silva" <gustavoars@kernel.org>, ceph-devel@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-hardening@vger.kernel.org, 
+ Alex Ainscow <aainscow@uk.ibm.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796823655; l=18265;
+ i=aainscow@uk.ibm.com; s=20261119; h=from:subject:message-id;
+ bh=6Dy6MkiyAVYWBdR8QErO6tu4IcZJn89G03EgFlekrJw=;
+ b=B7FkaHaAWW2YL7CiVuGX9OMCK/4NTChFOWuV8JDEsKJXqDfM8KtkcyTmqJw2sIyLEGWO27e7C
+ Pth1D7Ak2QOAer37StbO9dTQ5mJbkniK8p1RsIGzX0fv7+R6MLQAhme
+X-Developer-Key: i=aainscow@uk.ibm.com; a=ed25519;
+ pk=VlrkYHn/ahAgYEx7wjI3JQeBO/6/uCw4k8oYcEnn6dE=
+X-Endpoint-Received: by B4 Relay for aainscow@uk.ibm.com/20261119 with
+ auth_id=1568
+X-Original-From: Alex Ainscow <aainscow@uk.ibm.com>
+Reply-To: aainscow@uk.ibm.com
 
-samsung_ufs_phy_calibrate() and samsung_ufs_phy_notify_state() walk a
-table of register writes until they find an entry whose id is 0, so
-each table has to end with END_UFS_PHY_CFG.
+This series brings three Ceph server features to libceph, following
+what the userspace client (Objecter) does for each:
 
-Nothing checks that this sentinel exists. Without it, the loop reads
-past the end of the table and writes adjacent memory to the PHY until
-it happens to hit an id of 0. The compiler can't detect this, because
-a table is just a pointer without a length.
+ - EC direct reads: a read of an optimized erasure-coded pool goes
+   straight to the shard that holds the data, and a read of several
+   chunks is split across the shards, instead of every read going
+   through the primary.
+ - Pool migration: a pool can be migrated to another pool while it is
+   in use; the client follows the OSDs' redirects and the migration's
+   progress, so reads, writes and watches reach the right pool during
+   and after the move.
+ - Erasure-coded pools over zones: with read_from_replica=localize and
+   crush_location, direct reads stay within the client's zone.
 
-To address this, this patch describes each table using a new struct
-samsung_ufs_phy_cfg_table which annotates entries with
-__counted_by_ptr(), and replaces for_each_phy_cfg() and the duplicated
-calibrate/notify loops with an index-based samsung_ufs_phy_write_cfgs()
-helper.
+The Ceph design documents for these features:
 
-Compilers that support __counted_by_ptr() (GCC >= 16, Clang >= 22) can
-now enforce UBSAN_BOUNDS and FORTIFY_SOURCE checks on accesses to the
-entries against their count.
+  EC direct reads:
+    https://docs.ceph.com/en/latest/dev/osd_internals/erasure_coding/direct_reads/
+  Pool migration:
+    https://docs.ceph.com/en/latest/dev/pool-migration-design/
+  Erasure-coded pools over zones (EC stretch cluster):
+    https://docs.ceph.com/en/latest/dev/osd_internals/erasure_coding/ec_stretch_cluster/
 
-While at it:
-- drop the unused sentinel from the non-iterated cfg[] array in
-  exynosautov920_ufs_phy_wait_cdr_lock() and make cfg[] static const to
-  avoid a 48-byte stack copy per call
-- fix the "atfer" comment typo in exynos7 and fsd.
+The series advertises two feature bits that libceph doesn't today, both
+in patch 25: OSD_STRETCH_ZONES (bit 54), which the cluster uses to give
+a client these features, and SERVER_OCTOPUS, which bit 54's feature
+incarnation requires.  It does not advertise SERVER_PACIFIC through
+SERVER_UMBRELLA: patch 6 only defines them, as ceph.git has them, and
+nothing in the series uses them.  It does not add CRUSH MSR support
+either, which a cluster requires of its clients once it uses an MSR
+rule; that comes with the later release bits in a separate series.
 
-On arm64 (non-debug build), switching to counted tables shrinks
-phy-exynos-ufs.o by 96 bytes overall (.text -128, .rodata +32).
+The first five patches fix or change mainline behaviour that the
+features rely on, and can be taken on their own.
 
-No functional change intended.
+ 1: libceph: check for a new interval for a read sent to a replica
+    A read sent to a replica is re-sent on a new interval only if its
+    acting set changed, but the OSDs drop it on any new interval: a read
+    in flight when, for example, min_size changes hangs.  Since v5.8
+    (117d96a04f00).
+ 2: libceph: hold a write while the pool it is sent to is full
+    Three of the four checks looked only at the pool a write was made
+    for, not the one it is sent to (a cache tier, later a migration
+    target): a write to a full tier was sent anyway, and not failed with
+    -ENOSPC under abort_on_full.
+ 3: libceph: treat a change of a pool's peering CRUSH rules as a new interval
+    Decodes pg_pool_t up to v31, so that "ceph osd pool stretch set" and
+    "unset" are the new interval they are on the OSDs.
+ 4: libceph: decode a pool's tiering and dedup tier
+ 5: libceph: read from the primary of a tier, a pool with tiers or a dedup pool
+    As Objecter does since ceph commit 52c64257587.  Since v5.8
+    (117d96a04f00).
 
-Note 1:
-To avoid copy-paste mismatches due to open-coding, add a new macro
-SAMSUNG_UFS_PHY_CFG_TABLE() to combine entries with their count in one
-place.
-While it triggers checkpatch --strict's argument reuse check, that's
-preferable to risking copy-paste mismatches.
+Pool format and primary-first pg_temp (patches 6 to 10).  The
+definitions of the feature bits up to SERVER_UMBRELLA, pg_pool_t v32 to
+v34, and the order in which the monitors store the pg_temp of an
+optimized EC pool.
 
-Note 2:
-samsung_ufs_phy_calibrate() only waits for calibration and CDR lock if
-the table for the current state exists, even if the table has no entries.
-ExynosAuto v920 and FSD have such an empty table for CFG_POST_PWR_HS and
-therefore wait for CDR lock, whereas ExynosAuto v9 has no table and
-doesn't wait. To keep this behaviour, turn the tables which only contain
-the sentinel into empty arrays.
+ 6: libceph: define SERVER_OCTOPUS through SERVER_UMBRELLA feature bits
+    Definitions only, with the old meanings of bits 31, 50, 52, 53 and
+    54 retired.  Of these, only SERVER_OCTOPUS is advertised, by patch
+    25.
+ 7: libceph: decode pg_pool_t v32 and v33
+ 8: libceph: decode pg_pool_t v34
+ 9: libceph: undo the primary-first pg_temp order of optimized EC pools
+10: libceph: treat enabling EC optimizations on a pool as a new interval
 
-Reviewed-by: Peter Griffin <peter.griffin@linaro.org>
-Signed-off-by: André Draszik <andre.draszik@linaro.org>
+Pool migration (patches 11 to 15).
+
+11: libceph: decode the migration watermark of a redirect reply
+12: libceph: follow pool migrations
+13: libceph: keep the migration watermarks of redirected requests
+14: libceph: show pool migrations in debugfs
+15: libceph: move linger requests on a pool migration redirect
+
+EC direct reads (patches 16 to 21).
+
+16: libceph: add GET_INTERNAL_VERSIONS_V2 op and EC direct read flags
+17: libceph: let a reply carry data for more than one op
+18: ceph: read from the primary when the object version is needed
+19: libceph: support for EC direct reads
+20: libceph: support one-shot requests to a given shard
+21: libceph: split EC direct reads across shards
+
+Zones, older OSDs and the feature bit (patches 22 to 25).
+
+22: libceph: decode pg_pool_t v35
+23: libceph: support for EC direct reads in pools over zones
+24: libceph: stop attempting EC split reads against pre-V2 OSDs
+25: libceph: advertise SERVER_OCTOPUS and OSD_STRETCH_ZONES
+
+How the features work
+---------------------
+
+EC direct reads.  With read_from_replica=balance (or localize), a read
+within one chunk of an optimized EC pool is sent to the shard that holds
+it, flagged CEPH_OSD_FLAG_EC_DIRECT_READ.  If that shard cannot serve
+it, the OSD fails it with -EAGAIN and it is sent to the primary, as
+replica reads already are.  A read of several chunks is split into one
+sub-read per data shard.  Each sub-read also fetches the shard's object
+versions with GET_INTERNAL_VERSIONS_V2, and the pieces are put together
+only if every shard has a version consistent with the others, so a write
+that races the sub-reads is detected.  Otherwise, or if any sub-read
+fails, the whole read is sent to the primary.  A split read goes back to
+the primary only once all of its sub-reads have answered, as in
+Objecter.  A split read that is aborted or times out fails with that
+error, as the read sent whole would.  Sparse reads (CephFS under
+sparseread, and encrypted files) are split too: each shard's extents are
+checked and merged into the request's extent map, and any inconsistency
+sends the read to the primary.
+
+No released Ceph version, Umbrella included, gives this client EC direct
+reads without further changes on the server or in the client: they need
+ceph PR 73794 and GET_INTERNAL_VERSIONS_V2, which are only in main.
+Against Umbrella and older OSDs the client reads through the primary, as
+it does today.  A later series could fall back on
+GET_INTERNAL_VERSIONS_V1 for Umbrella OSDs, but that needs the client to
+advertise SERVER_UMBRELLA first.
+
+Against OSDs without GET_INTERNAL_VERSIONS_V2, the first split read
+that one of them rejects falls back to the primary, and split reads
+stop for the life of the client instance (patch 24), so a new mount or
+map tries again after the cluster is upgraded.  Reads of a single chunk
+carry no version op and keep working.
+
+Pool migration.  libceph decodes the migration fields of pg_pool_t and
+the watermark of a redirect reply, and sends a request for an object
+that has moved to the migration's target.  When a redirect moves a
+PG's watermark, the requests in flight for the objects it passed are
+sent again to the target, in the order they were first sent and with
+their request ids, whichever OSD they were on: the source may have
+applied one whose reply is still to come, and the target recognises
+it.  A request its pool sends again goes to the source although its PG
+has migrated, so that the source answers it from its log or redirects
+it.  Watches are moved on a redirect.  A write for a migrated object
+waits while the target is full, as for the base pool.
+
+Zones.  An optimized EC pool in a stretch cluster can place its shards
+per zone (pg_pool_t v35, num_zones).  read_from_replica=localize keeps
+direct reads in the client's zone; balance uses all zones.  A pool
+whose size is not a multiple of its number of zones is taken as a
+single zone rather than failing the decode of the whole osdmap.
+
+Dependencies
+------------
+
+The series is against the ceph-client testing branch, on top of v2 of
+the revoke fixes ("libceph: fix receiving a reply that is revoked or
+finished elsewhere").  It applies without them, but needs them at run
+time: split reads give up sub-read replies part-way through on ordinary
+osdmap changes, and every sub-read reply goes through the sparse read
+path, which makes the bugs those patches fix easy to hit.
+
+On the server side:
+
+ - Patch 25 advertises bit 54 (OSD_STRETCH_ZONES, also known as
+   POOL_MIGRATION, in feature incarnation 4) in the form defined by
+   ceph PR 73794, which is under review.  With it, once the cluster's
+   require_osd_release is raised to the release that carries it, this
+   client gets pg_pool_t v35, and the OSDs allow it EC direct reads and
+   stop correcting the EC shard it names; the epoch of that change makes
+   clients resend their requests to optimized EC pools.  Until then, it
+   gets an older pg_pool_t with no split-read flag and no migration
+   fields, and reads through the primary.  I can hold patches 6 to 25
+   until that PR is merged if you prefer.
+ - EC direct reads need ceph PRs 72016 and 72651 and the
+   GET_INTERNAL_VERSIONS_V2 op, all in Ceph main.
+ - Pool migration needs ceph PR 69112 (merged).  Reads from replicas
+   and shards during a migration rely on ceph PR 72783 (under review):
+   without it, a replica can serve an object that has already moved.
+ - Zones need ceph PR 72643 (merged).
+ - Sparse reads of an EC pool through the primary report a hole as data
+   until ceph PR 71288 (under review), as in mainline today.  Encrypted
+   CephFS on an EC pool needs that PR.
+
+Not included: splitting a large read across the replicas of a
+replicated pool, which Objecter also does.  read_from_replica on a
+replicated pool still sends each read to one replica.
+
+Testing
+-------
+
+All local runs used KVM guests with debug kernels (KASAN, lockdep),
+against clusters built from Ceph Reef, Squid, Tentacle, Umbrella and
+main, and from main with ceph PR 73794.  Some runs used an earlier
+revision of the series, or kernels with follow-on patches on top (CRUSH
+MSR support and later release feature bits, to be posted separately);
+each item says which.
+
+ - Each patch builds with W=1, and the series also for i386.  KUnit
+   tests, kept on a separate branch and not part of this series (100
+   tests, also run with KASAN), cover the interval checks, peering CRUSH
+   rules and zone changes, a full target pool, tiered and dedup pools,
+   pools not made of equal zones, the resends on a migration redirect
+   and to a migration's source, split reads during a migration, the
+   assembly of split reads and of their extent maps, malformed shard
+   extent maps, and aborted and timed-out split reads.  Each fails
+   without the code it covers.
+ - Compatibility, on an earlier revision: RBD and CephFS on replicated,
+   EC and optimized EC pools, over msgr1 and msgr2, with and without
+   read_from_replica, against every release above, and a pool migrated
+   under I/O against main with ceph PR 73794.  All pass.  EC direct and
+   split reads were taken against the PR 73794 build, and the client
+   read through the primary against the others.
+   Rolling upgrades under krbd and CephFS I/O (Reef to Squid, Squid to
+   Tentacle, Tentacle to Umbrella, Umbrella and Tentacle to main) pass.
+ - Primary-first pg_temp (patch 9), on this revision's code with debug
+   output added: an optimized EC pool (2+1 and 4+2, 64 PGs) with one or
+   two OSDs down, so that 16 to 21 PGs have their primary on a shard
+   other than the first.  Against main with ceph PR 73794 the series
+   passes; without patch 9 the first write to such a PG hangs.  The same
+   with the cluster's switch to the new pool format under I/O: the
+   client moves from pg_pool_t v29 to v35 at that epoch with no failed
+   or timed-out request, and without patch 9 its requests hang after the
+   switch.  Against the released versions, which give this client v29 or
+   v30, it passes with and without patch 9.
+ - Interval changes (patches 1 and 3), on an earlier revision: min_size
+   and "ceph osd pool stretch set/unset" changed 16 times under
+   read_from_replica=balance, about 3,900 reads each, on a replicated
+   pool and, for min_size, on an optimized EC pool with direct and split
+   reads: no read hangs.  Without the series, 3 to 5 reads per run ran
+   into osd_request_timeout.
+ - Pool migration, on an earlier revision: a replicated and an
+   optimized EC pool migrated under a write and read-back loop with
+   read_from_replica=balance, 40 of 40 cycles each, no wrong data, and
+   direct and split reads carried on during the migration.  With only
+   the migration target full, writes waited and went on when the quota
+   was lifted; with abort_on_full they failed with ENOSPC.  With
+   replicas held behind and another client overwriting each object as
+   it moved: no stale read against a server with ceph PR 72783, 8 stale
+   reads in 16 objects against one without it.
+ - Split reads racing writes, on an earlier revision: 200 split reads,
+   none torn, 71 fell back to the primary; no kmemleak report.
+ - Sparse reads, on an earlier revision: an encrypted CephFS file with
+   a hole on an optimized EC 2+1 pool, read through the primary, from
+   one shard and split.  The direct and split reads are right on every
+   server; through the primary, reads inside the hole are right only
+   with ceph PR 71288.
+ - Teuthology, on the Ceph lab's test nodes, with kernels carrying this
+   series and the follow-on patches: krbd/basic 12 of 12,
+   krbd/thrash 10 of 12 (the 2 failures, an object map check in
+   diff_continuous, also occur with the testing kernel), and the
+   kernel-client jobs of fs:workload 8 of 8.
+ - New teuthology suites for these features are in ceph PR 74403
+   (draft): a pool migration thrasher (migration-thrash, fsx-migration),
+   watches across a migration (linger-migration), EC pools over zones
+   (zoned, zoned-replica, fsx-stretch), direct-read error paths
+   (direct-read-errors), and krbd/thrash and kcephfs with EC data pools
+   and read_from_replica.  Their workunits measure that direct and split
+   reads were actually taken, through a debugfs counter that is kept on
+   a test branch and is not part of this series.  They ran on the Ceph
+   lab's test nodes on 8 and 9 December with this revision of the
+   series, on top of v1 of the revoke fixes, against main with ceph PR
+   73794.  All passed (migration-thrash, fsx-migration, zoned,
+   zoned-replica, fsx-stretch, fsx-ec and kcephfs-ec 1 of 1,
+   linger-migration 2 of 2, direct-read-errors 8 of 8), except
+   xfstests-ec, which failed 12 of 309 tests, the same 12 that krbd's
+   xfstests job fails with the testing kernel on a replicated image, and
+   krbd/thrash at 25 of 32, the 7 failures being the diff_continuous
+   object map check.  The counters showed, for example, 354 direct and
+   111 split reads in a two-zone pool, 1,376 direct and 688 split reads
+   under the migration thrasher, and 55,104 direct and 27,552 split
+   reads under kcephfs-ec.  An earlier revision ran the same suites on
+   25 and 26 November.
+
+Not covered by a cluster test, only by KUnit: the order of requests
+re-sent from several OSDs on a migration redirect, pools whose size is
+not a multiple of their zones, a change of a pool's number of zones,
+reads of tiered and dedup pools, and a peering CRUSH rule change under
+EC direct reads (the monitors refuse "ceph osd pool stretch set" on an
+EC pool).
+
+The patches were written with Claude Code, an AI coding assistant,
+porting Objecter's handling of these features to libceph.  It also
+wrote their descriptions and the tests, and ran the tests above.
+
 ---
- drivers/phy/samsung/phy-exynos7-ufs.c        | 11 +++-----
- drivers/phy/samsung/phy-exynosautov9-ufs.c   |  8 ++----
- drivers/phy/samsung/phy-exynosautov920-ufs.c | 19 ++++++-------
- drivers/phy/samsung/phy-fsd-ufs.c            | 17 +++++++-----
- drivers/phy/samsung/phy-gs101-ufs.c          | 15 ++++------
- drivers/phy/samsung/phy-samsung-ufs.c        | 41 +++++++++++++++-------------
- drivers/phy/samsung/phy-samsung-ufs.h        | 23 ++++++++++++++--
- 7 files changed, 72 insertions(+), 62 deletions(-)
+Alex Ainscow (25):
+      libceph: check for a new interval for a read sent to a replica
+      libceph: hold a write while the pool it is sent to is full
+      libceph: treat a change of a pool's peering CRUSH rules as a new interval
+      libceph: decode a pool's tiering and dedup tier
+      libceph: read from the primary of a tier, a pool with tiers or a dedup pool
+      libceph: define SERVER_OCTOPUS through SERVER_UMBRELLA feature bits
+      libceph: decode pg_pool_t v32 and v33
+      libceph: decode pg_pool_t v34
+      libceph: undo the primary-first pg_temp order of optimized EC pools
+      libceph: treat enabling EC optimizations on a pool as a new interval
+      libceph: decode the migration watermark of a redirect reply
+      libceph: follow pool migrations
+      libceph: keep the migration watermarks of redirected requests
+      libceph: show pool migrations in debugfs
+      libceph: move linger requests on a pool migration redirect
+      libceph: add GET_INTERNAL_VERSIONS_V2 op and EC direct read flags
+      libceph: let a reply carry data for more than one op
+      ceph: read from the primary when the object version is needed
+      libceph: support for EC direct reads
+      libceph: support one-shot requests to a given shard
+      libceph: split EC direct reads across shards
+      libceph: decode pg_pool_t v35
+      libceph: support for EC direct reads in pools over zones
+      libceph: stop attempting EC split reads against pre-V2 OSDs
+      libceph: advertise SERVER_OCTOPUS and OSD_STRETCH_ZONES
 
-diff --git a/drivers/phy/samsung/phy-exynos7-ufs.c b/drivers/phy/samsung/phy-exynos7-ufs.c
-index ea3951ca1331..44e8f71240e0 100644
---- a/drivers/phy/samsung/phy-exynos7-ufs.c
-+++ b/drivers/phy/samsung/phy-exynos7-ufs.c
-@@ -29,7 +29,6 @@ static const struct samsung_ufs_phy_cfg exynos7_pre_init_cfg[] = {
- 	PHY_TRSV_REG_CFG(0x04c, 0x5b, PWR_MODE_ANY),
- 	PHY_TRSV_REG_CFG(0x04d, 0x83, PWR_MODE_ANY),
- 	PHY_TRSV_REG_CFG(0x05c, 0x14, PWR_MODE_ANY),
--	END_UFS_PHY_CFG
- };
- 
- /* Calibration for HS mode series A/B */
-@@ -52,14 +51,12 @@ static const struct samsung_ufs_phy_cfg exynos7_pre_pwr_hs_cfg[] = {
- 	PHY_TRSV_REG_CFG(0x034, 0x36, PWR_MODE_HS_G2_SER_B),
- 	PHY_TRSV_REG_CFG(0x035, 0x5b, PWR_MODE_HS_G2_SER_A),
- 	PHY_TRSV_REG_CFG(0x035, 0x5c, PWR_MODE_HS_G2_SER_B),
--	END_UFS_PHY_CFG
- };
- 
--/* Calibration for HS mode series A/B atfer PMC */
-+/* Calibration for HS mode series A/B after PMC */
- static const struct samsung_ufs_phy_cfg exynos7_post_pwr_hs_cfg[] = {
- 	PHY_COMN_REG_CFG(0x015, 0x00, PWR_MODE_HS_ANY),
- 	PHY_TRSV_REG_CFG(0x04d, 0x83, PWR_MODE_HS_ANY),
--	END_UFS_PHY_CFG
- };
- 
- static const char * const exynos7_ufs_phy_clks[] = {
-@@ -68,9 +65,9 @@ static const char * const exynos7_ufs_phy_clks[] = {
- 
- const struct samsung_ufs_phy_drvdata exynos7_ufs_phy = {
- 	.cfgs = {
--		[CFG_PRE_INIT]		= exynos7_pre_init_cfg,
--		[CFG_PRE_PWR_HS]	= exynos7_pre_pwr_hs_cfg,
--		[CFG_POST_PWR_HS]	= exynos7_post_pwr_hs_cfg,
-+		[CFG_PRE_INIT] = SAMSUNG_UFS_PHY_CFG_TABLE(exynos7_pre_init_cfg),
-+		[CFG_PRE_PWR_HS] = SAMSUNG_UFS_PHY_CFG_TABLE(exynos7_pre_pwr_hs_cfg),
-+		[CFG_POST_PWR_HS] = SAMSUNG_UFS_PHY_CFG_TABLE(exynos7_post_pwr_hs_cfg),
- 	},
- 	.isol = {
- 		.offset = EXYNOS7_EMBEDDED_COMBO_PHY_CTRL,
-diff --git a/drivers/phy/samsung/phy-exynosautov9-ufs.c b/drivers/phy/samsung/phy-exynosautov9-ufs.c
-index 00b8eabd3cf2..1a3c77a16cdf 100644
---- a/drivers/phy/samsung/phy-exynosautov9-ufs.c
-+++ b/drivers/phy/samsung/phy-exynosautov9-ufs.c
-@@ -34,8 +34,6 @@ static const struct samsung_ufs_phy_cfg exynosautov9_pre_init_cfg[] = {
- 
- 	PHY_TRSV_REG_CFG_AUTOV9(0x042, 0x5d, PWR_MODE_ANY),
- 	PHY_TRSV_REG_CFG_AUTOV9(0x043, 0x80, PWR_MODE_ANY),
--
--	END_UFS_PHY_CFG,
- };
- 
- /* Calibration for HS mode series A/B */
-@@ -48,8 +46,6 @@ static const struct samsung_ufs_phy_cfg exynosautov9_pre_pwr_hs_cfg[] = {
- 	PHY_TRSV_REG_CFG_AUTOV9(0x04b, 0x10, PWR_MODE_HS_G1_SER_B |
- 				PWR_MODE_HS_G3_SER_B),
- 	PHY_TRSV_REG_CFG_AUTOV9(0x04d, 0x63, PWR_MODE_HS_G3_SER_B),
--
--	END_UFS_PHY_CFG,
- };
- 
- static const char * const exynosautov9_ufs_phy_clks[] = {
-@@ -58,8 +54,8 @@ static const char * const exynosautov9_ufs_phy_clks[] = {
- 
- const struct samsung_ufs_phy_drvdata exynosautov9_ufs_phy = {
- 	.cfgs = {
--		[CFG_PRE_INIT]		= exynosautov9_pre_init_cfg,
--		[CFG_PRE_PWR_HS]	= exynosautov9_pre_pwr_hs_cfg,
-+		[CFG_PRE_INIT] = SAMSUNG_UFS_PHY_CFG_TABLE(exynosautov9_pre_init_cfg),
-+		[CFG_PRE_PWR_HS] = SAMSUNG_UFS_PHY_CFG_TABLE(exynosautov9_pre_pwr_hs_cfg),
- 	},
- 	.isol = {
- 		.offset = EXYNOSAUTOV9_EMBEDDED_COMBO_PHY_CTRL,
-diff --git a/drivers/phy/samsung/phy-exynosautov920-ufs.c b/drivers/phy/samsung/phy-exynosautov920-ufs.c
-index 7cf229b2b261..268d72b4763b 100644
---- a/drivers/phy/samsung/phy-exynosautov920-ufs.c
-+++ b/drivers/phy/samsung/phy-exynosautov920-ufs.c
-@@ -89,20 +89,20 @@ static const struct samsung_ufs_phy_cfg exynosautov920_pre_init_cfg[] = {
- 
- 	PHY_COMN_REG_CFG(0x43, 0x18, PWR_MODE_ANY),
- 	PHY_COMN_REG_CFG(0x43, 0x00, PWR_MODE_ANY),
--
--	END_UFS_PHY_CFG,
- };
- 
- /* Calibration for HS mode series A/B */
- static const struct samsung_ufs_phy_cfg exynosautov920_pre_pwr_hs_cfg[] = {
- 	PHY_TRSV_REG_CFG_AUTOV920(0x369, 0x11, PWR_MODE_ANY),
- 	PHY_TRSV_REG_CFG_AUTOV920(0x246, 0x03, PWR_MODE_ANY),
--
--	END_UFS_PHY_CFG,
- };
- 
-+/*
-+ * Intentionally empty: samsung_ufs_phy_calibrate() only waits for CDR lock
-+ * after the power mode change if the table for CFG_POST_PWR_HS exists, even
-+ * if that table has no entries.
-+ */
- static const struct samsung_ufs_phy_cfg exynosautov920_post_pwr_hs_cfg[] = {
--	END_UFS_PHY_CFG,
- };
- 
- #define DELAY_IN_US	40
-@@ -114,11 +114,10 @@ int exynosautov920_ufs_phy_wait_cdr_lock(struct phy *phy, u8 lane)
- 	struct samsung_ufs_phy *ufs_phy = get_samsung_ufs_phy(phy);
- 	u32 reg, i;
- 
--	struct samsung_ufs_phy_cfg cfg[4] = {
-+	static const struct samsung_ufs_phy_cfg cfg[] = {
- 		PHY_TRSV_REG_CFG_AUTOV920(0x222, 0x10, PWR_MODE_ANY),
- 		PHY_TRSV_REG_CFG_AUTOV920(0x222, 0x18, PWR_MODE_ANY),
- 		PHY_TRSV_REG_CFG_AUTOV920(0x246, 0x01, PWR_MODE_ANY),
--		END_UFS_PHY_CFG,
- 	};
- 
- 	for (i = 0; i < RETRY_CNT; i++) {
-@@ -150,9 +149,9 @@ static const char * const exynosautov920_ufs_phy_clks[] = {
- 
- const struct samsung_ufs_phy_drvdata exynosautov920_ufs_phy = {
- 	.cfgs = {
--		[CFG_PRE_INIT]		= exynosautov920_pre_init_cfg,
--		[CFG_PRE_PWR_HS]	= exynosautov920_pre_pwr_hs_cfg,
--		[CFG_POST_PWR_HS]	= exynosautov920_post_pwr_hs_cfg,
-+		[CFG_PRE_INIT] = SAMSUNG_UFS_PHY_CFG_TABLE(exynosautov920_pre_init_cfg),
-+		[CFG_PRE_PWR_HS] = SAMSUNG_UFS_PHY_CFG_TABLE(exynosautov920_pre_pwr_hs_cfg),
-+		[CFG_POST_PWR_HS] = SAMSUNG_UFS_PHY_CFG_TABLE(exynosautov920_post_pwr_hs_cfg),
- 	},
- 	.isol = {
- 		.offset = EXYNOSAUTOV920_EMBEDDED_COMBO_PHY_CTRL,
-diff --git a/drivers/phy/samsung/phy-fsd-ufs.c b/drivers/phy/samsung/phy-fsd-ufs.c
-index d02742289654..316bab2c9ca0 100644
---- a/drivers/phy/samsung/phy-fsd-ufs.c
-+++ b/drivers/phy/samsung/phy-fsd-ufs.c
-@@ -27,17 +27,20 @@ static const struct samsung_ufs_phy_cfg fsd_pre_init_cfg[] = {
- 	PHY_TRSV_REG_CFG(0x04c, 0x5b, PWR_MODE_ANY),
- 	PHY_TRSV_REG_CFG(0x04d, 0x83, PWR_MODE_ANY),
- 	PHY_TRSV_REG_CFG(0x05c, 0x14, PWR_MODE_ANY),
--	END_UFS_PHY_CFG
- };
- 
- /* Calibration for HS mode series A/B */
- static const struct samsung_ufs_phy_cfg fsd_pre_pwr_hs_cfg[] = {
--	END_UFS_PHY_CFG
- };
- 
--/* Calibration for HS mode series A/B atfer PMC */
-+/*
-+ * Calibration for HS mode series A/B after PMC
-+ *
-+ * Intentionally empty: samsung_ufs_phy_calibrate() only waits for CDR lock
-+ * after the power mode change if the table for CFG_POST_PWR_HS exists, even
-+ * if that table has no entries.
-+ */
- static const struct samsung_ufs_phy_cfg fsd_post_pwr_hs_cfg[] = {
--	END_UFS_PHY_CFG
- };
- 
- static const char * const fsd_ufs_phy_clks[] = {
-@@ -46,9 +49,9 @@ static const char * const fsd_ufs_phy_clks[] = {
- 
- const struct samsung_ufs_phy_drvdata fsd_ufs_phy = {
- 	.cfgs = {
--		[CFG_PRE_INIT]		= fsd_pre_init_cfg,
--		[CFG_PRE_PWR_HS]	= fsd_pre_pwr_hs_cfg,
--		[CFG_POST_PWR_HS]	= fsd_post_pwr_hs_cfg,
-+		[CFG_PRE_INIT] = SAMSUNG_UFS_PHY_CFG_TABLE(fsd_pre_init_cfg),
-+		[CFG_PRE_PWR_HS] = SAMSUNG_UFS_PHY_CFG_TABLE(fsd_pre_pwr_hs_cfg),
-+		[CFG_POST_PWR_HS] = SAMSUNG_UFS_PHY_CFG_TABLE(fsd_post_pwr_hs_cfg),
- 	},
- 	.isol = {
- 		.offset = FSD_EMBEDDED_COMBO_PHY_CTRL,
-diff --git a/drivers/phy/samsung/phy-gs101-ufs.c b/drivers/phy/samsung/phy-gs101-ufs.c
-index 5b6dca37b5a3..7b0c0afd16a4 100644
---- a/drivers/phy/samsung/phy-gs101-ufs.c
-+++ b/drivers/phy/samsung/phy-gs101-ufs.c
-@@ -92,13 +92,11 @@ static const struct samsung_ufs_phy_cfg tensor_gs101_pre_init_cfg[] = {
- 	PHY_TRSV_REG_CFG_GS101(0x354, 0x01, PWR_MODE_ANY),
- 	PHY_COMN_REG_CFG(0x43, 0x18, PWR_MODE_ANY),
- 	PHY_COMN_REG_CFG(0x43, 0x00, PWR_MODE_ANY),
--	END_UFS_PHY_CFG,
- };
- 
- static const struct samsung_ufs_phy_cfg tensor_gs101_pre_pwr_hs_config[] = {
- 	PHY_TRSV_REG_CFG_GS101(0x369, 0x11, PWR_MODE_ANY),
- 	PHY_TRSV_REG_CFG_GS101(0x246, 0x03, PWR_MODE_ANY),
--	END_UFS_PHY_CFG,
- };
- 
- /* Calibration for HS mode series A/B */
-@@ -106,7 +104,6 @@ static const struct samsung_ufs_phy_cfg tensor_gs101_post_pwr_hs_config[] = {
- 	PHY_COMN_REG_CFG(0x8, 0x60, PWR_MODE_PWM_ANY),
- 	PHY_TRSV_REG_CFG_GS101(0x222, 0x08, PWR_MODE_PWM_ANY),
- 	PHY_TRSV_REG_CFG_GS101(0x246, 0x01, PWR_MODE_ANY),
--	END_UFS_PHY_CFG,
- };
- 
- static const struct samsung_ufs_phy_cfg tensor_gs101_post_h8_enter[] = {
-@@ -117,7 +114,6 @@ static const struct samsung_ufs_phy_cfg tensor_gs101_post_h8_enter[] = {
- 	PHY_COMN_REG_CFG(0x8, 0x60,  PWR_MODE_HS_ANY),
- 	PHY_TRSV_REG_CFG_GS101(0x222, 0x08, PWR_MODE_HS_ANY),
- 	PHY_TRSV_REG_CFG_GS101(0x246, 0x01, PWR_MODE_HS_ANY),
--	END_UFS_PHY_CFG,
- };
- 
- static const struct samsung_ufs_phy_cfg tensor_gs101_pre_h8_exit[] = {
-@@ -128,7 +124,6 @@ static const struct samsung_ufs_phy_cfg tensor_gs101_pre_h8_exit[] = {
- 	PHY_COMN_REG_CFG(0x8, 0xE0,  PWR_MODE_HS_ANY),
- 	PHY_TRSV_REG_CFG_GS101(0x246, 0x03, PWR_MODE_HS_ANY),
- 	PHY_TRSV_REG_CFG_GS101(0x222, 0x18, PWR_MODE_HS_ANY),
--	END_UFS_PHY_CFG,
- };
- 
- static const char * const tensor_gs101_ufs_phy_clks[] = {
-@@ -187,13 +182,13 @@ static int gs101_phy_wait_for_cdr_lock(struct phy *phy, u8 lane)
- 
- const struct samsung_ufs_phy_drvdata tensor_gs101_ufs_phy = {
- 	.cfgs = {
--		[CFG_PRE_INIT]		= tensor_gs101_pre_init_cfg,
--		[CFG_PRE_PWR_HS]	= tensor_gs101_pre_pwr_hs_config,
--		[CFG_POST_PWR_HS]	= tensor_gs101_post_pwr_hs_config,
-+		[CFG_PRE_INIT] = SAMSUNG_UFS_PHY_CFG_TABLE(tensor_gs101_pre_init_cfg),
-+		[CFG_PRE_PWR_HS] = SAMSUNG_UFS_PHY_CFG_TABLE(tensor_gs101_pre_pwr_hs_config),
-+		[CFG_POST_PWR_HS] = SAMSUNG_UFS_PHY_CFG_TABLE(tensor_gs101_post_pwr_hs_config),
- 	},
- 	.cfgs_hibern8 = {
--		[CFG_POST_HIBERN8_ENTER]	= tensor_gs101_post_h8_enter,
--		[CFG_PRE_HIBERN8_EXIT]		= tensor_gs101_pre_h8_exit,
-+		[CFG_POST_HIBERN8_ENTER] = SAMSUNG_UFS_PHY_CFG_TABLE(tensor_gs101_post_h8_enter),
-+		[CFG_PRE_HIBERN8_EXIT] = SAMSUNG_UFS_PHY_CFG_TABLE(tensor_gs101_pre_h8_exit),
- 	},
- 	.isol = {
- 		.offset = TENSOR_GS101_PHY_CTRL,
-diff --git a/drivers/phy/samsung/phy-samsung-ufs.c b/drivers/phy/samsung/phy-samsung-ufs.c
-index 4f2db2ca83c0..49c69855f7ee 100644
---- a/drivers/phy/samsung/phy-samsung-ufs.c
-+++ b/drivers/phy/samsung/phy-samsung-ufs.c
-@@ -23,8 +23,6 @@
- 
- #define for_each_phy_lane(phy, i) \
- 	for (i = 0; i < (phy)->lane_cnt; i++)
--#define for_each_phy_cfg(cfg) \
--	for (; (cfg)->id; (cfg)++)
- 
- #define PHY_DEF_LANE_CNT	1
- 
-@@ -45,6 +43,19 @@ void samsung_ufs_phy_config(struct samsung_ufs_phy *phy,
- 	}
- }
- 
-+static void samsung_ufs_phy_write_cfgs(struct samsung_ufs_phy *phy,
-+				       const struct samsung_ufs_phy_cfg_table *tbl)
-+{
-+	unsigned int n;
-+	int i;
-+
-+	for (n = 0; n < tbl->num_entries; n++) {
-+		for_each_phy_lane(phy, i) {
-+			samsung_ufs_phy_config(phy, &tbl->entries[n], i);
-+		}
-+	}
-+}
-+
- int samsung_ufs_phy_wait_for_lock_acq(struct phy *phy, u8 lane)
- {
- 	struct samsung_ufs_phy *ufs_phy = get_samsung_ufs_phy(phy);
-@@ -76,7 +87,7 @@ int samsung_ufs_phy_wait_for_lock_acq(struct phy *phy, u8 lane)
- static int samsung_ufs_phy_calibrate(struct phy *phy)
- {
- 	struct samsung_ufs_phy *ufs_phy = get_samsung_ufs_phy(phy);
--	const struct samsung_ufs_phy_cfg *cfg;
-+	const struct samsung_ufs_phy_cfg_table *tbl;
- 	int err = 0;
- 	int i;
- 
-@@ -86,15 +97,11 @@ static int samsung_ufs_phy_calibrate(struct phy *phy)
- 		return -EINVAL;
- 	}
- 
--	cfg = ufs_phy->drvdata->cfgs[ufs_phy->ufs_phy_state];
--	if (!cfg)
-+	tbl = &ufs_phy->drvdata->cfgs[ufs_phy->ufs_phy_state];
-+	if (!tbl->entries)
- 		goto out;
- 
--	for_each_phy_cfg(cfg) {
--		for_each_phy_lane(ufs_phy, i) {
--			samsung_ufs_phy_config(ufs_phy, cfg, i);
--		}
--	}
-+	samsung_ufs_phy_write_cfgs(ufs_phy, tbl);
- 
- 	for_each_phy_lane(ufs_phy, i) {
- 		if (ufs_phy->ufs_phy_state == CFG_PRE_INIT &&
-@@ -219,24 +226,20 @@ static int samsung_ufs_phy_notify_state(struct phy *phy,
- 					union phy_notify state)
- {
- 	struct samsung_ufs_phy *ufs_phy = get_samsung_ufs_phy(phy);
--	const struct samsung_ufs_phy_cfg *cfg;
-+	const struct samsung_ufs_phy_cfg_table *tbl;
- 	int i, err = -EINVAL;
- 
- 	if (state.ufs_state == PHY_UFS_HIBERN8_ENTER)
--		cfg = ufs_phy->drvdata->cfgs_hibern8[CFG_POST_HIBERN8_ENTER];
-+		tbl = &ufs_phy->drvdata->cfgs_hibern8[CFG_POST_HIBERN8_ENTER];
- 	else if (state.ufs_state == PHY_UFS_HIBERN8_EXIT)
--		cfg = ufs_phy->drvdata->cfgs_hibern8[CFG_PRE_HIBERN8_EXIT];
-+		tbl = &ufs_phy->drvdata->cfgs_hibern8[CFG_PRE_HIBERN8_EXIT];
- 	else
- 		goto err_out;
- 
--	if (!cfg)
-+	if (!tbl->entries)
- 		return 0;
- 
--	for_each_phy_cfg(cfg) {
--		for_each_phy_lane(ufs_phy, i) {
--			samsung_ufs_phy_config(ufs_phy, cfg, i);
--		}
--	}
-+	samsung_ufs_phy_write_cfgs(ufs_phy, tbl);
- 
- 	if (state.ufs_state == PHY_UFS_HIBERN8_EXIT) {
- 		for_each_phy_lane(ufs_phy, i) {
-diff --git a/drivers/phy/samsung/phy-samsung-ufs.h b/drivers/phy/samsung/phy-samsung-ufs.h
-index f9680915545a..fd2dd9e19bcc 100644
---- a/drivers/phy/samsung/phy-samsung-ufs.h
-+++ b/drivers/phy/samsung/phy-samsung-ufs.h
-@@ -10,12 +10,12 @@
- #ifndef _PHY_SAMSUNG_UFS_
- #define _PHY_SAMSUNG_UFS_
- 
-+#include <linux/array_size.h>
- #include <linux/phy/phy.h>
- #include <linux/regmap.h>
- 
- #define PHY_COMN_BLK	1
- #define PHY_TRSV_BLK	2
--#define END_UFS_PHY_CFG { 0 }
- #define PHY_TRSV_CH_OFFSET	0x30
- #define PHY_APB_ADDR(off)	((off) << 2)
- 
-@@ -106,6 +106,23 @@ struct samsung_ufs_phy_cfg {
- 	u8 id;
- };
- 
-+/**
-+ * struct samsung_ufs_phy_cfg_table - register writes for one calibration point
-+ * @entries: the register writes, applied in array order. NULL if the SoC has
-+ *	     no table for this calibration point.
-+ * @num_entries: number of elements in @entries. Can be 0 for a table that
-+ *		 exists, but doesn't write any register.
-+ */
-+struct samsung_ufs_phy_cfg_table {
-+	const struct samsung_ufs_phy_cfg *entries __counted_by_ptr(num_entries);
-+	unsigned int num_entries;
-+};
-+
-+#define SAMSUNG_UFS_PHY_CFG_TABLE(arr) {	\
-+	.entries = (arr),			\
-+	.num_entries = ARRAY_SIZE(arr),		\
-+}
-+
- struct samsung_ufs_phy_pmu_isol {
- 	u32 offset;
- 	u32 mask;
-@@ -113,8 +130,8 @@ struct samsung_ufs_phy_pmu_isol {
- };
- 
- struct samsung_ufs_phy_drvdata {
--	const struct samsung_ufs_phy_cfg *cfgs[CFG_TAG_MAX];
--	const struct samsung_ufs_phy_cfg *cfgs_hibern8[CFG_HIBERN8_MAX];
-+	struct samsung_ufs_phy_cfg_table cfgs[CFG_TAG_MAX];
-+	struct samsung_ufs_phy_cfg_table cfgs_hibern8[CFG_HIBERN8_MAX];
- 	struct samsung_ufs_phy_pmu_isol isol;
- 	const char * const *clk_list;
- 	int num_clks;
+ fs/ceph/file.c                     |    9 +
+ include/linux/ceph/ceph_features.h |   22 +-
+ include/linux/ceph/decode.h        |   20 +
+ include/linux/ceph/osd_client.h    |   28 +
+ include/linux/ceph/osdmap.h        |   64 ++
+ include/linux/ceph/rados.h         |    7 +
+ net/ceph/debugfs.c                 |   11 +
+ net/ceph/osd_client.c              | 2004 ++++++++++++++++++++++++++++++++++--
+ net/ceph/osdmap.c                  |  369 ++++++-
+ 9 files changed, 2406 insertions(+), 128 deletions(-)
+---
+base-commit: 3f90412e989cb381d4bf96260468f5c7b2d08655
+change-id: 20261208-libceph-ec-direct-reads-pool-migration-a2c257b37c43
+prerequisite-change-id: 20261207-b4-libceph-revoke-fixes-5e27be2408a6:v2
+prerequisite-patch-id: 8bb02787d1b7f8adcc25d5289306a0268019310e
+prerequisite-patch-id: 008298cf7d8fef9b74066cf2e8bb34f04567e7d6
+prerequisite-patch-id: ffaefbcf5e748f31cec161123d53f166645d8c58
+prerequisite-patch-id: 20a74b5485f697c4a400d6853bf15c30352b4124
+prerequisite-patch-id: 783e27e9981dd3ef3f9a207c364af3ae0ef8a01b
+prerequisite-patch-id: 5ca10110b7769b82eae62d6b9f9e3d78a5fc0aa8
+prerequisite-patch-id: ce88858ac69fd2f7fd5dd41a2b5d39833979b2fc
+prerequisite-patch-id: 1789a94448ac19de3f4a8e5d5b740446870e963e
 
--- 
-2.56.1.987.g2ec0ab4260-goog
+Best regards,
+--  
+Alex Ainscow <aainscow@uk.ibm.com>
+
 
