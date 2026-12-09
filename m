@@ -1,62 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796761161;
-	b=X46CLpitz8diVhRpzOlTFzxtEkIvsP4oitlyyLx2LggzzYFdPF8AR2Ql7vBYa0BGtC4O
-	 21JFL2sPYptH6lq+acxPv10SF021QYQWlk0gYbhgHRa3i0Rajs/440B8leT5SV2xHEH4n
-	 Vw6Pxn0Eh7OHoeMkfm7N0QXg5gESIM1YSSyoqVI1IKerFGa1FuX0zOf1YCy/VjohCFbyk
-	 qInfP/mk5sXHuSk8JNHJAK/0J3BsovtiCLaLiWn+B5Oj4ozYV5WpWACmLkVJ2JKyKOimJ
-	 1Ityk++GVX8A0YofNb238Zd5xSsCQziTqF8vsitI6ZogsApKLFI69WsgoQ+5u2PMY+w==
+	t=1796788181;
+	b=LSVndicdVP8QD265Ks45KeopO11R7BSs/Her0NsouEZGgBudn8nVmlX6G/5ondvn3c90
+	 u9mtmPtmY2E2s+X6Gvx+RnszOZtJQWc7uBTS45+JshcM0dE+SK649llkoQq8lx4J3Rg0r
+	 +pX6D6ntQrRZjslTUsVqekH51x+1Psqr8J/on18/tzxRN7QBhGqVxKoOkDhg/faeTatz0
+	 5RYCGas+4EcXsoSrr79K+W5Jpb/NMyUl4ZPNHOnH+xYjOXSq30lgPTB9mPIE2LUfpCJIF
+	 uxrAY1rxjyjvhrQgE8dD0f0+vj11JG6dA6sSl+wkiEIw8XEHXcK1IEkAey5a2OZHr/w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796761161;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796788181;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=dxJPhrDo8bOgaxB1qd6XJT4STfWGOCcUbeshANRx+6k=;
-	b=hUSmxiBXHilS8QDeEOJIdkifV3fesmviSKw3NZhMvFazld8We3AkwM+CMigEopH24oAK
-	 BaAMJQvYeulJi4LxVMRVItCyYMK6drRbBJKQ31zjWel2d0Vw+lOQDnNLcLlLzFiKT9Qy6
-	 ZKatyFr8Q/K35fKsgY+rj6XX84M1Su1slZjE7t8znd19BBVl1CQr2LR82HEpijHUQywKF
-	 7qc4Z1MSs5AddnN1WP/+QFrMMhHyOY1GdRrbN3prQg1LigrdPuDBJxvEQf56TnH61Ektj
-	 PzLX7gWSeB7F3Fq4oHLHml808vJl1AKgCPF860eprJ6UTpTutqVc3eWx8yRWurzlhUg==
+	bh=kz1gAxxp6ryF/V4V300jTncNqsNCAY9JqwG3SB6xn+8=;
+	b=HEJMGt2JXnur7SBu3yuS7dRzL0nI+q3wC/xHsrGnNa2IPZgl0RqksLGY0628w37BEiJK
+	 DNQnxFNZVWhuutGTey9MVfZCHS7QosrJt/H4W3gmqzoEzDGidxuR+ohahHNfVLi831M/q
+	 TOJKz0p35tmPGTyyuR1ByVidKl0byjK8SVKnpBhUA6KfoPNIW5x/9bG15KJqPw9pQmJnE
+	 TPsgcNYL5kdWnP6X+TvvlcpED27pOTTkMrrJJbEOihn6XF2SmYTHnseoTooPInBOYSXWG
+	 6y0FNpz2Bs2RL1QiYgII52Hsob3IHon1zvEN3cbZkjNO+eVtwebzYkCbeUW64ylHtTw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c4TM2yb8;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Uk4ZsdOm;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 465BE606A32D;
-	Tue,  8 Dec 2026 20:19:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08EF7606A31D;
+	Wed,  9 Dec 2026 03:49:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c4TM2yb8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AE23F1F00A06;
-	Tue,  8 Dec 2026 20:19:20 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Uk4ZsdOm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 358C31F0092B;
+	Wed,  9 Dec 2026 03:49:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796761161;
-	bh=dxJPhrDo8bOgaxB1qd6XJT4STfWGOCcUbeshANRx+6k=;
+	s=k20260515; t=1796788180;
+	bh=kz1gAxxp6ryF/V4V300jTncNqsNCAY9JqwG3SB6xn+8=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=c4TM2yb8F/X47OeSNLpW6PlEpzN7g5eIPUaKZa5Ba1nTMeKvTlKoJVfMIg19t82u/
-	 or+v3E+r/zY8o4O2OhC8U6gS/qKSo7WFwSd8ZgxrjpaOK13FKGYfoj4Rpm6BzGhihX
-	 drOP6tqiwULkREsOeUDL7rZSEzeCNO7cbsZNikIHsTn4tAAgxG8aJekHQnWgq45Env
-	 B7J283KoMHyvy8alm0RZsHnpd0KWg8tsHXsXn/BalWsCtinWDLVYFXVLXaFZIEWbTv
-	 8HrC7LQ3L/uJDJ8vXDREfFU8+lHsMXOzKS3qEAXSar1XcOGnbZsjPaBosShATqfqSf
-	 apDahqTxdwMfg==
-Date: Tue, 8 Dec 2026 14:19:19 -0600
-From: Rob Herring <robh@kernel.org>
-To: longzhao@ambarella.com, Bartosz Golaszewski <brgl@kernel.org>
-Cc: linux-gpio@vger.kernel.org, Linus Walleij <linusw@kernel.org>,
-	Michael Walle <mwalle@kernel.org>,
-	Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
-	Krzysztof Kozlowski <krzk@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Mika Westerberg <westeri@kernel.org>, devicetree@vger.kernel.org,
-	Long Zhao <zl020895@163.com>, linux-kernel@vger.kernel.org,
-	Conor Dooley <conor.dooley@microchip.com>,
-	Chanho Min <chanho.min@lge.com>, linux-acpi@vger.kernel.org,
-	Kees Cook <kees@kernel.org>, linux-hardening@vger.kernel.org
-Subject: Re: [PATCH v15 00/14] gpio: add Ambarella CV75 PL061 support
-Message-ID: <20261208201919.GA2397577-robh@kernel.org>
-References: <20261118-cv75-gpio-v15-0-e3c563673fe1@ambarella.com>
+	b=Uk4ZsdOm0tBslR4jhnarhFvObpcR2wrAvrekafnsPxYX4sF5AIA77IanBmVrS/66v
+	 +HdWtWzjANw0W4hz1c1UyXRvt72NbEwkhYYYsfIYG+8vum8v91JITKwA4c9dB93aQ1
+	 zoPF2lN5Vm1n45SFyvx2DOe6zJeOOFd33VmSuzTyTUtnPI3LhL33b04v2ICMcQ2pJH
+	 99n1IilGTd3pBRBrEOCdlh+fDpScVSf6ohIDF9m9tpl/zTa0cccPeE4VHgqqofN/1s
+	 swGcsUxKedwG3+ClheqEsbER7e9Th8SH3qaFmfye3zEFw30vvNgjHQDqg5QGf2xTr8
+	 BSc+M53GHWZuw==
+Date: Tue, 8 Dec 2026 19:49:38 -0800
+From: Eric Biggers <ebiggers@kernel.org>
+To: Hannes Reinecke <hare@kernel.org>
+Cc: Keith Busch <kbusch@kernel.org>, Jens Axboe <axboe@kernel.dk>,
+	Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>,
+	Hannes Reinecke <hare@suse.de>, Chaitanya Kulkarni <kch@nvidia.com>,
+	David Howells <dhowells@redhat.com>,
+	Jarkko Sakkinen <jarkko@kernel.org>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>, Kees Cook <kees@kernel.org>,
+	"Gustavo A. R. Silva" <gustavoars@kernel.org>,
+	linux-nvme@lists.infradead.org, linux-kernel@vger.kernel.org,
+	keyrings@vger.kernel.org, linux-doc@vger.kernel.org,
+	linux-hardening@vger.kernel.org,
+	Martin Belanger <martin.nvme.dev@gmail.com>
+Subject: Re: [PATCH v8 00/15] nvme-auth: switch to use the kernel keyring
+Message-ID: <20261209034938.GE2380@sol>
+References: <20261208-dhchap-keyring-v4-v8-0-78b559207d47@kernel.org>
 X-Mailing-List: linux-hardening@vger.kernel.org
 List-Id: <linux-hardening.vger.kernel.org>
 List-Post: <mailto:linux-hardening@vger.kernel.org>
@@ -68,81 +69,40 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261118-cv75-gpio-v15-0-e3c563673fe1@ambarella.com>
+In-Reply-To: <20261208-dhchap-keyring-v4-v8-0-78b559207d47@kernel.org>
 
-On Wed, Nov 18, 2026 at 03:42:17PM +0800, Long Zhao via B4 Relay wrote:
-> Please take this series through the GPIO tree. The quirk, the PL061
-> conversion and the Ambarella layout belong together.
+On Tue, Dec 08, 2026 at 01:21:02PM +0100, Hannes Reinecke wrote:
+> Hey all,
 > 
-> These patches convert the ARM PL061 data path to regmap, then add
-> the CV75 layout. They also request ACPI GPIO events for an external
-> irq domain, and remove the gpiochip before tearing down its irqchip.
+> the current NVMe authentication code is using a hand-crafted key
+> structure; idea was to have the initial implementation with a minimal
+> set of dependencies.
+> (And me not having a good grasp on how to use the kernel keyring :-)
+> That had the drawback that keys always had to be specified on the
+> nvme-cli commandline, which is far from ideal from a security standpoint.
 > 
-> The data path uses gpio-regmap with two layouts, ARM PrimeCell and
-> Ambarella. ARM PL061 sets GPIO_REGMAP_QUIRK_SET_AFTER_DIR. IRQ stays
-> a custom PL061 irqchip, attached through gpio-regmap. regmap-irq is
-> not used.
+> So this patchset switches the authentication code over to use
+> 'struct key' to hold DH-HMAC-CHAP secrets. User-facing interfaces
+> (namely argument to 'nvme connect') remain the same, but the key data
+> is converted into keys which are stored as a new key type 'dhchap' with
+> a random UUID as description in the .nvme keyring.
 > 
-> Tested with lockdep enabled on the CV75 EVK. The board boots.
-> gpio-hammer toggles gpiochip0 line 26 ten times, and gpio-event-mon
-> on line 27 records alternating rising and falling edges. unbind and
-> bind work; the chip re-registers and both tools work again after
-> the rebind. Holding line 27 as an edge IRQ and unbinding, without
-> blocking in read, no longer warns from remove_proc_entry().
+> With this I have updated the dhchap arguments to 'nvme connect' and
+> the configfs interface to either be the keydata (ie the original
+> interface), a key description, _or_ a key serial referring to a
+> pre-populated dhchap key in the kernel keyring. This allows for external
+> provisioning of keys and avoids the security risk from having to specify
+> the key data on the kernel commandline.
 > 
-> The registration error-path leak fix is already applied in the GPIO
-> tree as 80415a6ff295 ("gpio: regmap: free the irqchip if adding the
-> irq domain fails"). Apply this series on top of that commit.
+> The entire patchset can be found at
+> git://git.kernel.org/pub/scm/linux/kernel/git/hare/nvme.git
+> branch dhchap-keyring.v8
 > 
-> Changes in v15:
-> - gpio: pl061: call gpiolib irq helpers on the immutable chip. (Sashiko)
-> - lib/string_choices: collect Andy's Reviewed-by on the helper. (Andy)
-> - gpio: pl061: collect Andy's Reviewed-by on the string_choices use. (Andy)
-> - Link to v14: https://patch.msgid.link/20261110-cv75-gpio-v14-0-e586aad0467a@ambarella.com
+> As usual, comments and reviews are welcome.
 > 
-> Changes in v14:
-> - lib/string_choices: add str_rising_falling() and use it in pl061. (Andy)
-> - gpio: regmap: keep removing the gpiochip before the irqchip. (Sashiko)
-> - gpio: regmap: rename the SET_AFTER_DIR subject from gpiolib:. (Michael)
-> - gpiolib: collect Mika's Acked-by and move linux-acpi below ---. (Mika)
-> - gpio: pl061: collect Andy's Reviewed-by on the IRQ logging patch. (Andy)
-> - gpio: pl061: collect Linus's Reviewed-by on the parent local. (Linus)
-> - Link to v13: https://patch.msgid.link/20261102-cv75-gpio-v13-0-4f93114ea204@ambarella.com
-> 
-> To: Bartosz Golaszewski <brgl@kernel.org>
-> To: linux-gpio@vger.kernel.org
-> Cc: Linus Walleij <linusw@kernel.org>
-> Cc: Michael Walle <mwalle@kernel.org>
-> Cc: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-> Cc: Rob Herring <robh@kernel.org>
-> Cc: Krzysztof Kozlowski <krzk@kernel.org>
-> Cc: Krzysztof Kozlowski <krzk+dt@kernel.org>
-> Cc: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-> Cc: Conor Dooley <conor+dt@kernel.org>
-> Cc: Mika Westerberg <westeri@kernel.org>
-> Cc: devicetree@vger.kernel.org
-> Cc: Long Zhao <longzhao@ambarella.com>
-> Cc: Long Zhao <zl020895@163.com>
-> Cc: linux-kernel@vger.kernel.org
-> 
-> Signed-off-by: Long Zhao <longzhao@ambarella.com>
-> ---
-> Long Zhao (14):
->       dt-bindings: gpio: pl061: add Ambarella CV75 variant
+> Signed-off-by: Hannes Reinecke <hare@kernel.org>
 
-Can at least this be applied. It is now warning in linux-next as the 
-.dts was applied.
+This seems to have left most of the things we discussed on v6
+unaddressed.  The cover letter also omits the real motivation(s).
 
->       gpio: regmap: add GPIO_REGMAP_QUIRK_SET_AFTER_DIR
->       gpio: regmap: remove gpiochip before tearing down irqchip
->       gpio: pl061: drop redundant pending check in the IRQ handler
->       gpio: pl061: convert register access to regmap
->       gpio: pl061: use IRQ_TYPE_LEVEL_MASK and IRQ_TYPE_EDGE_BOTH
->       gpio: pl061: use cleanup helpers for locks
->       gpio: pl061: keep the parent device in a local
->       gpiolib: request ACPI GPIO events for external IRQ domains
->       gpio: pl061: switch data path to gpio-regmap
->       gpio: pl061: add Ambarella register-layout variant
->       gpio: pl061: tidy up IRQ trigger logging
->       lib/string_choices: add str_rising_falling()
->       gpio: pl061: use string_choices helpers for IRQ trigger logging
+- Eric
