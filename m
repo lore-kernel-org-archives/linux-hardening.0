@@ -1,78 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796823662;
-	b=jz9I21IfrvxN93O5K7zejJKwyjhGX4WepUKbFiMKYxmJ4aokr3R1qq8drLTsMEkwmXOL
-	 MRqzp9LrkHICxKAN4EqfchPclDlxeTT8HZ1XvneEJ18nLP0XvV6y75HMRN2qxnS0J53Pe
-	 6Pv3t2nSn863554iu+OrR2mQ0pw88HIsren83U29tDrPvml28zV24lNq/hLQDuswr2O4p
-	 n+tIWW1jYtotsxMWqlpPi4TMJHaW3jZjqQPDZm+hFnqm5vpuG95ZBXiWHqat5DJEnzvzv
-	 ABN56ws2ymx+4+n8YTMspgAcKN6QPjl5mqDnI243sWreHAz9iCfbuizmDOYeuy52ejw==
+	t=1796823663;
+	b=aC+84ketvg6fcJhirYA0b8raX0ITmogQeqkLsO+qk6OROZ4cJ7Ql+IEPOtrlkvb327Ar
+	 p4icCmQL4c3iu2+gsZEMDuMhgyutWe14KgONYZYgF9bN2Up3ql6yCOTlwT13fMiO82iY1
+	 MRX9UpIRkmStPg3fC34+bVisKNaYLh46fpnzT4YXJjkb+f4moYwOWb/2r2nIXlB21MU4O
+	 ShXwCNm5t3t5HQFR0DG3GK5D4/AB3jQQJDTriXzqASFvcNHumFPM67fz9PnAT/lqtlH6k
+	 rTn3DIngvSzFoYtuzuMFVLum7DGAotFNDEi0VgCppq0PM5K8bCxGyZBpRURrHZnSXLg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796823662;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796823663;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=9N7i59aH1xGUVLBlhIL9xdH/yJisOXooNWuzyh+NHj8=;
-	b=q+vlNoJ9GCE4fpJnq1/wbwOXvLcIvP1qug3zIZfWFS4ecV1KhIeCuMLZdJrCrbfky0uY
-	 KhPLgMAIC5L2tdpG/mQ2GP65hDjFps0QbPCg50++jAJgzLYRRYKiU1J0Mdh4Ppl5Zqxgz
-	 mL/mLztlEXPpLMS3YKtbvpzYmhJWoYkyTsmqHRDGHzJX9qGJAD21/z1Ch4EI5/ikk/IMs
-	 FkgAUNn7Si0qD7/hRbUdvMwiCSg8qukqihMJeX56Cp7jHw0Crz6Gq3jeqJUvB8fcwThyK
-	 WdhFa5zjpM47W3sb8/b0W06jH7Pc5MZIKaQU7myMGKalSJFrFp/VfHKLmaQ1wnzyLBw==
+	bh=xdzzMevbsa59xzwp0wGQ64zBMh1eFBbVOv4+rp31i/c=;
+	b=VCXuvV2n2hsGtAMZ2bBxNwUz2XcUJ6kn/tuHWwsfU8Jy88GnHtaNasK/UxzZVysS/S/E
+	 Qg3KAQrPguG3/mPjkbbfI1Z74iMeY3Lzdp8Xk9bgMHDgj3cwovHNEOaBiRHI4HhkG/qWZ
+	 0xB/Ht0zRtTXzYjUQc60oMTUSWy8CnCmUSkOX4LuyLOPhbB3FRg3FHSpFLh94TFprps2O
+	 Yna7bErukYpIG1uIaAdtrJDYyVTW682T4FXW/1D+WDve28BfCMIi6Xe3zGxTfv5ZJ8a8e
+	 fJCmdigR8im2SthwXW7miL63YqKO+FMfwM5oozvY84dMouUdJz5yif0tddk7oZHrMUw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="EH/LDDXR";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O9wzNinK;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB7EF606A693;
-	Wed,  9 Dec 2026 13:41:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB0FE606A339;
+	Wed,  9 Dec 2026 13:41:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EH/LDDXR
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O9wzNinK
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796823662;
-	b=BastQ8hJPqpxpqDnrWnnBibF17wbv+UNdFuUY2vqRi8uTU08fDl1gcSp2e1VEM7xh804
-	 Uiw1kLjSV/2hwnU3OeObFiX1ukR3GV6mxUg6kxC9Bv4na4bo+mSKGuELUSzBoX7lGcNSm
-	 rTrs3iehmkw8OZ5n+wGBPuyHBmnuqmMPw4WSaJqq8KiG+AL0iTJAmBOxa/aCw3Z4zFO6l
-	 V60PeZSOhWcMU7p0RbN4jwJVNEPgRDyRcsIfQKgvP0DxY5+yZetJxtVbzqBTpNhV3OH+f
-	 0Sb6stOPZ0dntvOQLvPOZZPJ7ZkfTdysKSBmKF3lqlbms2XADzEQoR4XwOL6JKvJzJA==
+	t=1796823663;
+	b=GRMMF7oyN78VonrCtsxSNv7H6Hvure3Ch/Q4ti+3E4vYdEONpoMNQzG046V0dgpzaTps
+	 hoQbvHObetF7iVK9qEWpspMtIb9NeUORQYLYG0z7VLNPrmGIGf9PY+qeTNWXzrXBe6PCz
+	 CMCTC0pbroayaGjkbeRIRO2HcXPtzr6PVqw75GsLcFoUVt8eRrjXXWZJVHeuKxxgk4WhQ
+	 PssxVRgsiF8sBVFG361weX1rX9U3Lo7dKPuKuN0X6X3KZxYM4Ht2HmEkRetUMyUR/hS3X
+	 R9fZwhrAz9t43rZ/r4ktKssF7M0iFYvBKJrDlGl3aQeeNBoAmjzGC4wzDtGOoTBW6Yg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796823662;
+	c=relaxed/relaxed; t=1796823663;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=9N7i59aH1xGUVLBlhIL9xdH/yJisOXooNWuzyh+NHj8=;
-	b=QFKLSm6PgkQZA3z4Y0cPunxT4hXjhKAR/62SH10z+RXxNgI28pDAmlr1c/7G1HD49Jur
-	 E/0IM1U4gCu4flhlRCBkRnZVVbL1JapGzFp1ZdPzYEdXPP9l8QKZKMwp58BRJJ/lgD8DL
-	 5VPaldx3jpNgq9ouC8dGUQdjWF9TDY7uoC+bRaaEYEYlJCX783vn8So+T9p4GdluARxyK
-	 CWb+IpCty6fHA+hhdzZTIYCgz2Xe1uEKi7wg9lNZyjXbH1ZMT6TwB8n5JypqvVMtfH5pu
-	 7tuZQvxcVeDs+L6h5UFuEUQSQESvY8lUwxjDQDIsrFQK10fF+D3ZC1hAMS6TyzzdLLw==
+	bh=xdzzMevbsa59xzwp0wGQ64zBMh1eFBbVOv4+rp31i/c=;
+	b=s31UZ9TwI1JUb8gHk2PR2VI6FSojlHmAmtlzUALTQG8T+Fw2gGNch92XsabQwgauZh9I
+	 7O3cxtcITRappY63342GL+eKS46BLAW0aDV64+6w6c2+VCFwTHSPBnA5jifMi96hX85+s
+	 gA1ywRXN224hN93JKZjVfCNps/c18gBCBDHX13+mVIdAnosiasTNhzLkdevjJA1Gbvb52
+	 NQ9QuVViFrh699L20LZOU2QgmvCN/a7zK/9jpXUcCM5NC7zE6ftTzvndViPm2MhfY3j+y
+	 A085A/KgvaGSrlq8a4hyJcB5flW46pPSf9UsMgqhFrZZhBRagBxcl/LYDvM0oQHe8hg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id A42701F00A07;
-	Wed,  9 Dec 2026 13:41:01 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 8C47D1F00A13;
+	Wed,  9 Dec 2026 13:41:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796823662;
-	bh=9N7i59aH1xGUVLBlhIL9xdH/yJisOXooNWuzyh+NHj8=;
+	s=k20260515; t=1796823663;
+	bh=xdzzMevbsa59xzwp0wGQ64zBMh1eFBbVOv4+rp31i/c=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=EH/LDDXR6HuCZbKhQODDCi2Un+fDwMrWgzmuTIaEZaseyyXEVBjdFpzoatH5xIMi1
-	 dFQaWMyIfcUB4gWZ2hIjk+PFbymhcYnCdUko2A18Asysx5gAd5lnD1NTfKVpHfuMxK
-	 Vl/tS6jt+XGNFEzpPxw4BFuTl7hNLbWZUgaib/TI2WkyZps5RQuPFQKuqvEpM9cg2k
-	 MuuXUNuQFGVEKmaDb90RaK+esgV+DrUiIkrFwAjkYlhJmPIHGEwKGewR0Q2CkuoNxJ
-	 nIUKZMPKYzY3r5bZlG5zaSefjhX83p+/WwL7CrY8d1LWxJRMqPqef8+zQzysZW0rwb
-	 IVyil7QCMJSnA==
+	b=O9wzNinKoRfEqQRQGdRh5aRyWExv0n5c9J2k7Upg2tuGDrvhZhZxY5rYthXQWZ9hd
+	 fu/5o2cIinVPMJ4UCeVyr9fVOhABqgZYI4iiUt9HP01YSaKn5077i2nsqNPcBU2Fby
+	 38MT22++5XI/W1I6/CDLiyq6sRfL5RNrGPstCrweinCCDdOb14DTvEQKGx4X4x5Yqf
+	 eizxjhZZ0ePLnLJcXFpxlM08Y5Yn2kjzstY8fBCgSM27EZuI+FcnHoWg+aW70RfQ4w
+	 vSQzXq6cvyKNkXZ2oCvjejhshe4YJCdq+l0bY58j1obJ099BiMxv0mUJq6pGJvYdEX
+	 6fa6F7TgdNwlg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 33B0951976;
-	Wed,  9 Dec 2026 13:41:01 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 1311751989;
+	Wed,  9 Dec 2026 13:41:02 +0000 (UTC)
 From: Alex Ainscow via B4 Relay <devnull+aainscow.uk.ibm.com@kernel.org>
-Date: Wed, 09 Dec 2026 13:40:47 +0000
-Subject: [PATCH 04/25] libceph: decode a pool's tiering and dedup tier
+Date: Wed, 09 Dec 2026 13:40:52 +0000
+Subject: [PATCH 09/25] libceph: undo the primary-first pg_temp order of
+ optimized EC pools
 X-Mailing-List: linux-hardening@vger.kernel.org
 List-Id: <linux-hardening.vger.kernel.org>
 List-Post: <mailto:linux-hardening@vger.kernel.org>
@@ -83,7 +84,7 @@ List-Owner: <mailto:linux-hardening+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261209-libceph-ec-direct-reads-pool-migration-v1-4-855629aab191@uk.ibm.com>
+Message-Id: <20261209-libceph-ec-direct-reads-pool-migration-v1-9-855629aab191@uk.ibm.com>
 References: <20261209-libceph-ec-direct-reads-pool-migration-v1-0-855629aab191@uk.ibm.com>
 In-Reply-To: <20261209-libceph-ec-direct-reads-pool-migration-v1-0-855629aab191@uk.ibm.com>
 To: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>, 
@@ -93,11 +94,11 @@ Cc: Jeff Layton <jlayton@kernel.org>, Kees Cook <kees@kernel.org>,
  linux-kernel@vger.kernel.org, linux-hardening@vger.kernel.org, 
  Alex Ainscow <aainscow@uk.ibm.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796823656; l=5683;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796823656; l=4352;
  i=aainscow@uk.ibm.com; s=20261119; h=from:subject:message-id;
- bh=2efs40/SczNgAM8HMkGU9PFyGGfftAsERNtJOVNQYJs=;
- b=0OZN6FRe0XmjAg3QGbeomwclE5SH1+VM0QUp6sYYQi7YP+Bwu6bkQ4+9G5eRDQJs+oPlF60Wq
- LT/x0sPHBB9AuyAFpEGN9TVMBnYqE8d6EpGCswYhCyXfAUAZ2Mpgf9z
+ bh=wnqCAzdyfr7mlhILbBJygiSyCEju4yTY9lk13JcOSQ4=;
+ b=tqWn1DDvQE7o9lczi/jOCdX8g122I67OWqcR6G/UHi4dr7/mysTGwmaShJVoYnyb+AG7OCuDs
+ 86yj9fIYF2yA46+WOCf65J423xWWgiBG22BtTEkykCIOz2uOeGoirq0
 X-Developer-Key: i=aainscow@uk.ibm.com; a=ed25519;
  pk=VlrkYHn/ahAgYEx7wjI3JQeBO/6/uCw4k8oYcEnn6dE=
 X-Endpoint-Received: by B4 Relay for aainscow@uk.ibm.com/20261119 with
@@ -108,177 +109,137 @@ Content-Transfer-Encoding: 7bit
 
 From: Alex Ainscow <aainscow@uk.ibm.com>
 
-pg_pool_t::allows_nonprimary_reads() refuses reads from replicas and
-shards for a pool that is a tier, has tiers or has a dedup tier.  Decode
-what it needs: whether tiers is empty, tier_of, and the dedup tier from
-the pool options (pool_opts_t), which were skipped.  Options are a map of
-keys to strings, 64-bit integers (32-bit before struct_v 2) and doubles;
-only DEDUP_TIER is kept.
+Since Tentacle, the monitors store the pg_temp of an optimized EC pool
+with the shards that can be primary first and the non-primary shards
+after them, so that the primary is picked from the former.  Put the
+OSDs back in shard order once the primary is picked, and address the
+primary by its first shard in that order, as Objecter does.
 
-This is not support for cache tiering or dedup, neither of which is
-supported with reads from replicas or shards.  It is what the next
-commit needs to tell such a pool, so that it can keep those reads away
-from it: a data integrity guard.
-
-pool_opts_t doesn't encode the length of a value, so an option of a type
-that libceph doesn't know can't be stepped over.  The options are
-bounded as a whole though: stop at the first such option and skip to
-their end.  They are encoded in key order, so dedup_tier has been found
-if the option comes after it.  Options that can't be read otherwise, of
-a type before dedup_tier, of a later encoding or cut short, are skipped
-as well rather than fail the osdmap, which only skipped them before: the
-dedup tier is then unknown, and the next commit keeps reads from
-replicas away from the pool.
+Otherwise, once its maps carry the non-primary shards, requests to such
+PGs name the wrong shard.  The OSDs correct the shard of a client
+without SERVER_TENTACLE only until the osdmap carries the current pool
+format, which with ceph PR 73794 a client with OSD_STRETCH_ZONES gets:
+libceph advertises that bit at the end of this series.  The epoch that
+adds the format makes clients resend their requests to such pools.
 
 Written with the help of Claude Code, an AI coding assistant.
 
 Signed-off-by: Alex Ainscow <aainscow@uk.ibm.com>
 ---
- include/linux/ceph/osdmap.h |  3 ++
- net/ceph/osdmap.c           | 90 ++++++++++++++++++++++++++++++++++++++++++---
- 2 files changed, 87 insertions(+), 6 deletions(-)
+ include/linux/ceph/osdmap.h |  1 +
+ net/ceph/osdmap.c           | 62 +++++++++++++++++++++++++++++++++++++++++----
+ 2 files changed, 58 insertions(+), 5 deletions(-)
 
 diff --git a/include/linux/ceph/osdmap.h b/include/linux/ceph/osdmap.h
-index 578252473532..643ed30d1ef7 100644
+index f3fe04645f78..63c2b3ad6fa3 100644
 --- a/include/linux/ceph/osdmap.h
 +++ b/include/linux/ceph/osdmap.h
-@@ -65,6 +65,9 @@ struct ceph_pg_pool_info {
- 	int pg_num_mask, pgp_num_mask;
- 	s64 read_tier;
- 	s64 write_tier; /* wins for read+write ops */
-+	s64 tier_of;	/* the base pool of a tier, -1 if none */
-+	s64 dedup_tier;	/* 0 if none, -1 if unknown */
-+	bool has_tiers;
- 	u64 flags; /* CEPH_POOL_FLAG_* */
- 	char *name;
- 	struct ceph_peering_crush peering_crush;
+@@ -41,6 +41,7 @@ int ceph_spg_compare(const struct ceph_spg *lhs, const struct ceph_spg *rhs);
+ #define CEPH_POOL_FLAG_FULL_QUOTA	(1ULL << 10) /* pool ran out of quota,
+ 							will set FULL too */
+ #define CEPH_POOL_FLAG_NEARFULL		(1ULL << 11) /* pool is nearfull */
++#define CEPH_POOL_FLAG_EC_OPTIMIZATIONS	(1ULL << 19) /* optimized EC */
+ 
+ #define CEPH_POOL_MAX_SHARDS		128 /* shard_id_set */
+ 
 diff --git a/net/ceph/osdmap.c b/net/ceph/osdmap.c
-index 66a69eb8e5ad..c7f7f57ca7fd 100644
+index d3b2e836e1f1..c93f3b6b799e 100644
 --- a/net/ceph/osdmap.c
 +++ b/net/ceph/osdmap.c
-@@ -811,11 +811,84 @@ static void __remove_pg_pool(struct rb_root *root, struct ceph_pg_pool_info *pi)
- 	kfree(pi);
+@@ -3055,6 +3055,27 @@ static void apply_primary_affinity(struct ceph_osdmap *osdmap,
+ 	}
  }
  
-+/* pool_opts_t::type_t, and the one option the client needs */
-+#define POOL_OPT_STR		0
-+#define POOL_OPT_INT		1
-+#define POOL_OPT_DOUBLE		2
-+#define POOL_OPT_DEDUP_TIER	20
-+
 +/*
-+ * Only DEDUP_TIER is kept.  The options are bounded as a whole, so ones
-+ * that can't be read, of a later encoding or of a type that hides where
-+ * DEDUP_TIER is, are skipped rather than fail the osdmap: the dedup tier
-+ * is then unknown, and the pool allows no reads from replicas.
++ * Optimized EC pools keep pg_temp with the shards that can be primary
++ * first and the non-primary shards after them.
 + */
-+static int decode_pool_opts(void **p, void *end, struct ceph_pg_pool_info *pi)
++static bool is_nonprimary_shard(struct ceph_pg_pool_info *pi, int shard)
 +{
-+	u8 struct_v, struct_compat;
-+	u32 struct_len, n;
-+	void *opts_end;
-+
-+	ceph_decode_need(p, end, 1 + 1 + 4, e_inval);
-+	struct_v = ceph_decode_8(p);
-+	struct_compat = ceph_decode_8(p);
-+	struct_len = ceph_decode_32(p);
-+	ceph_decode_need(p, end, struct_len, e_inval);
-+	opts_end = *p + struct_len;
-+	if (struct_compat > 2)
-+		goto unknown;
-+
-+	ceph_decode_32_safe(p, opts_end, n, unknown);
-+	while (n--) {
-+		s32 key, type, val32;
-+		s64 val;
-+
-+		ceph_decode_32_safe(p, opts_end, key, unknown);
-+		ceph_decode_32_safe(p, opts_end, type, unknown);
-+		switch (type) {
-+		case POOL_OPT_STR:
-+			ceph_decode_skip_string(p, opts_end, unknown);
-+			break;
-+		case POOL_OPT_INT:
-+			if (struct_v >= 2) {
-+				ceph_decode_64_safe(p, opts_end, val, unknown);
-+			} else {
-+				ceph_decode_32_safe(p, opts_end, val32,
-+						    unknown);
-+				val = val32;
-+			}
-+			if (key == POOL_OPT_DEDUP_TIER)
-+				pi->dedup_tier = val;
-+			break;
-+		case POOL_OPT_DOUBLE:
-+			ceph_decode_skip_64(p, opts_end, unknown);
-+			break;
-+		default:
-+			/* its length is unknown: the rest can't be read */
-+			if (key < POOL_OPT_DEDUP_TIER)
-+				goto unknown;
-+			goto out;
-+		}
-+	}
-+
-+out:
-+	*p = opts_end;
-+	return 0;
-+
-+unknown:
-+	pi->dedup_tier = -1;
-+	goto out;
-+
-+e_inval:
-+	return -EINVAL;
++	return test_bit(shard, pi->nonprimary_shards);
 +}
 +
- static int decode_pool(void **p, void *end, struct ceph_pg_pool_info *pi)
++static int num_nonprimary_shards(struct ceph_pg_pool_info *pi)
++{
++	return bitmap_weight(pi->nonprimary_shards, pi->size);
++}
++
++static bool is_primaryfirst_pg_temp(struct ceph_pg_pool_info *pi,
++				    struct ceph_pg_mapping *pg)
++{
++	return (pi->flags & CEPH_POOL_FLAG_EC_OPTIMIZATIONS) &&
++	       !ceph_can_shift_osds(pi) && pg->pg_temp.len == pi->size;
++}
++
+ /*
+  * Get pg_temp and primary_temp mappings for given PG.
+  *
+@@ -3094,6 +3115,20 @@ static void get_temp_osds(struct ceph_osdmap *osdmap,
+ 				break;
+ 			}
+ 		}
++
++		/* back to shard order */
++		if (is_primaryfirst_pg_temp(pi, pg)) {
++			struct ceph_osds pf = *temp;
++			int primary = 0;
++			int nonprimary = pf.size - num_nonprimary_shards(pi);
++
++			for (i = 0; i < pf.size; i++) {
++				if (is_nonprimary_shard(pi, i))
++					temp->osds[i] = pf.osds[nonprimary++];
++				else
++					temp->osds[i] = pf.osds[primary++];
++			}
++		}
+ 	}
+ 
+ 	/* primary_temp? (shouldn't ever be a nonexistent or down OSD) */
+@@ -3143,6 +3178,9 @@ bool ceph_pg_to_primary_shard(struct ceph_osdmap *osdmap,
  {
- 	u8 ev, cv;
- 	unsigned len, num;
- 	void *pool_end;
-+	int ret;
+ 	struct ceph_pg pgid;
+ 	struct ceph_osds up, acting;
++	struct ceph_pg_mapping *pg;
++	bool primaryfirst;
++	int shard = -1;
+ 	int i;
  
- 	ceph_decode_need(p, end, 2 + 4, bad);
- 	ev = ceph_decode_8(p);  /* encoding version */
-@@ -873,15 +946,19 @@ static int decode_pool(void **p, void *end, struct ceph_pg_pool_info *pi)
- 		ceph_decode_skip_n(p, end, 8 + 8, bad);
- 
- 	if (ev >= 9) {
--		/* tiers */
--		ceph_decode_skip_set(p, end, 64, bad);
-+		ceph_decode_32_safe(p, end, num, bad);
-+		pi->has_tiers = num;
-+		while (num--)
-+			ceph_decode_skip_64(p, end, bad);  /* tiers */
- 
- 		ceph_decode_need(p, end, 8 + 1 + 8 + 8, bad);
--		*p += 8;  /* skip tier_of */
-+		pi->tier_of = ceph_decode_64(p);
- 		*p += 1;  /* skip cache_mode */
- 		pi->read_tier = ceph_decode_64(p);
- 		pi->write_tier = ceph_decode_64(p);
- 	} else {
-+		pi->has_tiers = false;
-+		pi->tier_of = -1;
- 		pi->read_tier = -1;
- 		pi->write_tier = -1;
- 	}
-@@ -948,10 +1025,11 @@ static int decode_pool(void **p, void *end, struct ceph_pg_pool_info *pi)
- 		/* hit_set_grade_decay_rate, hit_set_search_last_n */
- 		ceph_decode_skip_n(p, end, 4 + 4, bad);
- 
-+	pi->dedup_tier = 0;
- 	if (ev >= 24) {
--		/* opts (with versions) */
--		ceph_decode_skip_n(p, end, 2, bad);
--		ceph_decode_skip_string(p, end, bad);
-+		ret = decode_pool_opts(p, end, pi);
-+		if (ret)
-+			return ret;
+ 	WARN_ON(pi->id != raw_pgid->pool);
+@@ -3155,15 +3193,29 @@ bool ceph_pg_to_primary_shard(struct ceph_osdmap *osdmap,
  	}
  
- 	if (ev >= 25)
+ 	ceph_pg_to_up_acting_osds(osdmap, pi, &pgid, &up, &acting);
++
++	/*
++	 * With a primary-first pg_temp, an OSD with several shards is the
++	 * primary for its first shard that can be primary.
++	 */
++	pg = lookup_pg_mapping(&osdmap->pg_temp, &pgid);
++	primaryfirst = pg && is_primaryfirst_pg_temp(pi, pg);
+ 	for (i = 0; i < acting.size; i++) {
+-		if (acting.osds[i] == acting.primary) {
+-			spgid->pgid = pgid; /* struct */
+-			spgid->shard = i;
+-			return true;
++		if (acting.osds[i] != acting.primary)
++			continue;
++		if (shard < 0)
++			shard = i;
++		if (!primaryfirst || !is_nonprimary_shard(pi, i)) {
++			shard = i;
++			break;
+ 		}
+ 	}
++	if (shard < 0)
++		return false;
+ 
+-	return false;
++	spgid->pgid = pgid; /* struct */
++	spgid->shard = shard;
++	return true;
+ }
+ 
+ /*
 
 -- 
 Git-155)
