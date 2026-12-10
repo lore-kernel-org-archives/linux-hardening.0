@@ -1,88 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796916367;
-	b=wGcq5EzbIHhbMTjUiP8IfjB//YTqE2onSpugQ9zB/5uKl99mgI2gXZ8+CrstRaDC5kQK
-	 Xg060T3KTUUapaha2GGDxPYIjS0F5P03EcwhmrcTjQG155mUNUnNhS7LFQ1sbMnQueOrZ
-	 ViyT0ynMxKhkBC5EBfPaH5g0NfqhRF8cNFGiN55cN7J+RlwOurtn/WGAIZfoPiMQExtqw
-	 hLCOcs+Zivjp9io4Jn7h8pjuiSQh5hJjBmHuCb2qp62OmvuKKyXuouwQyYmNiB0VGHQtu
-	 e1eZiJXdxKSDmsEKNIauQdTaEME4vfCUIfptVpIii3Ti3TXvJqhEQeP3oklW8xvBNqg==
+	t=1796916623;
+	b=KZbXMnMiez/dM440n2w43Tsj/jNH1Ta7H8y4VYunWr43Tzaxui/vCU+xeTyULUlakze0
+	 VYfwngjDoKwWhdtH53Bqp9g2iMpw39JqVVggLBmkOCn/s/uwGFPfUjmwjpwyQh2owpkTc
+	 mrhk5q+1sPu1CRc3B0qcOmpkVd05GHhhbik2Is6R/h9yVd9B7RfsD9ilhHtjO8gYV65tD
+	 3nNJK0cWEw/BMXILbc8u93X2d89hKlbbOE8IEJzOSYyFH+GK3Ee9sNB8wsUzdMKLX3v0T
+	 p3pE20HuXfcpcQObHCgk4QM7riZyTYxdecL3xCX9K5dxIRFS/erieYkl1zkeYQeZ1EA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796916367;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=7BIqrtXicieUMTRf6TaKWnJOrCEgVtEwSWHzP9EN2B8=;
-	b=tIgYU14ykVNrErE0YSakN2Y/YHJvO8i6fXzjT4B3lPUV04bcBpDQRM8zLbT5y546GOp0
-	 cyeKWrrSHwF7fmAyl5o4DrfOYIXlITNWRaQUs5FVYlO19lUbLU0COvDRrmweYKTLKjpxI
-	 EXYuQ3BznyuXAOaiQ9LP4vzF7XaKwU8kJ6kvnV+WI0o300dReWzGXO3wf822Yj6Fx7Wnn
-	 hqnquqFy0VfnmpsANG3hTyajBRhBfhGE31FDryH9xVHl1QyKgzuAlyHvqGOuCnrp5eyzY
-	 PiXvkVzcahfqU+zPkI0mPXXPQkFS6cSM34/24dR1DRwpyAkkJTnWEtggPQg28avnZgw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796916623;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=q+Mblq6qTivnp7w87CoNNrcexsYauVD5wT42Ozm5EGo=;
+	b=dlN3N2bEAdD9sENo5yyYiWq8/97+8U5sUQ3h2sC0QBEEsYyvTCol0CDwy87BMMHIyL4s
+	 A0vaWJwoToNfMEqeSP0VzknJZPJTkO/HsnJBd0UC/VOoD6Wx0HNJyp8rN7BEAO8JbijG1
+	 pF62BXtrRcdz2sC9hcFLFRbI6y251R1kRazkPc1TIpp1wJ5qr7vsp4Jcv2eJnCfBf73Eq
+	 CfEURQfvVQQgyrtnGhbzunbNfFhIyxGVKQZSB8+BY6JadtZgq6ob+ryjjJmghdCFzukGZ
+	 QfyJJHBfJ2Bcr21Vpk0tV+BJJd5g2lle/824YH7oNdqQ2u/ahZ/lEdFEgDftlxyuXgw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xR6DkeyR;
-	arc=none smtp.remote-ip=74.125.224.130
-Received: from mail-yx2-f2.google.com (mail-yx2-f2.google.com [74.125.224.130])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jC7ckYc0;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9EFDB606A31A
-	for <linux-hardening@vger.kernel.org>; Thu, 10 Dec 2026 15:26:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9EFDB606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F183606A32F;
+	Thu, 10 Dec 2026 15:30:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xR6DkeyR
-Received: by mail-yx2-f2.google.com with SMTP id 00721157ae682-8b74ecc7ac7so1323827b3.0
-        for <linux-hardening@vger.kernel.org>; Thu, 10 Dec 2026 07:26:06 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796916365; x=1797521165; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=7BIqrtXicieUMTRf6TaKWnJOrCEgVtEwSWHzP9EN2B8=;
-        b=xR6DkeyRmHc07pUifKYSmvktDL2s7OJVppAmQHBFBu/Mxh2mKijQLVMdIBITrlzR8v
-         wEo+cX03SklF1o0EvyJ03ULEkFzPRymwDXPzN4kb8kx40YP73eLdTgDgVeTLTkvbwjzQ
-         l3eQYdj74ihowWXXTRqYFPLLKLPCXr9Wf5XQuvCg7/nv62HNcDRXSSHpd9nihiZ1EvhA
-         1OUBMNhzqAc+Wi9/H+tXkGgqsDPxXvTwfYWi25GXTKwQ6V8UCZpS+qG8iw3JNA91h+tR
-         1QXtl9cHYCw/A0S35FN1Luecekdz8rRNNfVF2iSKdMKc2ixcLViT6cm4Z74UIoSuv6JR
-         kWCg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796916365; x=1797521165;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=7BIqrtXicieUMTRf6TaKWnJOrCEgVtEwSWHzP9EN2B8=;
-        b=da9ouXc2XbeNJ+qqkWe3hkhew/uduNfxZph2OH9EPCmWiFRVTRB4jkprRMjhPbRWXh
-         IKhMJFUgNb6RONxYMIUk6lVTff1+8TsiYraCLvOVYNNfzMC8+pqcBh+e4jND7K8PCwby
-         RJDdonquuA5hnq7Mng3hdxK5BuEj+u4iBg7YUmbf0n8pyl8jINd5qB4/iwY3SGIokxsx
-         jDOJxHuH0Sk8m8OpD5OpE0ok1Pw1hPfjfSwk1EjtbOITGrPfolhcdOVA95jz1cysJky/
-         D5+jKWp9OTZP6KiACVSLjbjMGCuJ65TOZ1wpZLFhPrD6UDligRGDDxnXLFilavhLVU/O
-         NYjA==
-X-Forwarded-Encrypted: i=1; AL+hErErb66gljCmJaAvugKS7cLBXl9eMroxSjA00x7ZehvIAOU8uHLfsXtJrKJaUZIKHVAg+Szz/GqH7hYJooBbWWY=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9XXJvAF3brLCzPb/Huq6rKmtDrtgW1YslY+aYdY5BneVoVzjCv
-	/XqBGBu139ZjjOulI1d6rpgsWZ+kwoGfS6dFhwipP6I0NpDlRbzbIGzB
-X-Gm-Gg: AZFdTZfC3lvrHWREHMG/sZdNTSzOoyqMbLQd+/JcmJDGC4ZIx9Nn8QvN+NEGYo/6NPm
-	syR9N1LJS6p3PkMFFc62SkzVqyE4Iog7/iebjX/Oc7b4TUAAmiqD7Vo0ykt0bChFkpnKQDdkuxU
-	FsErKvN7ackHy2lVwfpqkFcFIjyIZNAvD1VT6lDXF05Bjv/OymYfPZgI5Cwr/NIplP1E1VuzRQQ
-	PHZCOjSv/7zNVGa34uXZVAJ6mJCJUHGMzGJ3dmAfgxmWYWmO8HmEl0aW22xOhZL0gw5wzkkGoYz
-	dWWfvrncHbVKO7GBDmtlxNWGYMXBpuKZbzjdMyjjMx2PZxchePlpMVJJctPMe24Aq2pPD09h2Kd
-	digDqQfVmrCef5JZhdIl8j0NKm5X6uoX8kXTOXUgdvg1HptvRnDummKb8SeROd+klhgpF1mqgQA
-	OW0RA3vDO8eg50txn2OXDZOkQ6Cyha6oAP5V9jeexM08avNL39Mq1VfB1zvoQiAmG43oZ2Cuuvy
-	MLP/yItTeDW974sbAC6REtUcjIHOiROI6P/v2MsOpOx8PX0AJgkwEKISjGIwONQvRym6TURahXL
-	2EAK2b/UzjTNrbSxjWBEtTZW75kLyy9G1eM=
-X-Received: by 2002:a05:690e:12c8:b0:67d:c1b0:5f53 with SMTP id 956f58d0204a3-6802d9747c0mr2612840d50.22.1796916365329;
-        Thu, 10 Dec 2026 07:26:05 -0800 (PST)
-Received: from [10.0.0.48] ([71.69.222.122])
-        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-6802cadd53esm3020069d50.13.2026.12.10.07.26.04
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 10 Dec 2026 07:26:04 -0800 (PST)
-Message-ID: <0df6c252-2172-490c-8085-3aaa5c158be9@gmail.com>
-Date: Thu, 10 Dec 2026 10:26:03 -0500
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jC7ckYc0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8A9381F0092B;
+	Thu, 10 Dec 2026 15:30:04 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796916623;
+	bh=q+Mblq6qTivnp7w87CoNNrcexsYauVD5wT42Ozm5EGo=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=jC7ckYc0+7qm5TqtnDP72V+S+V6J7r1cHLELziKXSTFKT6/Afj3MgbeKq2ncH2bwq
+	 4wiG1JFrj+bDxjE1NIfl3WAwZYBv94xd/4atmcpo5Ene+FIzMfI1XDeEvN6rYXVgV8
+	 zU8Lm6fh/Pj/9Vdovlgd7qw53yVdNyyff5Hn/JnDgibxpnCrBPQzb3SWbkFCQuX+ZG
+	 pJwsoa1Ymahpf4zePQnuJL+O+5sZJ3UzfRZZcQ2iwArNaKdEmCyE00nBBaPCQn5521
+	 7n4iZ2KZ+EfdT4xPy0jPB15I6fxnShgHOhPwDQZAJRczQQLEET8CGNwSJSD/co1lOI
+	 iW0MK8YJpvIhA==
+Date: Thu, 10 Dec 2026 15:30:00 +0000
+From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+To: Steven Rostedt <rostedt@goodmis.org>
+Cc: Borislav Petkov <bp@alien8.de>, Chris Down <chris@chrisdown.name>, 
+	Andrew Morton <akpm@linux-foundation.org>, "Liam R. Howlett" <liam@infradead.org>, 
+	Jeff Xu <jeffxu@google.com>, David Hildenbrand <david@kernel.org>, 
+	Vlastimil Babka <vbabka@kernel.org>, Jann Horn <jannh@google.com>, Pedro Falcato <pfalcato@suse.de>, 
+	Mike Rapoport <rppt@kernel.org>, Suren Baghdasaryan <surenb@google.com>, 
+	Michal Hocko <mhocko@suse.com>, Kees Cook <kees@kernel.org>, Andrey Vagin <avagin@gmail.com>, 
+	Alexander Mikhalitsyn <alexander@mihalicyn.com>, Shuah Khan <shuah@kernel.org>, Oleg Nesterov <oleg@redhat.com>, 
+	Masami Hiramatsu <mhiramat@kernel.org>, Peter Zijlstra <peterz@infradead.org>, 
+	Jiri Olsa <jolsa@kernel.org>, Thomas Gleixner <tglx@kernel.org>, 
+	Ingo Molnar <mingo@redhat.com>, Dave Hansen <dave.hansen@linux.intel.com>, 
+	"H. Peter Anvin" <hpa@zytor.com>, Andy Lutomirski <luto@kernel.org>, 
+	Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
+	Mark Rutland <mark.rutland@arm.com>, Huacai Chen <chenhuacai@kernel.org>, 
+	WANG Xuerui <kernel@xen0n.name>, Paul Walmsley <pjw@kernel.org>, 
+	Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
+	Alexandre Ghiti <alex@ghiti.fr>, Heiko Carstens <hca@linux.ibm.com>, 
+	Vasily Gorbik <gor@linux.ibm.com>, Alexander Gordeev <agordeev@linux.ibm.com>, 
+	Christian Borntraeger <borntraeger@linux.ibm.com>, Sven Schnelle <svens@linux.ibm.com>, 
+	Vincenzo Frascino <vincenzo.frascino@arm.com>, Paul Moore <paul@paul-moore.com>, 
+	James Morris <jmorris@namei.org>, "Serge E. Hallyn" <serge@hallyn.com>, 
+	Jonathan Corbet <corbet@lwn.net>, Randy Dunlap <rdunlap@infradead.org>, linux-mm@kvack.org, 
+	linux-hardening@vger.kernel.org, linux-kselftest@vger.kernel.org, linux-doc@vger.kernel.org, 
+	linux-security-module@vger.kernel.org, linux-trace-kernel@vger.kernel.org, x86@kernel.org, 
+	linux-arm-kernel@lists.infradead.org, loongarch@lists.linux.dev, linux-riscv@lists.infradead.org, 
+	linux-s390@vger.kernel.org, linux-kernel@vger.kernel.org, kernel-team@meta.com, 
+	sashiko-bot@kernel.org, Jiri Olsa <olsajiri@gmail.com>
+Subject: Re: [PATCH v4 0/4] mseal sysmap: Choose system mapping sealing at
+ boot
+Message-ID: <axq_lF4hftlq50IK@gremlin>
+References: <cover.1796862702.git.chris@chrisdown.name>
+ <20261210004620.GDaxn2XBext3fuAx1Q@fat_crate.local>
+ <20261209203133.6942f991@robin>
+ <20261210015921.GGaxoHed-JVVbEFUVN@fat_crate.local>
+ <20261210092313.78d1a4a0@gandalf.local.home>
 X-Mailing-List: linux-hardening@vger.kernel.org
 List-Id: <linux-hardening.vger.kernel.org>
 List-Post: <mailto:linux-hardening@vger.kernel.org>
@@ -92,65 +85,139 @@ List-Unsubscribe: <mailto:linux-hardening+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hardening+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v8 00/15] nvme-auth: switch to use the kernel keyring
-To: Hannes Reinecke <hare@suse.de>, Eric Biggers <ebiggers@kernel.org>,
- Hannes Reinecke <hare@kernel.org>
-Cc: Keith Busch <kbusch@kernel.org>, Jens Axboe <axboe@kernel.dk>,
- Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>,
- Chaitanya Kulkarni <kch@nvidia.com>, David Howells <dhowells@redhat.com>,
- Jarkko Sakkinen <jarkko@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
- Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
- <rdunlap@infradead.org>, Kees Cook <kees@kernel.org>,
- "Gustavo A. R. Silva" <gustavoars@kernel.org>,
- linux-nvme@lists.infradead.org, linux-kernel@vger.kernel.org,
- keyrings@vger.kernel.org, linux-doc@vger.kernel.org,
- linux-hardening@vger.kernel.org
-References: <20261208-dhchap-keyring-v4-v8-0-78b559207d47@kernel.org>
- <20261209034938.GE2380@sol> <d434b118-fc9f-4f24-962b-64975b146927@suse.de>
-Content-Language: en-US
-From: Martin Belanger <martin.nvme.dev@gmail.com>
-In-Reply-To: <d434b118-fc9f-4f24-962b-64975b146927@suse.de>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261210092313.78d1a4a0@gandalf.local.home>
 
+TL;DR - (IMO...) Boris is right. Steven is confused.
 
+On Thu, Dec 10, 2026 at 09:23:13AM -0500, Steven Rostedt wrote:
+> On Wed, 9 Dec 2026 17:59:21 -0800
+> Borislav Petkov <bp@alien8.de> wrote:
+>
+> > People have gone nuts with that LLM gunk and trust it almost blindly. Yeah,
+> > yeah, it does find a lot of sh*t but sometimes it is just way off.
+>
+> Yep. But it does help in the review workload for me. When I see sashiko
+> responses to new patches, I'll read them before reading the patch to make
+> sure that sashiko's reviews are not bogus, and let the author know if they
+> are. But if sashiko's reviews are fine, I just wait for another version
+> before even looking at the patches. I'll read the change log to see if the
+> work is useful or not, so the author doesn't do too much work fixing
+> sashiko issues when I'll nak it anyway ;-)
 
-On 12/10/26 06:15, Hannes Reinecke wrote:
-> I don't think that your argument about mismatching semantics
-> between the key subsystem and the storage holds here; for DH-HMAC-CHAP
-> authentication we only require the key to be present during the actual
-> authentication protocol. Once that is done the key itself is no longer
-> used, and in particular a removed or changed key does _not_ affect the
-> running connection. So lifetime issues are not really a concern.
+Since we're chatting on a series I'm maintainer for, let me be clear - no
+to this concept :)
 
-Hannes,
+Based on my experience (and I'm getting exasperated trying to talk on AI threads
+based on actual experience to what feels like a brick wall) this isn't the case.
 
-This is true for the transformed key, but not for the secret (i.e. the
-struct key in the keyring).
+People send total crap we don't want. They get a sashiko report. They respin
+it. They respin it again. Sashiko gets stuff wrong. They respin it wrong. It
+gets stuff right, they respin it using a crap solution.
 
-In v8, nvme_auth_init_ctrl() looks up the struct key once and keeps
-the reference in ctrl->host_key and ctrl->ctrl_key until the
-controller is freed. Each authentication reads the secret again from
-it in nvme_auth_transform_key(): at every reconnect, on the admin
-queue and on each I/O queue, and at every re-authentication. Only the
-transformed key is freed after each authentication.
+And that can go on FOREVER by the way. And don't get me started on the 'not this
+patch but' stuff.
 
-So the secret is used for the whole life of the controller:
+Now you have 10x the amount of mail to get through/mark read/figure out,
+the code has expanded significantly and the whole thing is total nonsense
+anyway.
 
-- keyctl update: the running connection is not affected. The next
-  authentication uses the new secret.
-- keyctl unlink: the controller still holds a reference. Reconnects
-  work.
-- keyctl revoke or invalidate: the running connection is not
-  affected, but the next reconnect fails.
+Sashiko is a very useful tool as a BUG CATCHER. It doesn't do REVIEW.
 
-I would prefer to keep this behavior, because it allows rotation with
-keyctl update. But the lifetime of the secret is the controller
-lifetime, not the duration of one authentication. The cover letter
-should say that.
+>
+> >
+> > No matter what, the only thing that holds true is that a human needs to look
+> > over. So yeah, it sure does help with review but at the end, one needs to
+> > review the review. I am sorry but this is the experience I'm making in recent
+> > months.
+>
+> Agreed, but I've been of the mind set that the human looks at the code
+> *after* AI has finished the review. A human should look at the AI comments
+> to make sure they are not bogus, but when the AI has comments, that patch
+> falls to the bottom of my priority list until those comments are addressed.
 
-I found this by reading the code on your dhchap-keyring.v8 branch.
-I have not tested it yet.
+I mean I'm glad that works for you, as above absolutely the complete opposite in
+my experience.
 
-Martin
+You end up with MORE to review, MORE volume, and I find the people are more
+difficult to deal with because they just respan 7 times (or more likely
+their LLM did) for sashiko.
+
+My inbox is already a disaster and I dropped all my reviewerships over this
+AI flood (I simply don't have the bandwidth or sanity for that), and yet
+there is more and more.
+
+>
+> >
+> > Because even if it says "all good", it still doesn't have the creative
+> > thinking to actually even question a patch and say: why are you even doing
+> > this?!? This is a totally stupid thing to do, you should do it this way
+> > instead, or, no, don't bother doing this at all, this is not going to happen.
+>
+> Agreed. But I have stopped having to tell people to fix the stupid things,
+> which AI has been good at telling them about. But at the end, it is a human
+> that makes the final decision.
+
+Honestly, your recent posts sound like you just woke up yesterday and
+noticed the AI slop problem.
+
+I would suggest listening to those of us who've been dealing with this for
+months and months and are somewhat at the end of our tether with it.
+
+And again, I'm glad that somehow works for you, but all my experience of
+this is the complete, diametric opposite.
+
+Sashiko is good at finding the bugs people don't notice. It serves a
+purpose. But that comes AFTER we decide whether or not we want the thing.
+
+We explicitly have an embargo in mm because of this.
+
+>
+> >
+> > Unless we decide to relinquish control and we all can go shopping and let AI
+> > do everything. I pity the humans who would do that...
+>
+> One thing I've started noticing is the AI code tends to be harder to
+> maintain. One specific thing it loves to do is to duplicate code all over
+> the place. I guess it could be taught not to do that, but for AI, duplicate
+> code is not an issue. But for us humans, if we make a change, we need to
+> know where those duplicates are. Having helper functions is much better.
+
+It's so much more than it is duplicative, in general it _can't write kernel
+code to save its life_.
+
+Not unless it's _entirely_ mechanical.
+
+BTW I don't know why you write this in a tone like you're trying to save
+the LLM's feelings though? 'But for us humans'? What?
+
+Either kernel code is upstreamable or it's not, end of discussion.
+
+>
+> That is just one example. I'm sure there's more where AI's code generation
+> is great for the current environment, but it may not be best for adapting
+> for later changes (unless a human tells it to).
+
+Absolutely ludicrous. Whose feelings are you trying to save here Steven,
+it's an algorithm??
+
+'It may not be best for adapting for later changes' IT ISN'T
+UPSTREAMABLE. It's crap.
+
+The human pass is critical, a human brain is critical.
+
+	AI + SKEPTICAL expert = force multiplier.
+	AI + anything else = complete f-ing disaster.
+
+I deal day-to-day with this crap, banging my head against the wall
+wondering why I'm having to put up with it.
+
+Then I try to give input to AI threads where I have to SHOUT to even be
+heard while people pontificate about AI this and AI that.
+
+And then I come to a thread on something I maintain here
+and... yeah. Really looking forward to some time off quite honestly.
+
+--
+Cheers, Lorenzo
