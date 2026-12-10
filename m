@@ -1,80 +1,116 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=23.83.220.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796917633;
-	b=C1FGvsMYfJ1+/bw3GlV7LLNcA/tk/bYjZ7/cpemMKro6kahDPFOsNzeu4x8BiU+4p+PT
-	 WCbbTNTQBd4rcsTgavNoP/XCWi/qaXA+r/bZuaOLBS5NcOYrS3wwR+osgtmNmyUrM2Rwo
-	 5SivtCjlUzlJiCqpdxdSnJaVBDnUyo0nkYC4KDxm8egqoh1LjGTyxxahf4fv14JMZUlvW
-	 ew3q4zP32orFsdMlWQkVU+jCbyqVJcSNuxeA2LEVYO68B9NwGlb67Uh/OwA7ynD9VVkEv
-	 XOoXXnnHtNdw1PG/6wvbQLpJcnH34hBojHhL2JleUbsgEelV2+yYo1TL1I3NmNi+JEA==
+	t=1796920360;
+	b=ABY5ypjPhHw/Fq02mNGcZwUDFS1NU1iRMRQCQ7k1WEUkId6GI7KNLkCczQ5dzAGiYTSI
+	 SyZ0/Jf9vGJ1u3rVxVJpVCbM+Pd3MzwTiS1Oz5ZM3/8Z/EsDFy/Z7yF73cJ9zzOCgGmS/
+	 WR/z+U3GIDA2xB1sEDF7KiERfnk/IC8KFiNdrbeUo61yUXQIWa2K9EsoJwr5xpx3peWEl
+	 b3t4OmHFrLPQ/QROt1wKeD2xzTkayf3Otf+/3gXp3k0z302d8xw7nMRCfDOfxZUKCbNaM
+	 /hDZPfyUAOkTnBw84N4IYMPuhM7eZ40LHBXSAlqzJYwfaqXbWHevVHE4VPEm0JZiOuw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796917633;
-	h=DMARC-Filter:X-Sender-Id:Received:Received:X-Sender-Id:X-MC-Relay:
-	 X-MailChannels-SenderId:X-MailChannels-Auth-Id:X-Lyrical-Interest:
-	 X-MC-Loop-Signature:X-MC-Ingress-Time:Received:Received:
-	 DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=qO5Q0NOD+Uh+RvendsaLyNBvRe1qZDU1hwp1/jdvRWU=;
-	b=fPjRKflgaI/PdKCh0BNag2VtAxtlF77freG/MkoTwP0Pf4PqDj/PqAC/z93AcNiPxJfa
-	 rhVbQCl2YTDPEz96KItUiwkwHckYhY0arta/g4uZloIaytKGP3U7wfeTuLZ+2TSfyDOmo
-	 8smnpbxohBcXoguL8N3CmndtpLOEcyXXJEFqEQPjMyYX4L/qC4dCAgwHpIyLzN0o01ZHU
-	 J5+bZQdnwCKuDM5S53N/crYjCvGf4lfN/tAVhnUKo5dAQJ2qISySpqhgjvrlijLp058e0
-	 rGlTQa8+QWmlIerWVnV1oT1xy3elSVbeussAXCd7NSjq6+sMDuhHrdATexj6kR22C5Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796920360;
+	h=DMARC-Filter:DKIM-Signature:X-MC-Rep:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:In-Reply-To:X-Scanned-By:
+	 X-Mimecast-MFC-PROC-ID:X-Mimecast-Originator:Content-Type:
+	 Content-Disposition;
+	bh=SPtih1ujodEJBRFWdFtYleTnP0Uxf6AvsHcUReYsCag=;
+	b=GFgW6Vn7zZE3yQ9BokBZmqkp/xpwOn5hcf7Ut7I4pAS/7b3Uv/CioWsQL55ErxyJoZa4
+	 ldW9r1XxIT/uWs8IcPFAA3BCa6ogXUsGhnshyDKg9iftW21732AbbM5M+sJGjWd/Ao+sT
+	 iDmqNmCDq0oUPyAgfeGNpRi0TgJEHMiLIyuo6KB6V2I2Vghg36rLnTrNcm51SmDC1cPNU
+	 qZrzaoelDwRupvbSFAk5P62swZurY/YwKNgC2Zh9iLpjcwJ1lYmgWz03tOdglKkR2Qfnu
+	 JOXbpm7D+xHzFN3o9901EP7y5r9HySxbI7czKrC24r96jRzYsMcGbpIceGn97Gbl+YA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=gotplt.org;
-	spf=pass smtp.mailfrom=gotplt.org;
-	dkim=pass header.d=gotplt.org header.i=@gotplt.org header.a=rsa-sha256 header.s=dreamhost header.b=dDoID9qu;
-	arc=none smtp.remote-ip=23.83.220.43
-Received: from crane.yew.relay.mailchannels.net (crane.yew.relay.mailchannels.net [23.83.220.43])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b="CkLG5t6/";
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A6D660A2617
-	for <linux-hardening@vger.kernel.org>; Thu, 10 Dec 2026 15:47:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8A6D660A2617
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=gotplt.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gotplt.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7936606A31D
+	for <linux-hardening@vger.kernel.org>; Thu, 10 Dec 2026 16:32:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B7936606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gotplt.org header.i=@gotplt.org header.a=rsa-sha256 header.s=dreamhost header.b=dDoID9qu
-X-Sender-Id: dreamhost|x-authsender|siddhesh@gotplt.org
-Received: from relay.mailchannels.net (localhost [127.0.0.1])
-	by relay.mailchannels.net (Postfix) with ESMTP id B48A58C2B17;
-	Thu, 10 Dec 2026 15:47:04 +0000 (UTC)
-Received: from pdx1-sub0-mail-a231.dreamhost.com (100-100-32-66.trex-nlb.outbound.svc.cluster.local [100.100.32.66])
-	(Authenticated sender: dreamhost)
-	by relay.mailchannels.net (Postfix) with ESMTPA id F3DDB8C3810;
-	Thu, 10 Dec 2026 15:46:58 +0000 (UTC)
-X-Sender-Id: dreamhost|x-authsender|siddhesh@gotplt.org
-X-MC-Relay: Good
-X-MailChannels-SenderId: dreamhost|x-authsender|siddhesh@gotplt.org
-X-MailChannels-Auth-Id: dreamhost
-X-Lyrical-Interest: 0dad3e1472005fa5_1796917624514_4029466011
-X-MC-Loop-Signature: 1796917624514:1371330104
-X-MC-Ingress-Time: 1796917624514
-Received: from pdx1-sub0-mail-a231.dreamhost.com (pop.dreamhost.com
- [64.90.62.162])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384)
-	by 100.100.32.66 (trex/8.0.2);
-	Thu, 10 Dec 2026 15:47:04 +0000
-Received: from [192.168.8.195] (unknown [38.74.41.78])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=CkLG5t6/
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796920358;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=SPtih1ujodEJBRFWdFtYleTnP0Uxf6AvsHcUReYsCag=;
+	b=CkLG5t6/BJXmAF98J893EFu+7RRYeHeVshGAJZW9XqI/jyTxZLiTb4tgpKAWqayCv2Cg9z
+	IPVRPW0ZoLzcuSZG5dhTJgt1tmkiBA2DEEilvT4QFAPrFfGz9issFJp2mr1b4cGhi+JaJr
+	FHeq9N/XW9Y7OeASXEFyl1NEDuRorPU=
+X-MC-Rep: binary re single
+Received: from mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
+ relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-134-Vf29gK-POIKZuqm7IfuBBw-1; Thu,
+ 10 Dec 2026 16:32:35 +0000
+X-MC-Unique: Vf29gK-POIKZuqm7IfuBBw-1
+X-Mimecast-MFC-AGG-ID: Vf29gK-POIKZuqm7IfuBBw_1796920352
+Received: from mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.95])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	(Authenticated sender: siddhesh@gotplt.org)
-	by pdx1-sub0-mail-a231.dreamhost.com (Postfix) with ESMTPSA id 4jlcWz4kfTz105D;
-	Thu, 10 Dec 2026 07:46:55 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gotplt.org;
-	s=dreamhost; t=1796917618;
-	bh=qO5Q0NOD+Uh+RvendsaLyNBvRe1qZDU1hwp1/jdvRWU=;
-	h=Date:Subject:To:Cc:From:Content-Type:Content-Transfer-Encoding;
-	b=dDoID9quFevWfqZs+m4OYHCJEjOUQNyh87ZbTB2l7IB7bSTh+dG9VHFuqM0ffNIdR
-	 uYi70ZynsUtQb1iE2Vox9SVdjm+j9fXcQhalwy+YW3dMpcNdJfaliSC7VfpX4YlnqE
-	 X8pYlvoYT6DX9Qk5WYIW3a/gHQ2kIitQE72wRnoTfT7bs4uO3sOVV0nuXYBwANcaOg
-	 q58i9iROXTfgPqCJmOwPw+ilp0AawwlV406Ypw+3kSMDloU95Gw4T7UzM+qVQ9Qg7f
-	 J+UGBCGIDAIePJgLz0GsX7DUhIbNFaI9mvhHGZYaTzoF2E48+Wq0bPkXfEUnqeytiv
-	 Ev0hS2GTd7Cmw==
-Message-ID: <2e6749af-430d-4429-a0f8-38b860f85c6d@gotplt.org>
-Date: Thu, 10 Dec 2026 10:46:44 -0500
+	by mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id ED613193A0F1;
+	Thu, 10 Dec 2026 16:32:31 +0000 (UTC)
+Received: from onestero-thinkpadp1gen7.tpbc.csb (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
+	by mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with SMTP id 56AD3C07;
+	Thu, 10 Dec 2026 16:32:17 +0000 (UTC)
+Received: by onestero-thinkpadp1gen7.tpbc.csb (nbSMTP-1.00) for uid 13628
+	oleg@redhat.com; Thu, 10 Dec 2026 17:32:31 +0100 (CET)
+Date: Thu, 10 Dec 2026 17:32:16 +0100
+From: Oleg Nesterov <oleg@redhat.com>
+To: Chris Down <chris@chrisdown.name>
+Cc: Andrew Morton <akpm@linux-foundation.org>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Lorenzo Stoakes <ljs@kernel.org>, Jeff Xu <jeffxu@google.com>,
+	David Hildenbrand <david@kernel.org>,
+	Vlastimil Babka <vbabka@kernel.org>, Jann Horn <jannh@google.com>,
+	Pedro Falcato <pfalcato@suse.de>, Mike Rapoport <rppt@kernel.org>,
+	Suren Baghdasaryan <surenb@google.com>,
+	Michal Hocko <mhocko@suse.com>, Kees Cook <kees@kernel.org>,
+	Andrey Vagin <avagin@gmail.com>,
+	Alexander Mikhalitsyn <alexander@mihalicyn.com>,
+	Shuah Khan <shuah@kernel.org>,
+	Masami Hiramatsu <mhiramat@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>, Jiri Olsa <jolsa@kernel.org>,
+	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	"H. Peter Anvin" <hpa@zytor.com>, Andy Lutomirski <luto@kernel.org>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
+	Huacai Chen <chenhuacai@kernel.org>,
+	WANG Xuerui <kernel@xen0n.name>, Paul Walmsley <pjw@kernel.org>,
+	Palmer Dabbelt <palmer@dabbelt.com>,
+	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Vasily Gorbik <gor@linux.ibm.com>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Sven Schnelle <svens@linux.ibm.com>,
+	Vincenzo Frascino <vincenzo.frascino@arm.com>,
+	Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Randy Dunlap <rdunlap@infradead.org>, linux-mm@kvack.org,
+	linux-hardening@vger.kernel.org, linux-kselftest@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-security-module@vger.kernel.org,
+	linux-trace-kernel@vger.kernel.org, x86@kernel.org,
+	linux-arm-kernel@lists.infradead.org, loongarch@lists.linux.dev,
+	linux-riscv@lists.infradead.org, linux-s390@vger.kernel.org,
+	linux-kernel@vger.kernel.org, kernel-team@meta.com,
+	sashiko-bot@kernel.org, Jiri Olsa <olsajiri@gmail.com>
+Subject: Re: [PATCH v4 1/4] uprobes/x86: Don't warn if the new trampoline
+ can't be unmapped
+Message-ID: <axrThqUilwoaKoJu@redhat.com>
+References: <cover.1796862702.git.chris@chrisdown.name>
+ <f6373a87b56071441bcae1febb9649f9a96c5da0.1796862702.git.chris@chrisdown.name>
 X-Mailing-List: linux-hardening@vger.kernel.org
 List-Id: <linux-hardening.vger.kernel.org>
 List-Post: <mailto:linux-hardening@vger.kernel.org>
@@ -84,299 +120,25 @@ List-Unsubscribe: <mailto:linux-hardening+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hardening+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v17 0/7] Introduce Kernel Control Flow Integrity ABI
- [PR107048]
-To: Kees Cook <kees@kernel.org>,
- Andrea Pinski <andrew.pinski@oss.qualcomm.com>
-Cc: Richard Biener <rguenther@suse.de>, Jeffrey Law
- <jefflaw@qti.qualcomm.com>, Joseph Myers <josmyers@redhat.com>,
- Jakub Jelinek <jakub@redhat.com>, Martin Uecker <uecker@tugraz.at>,
- Peter Zijlstra <peterz@infradead.org>, Ard Biesheuvel <ardb@kernel.org>,
- Jan Hubicka <hubicka@ucw.cz>, Uros Bizjak <ubizjak@gmail.com>,
- Richard Earnshaw <richard.earnshaw@arm.com>,
- Richard Sandiford <richard.sandiford@arm.com>,
- Marcus Shawcroft <marcus.shawcroft@arm.com>,
- Kyrylo Tkachov <kyrylo.tkachov@arm.com>, Kito Cheng <kito.cheng@gmail.com>,
- Palmer Dabbelt <palmer@dabbelt.com>, Andrew Waterman <andrew@sifive.com>,
- Jim Wilson <jim.wilson.gcc@gmail.com>, Juergen Christ
- <jchrist@linux.ibm.com>, Dan Li <ashimida.1990@gmail.com>,
- Sami Tolvanen <samitolvanen@google.com>,
- Ramon de C Valle <rcvalle@google.com>, Joao Moreira
- <joao@overdrivepizza.com>, Nathan Chancellor <nathan@kernel.org>,
- Bill Wendling <morbo@google.com>,
- Osterlund Sebastian <sebastian.osterlund@intel.com>,
- Constable Scott D <scott.d.constable@intel.com>, gcc-patches@gcc.gnu.org,
- linux-hardening@vger.kernel.org
-References: <20261005154028.out.839-kees@kernel.org>
-Content-Language: en-US
-From: Siddhesh Poyarekar <siddhesh@gotplt.org>
-Autocrypt: addr=siddhesh@gotplt.org; keydata=
- xsBNBFMAZNMBCACeatEKl6YY9iEVxzS64bPbvJsA1mLE2XFWmKXyYzm58dFqPMa0OQQTKCxj
- FCOrc+LD2KtmypttcahKnk5Lk1lNU/lV2hCuR7jJ37sL+/TFQuMMgsLPED6XU4/AYK3VUJvg
- GYLBnMVfpAGYLB5rnPvhFNx0r2KItO/CfiSEyD4g1Wu26SUAXGOp5hbSyBRGhju+8YJlhHBB
- jn3vZfw7IpwAWDVjK0crqMhGDXoZwK+ADUFY5NERAkT3Lb7d11F6+W4558WQZCYIWa3rZ62d
- 986OE7+7xKmJUcLLWvlv5spgUmvotZ4DMzaKba+waY5ygXdGIpm5seVIEUCTaBIe6QVLABEB
- AAHNKFNpZGRoZXNoIFBveWFyZWthciA8c2lkZGhlc2hAZ290cGx0Lm9yZz7CwHgEEwECACIF
- Ale0y0wCGwMGCwkIBwMCBhUIAgkKCwQWAgMBAh4BAheAAAoJEHnEPfvxzyGHUggIAJtLMvzH
- jRQi/Dg6oSMUMPtH7oEmgnk482dC4MGNl/bCtUV7VVIAtEN5TGvHxk1EKBNqj49Q+mZjef82
- iluW1RbXRY6+72yZ380yUC41SY+2hVOurJ//h3nvE+YHfO7QjV97yhIegc1kdwArVtgNNApL
- xj5Nc2epT824uaSznVhwyAS2OIHFLmiMYuIW338uXVEug1XKBHwJ9MppVblk4zapc9fRGvRG
- 72ivbTGXNgcza+Kkx1IdA0XB2dEQaAE1XR0FOshKtpeSDRERwZ17+rRT8EjmkRsR7qm1uvPS
- NW7wMTtlj8ox/XuSyG0Coy1NRgqe5bi53ha1kBoKlLaxvyXOwE0EUwBk0wEIAKELSISlJ9rz
- 3tSBPNkpyqwIPn4//ZBuENJQfIWIWYM9r72sBRHZgiilsN7K7g6Ea7vLUVgv5+WInE4PWFQa
- qUSbMubTjshnaIAIeSU0rslwRRqu2B9HmS8marB+UYdQ+MsPVEInrB8uroFf8Jh7h+2Oqs2M
- KUMsayoFyQkVtwh3HI/AMTkmK6iun3AikOK+J9WLQx2Qqf+fLjY5/ZIjbowbd8GK3B4h4kUP
- beUI5TNg6xcKVyxVPMy8HazfaDwlUHfh07K0UFWtaFuw9v3tlaieOTLH0D0cBXyYTAqgs7C6
- 6cytxw+Qr6/+uHa8MMREDQwTEEwwick3h0h+vIhCsV0AEQEAAcLAXwQYAQIACQIbDAUCVOqz
- 3wAKCRB5xD378c8hh/UzB/0Q13oL/aS8km9sXOa8M1roQ69NUpqpMEOGBWO5naK8wZ2QKh4D
- 05DfNa7yT5FgPLI+a4kdOgWbW2fiE/wMYOMivjoFveOdlzPpsew6n2q5/cvopspriCGJWozT
- kwv1dv9gfTKB7dDJt+ICdabp7aohvNi5xeZgM4GxCiO1rfr0Jn7NAR3L5tpQsVD4eDTa9jg0
- qq/EiF+uLQH82D6bsxtS/Xre7b/sTKK3jE6sthui64w7F3X5M1qwk8XCsqCNA1Z2c+zWkLGH
- 4ZeB/Rrxapu0H0/TAhBBtbDo665GaRb3NSKzG4rJSjXSEQc4rna/Y7/s3c9uB0yjdyXX08mn HzVO
-In-Reply-To: <20261005154028.out.839-kees@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+In-Reply-To: <f6373a87b56071441bcae1febb9649f9a96c5da0.1796862702.git.chris@chrisdown.name>
+X-Scanned-By: MIMEDefang 3.6 on 10.30.177.95
+X-Mimecast-MFC-PROC-ID: 7H0G02t8wh4nIbHm5WLBT9xCtITS_GeUqSpFkYBB1Bs_1796920352
+X-Mimecast-Originator: redhat.com
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-Hi Kees,
+On 12/09, Chris Down wrote:
+>
+> --- a/arch/x86/kernel/uprobes.c
+> +++ b/arch/x86/kernel/uprobes.c
+> @@ -1184,7 +1184,7 @@ static int __arch_uprobe_optimize(struct arch_uprobe *auprobe, struct mm_struct
+>  		return PTR_ERR(tramp);
+>  	ret = swbp_optimize(auprobe, vma, vaddr, tramp->vm_start);
+>  	if (WARN_ON_ONCE(ret) && new_mapping)
+> -		WARN_ON_ONCE(do_munmap(mm, tramp->vm_start, PAGE_SIZE, NULL));
+> +		do_munmap(mm, tramp->vm_start, PAGE_SIZE, NULL);
+>  	return ret;
+>  }
 
-Do you have an updated patchset that you can post? It would be good to 
-have kCFI support in gcc 17.
-
-Thanks,
-Sid
-
-On 2026-10-05 11:40, Kees Cook wrote:
-> Hi,
-> 
-> This series implements[1][2] the Linux Kernel Control Flow Integrity
-> ABI, which provides a function prototype based forward edge control flow
-> integrity protection by instrumenting every indirect call to check for
-> a hash value before the target function address. If the hash at the call
-> site and the hash at the target do not match, execution will trap.
-> 
-> Regarding the recent AI policy[3], I appear to be compliant, though the
-> use of the Assisted-by tag doesn't distinguish between the human code and
-> the AI-assisted work in a single patch. I used LLMs to help me research
-> the GCC codebase, debug crashes, minimize PoCs, generate test cases,
-> construct and run my multiple architecture build and test orchestration,
-> and perform code reviews. Based on the feedback from Cauldron[4], I've
-> included the tag on every patch that carries tests.
-> 
-> As before, I'd really like to be in a position where more people can
-> test with GCC snapshots, etc, and there can be some follow-up patches
-> if(when) people find issues. It sounded like Andrea and Jeff were going
-> to hopefully get this landed in the next month? *cross fingers*
-> 
-> Thanks!
-> 
-> -Kees
-> 
-> Changes since v16[5]:
-> 
->   - Rebase to latest master.
->   - Use the target's long double mangling (from targetm.mangle_type)
->     in the typeinfo selftest and gcc.dg test instead of hard-coding "e".
->     (Reported by Juergen Christ; fix suggested by Andrea Pinski and Jakub
->     Jelinek.)
->   - RISC-V: use the pointer mode (:P) for the KCFI call patterns' address
->     operands, which silences genrecog's "missing mode" warnings without
->     hard-coding DImode. (Follow-up to Jeff Law's v2 and v12 feedback.)
->   - ARM: fix a scan-assembler-not in kcfi-call-sharing.c that could never
->     match, and make it also catch a single call using the wrong type ID.
->   - Require the lto effective target in kcfi-lto-offset.c, so it is
->     UNSUPPORTED rather than failing when GCC is built without LTO.
->   - AArch64: drop an unused kcfi_emit_trap_with_section prototype.
->   - AArch64: give the KCFI call patterns their real length (28 bytes, up
->     to 36 for sibcalls with SLS hardening). They were counted as 4 bytes,
->     so a conditional branch over many KCFI calls could be out of range.
->   - Use a volatile function pointer in kcfi-trap-encoding.c so its call
->     stays indirect (and KCFI-checked) when the testsuite is run at -O2.
->   - Don't mangle top-level qualifiers on pointer parameters ("int *const
->     p", "int *restrict p") or on anonymous-typedef parameters into the
->     type-id: they are not part of the function type, and Clang drops them.
->     Such functions trapped when called through compatible pointer types
->     like "void (*)(int *)". This changes their type-ids to match Clang.
->   - Add mangling tests for bool and for restrict below the top level
->     (with the qualifier order), with expected strings checked against
->     Clang.
->   - Fix tail merging combining indirect calls that get different KCFI
->     checks: calls through members of a union share one pointer value.
-> 
-> [1] https://gcc.gnu.org/bugzilla/show_bug.cgi?id=107048
-> [2] https://github.com/KSPP/linux/issues/369
-> [3] https://gcc.gnu.org/ai-policy.html
-> [4] https://outflux.net/slides/2026/cauldron/gcc-kcfi.pdf
-> [5] https://inbox.sourceware.org/gcc-patches/20260902164928.stay.466-kees@kernel.org/
-> 
-> Kees Cook (7):
->    kcfi: Introduce KCFI typeinfo mangling API
->    kcfi: Add core Kernel Control Flow Integrity infrastructure
->    kcfi: Add regression test suite
->    x86: Add x86_64 Kernel Control Flow Integrity implementation
->    aarch64: Add AArch64 Kernel Control Flow Integrity implementation
->    arm: Add ARM 32-bit Kernel Control Flow Integrity implementation
->    riscv: Add RISC-V Kernel Control Flow Integrity implementation
-> 
->   gcc/kcfi.h                                    |   71 ++
->   gcc/kcfi.cc                                   |  650 ++++++++++
->   gcc/config/aarch64/aarch64-protos.h           |    3 +
->   gcc/config/arm/arm-protos.h                   |    4 +
->   gcc/config/i386/i386-protos.h                 |    2 +-
->   gcc/config/i386/i386.h                        |    3 +-
->   gcc/config/riscv/riscv-protos.h               |    3 +
->   gcc/config/aarch64/aarch64.md                 |   66 +
->   gcc/config/arm/arm.md                         |   62 +
->   gcc/config/i386/i386.md                       |   63 +-
->   gcc/config/riscv/riscv.md                     |   76 +-
->   gcc/config/aarch64/aarch64.cc                 |  127 ++
->   gcc/config/arm/arm.cc                         |  217 +++-
->   gcc/config/i386/i386-expand.cc                |   28 +-
->   gcc/config/i386/i386.cc                       |  210 +++-
->   gcc/config/riscv/riscv.cc                     |  199 +++
->   gcc/doc/extend.texi                           |  141 +++
->   gcc/doc/invoke.texi                           |  141 +++
->   gcc/doc/tm.texi                               |   32 +
->   .../gcc.dg/kcfi-compat/kcfi-compat.exp        |   87 ++
->   gcc/testsuite/gcc.dg/kcfi/kcfi.exp            |   51 +
->   gcc/testsuite/lib/target-supports.exp         |   14 +
->   .../gcc.dg/builtin-typeinfo-bitint.c          |   82 ++
->   gcc/testsuite/gcc.dg/builtin-typeinfo-c23.c   |   72 ++
->   .../gcc.dg/builtin-typeinfo-errors.c          |   28 +
->   gcc/testsuite/gcc.dg/builtin-typeinfo-fixed.c |   58 +
->   gcc/testsuite/gcc.dg/builtin-typeinfo.c       |  429 +++++++
->   .../gcc.dg/kcfi-compat/kcfi-indirect-1.h      |   26 +
->   .../gcc.dg/kcfi-compat/kcfi-indirect-1_main.c |   22 +
->   .../gcc.dg/kcfi-compat/kcfi-indirect-1_x.c    |   43 +
->   .../gcc.dg/kcfi-compat/kcfi-indirect-1_y.c    |   40 +
->   .../gcc.dg/kcfi/kcfi-aarch64-branch-range.c   |   29 +
->   .../gcc.dg/kcfi/kcfi-aarch64-ilp32.c          |    7 +
->   .../kcfi/kcfi-aarch64-insn-length-sls.c       |   32 +
->   .../gcc.dg/kcfi/kcfi-aarch64-insn-length.c    |   38 +
->   gcc/testsuite/gcc.dg/kcfi/kcfi-adjacency.c    |  142 +++
->   gcc/testsuite/gcc.dg/kcfi/kcfi-arm-fixed-ip.c |   15 +
->   .../gcc.dg/kcfi/kcfi-arm-fixed-r12.c          |   15 +
->   .../gcc.dg/kcfi/kcfi-arm-sibcall-r3.c         |   50 +
->   gcc/testsuite/gcc.dg/kcfi/kcfi-asm-name.c     |   16 +
->   gcc/testsuite/gcc.dg/kcfi/kcfi-basics.c       |  168 +++
->   gcc/testsuite/gcc.dg/kcfi/kcfi-call-sharing.c |   95 ++
->   .../gcc.dg/kcfi/kcfi-cold-partition.c         |  126 ++
->   .../gcc.dg/kcfi/kcfi-complex-addressing.c     |  206 ++++
->   .../gcc.dg/kcfi/kcfi-direct-call-shapes.c     |   36 +
->   .../gcc.dg/kcfi/kcfi-ipa-robustness.c         |   54 +
->   gcc/testsuite/gcc.dg/kcfi/kcfi-lto-offset.c   |   27 +
->   .../gcc.dg/kcfi/kcfi-move-preservation.c      |  138 +++
->   .../gcc.dg/kcfi/kcfi-no-sanitize-inline.c     |  100 ++
->   gcc/testsuite/gcc.dg/kcfi/kcfi-no-sanitize.c  |   41 +
->   .../gcc.dg/kcfi/kcfi-offset-validation.c      |   40 +
->   .../gcc.dg/kcfi/kcfi-patchable-entry-only.c   |   64 +
->   .../gcc.dg/kcfi/kcfi-patchable-incompatible.c |    7 +
->   .../gcc.dg/kcfi/kcfi-patchable-large.c        |   57 +
->   .../gcc.dg/kcfi/kcfi-patchable-medium.c       |   63 +
->   .../gcc.dg/kcfi/kcfi-patchable-prefix-only.c  |   64 +
->   .../gcc.dg/kcfi/kcfi-qualified-params.c       |   58 +
->   gcc/testsuite/gcc.dg/kcfi/kcfi-riscv-32bit.c  |    7 +
->   .../gcc.dg/kcfi/kcfi-riscv-fixed-t1.c         |    7 +
->   .../gcc.dg/kcfi/kcfi-riscv-fixed-t2.c         |    7 +
->   .../gcc.dg/kcfi/kcfi-riscv-fixed-t3.c         |    7 +
->   gcc/testsuite/gcc.dg/kcfi/kcfi-runtime.c      |  276 +++++
->   gcc/testsuite/gcc.dg/kcfi/kcfi-tail-calls.c   |  144 +++
->   .../gcc.dg/kcfi/kcfi-tail-merge-run.c         |   54 +
->   gcc/testsuite/gcc.dg/kcfi/kcfi-tail-merge.c   |   36 +
->   .../gcc.dg/kcfi/kcfi-trap-encoding.c          |   89 ++
->   .../gcc.dg/kcfi/kcfi-trap-section-per-func.c  |   23 +
->   gcc/testsuite/gcc.dg/kcfi/kcfi-trap-section.c |   29 +
->   gcc/testsuite/gcc.dg/kcfi/kcfi-x86-32bit.c    |    7 +
->   gcc/testsuite/gcc.dg/kcfi/kcfi-x86-arity.c    |   93 ++
->   .../gcc.dg/kcfi/kcfi-x86-endbr-collision.c    |   55 +
->   .../gcc.dg/kcfi/kcfi-x86-fixed-r10.c          |    7 +
->   .../gcc.dg/kcfi/kcfi-x86-fixed-r11.c          |    7 +
->   .../gcc.dg/kcfi/kcfi-x86-retpoline-r11.c      |   40 +
->   gcc/testsuite/gcc.dg/pch/kcfi-1.c             |   50 +
->   gcc/testsuite/gcc.dg/pch/kcfi-1.hs            |   20 +
->   gcc/Makefile.in                               |    3 +
->   gcc/c-family/c-common.h                       |    1 +
->   gcc/flag-types.h                              |    2 +
->   gcc/gimple.h                                  |   22 +
->   gcc/kcfi-typeinfo.h                           |   31 +
->   gcc/selftest.h                                |    1 +
->   gcc/c-family/c-attribs.cc                     |   17 +-
->   gcc/c-family/c-common.cc                      |    2 +
->   gcc/c/c-parser.cc                             |   72 ++
->   gcc/common.opt                                |    8 +
->   gcc/df-scan.cc                                |    7 +
->   gcc/doc/tm.texi.in                            |   12 +
->   gcc/final.cc                                  |   17 +
->   gcc/kcfi-typeinfo.cc                          | 1071 +++++++++++++++++
->   gcc/opts.cc                                   |    5 +-
->   gcc/rtl.def                                   |    6 +
->   gcc/rtlanal.cc                                |    5 +
->   gcc/selftest-run-tests.cc                     |    1 +
->   gcc/target.def                                |   39 +
->   gcc/toplev.cc                                 |   12 +
->   gcc/tree-inline.cc                            |   10 +
->   gcc/tree-ssa-tail-merge.cc                    |    6 +
->   gcc/varasm.cc                                 |   44 +-
->   99 files changed, 7034 insertions(+), 56 deletions(-)
->   create mode 100644 gcc/kcfi.h
->   create mode 100644 gcc/kcfi.cc
->   create mode 100644 gcc/testsuite/gcc.dg/kcfi-compat/kcfi-compat.exp
->   create mode 100644 gcc/testsuite/gcc.dg/kcfi/kcfi.exp
->   create mode 100644 gcc/testsuite/gcc.dg/builtin-typeinfo-bitint.c
->   create mode 100644 gcc/testsuite/gcc.dg/builtin-typeinfo-c23.c
->   create mode 100644 gcc/testsuite/gcc.dg/builtin-typeinfo-errors.c
->   create mode 100644 gcc/testsuite/gcc.dg/builtin-typeinfo-fixed.c
->   create mode 100644 gcc/testsuite/gcc.dg/builtin-typeinfo.c
->   create mode 100644 gcc/testsuite/gcc.dg/kcfi-compat/kcfi-indirect-1.h
->   create mode 100644 gcc/testsuite/gcc.dg/kcfi-compat/kcfi-indirect-1_main.c
->   create mode 100644 gcc/testsuite/gcc.dg/kcfi-compat/kcfi-indirect-1_x.c
->   create mode 100644 gcc/testsuite/gcc.dg/kcfi-compat/kcfi-indirect-1_y.c
->   create mode 100644 gcc/testsuite/gcc.dg/kcfi/kcfi-aarch64-branch-range.c
->   create mode 100644 gcc/testsuite/gcc.dg/kcfi/kcfi-aarch64-ilp32.c
->   create mode 100644 gcc/testsuite/gcc.dg/kcfi/kcfi-aarch64-insn-length-sls.c
->   create mode 100644 gcc/testsuite/gcc.dg/kcfi/kcfi-aarch64-insn-length.c
->   create mode 100644 gcc/testsuite/gcc.dg/kcfi/kcfi-adjacency.c
->   create mode 100644 gcc/testsuite/gcc.dg/kcfi/kcfi-arm-fixed-ip.c
->   create mode 100644 gcc/testsuite/gcc.dg/kcfi/kcfi-arm-fixed-r12.c
->   create mode 100644 gcc/testsuite/gcc.dg/kcfi/kcfi-arm-sibcall-r3.c
->   create mode 100644 gcc/testsuite/gcc.dg/kcfi/kcfi-asm-name.c
->   create mode 100644 gcc/testsuite/gcc.dg/kcfi/kcfi-basics.c
->   create mode 100644 gcc/testsuite/gcc.dg/kcfi/kcfi-call-sharing.c
->   create mode 100644 gcc/testsuite/gcc.dg/kcfi/kcfi-cold-partition.c
->   create mode 100644 gcc/testsuite/gcc.dg/kcfi/kcfi-complex-addressing.c
->   create mode 100644 gcc/testsuite/gcc.dg/kcfi/kcfi-direct-call-shapes.c
->   create mode 100644 gcc/testsuite/gcc.dg/kcfi/kcfi-ipa-robustness.c
->   create mode 100644 gcc/testsuite/gcc.dg/kcfi/kcfi-lto-offset.c
->   create mode 100644 gcc/testsuite/gcc.dg/kcfi/kcfi-move-preservation.c
->   create mode 100644 gcc/testsuite/gcc.dg/kcfi/kcfi-no-sanitize-inline.c
->   create mode 100644 gcc/testsuite/gcc.dg/kcfi/kcfi-no-sanitize.c
->   create mode 100644 gcc/testsuite/gcc.dg/kcfi/kcfi-offset-validation.c
->   create mode 100644 gcc/testsuite/gcc.dg/kcfi/kcfi-patchable-entry-only.c
->   create mode 100644 gcc/testsuite/gcc.dg/kcfi/kcfi-patchable-incompatible.c
->   create mode 100644 gcc/testsuite/gcc.dg/kcfi/kcfi-patchable-large.c
->   create mode 100644 gcc/testsuite/gcc.dg/kcfi/kcfi-patchable-medium.c
->   create mode 100644 gcc/testsuite/gcc.dg/kcfi/kcfi-patchable-prefix-only.c
->   create mode 100644 gcc/testsuite/gcc.dg/kcfi/kcfi-qualified-params.c
->   create mode 100644 gcc/testsuite/gcc.dg/kcfi/kcfi-riscv-32bit.c
->   create mode 100644 gcc/testsuite/gcc.dg/kcfi/kcfi-riscv-fixed-t1.c
->   create mode 100644 gcc/testsuite/gcc.dg/kcfi/kcfi-riscv-fixed-t2.c
->   create mode 100644 gcc/testsuite/gcc.dg/kcfi/kcfi-riscv-fixed-t3.c
->   create mode 100644 gcc/testsuite/gcc.dg/kcfi/kcfi-runtime.c
->   create mode 100644 gcc/testsuite/gcc.dg/kcfi/kcfi-tail-calls.c
->   create mode 100644 gcc/testsuite/gcc.dg/kcfi/kcfi-tail-merge-run.c
->   create mode 100644 gcc/testsuite/gcc.dg/kcfi/kcfi-tail-merge.c
->   create mode 100644 gcc/testsuite/gcc.dg/kcfi/kcfi-trap-encoding.c
->   create mode 100644 gcc/testsuite/gcc.dg/kcfi/kcfi-trap-section-per-func.c
->   create mode 100644 gcc/testsuite/gcc.dg/kcfi/kcfi-trap-section.c
->   create mode 100644 gcc/testsuite/gcc.dg/kcfi/kcfi-x86-32bit.c
->   create mode 100644 gcc/testsuite/gcc.dg/kcfi/kcfi-x86-arity.c
->   create mode 100644 gcc/testsuite/gcc.dg/kcfi/kcfi-x86-endbr-collision.c
->   create mode 100644 gcc/testsuite/gcc.dg/kcfi/kcfi-x86-fixed-r10.c
->   create mode 100644 gcc/testsuite/gcc.dg/kcfi/kcfi-x86-fixed-r11.c
->   create mode 100644 gcc/testsuite/gcc.dg/kcfi/kcfi-x86-retpoline-r11.c
->   create mode 100644 gcc/testsuite/gcc.dg/pch/kcfi-1.c
->   create mode 100644 gcc/testsuite/gcc.dg/pch/kcfi-1.hs
->   create mode 100644 gcc/kcfi-typeinfo.h
->   create mode 100644 gcc/kcfi-typeinfo.cc
-> 
+Acked-by: Oleg Nesterov <oleg@redhat.com>
 
