@@ -1,120 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=65.109.113.108
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796933499;
-	b=j+GwtYho6uzQ3InZ47yc5/D4aOZJLaHYk+u5BDRhF/2TqT3EUX0f5uPTsxedxEIP8MPk
-	 UnIrz33DgtqBEWvuskrDXoFSVVYEY5FSdVQtwuaZIAPzRtLycOFQwRsNno9PVxG+VQcx9
-	 UhBHI04wD3Y655dURpAb1P3u/hvYPnI+tPM2k5r0zYQ50wXsGFgJTg8o4bXz+/nYXQKu1
-	 nsdL32ibvawbHL9eVGX2k4JVNkrOeQ1D/1A9nXEjfPPjm+xi8pg2zobQNeUHsG1jcq+Yr
-	 QjiaIXH2ScZ3eI7Mfzx8dI4dF3swDiI6MvdRB21rVgBjfYSg4MB3mvHU2LS+1qnYGpA==
+	t=1796940414;
+	b=c1y9S04cslZDu8Afa7R9t2gUylNAgpM+QBFC82jJVOhCfUBJFkMSfYzqCJ3wcNbcFXbv
+	 VMWbsMre2+ZJqGZlXbB8e/65zeUYO67QXc6xpNqa5xaLw+EsBgEOWVwTFl+GN2KBkEuoi
+	 yG4ZbV6QwKIExkxL0gl81EgdSnc9Fpr94UoPdJedywu0C+VGvXAZ3OHb797b2tplsNrXy
+	 vaCp7cK5rp2gQqCrD4AgwpcHRGzAnXo24Smg2/7Wn1fEGtHpW6a5/c6/MMQZKZq7FknqT
+	 8C8LcSAxniGsVsnnAW0y/UEYyc+RwMXuQjitp9A2U7ebVIhe2DwvYKf8ZxAzw9fF4ww==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796933499;
-	h=DMARC-Filter:Received:X-Virus-Scanned:Received:DKIM-Signature:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=0MNW1PTU3eu6HqJtprI/qdJcK/i7M+HEgkV+FonGUG0=;
-	b=JFEP1BqEc1Z+OjFhaGe0vyQ0XUCff4xJXKNYWc6CKFTdUh0lMSJN0WZkpPTw+KfI5ziz
-	 cyGtJNFIzm0Nxsewy7bs6//GuziOsCDXnjxISMLIeBZ0gxUMfZqFDr6rt03o8Kb9Q/htD
-	 u0PRwFh0UCliTdU4ifcSNDv2wbGNhVdmJPBLQfLzhk8iRrmq7vl2mYBkywM/hMhmVIe/1
-	 koMyrhbdQ1dFEfY23Faxq20XJCnYFBMJsnS4ZjxTEJWgn+/WIB2koD2GHeDQpSYi5wJKy
-	 1yZNcdVWNa1d4iWhEl/S996H3ou2YYrJKzhzvxjqg5KnQDQWjEpC08iqRGnvGGn0JcQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796940414;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
+	 Date:Message-ID:MIME-Version:Content-Type;
+	bh=0yppMVv95fouBPU18g1TH9tjtzi9zIAgScnJKG6Z1Ik=;
+	b=utGGBo3W+8ATYDa8kNKr5ay6ZsGR6VsXHMub57S6qAe/w4y5vDlNs+51XVgvptSQ9C/b
+	 YbevXsiZiA/XRWJMmtSrNB+TBqBzK0QZU4ZEutN1NWd002AMYx71u+E0vCUuGPKvY+V/7
+	 rU6/k/CvWt67z2Oo+VQL4/pU51t5G4mKgOSNxVbcTChUqLY+Lcz+gMYuLvVrNIB0F1VMX
+	 w48V43QQlRk+/+6HI0DaACqYjukzlxCpBi39VlXRE9y0ti5Gt9MQqygr7UfY2t7r9SpRo
+	 /IKjvzKvpebaZ/iz3jwfRiPPONKF/wNqB2B561kiYmOr17WtBuQ+hqf+hTa+Bi8cquQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=alien8.de;
-	spf=pass smtp.mailfrom=alien8.de;
-	dkim=pass header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=bcNPE8vp;
-	arc=none smtp.remote-ip=65.109.113.108
-Received: from mail.alien8.de (mail.alien8.de [65.109.113.108])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WdPyjhr0;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47EDE606A336;
-	Thu, 10 Dec 2026 20:11:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 47EDE606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=alien8.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=alien8.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA853606A31A;
+	Thu, 10 Dec 2026 22:06:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (4096-bit key) header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=bcNPE8vp
-Received: from localhost (localhost.localdomain [127.0.0.1])
-	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTP id 01CBF40E01D2;
-	Thu, 10 Dec 2026 20:11:36 +0000 (UTC)
-X-Virus-Scanned: Debian amavisd-new at mail.alien8.de
-Received: from mail.alien8.de ([127.0.0.1])
-	by localhost (mail.alien8.de [127.0.0.1]) (amavisd-new, port 10026)
-	with ESMTP id L_n5KtkxoBVA; Thu, 10 Dec 2026 20:11:34 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=alien8.de; s=alien8;
-	t=1796933494; bh=0MNW1PTU3eu6HqJtprI/qdJcK/i7M+HEgkV+FonGUG0=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=bcNPE8vprUqicvlU4qsAOzHfxFplXJTRb/GBe4dA4AzYmqP8oRrBxxUy+448OKr1B
-	 ZCer9qUFiQffC7hKeNEnC9++3fk8vABuwR3McZGBj5pg+NXQsKj4CAo1dmAN2nL1Rb
-	 IxfignI6drmuq/x0850hnjEKJw+6/xszU9iQg+F+jlkWA8FZYjQqHNGn2eUIDveeuJ
-	 GubxeqBgKR+VtitfDwX+KBhRnUbgZInSyjR2qGP/EWc9tTggISamfkaduhNp6n8UIM
-	 REXRVYn/hB7hNA1yHnZ57J3UyDDqkTfsAA0WRJxsOzCjshN2Mq+h1JgJ/JGCHUcl4l
-	 oqVMLXxLiGYbR1rWHWCede2Q3OUXDKOcxi7kYq1mmILWB0Amr3mJZqoq4AVguTvVJ0
-	 5nX/ms9PUWrKA5dMMi52gqa7rYdP/odbAtvWtCTtjnlCuT6yicVyAzkwuw1TAWACS3
-	 kETOQR3TvKci6RwLx3Hz9tz/ts4UwSCWTpDMjxzmOmO0tCdFZETiIS6VYucuZT4PIO
-	 2zvJKO2zxVwddkobwDQHGv2QP7cZ0iosP7R2Yt+GwM2Nja2I/+J9jyGT287kHlrJ17
-	 uKamPCbu+8BL0dTSUYCO4TGHQEDvVGmQNPTBZIXUN/lQTyoL9WdtJ9r4+4rbHnSKFx
-	 IYb/10AZQNcwQOUWgZt4J2KI=
-Received: from stx.tnic (unknown [IPv6:2600:1700:38ca:c00::2b])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (P-256) server-signature ECDSA (P-256) server-digest SHA256)
-	(No client certificate requested)
-	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTPSA id E2D2F40E0222;
-	Thu, 10 Dec 2026 20:10:31 +0000 (UTC)
-Date: Thu, 10 Dec 2026 12:10:28 -0800
-From: Borislav Petkov <bp@alien8.de>
-To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-Cc: "David Hildenbrand (Arm)" <david@kernel.org>,
-	Chris Down <chris@chrisdown.name>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	"Liam R. Howlett" <liam@infradead.org>, Jeff Xu <jeffxu@google.com>,
-	Vlastimil Babka <vbabka@kernel.org>, Jann Horn <jannh@google.com>,
-	Pedro Falcato <pfalcato@suse.de>, Mike Rapoport <rppt@kernel.org>,
-	Suren Baghdasaryan <surenb@google.com>,
-	Michal Hocko <mhocko@suse.com>, Kees Cook <kees@kernel.org>,
-	Andrey Vagin <avagin@gmail.com>,
-	Alexander Mikhalitsyn <alexander@mihalicyn.com>,
-	Shuah Khan <shuah@kernel.org>, Oleg Nesterov <oleg@redhat.com>,
-	Masami Hiramatsu <mhiramat@kernel.org>,
-	Peter Zijlstra <peterz@infradead.org>, Jiri Olsa <jolsa@kernel.org>,
-	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	"H. Peter Anvin" <hpa@zytor.com>, Andy Lutomirski <luto@kernel.org>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
-	Huacai Chen <chenhuacai@kernel.org>,
-	WANG Xuerui <kernel@xen0n.name>, Paul Walmsley <pjw@kernel.org>,
-	Palmer Dabbelt <palmer@dabbelt.com>,
-	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
-	Heiko Carstens <hca@linux.ibm.com>,
-	Vasily Gorbik <gor@linux.ibm.com>,
-	Alexander Gordeev <agordeev@linux.ibm.com>,
-	Christian Borntraeger <borntraeger@linux.ibm.com>,
-	Sven Schnelle <svens@linux.ibm.com>,
-	Vincenzo Frascino <vincenzo.frascino@arm.com>,
-	Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Randy Dunlap <rdunlap@infradead.org>, linux-mm@kvack.org,
-	linux-hardening@vger.kernel.org, linux-kselftest@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-security-module@vger.kernel.org,
-	linux-trace-kernel@vger.kernel.org, x86@kernel.org,
-	linux-arm-kernel@lists.infradead.org, loongarch@lists.linux.dev,
-	linux-riscv@lists.infradead.org, linux-s390@vger.kernel.org,
-	linux-kernel@vger.kernel.org, kernel-team@meta.com,
-	sashiko-bot@kernel.org, Jiri Olsa <olsajiri@gmail.com>
-Subject: Re: [PATCH v4 0/4] mseal sysmap: Choose system mapping sealing at
- boot
-Message-ID: <20261210201028.GBaxsHNNvTzeM9EWoP@fat_crate.local>
-References: <cover.1796862702.git.chris@chrisdown.name>
- <20261210004620.GDaxn2XBext3fuAx1Q@fat_crate.local>
- <20261209203133.6942f991@robin>
- <axoVBuk0ugHqkcgv@chrisdown.name>
- <20261210030614.GHaxoXJoH2ETOekCxf@fat_crate.local>
- <a54444b6-e156-4ff4-947e-3eadd78dffe6@kernel.org>
- <axqUSAgGO8BFUKu3@gremlin>
- <20261210180105.GAaxro4WjJ4CpZ7U30@fat_crate.local>
- <axrr8RUUPC7VEBL6@gremlin>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WdPyjhr0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 88A541F0092B;
+	Thu, 10 Dec 2026 22:06:53 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796940414;
+	bh=0yppMVv95fouBPU18g1TH9tjtzi9zIAgScnJKG6Z1Ik=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=WdPyjhr0C8agDdyX9Kpswb9JyEpSK1oPGJMVRGEwNgLmsr7lBrhheByMlsR2e0CvO
+	 +VJEwObVVMbTQoTqRg3nZA05lVeGHEJJLW0tUrTBPZHy/4NzIligsgzUjaJfiOkBgg
+	 2BXxZ8UZ96oagBDKjfFf91ZfdXde+ZuDE13SfUJFkQTbBuVi3lqhU9uU0CNIcXuolb
+	 Rl3CCx+0k/HM5z5aSuItgLzWU1Jxv64jrEVg/FTSF6MUiTixo6GiXjhi1jgG8Drjxl
+	 urH7R2SZN6mHkoOLZ8XDuMtROKTF+TnTVxyYi5YII/joPuialR7XT1c1ltn/uee0vE
+	 f2ALrgJKn21rw==
+From: Thomas Gleixner <tglx@kernel.org>
+To: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+Cc: radu@rendec.net, robh@kernel.org, krzk+dt@kernel.org,
+ conor+dt@kernel.org, matthias.bgg@gmail.com,
+ angelogioacchino.delregno@collabora.com, kees@kernel.org,
+ gustavoars@kernel.org, linux-kernel@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-mediatek@lists.infradead.org, linux-hardening@vger.kernel.org,
+ kernel@collabora.com
+Subject: Re: [PATCH 2/2] irqchip: Add support for the MediaTek VDisp
+ Interrupt Crossbar
+In-Reply-To: <20261210115750.120555-3-angelogioacchino.delregno@collabora.com>
+References: <20261210115750.120555-1-angelogioacchino.delregno@collabora.com>
+ <20261210115750.120555-3-angelogioacchino.delregno@collabora.com>
+Date: Thu, 10 Dec 2026 23:06:51 +0100
+Message-ID: <87bj6shjt0.ffs@fw13>
 X-Mailing-List: linux-hardening@vger.kernel.org
 List-Id: <linux-hardening.vger.kernel.org>
 List-Post: <mailto:linux-hardening@vger.kernel.org>
@@ -124,45 +64,186 @@ List-Unsubscribe: <mailto:linux-hardening+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hardening+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <axrr8RUUPC7VEBL6@gremlin>
+Content-Type: text/plain
 
-On Thu, Dec 10, 2026 at 06:15:55PM +0000, Lorenzo Stoakes (ARM) wrote:
-> I agree with you wholeheartedly, as somebody who does
-> disproportionately-more-review-than-most in mm, and who has been burned badly by
-> the AI slop wave, I'd like to see more of a balance.
+On Thu, Dec 10 2026 at 12:57, AngeloGioacchino Del Regno wrote:
+> +/**
+> + * struct irq_mtk_vdisp_slot - Interrupt crossbar slot
+> + * @hw_src_id: Identifier of the routed Hardware Interrupt
+> + * @in_use:    Tracks whether this slot is used
+> + */
+> +struct irq_mtk_vdisp_slot {
+> +	u8 hw_src_id;
+> +	bool in_use;
+> +};
 
-Agreed 100%.
- 
-> But sloppers in general are not going to do that. They're not going to do
-> anything you want. They just need to be ignored, long-term, it's the only
-> solution.
+Please read and follow:
 
-Yap, doing it already. IDGF if someone is pinging. People need to understand
-that this cannot work this way.
+       https://docs.kernel.org/process/maintainer-tip.html
 
-> 'Write-only' developers need to step up though, especially now.
+> +/**
+> + * irq_mtk_vdisp_find_free_slot() - Find a free crossbar slot in controller
+> + * @vdisp: Main driver structure
+> + *
+> + * Return: Number of slot with at least one free entry, or -ENOENT if not found
+> + */
+> +static int irq_mtk_vdisp_find_free_slot(struct irq_mtk_vdisp *vdisp)
+> +{
+> +	int i;
+> +
+> +	for (i = 0; i < vdisp->num_slots; i++) {
 
-Absolutely.
+        for (int i = 0; ....
 
-> I already dropped my reviewerships because I simply don't have the bandwidth for
-> this any more,
+> +		if (!vdisp->slots[i].in_use)
+> +			return i;
+> +	}
 
-Yes, otherwise burnout. And no money or fame in the world is worth a burnout.
+> +static int irq_mtk_vdisp_domain_alloc(struct irq_domain *domain, unsigned int virq,
+> +				      unsigned int nr_irqs, void *arg)
+> +{
+> +	struct irq_mtk_vdisp *vdisp = domain->host_data;
+> +	struct device *dev = vdisp->dev;
+> +	struct irq_fwspec *fwspec = arg;
+> +	struct irq_fwspec parent_fwspec;
+> +	unsigned long hw_src_id;
+> +	unsigned int gic_irq;
+> +	unsigned int type;
+> +	int slot_idx, ret;
+> +
+> +	ret = irq_mtk_vdisp_domain_translate(domain, fwspec, &hw_src_id, &type);
+> +	if (ret) {
+> +		dev_err(dev, "IRQ Translate failed\n");
+> +		return ret;
+> +	}
+> +
+> +	if (hw_src_id == 0 || hw_src_id > REG_SLOT_MASK) {
+> +		dev_err(dev, "Invalid source ID %lu.\n", hw_src_id);
+> +		return -EINVAL;
+> +	}
+> +
+> +	scoped_guard(raw_spinlock, &vdisp->lock) {
+> +		/* Find a free slot in the crossbar... */
+> +		slot_idx = irq_mtk_vdisp_find_free_slot(vdisp);
+> +		if (slot_idx < 0) {
+> +			dev_err(dev, "All IRQ slots are full!\n");
+> +			return slot_idx;
+> +		}
 
-> I know many people who've stepped back from review who used to it
-> more, it's really a time that people need to step up.
-> 
-> The silently relying on the 'usual suspects' to do the work thanklessly is just
-> not working any more.
+That slot search does not require locking. The core code serializes all
+allocations through domain->root->mutex.
 
-The networking people are doing something like a scoring system: whoever does
-review, gets her patches reviewed first. I really like that approach. I am
-trying it in a poorman's way, on a piece of paper.
+> +		/* ...set the crossbar registers to route the HW interrupt to GIC... */
+> +		irq_mtk_vdisp_program_hw_slot(vdisp, slot_idx, (u32)hw_src_id);
+> +
+> +		/* ...and finally keep track of what gets allocated. */
+> +		vdisp->slots[slot_idx].in_use = true;
+> +		vdisp->slots[slot_idx].hw_src_id = hw_src_id;
+> +	}
+> +	gic_irq = vdisp->hwdata->gic_hwirq_start + slot_idx;
+> +
+> +	dev_dbg(dev, "HW Interrupt %lu routed to GIC IRQ %u\n", hw_src_id, gic_irq);
+> +
+> +	/* Crossbar successfully set to route the interrupt, wire it up! */
+> +	parent_fwspec.fwnode = domain->parent->fwnode;
+> +	parent_fwspec.param_count = 3;
+> +	parent_fwspec.param[0] = GIC_SPI;
+> +	parent_fwspec.param[1] = gic_irq;
+> +	parent_fwspec.param[2] = type;
+> +
+> +	ret = irq_domain_set_hwirq_and_chip(domain, virq, hw_src_id,
+> +					    &mtk_vdisp_irqchip, vdisp);
 
--- 
-Regards/Gruss,
-    Boris.
+Setting hw_src_id as the hw_irq number at this domain level is
+wrong. The source ID is provided by the caller, but the "hw_irq" at this
+domain level is the slot index which is used to set up the routing
+entry. That's what this domain is about, no?
 
-https://people.kernel.org/tglx/notes-about-netiquette
+> +static void irq_mtk_vdisp_domain_free(struct irq_domain *domain,
+> +				      unsigned int virq, unsigned int nr_irqs)
+> +{
+> +	struct irq_mtk_vdisp *vdisp = domain->host_data;
+> +	struct irq_data *data = irq_domain_get_irq_data(domain, virq);
+> +	unsigned long hw_src_id = data->hwirq;
+> +	int i;
+> +
+> +	scoped_guard(raw_spinlock, &vdisp->lock) {
+> +		for (i = 0; i < vdisp->num_slots; i++) {
+> +			if (!vdisp->slots[i].in_use || vdisp->slots[i].hw_src_id != hw_src_id)
+> +				continue;
+
+If you use the slot ID above then you can spare this walk because you
+have the index ready.
+
+> +	for (i = 0; i < mtk_vdisp->hwdata->num_regs; i++) {
+> +		bool anything_in_use = false;
+> +		u32 val = 0;
+> +		int j;
+> +
+> +		for (j = 0; j < SLOTS_PER_REG && slot_idx < mtk_vdisp->num_slots;
+> +		     j++, slot_idx++) {
+
+So this happily keeps going through num_regs even when the second
+condition is false. 
+
+> +			u8 src_id = 0;
+> +
+> +			if (mtk_vdisp->slots[slot_idx].in_use) {
+> +				src_id = (u8)mtk_vdisp->slots[slot_idx].hw_src_id;
+> +				anything_in_use = true;
+> +			}
+> +
+> +			val |= ((u32)src_id << (j * BITS_PER_SLOT));
+> +		}
+> +
+> +		if (anything_in_use)
+> +			writel(val, mtk_vdisp->base +
+> +			       REG_VDISP_AO_INT_SEL_G0 + (i * SLOTS_PER_REG));
+
+That code makes my eyes bleed.
+
+> +static int irq_mtk_vdisp_probe_common(struct platform_device *pdev, struct device_node *parent,
+> +				      const struct irq_mtk_vdisp_pdata *hwdata)
+> +{
+> +	struct device *dev = &pdev->dev;
+> +	struct irq_mtk_vdisp *vdisp;
+> +	struct irq_domain *domain;
+> +	unsigned int slot_num = 0;
+> +	int i, ret;
+> +
+> +	/*
+> +	 * Find the parent domain for creating the hierarchy later: this is
+> +	 * done before allocating the vdisp structure to avoid continuously
+> +	 * allocating and freeing, as that's practically the only thing that
+> +	 * is more likely to fail in here.
+> +	 */
+> +	domain = irq_find_host(parent);
+> +	if (!domain)
+> +		return dev_err_probe(dev, -ENODEV, "Cannot find parent domain\n");
+
+Above you have a very elaborate 'anything_in_use' and here you use the
+most neutral name 'domain', which made me blink when looking at this:
+
+> +	vdisp->domain = irq_domain_create_hierarchy(domain, 0, 0, dev_fwnode(dev),
+> +						    &irq_mtk_vdisp_domain_ops, vdisp);
+
+It's correct code, but intuitive is something different.
+
+> +	if (!vdisp->domain)
+> +		return dev_err_probe(dev, -ENOMEM, "Could not create domain hierarchy\n");
+> +
+> +	register_syscore(&irq_mtk_vdisp_syscore);
+> +
+> +	ret = devm_add_action_or_reset(dev, irq_mtk_vdisp_remove, vdisp);
+> +	if (ret)
+> +		return ret;
+
+That ordering of register_syscore is clearly not intuitive either.
+
+Use devm_irq_domain_instantiate() and you can provide init()/exit()
+callbacks for the domain in irq_domain_info() and stick the syscore
+handling into them.
+
+Thanks,
+
+        tglx
