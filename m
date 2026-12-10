@@ -1,91 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796856205;
-	b=y41QceldwFLCZqirheia28A8vJdDIMCWrH4OE/dB8MA/115O3/hRMQ/DUwM7Y27T1qXF
-	 ipKDyH842VzsgR52QwfyAeAKnmTjEHU88cP5eQxvhH4VNO106KYicznBBan9sZ5PiXr7F
-	 hL7QWJ5h/MmgtJhvxyMDlmXMObmSBUjBL2M6VCSU+xesATk+A510Q1QJNTTREZm3wm15a
-	 UQSTBzHj7y4cJZitUG48krjyDQXqUOOwlIF+ixTGUcspuyCKDzvIvUKkqT5lFHUlqV93U
-	 PYhakjsQrAiRhfmLCu5qwXV/61dNX/8VkyQqtn/KRKY4SPgRfInmHeBPvgkw0VT5xdQ==
+	t=1796861031;
+	b=tpN8olz1+CJ+Rb/4EaxwgZw/gi6jd7LjIvnxQqp6k27bA08w30i3Ct6pDQJssMjaosYu
+	 IE8vUldGp1IfVX9Rr62QtNwzuwTkXalg+Vpk32WMmydSUYFXuhwC52Yix+rCTc7UZ2+DX
+	 9C+geNPPoWfgycbHtySGecXtk1j8rk04ClFqvZupCnVh8xSnaxnBKVNK5tlFzOfcxirCS
+	 Nx7ULQBjWV2fK/tBSePG4ydnJQ+LvWeQ+8o+XkpkIEOAcYai2P4/FyINH4mscQY5CUpdT
+	 gUI0sf102L8eykjvbTqOiNOgj9r8E2tObr0qZB9Mkcggj6EwJqKvCxo6nkKa+nOGRbw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796856205;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796861031;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=bbEbqT5eq0BxwiyqTHlhOCRf3VJI3oCk3M881rOCpk8=;
-	b=EDsuRj/MB25/sDSJFzlXFrOpecY2JvXON4sq6CmNUBl7h4MlpJQCkCCyg7ArJp2Tn/Vb
-	 zYRHHJfKrx4OAn2l0UZUxQe2JylWTVnvVfIU25/3tIdeOkgY7DIhM5Gd58EFLTK/lIiPP
-	 h0/8TH5Wmy4cqh5GbfkOKaCqMC1HaxLkyCRWwzubEOH/JDjM+YqrhfyGqEwFpvzAEPnqn
-	 ffeusYRLURUm9TAOWzkkEdoeN4/yT5johw0Tb/16GZiDjNFdytOrjgrS7t3cWW9STQK2X
-	 s+1x9SBEtiXCFwj9dkWn+I+9vYJr0zy2wDwzHb+KLO15EjNiNbrpvbAr4ij18RIGJkg==
+	bh=UDHVmMe6C2QSJ7Ksu7Sft6iVPMFwbiEhP5PlR7viJiM=;
+	b=Je2Q6yKsOnJEYyt0ZVENwROhEmoCQQz+nE3rr6QxiGFdlgoFrhjz1kgcX9Ezp7TX5n4z
+	 ggsipAoAJkGzXoeiwmAhUEc51sS/OW8KMO51oQ6Fv63ciJwOEcYTVenV/OMGleLM+aDdE
+	 rO/uYvgkjH1cySuGsxBxp0ewssoFGiJB2PGkCpbXlNdGMZfrXw8t77/zZDqS35htZQSHb
+	 InylsID0Zk60hm5tTSPbTic6ryuXLlpdTcRA9R7CFybnXPaUjhCgPzVsP8R72I2W622M+
+	 PSyDwvC/2OzcQuisNN9VlZr8MgxKvo58K0uyWy6QBmIIYPbDSt4osUTRPIPzEXgX9Pg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jR1SlXMS;
-	arc=none smtp.remote-ip=209.85.215.170
-Received: from mail-pg1-f170.google.com (mail-pg1-f170.google.com [209.85.215.170])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jhttKJxz;
+	arc=none smtp.remote-ip=209.85.210.177
+Received: from mail-pf1-f177.google.com (mail-pf1-f177.google.com [209.85.210.177])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39726606A31A
-	for <linux-hardening@vger.kernel.org>; Wed,  9 Dec 2026 22:43:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 39726606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98E15606A33C
+	for <linux-hardening@vger.kernel.org>; Thu, 10 Dec 2026 00:03:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 98E15606A33C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jR1SlXMS
-Received: by mail-pg1-f170.google.com with SMTP id 41be03b00d2f7-ce1525052a1so651873a12.2
-        for <linux-hardening@vger.kernel.org>; Wed, 09 Dec 2026 14:43:25 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jhttKJxz
+Received: by mail-pf1-f177.google.com with SMTP id d2e1a72fcca58-8e1cd45e26dso1037953b3a.0
+        for <linux-hardening@vger.kernel.org>; Wed, 09 Dec 2026 16:03:50 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796856205; x=1797461005; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796861030; x=1797465830; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=bbEbqT5eq0BxwiyqTHlhOCRf3VJI3oCk3M881rOCpk8=;
-        b=jR1SlXMS2CUUTpN+A9j7uPYFiMZFPQgb7JI3YSHR2RDA8MEpHSwXgUoba8U/tMhncw
-         ecLlFQVFEl39hBx1l7ZeMYmIzlYbf4C+U3oD8zDs+9ttHXJX3Vu8bWmpFAPJ53ESOfYE
-         4VyxaWNBbGfWtB1yLCWHagYbUdZa/mSyDio2ef82yx1qAx3u0U4bC/mses6Oa4/rbnMJ
-         EgNyuYjukVhuHpIsyWANZ5mk3+/SO9LryUwTPq3tFhHRm9y19kCyFdPN1qd7gDpmQFL8
-         RriC7l7g03giJmQf5LecInU5Br9WUQI82ok5NsBwHsc8l8u52IH1IdAKLrYSKyuwvC0R
-         8JRA==
+        bh=UDHVmMe6C2QSJ7Ksu7Sft6iVPMFwbiEhP5PlR7viJiM=;
+        b=jhttKJxzW9mRH4iBMc/xp3ZIfezody00sJOFelWyojyEEuYwEroRX1G9TzB/xEbKW0
+         znXaxS/vqAlzW7sQmMrp/oDODOnkwX6cNNXF4pYJLjLb1dN/nYaPuJEvRhPrElSxsQ7+
+         5+stZz5Lohp2svtg8zLiTQKxd5Kz+LjOlBUS2gvTTX+4D6q2SLDPsYqIqQ4x8kmiihjO
+         2Fjjtvh+DyJcinnCstGrh0YzoJ7LkksJTDWdgvmGkAOEXqukX8IpOC3WZjE7cDvA4A/N
+         0fJ+RZVi2oJZ/2gZqyVrRQzWVNRsn20CraIFEdPn9HjUm+k+AEOtUmzC9HmrtusM/Wuf
+         EIww==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796856205; x=1797461005;
+        d=1e100.net; s=20260707; t=1796861030; x=1797465830;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=bbEbqT5eq0BxwiyqTHlhOCRf3VJI3oCk3M881rOCpk8=;
-        b=wtCUfsmciKbw8CwURtPsWoUVg6vey5+onqf4MO7SyPood/7OAOy4KRIuUWeDZrIJ6q
-         6jbM4xNfcGP2cFr43rFRhrHizSkCYicK8B+ZmhnsaU4ahfzFEwWE7PTFGhpbZ6LVq5Le
-         EVKrSVpjunteYJJzWKspTqD56KETK9qtXvEI+XTLQc+mOr+g44Bhjx/qZ6TWRfQD+qri
-         c0FKa1NQcGqthx3ejeqqEioEUpK40i9ZkucNksV9ZnlEdfg2q0U0OWKOkRjldLm/Qv4q
-         d2KVoDkZ6xdDPDkwNFhLXTFLckFvBUS24Pf5O3c1iXqdFsTyfGCN9JQ1Z37+71U8daAi
-         YpXw==
-X-Forwarded-Encrypted: i=1; AL+hErGYC3O2zXZMDqwEqh1ApvepzCrbWMh/RpVoJXadTCPiWyqbagfUwHLKWfB51UKlK5riuTxKrWNivsv5BczIR2I=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8mAk2dP39+yNSlkuD3QGriCQxjiBa4lYzIE0jaG4kY16QjeR7C
-	CpRmlh8cIVjskFIgMdz/tEchYPkmaCMPD09aif0YqCG/AAL7WOEtwi91gisN6XSYHHE=
-X-Gm-Gg: AZFdTZdOt7QmOzAKfO42cVycziLb4fCcRqAGlCXus67Qsqq0Fo2vR6jZHZadtYrW3r6
-	hcWbLCK8K4kSCi4wfjG2L+ZIMEEEC1q+704lopzlIsd0BVsTR6/+2whC+M5hL/Br4RtLufRz1uq
-	muc0nX6TFaGHxWZ4lDzX7rWnLsGuqCBKA5huXKYrltTn1DJaCMuFPsg9DeM3D8BQqzZXjqW5qHb
-	6VD7dG6vhEg85bw1MAfzGsJyqyNczfB//V1UoMlJgspaxzUJ7ynQBsKhpqgGl5pLb/2OUKG28aa
-	lieME0ztTmQmdiNF0rYSDio3ZXkiXHfVahJnf4wf6TF4U8wvwu/CNCpnMM3ZZ5Hc2AvMqBF3Vn8
-	GGBpqcedBC1NLx4x7CtOcIUxojMqvV3LGshw7Yf1AuuJASU3YcRrs/MbpS5HGqkakHrk0uFW5s4
-	UC3IFuGaKJjx0CH0ctRjj5oH2q+f8ihG18CaCBxB6Gze+iwmoypS5NdMHSAQhcyBDtOU8awBIfI
-	QCRaDW+VVbpIsWT53G6X2Som9Ij+PhNKt3FWCv/fVX9g7Jl4Xwmkz1cDBdSenxx3ICRFCjaxNx6
-	onhYRONeDUrZ6KB1pFXpp/HzmZr4eVxJQ9z6UpltpC/ezH9m9lZDG18Vkbl2zCm3Zuay/y4=
-X-Received: by 2002:a05:6a20:c793:b0:3e1:bb35:476c with SMTP id adf61e73a8af0-41c5bfcbf96mr3973908637.72.1796856204500;
-        Wed, 09 Dec 2026 14:43:24 -0800 (PST)
-Received: from jets-psd-laptop ([2401:4900:c422:c2fd:712e:76f:2cec:64ee])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce174704b59sm2283290a12.14.2026.12.09.14.43.20
+        bh=UDHVmMe6C2QSJ7Ksu7Sft6iVPMFwbiEhP5PlR7viJiM=;
+        b=PzAb/4bG7cS39X/7DTWwisOWqBegzIY7+ZKwzNRY11xsXwj0ee5d3514EI+QcaW9Kt
+         XKa5av3X4c4CJ0TUmwUm2oxfuwq91Yz9BBv2fEK4PMrvMx1MbApxeLAGnX4XbA2m+XUh
+         yLcjDbw5b5wVSvBm0RtHnS68NWvFSxOldd+lX47xRR6RB7yGlwSfSOEefvVUS0+ATz0m
+         LZ48RyOwrut1l7Ok1OlQlUQ5LTZxMNx1q1S7Z571gexUSniOR2bEL7J/K0qz+uoNvdpd
+         xtpNZGt/QXqjCaITdljPFPfjnSIszeIYKKo0tHMxBwwMKjtzQLqfKNYEW6n5CAcFSXio
+         XELA==
+X-Forwarded-Encrypted: i=1; AL+hErHkhJYLoy9C6+xaZ6PPFoiDUJQRLoGZflfQdJrjDmnhAtlYjAMCPvkxOUABmfqVa9dGzZm7xhAQujb7ATwkCvo=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGk+SYZbIR9AdAgJW/HTnkl9PRf16xOhiasRTiNppuQsPcFOjcP
+	C/ZW/3m1aam8a/EAsIC1F9QoiARIzD33J1NQC4Ysl5zStFXLoia4r1ux
+X-Gm-Gg: AZFdTZfM9yPACB4uXwoA3j2ABZc7R1kLMCqnAVw9DI+NbCSoRW5QrZZhwtTCNcDJIVv
+	2jV28MJnR/9hqpv2V6ienP3ogHIMnnVy9J5bUSUSieQ1mu8FtLDx/2Uh2ltdGtN/tVaijzXcE18
+	/MiNKR1MtlYjw73fkP5F4XiI2nSDmI0swcdDYDR7OkIRF8ZCmuWRKdmukfrWBH1vyeab91hi0UQ
+	oIFVBAioAR2NRs/mt1O1Htae5eJ1ivVjWw6a/hhsffIVHcm/zA1y27PxSYiAnnE377EUwso/qiO
+	z4UhxUbvVyFBw4NCY10FQJEn0lBKyBUXbrpwHcZKk5ed9sLwQ1WLNPwS0+rSsincu/mu/zfu0vP
+	aUn95FJjMk3SznqFfL0ElajzpEsyyitZ7rD1opT4JMqylPXLcf62SI0UWWrs4KFGC0qbqDGgCuk
+	+Rih8nERUNKPQD43XcNLPiY+lA2jb+VSDvNfz+3jaCZNGsGEEsPUt49+NAfoLZVnGzVWCOe07pu
+	/xM9FjekdSRaAdk8LVnukmzGOvZataTnME43nBuuKdmStBtHo2zebOg+e4DRyh1V8ONLkp1m+fy
+	nAjWu4G3I4t0GreiqBbGyfWyngPyOT6mGSycvNqKrVEHSba0I1ID89M3ZV+QouXv15oz3sO5RlT
+	g73Rkv9DYyjhQBa0=
+X-Received: by 2002:a05:6a00:94d3:b0:89a:19ae:10e9 with SMTP id d2e1a72fcca58-8e5000a73a9mr4422483b3a.38.1796861029755;
+        Wed, 09 Dec 2026 16:03:49 -0800 (PST)
+Received: from localhost.localdomain (60-250-196-139.hinet-ip.hinet.net. [60.250.196.139])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8e63e9cb7ecsm845569b3a.57.2026.12.09.16.03.46
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 14:43:24 -0800 (PST)
-From: Preetam Sundar Das <daspreetam4@gmail.com>
-To: kees@kernel.org
-Cc: andy@kernel.org,
-	linux-hardening@vger.kernel.org,
-	Preetam Sundar Das <daspreetam4@gmail.com>
-Subject: [PATCH] lib: add KUnit tests for parse_int_array()
-Date: Thu, 10 Dec 2026 04:13:13 +0530
-Message-ID: <20261209224313.93511-1-daspreetam4@gmail.com>
-X-Mailer: git-send-email 2.53.0
+        Wed, 09 Dec 2026 16:03:49 -0800 (PST)
+From: Shan-Chun Hung <shanchun1218@gmail.com>
+To: ychuang3@nuvoton.com,
+	schung@nuvoton.com,
+	vkoul@kernel.org,
+	Frank.Li@kernel.org,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	kees@kernel.org,
+	gustavoars@kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	dmaengine@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-hardening@vger.kernel.org
+Cc: Shan-Chun Hung <shanchun1218@gmail.com>
+Subject: [PATCH v4 0/2] dmaengine: ma35d1-pdma: Add MA35D1 PDMA driver
+Date: Thu, 10 Dec 2026 08:03:40 +0800
+Message-Id: <20261210000342.1841100-1-shanchun1218@gmail.com>
+X-Mailer: git-send-email 2.25.1
 X-Mailing-List: linux-hardening@vger.kernel.org
 List-Id: <linux-hardening.vger.kernel.org>
 List-Post: <mailto:linux-hardening@vger.kernel.org>
@@ -97,68 +109,68 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Patch adds KUnit tests for the existing parse_int_array()
-function in lib/tests/string_helpers_kunit.c.
+This series adds the PDMA controller driver and DT binding for the
+Nuvoton MA35D1 SoC.
 
-Test case 1 - tests for comma-separated integers
-Test case 2 - tests for integer range expressions
-Test case 3 - tests for empty input
-Test case 4 - tests for invalid input
+The driver supports memory-to-memory, slave scatter-gather and cyclic
+transfers.
 
-Signed-off-by: Preetam Sundar Das <daspreetam4@gmail.com>
----
- lib/tests/string_helpers_kunit.c | 31 +++++++++++++++++++++++++++++++
- 1 file changed, 31 insertions(+)
+Tested on the MA35D1 SOM board with Linux v7.4-rc3:
+ - memory-to-memory with dmatest (2000 iterations of 1MB buffers, no failures)
+ - slave scatter-gather with a local (not yet submitted) QSPI patch
+ - cyclic slave with a local (not yet submitted) I2S patch
 
-diff --git a/lib/tests/string_helpers_kunit.c b/lib/tests/string_helpers_kunit.c
-index 9fbe91079c7e..afc16b940266 100644
---- a/lib/tests/string_helpers_kunit.c
-+++ b/lib/tests/string_helpers_kunit.c
-@@ -548,6 +548,36 @@ static void __test_string_get_size(struct kunit *test,
- 					   get_size_test_cases[i].cut);
- }
- 
-+static void test_parse_int_array(struct kunit *test)
-+{
-+	static const int comma_expected[] = { 3, 1, 2, 3 };
-+	static const int range_expected[] = { 4, 2, 3, 4, 7 };
-+	int *array = NULL;
-+	int ret;
-+
-+	ret = parse_int_array("1,2,3", strlen("1,2,3"), &array);
-+	KUNIT_ASSERT_EQ(test, ret, 0);
-+	KUNIT_ASSERT_NOT_NULL(test, array);
-+	KUNIT_EXPECT_MEMEQ(test, array, comma_expected, sizeof(comma_expected));
-+	kfree(array);
-+
-+	array = NULL;
-+	ret = parse_int_array("2-4,7", strlen("2-4,7"), &array);
-+	KUNIT_ASSERT_EQ(test, ret, 0);
-+	KUNIT_ASSERT_NOT_NULL(test, array);
-+	KUNIT_EXPECT_MEMEQ(test, array, range_expected, sizeof(range_expected));
-+	kfree(array);
-+
-+	array = NULL;
-+	ret = parse_int_array("", 0, &array);
-+	KUNIT_EXPECT_EQ(test, ret, -ENOENT);
-+	KUNIT_EXPECT_PTR_EQ(test, array, NULL);
-+
-+	ret = parse_int_array("not-a-number", strlen("not-a-number"), &array);
-+	KUNIT_EXPECT_EQ(test, ret, -ENOENT);
-+	KUNIT_EXPECT_PTR_EQ(test, array, NULL);
-+}
-+
- static void test_get_size(struct kunit *test)
- {
- 	/* small values */
-@@ -622,6 +652,7 @@ static void test_escape(struct kunit *test)
- }
- 
- static struct kunit_case string_helpers_test_cases[] = {
-+	KUNIT_CASE(test_parse_int_array),
- 	KUNIT_CASE(test_get_size),
- 	KUNIT_CASE(test_upper_lower),
- 	KUNIT_CASE(test_unescape),
+Changes in v4:
+ - Address issues identified by Sashiko AI review:
+   - Call vchan_synchronize() in free_chan_resources() before freeing
+     descriptors.
+   - Add irq_lock to serialize the interrupt handler against
+     terminate_all(), avoiding a stale status completing a new
+     descriptor. Rename the register lock to reg_lock.
+   - Use devm actions for hardware disable and tasklet_kill in probe.
+
+Changes in v3:
+ - Use dma_alloc_coherent() for the hardware SG table instead of
+   kzalloc() + dma_map_single(); defer descriptor free in terminate_all().
+ - Rename ma35d1_desc_submit() to ma35d1_desc_prep_done(); prep() only
+   prepares the descriptor.
+ - Rewrite the IRQ handler: read and ack TDSTS/ABTSTS once, then iterate
+   the set bits.
+ - Address issue identified by Sashiko AI review:
+   - Terminate the descriptor with vchan_terminate_vdesc() when a cyclic
+     transfer is aborted, avoiding a use-after-free in vchan_complete().
+ - Request the IRQ after the DMA device is registered.
+ - Use devm_of_dma_controller_register() and
+   dmaenginem_async_device_register(), and drop remove(); a devm action
+   stops the hardware and kills the tasklets.
+
+Changes in v2:
+ - Address issues identified by Sashiko AI review:
+   - Program registers on descriptor start instead of prep.
+   - Fix interrupt completion handling and return IRQ_NONE when idle.
+   - Set PDMA_TBINTDIS on intermediate memcpy chunks.
+   - Validate scatter-gather lengths and bus width alignment.
+   - Fix channel request assignment in of_xlate().
+   - Safe controller teardown order in remove().
+   - Drop peripheral timeout support to simplify driver.
+ - binding: describe the hardware in the description, and drop
+   dma-channels and the dt-bindings header.
+ - Use a fixed number of 10 channels and trim the includes.
+
+Signed-off-by: Shan-Chun Hung <shanchun1218@gmail.com>
+
+Shan-Chun Hung (2):
+  dt-bindings: dma: nuvoton,ma35d1-pdma: Document MA35D1 PDMA controller
+  dmaengine: ma35d1-pdma: Add MA35D1 PDMA driver
+
+ .../bindings/dma/nuvoton,ma35d1-pdma.yaml     |  71 ++
+ drivers/dma/Kconfig                           |  12 +
+ drivers/dma/Makefile                          |   1 +
+ drivers/dma/ma35d1-pdma.c                     | 685 ++++++++++++++++++
+ 4 files changed, 769 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/dma/nuvoton,ma35d1-pdma.yaml
+ create mode 100644 drivers/dma/ma35d1-pdma.c
+
 -- 
-2.53.0
+2.25.1
 
