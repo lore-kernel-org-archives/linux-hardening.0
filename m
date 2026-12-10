@@ -1,85 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796926577;
-	b=p7WysfP5tHFl9p/SxUgZouA5scLwBXuEI6N/1LflYxpvWI7xn+DCFZ3rzHxd9U6/WwEf
-	 7pUKulMNEQ9tjLypqS6QFM8rmWhnBVZJ4PbqP2UmbEA5P9iPj3EJzpjTlnii3E1+HvOgA
-	 7XPxHi7Jop/34VC5JiJTaTp9cUVDKYTQ6+mcOxz1jSzcXQjdI2YiYk0RqIq+TQ4lT9Hwb
-	 CVMzxw1c3Gx0w2BGyeK5HPcI/fV9CQedEyo61S7dceO8UeSRv5ek8WTscapkCenAl9s8m
-	 U9rJtAa/gsntL2jp8tioHfh48wh7Cvd/UcccDn+/TXZPvgUYu3X03I/Wev1sUwaWKEw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796926577;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=n0fW9JMrGUEgAw42Wn7bKjf9V51hjfC86Ly9fFWVswc=;
-	b=F0yaI/rj9aSSzgnYXTh9nxGlR6tY3JdLFy0NTgjG+Z2oUq8tg+xuNiGWWxAcbyNzt8BX
-	 NBMdSAXQ00vK0e6maJFYxIsSz0WKco3pqsSwceGlLkoYg8dKguhAkPaPhMKjbNxyoodrw
-	 YHheOba5FAkjwDTP2d9mKeomgrOlJnHGr2dEteC6eW2EvmMFySeWKFwRys0iN3k4oC762
-	 QNH57M6hiZPINPDWw1oPIYtPJjDYsJiyz1OqF/Jian6tieGQjBvmO3bvr/QVz36xbktSy
-	 QG1vKSpNXloXmWPI4QKj76FXlfZA/Q6v6jxMp+91yykn7v04JAw1fmnvwYpEbvb+W2Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=byRKf3vM;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=209.85.128.171
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
+	t=1796927314;
+	b=j8Kyi+BXYKiLEq8XcKx6+wwISpiPECI9ZhcqFoSG3aH4mzoxFDB80DSbz9H/AnBTC5US
+	 6x2DDXgzjf7AjuUckLxGLrPSm8qmuT8Bx0j832u/TW7/xOfKy+VTcoh9LvNAVPeDfj5o/
+	 uN/uYkGNUb8qzHAciVuBmnNk3zgmBUmsQWrwhCcJtNDJ70ugovHPzdaCGLJLLbFSF2XYs
+	 B4SS+vAqrJp4cRoGxWWLj3yWJEw+SMJdojTAKI9fxLl+VqTdvSlCS58gldB8mTNH3TQpM
+	 hhYmNI9Dn3eudrGK3OuPcyA+TFy83ha7eYWuE71RAblf/ibAirPFwyMnjJEXpbj6U0w==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796927314;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=P738f+xO11zc8N8dp059MNnsVTreOoWDl2Fcrf6Aotc=;
+	b=wWjlYcbGCNt0ZF3b1r4qnxe5Q3YWdKTREM2zTln4Hl4DcbF47ufzOZcHOEebSKCOzYGd
+	 hQqFCc+NdaQ+BGvsGk0xY3dkeKklpeSC+0vj7ZoD0StQjxrHiCCVGQRXd7eowdd1e1/4k
+	 p46QrpT5xxWYVThtLi9B2cYmeuoaVAshMtlZByz0vhLhvnKY1RR7ltL1HlsTpebHTWNXu
+	 W4EsnZloako719Uga90hKa4W1O1WG11m/IJwywUt0iwfGfNBFTZpHorNnGD2YOX5wFlAv
+	 UTPVmGzFDDpQ89WsNRVafI9hXsxsKWkANVjM598nJ3ykFI+E1a/FnRCYXZccQ3nAVLA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=blockcast.net;
+	spf=pass smtp.mailfrom=blockcast.net;
+	dkim=pass header.d=blockcast.net header.i=@blockcast.net header.a=rsa-sha256 header.s=google header.b=hQTeL4BN;
+	arc=fail smtp.remote-ip=209.85.128.171
+Received: from mail-yw1-f171.google.com (mail-yw1-f171.google.com [209.85.128.171])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA30F606A331;
-	Thu, 10 Dec 2026 18:16:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D8FA606A31A
+	for <linux-hardening@vger.kernel.org>; Thu, 10 Dec 2026 18:28:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5D8FA606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=blockcast.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=blockcast.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=byRKf3vM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0B5591F0092B;
-	Thu, 10 Dec 2026 18:15:58 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796926577;
-	bh=n0fW9JMrGUEgAw42Wn7bKjf9V51hjfC86Ly9fFWVswc=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=byRKf3vMSqbmhPUdfqCNIhehBTE59vSfbHkD94HgyQ+9KvXKkvV/IDdAr1q+RefEq
-	 5fWfZsPOpK/3wxPTjyfSiR0qrMHFhFVij+E8FEg3Y8s3QGWCg1PffH2pKWs5B3Y7+u
-	 Jn4mKkkT0ckalESGzf7T+6t9RQ4g20YA9sx7qfSf9etPZ4Mql5urTOcguJ93LGeYYF
-	 30Q+pBvWHwqZh4/+LlCirdvk6KqcxYiItLU7jfv2qPJGUu1d8t9SRFHMp/r2lsCU3/
-	 CLvXp5534LB1/f7P42kdT/awA2pUZOTC1j8a87NoSHb7CNt1KnF94RBvXwvxA2FUxc
-	 vRWjoFnaqvctg==
-Date: Thu, 10 Dec 2026 18:15:55 +0000
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-To: Borislav Petkov <bp@alien8.de>
-Cc: "David Hildenbrand (Arm)" <david@kernel.org>, 
-	Chris Down <chris@chrisdown.name>, Steven Rostedt <rostedt@goodmis.org>, 
-	Andrew Morton <akpm@linux-foundation.org>, "Liam R. Howlett" <liam@infradead.org>, 
-	Jeff Xu <jeffxu@google.com>, Vlastimil Babka <vbabka@kernel.org>, 
-	Jann Horn <jannh@google.com>, Pedro Falcato <pfalcato@suse.de>, 
-	Mike Rapoport <rppt@kernel.org>, Suren Baghdasaryan <surenb@google.com>, 
-	Michal Hocko <mhocko@suse.com>, Kees Cook <kees@kernel.org>, Andrey Vagin <avagin@gmail.com>, 
-	Alexander Mikhalitsyn <alexander@mihalicyn.com>, Shuah Khan <shuah@kernel.org>, Oleg Nesterov <oleg@redhat.com>, 
-	Masami Hiramatsu <mhiramat@kernel.org>, Peter Zijlstra <peterz@infradead.org>, 
-	Jiri Olsa <jolsa@kernel.org>, Thomas Gleixner <tglx@kernel.org>, 
-	Ingo Molnar <mingo@redhat.com>, Dave Hansen <dave.hansen@linux.intel.com>, 
-	"H. Peter Anvin" <hpa@zytor.com>, Andy Lutomirski <luto@kernel.org>, 
-	Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
-	Mark Rutland <mark.rutland@arm.com>, Huacai Chen <chenhuacai@kernel.org>, 
-	WANG Xuerui <kernel@xen0n.name>, Paul Walmsley <pjw@kernel.org>, 
-	Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
-	Alexandre Ghiti <alex@ghiti.fr>, Heiko Carstens <hca@linux.ibm.com>, 
-	Vasily Gorbik <gor@linux.ibm.com>, Alexander Gordeev <agordeev@linux.ibm.com>, 
-	Christian Borntraeger <borntraeger@linux.ibm.com>, Sven Schnelle <svens@linux.ibm.com>, 
-	Vincenzo Frascino <vincenzo.frascino@arm.com>, Paul Moore <paul@paul-moore.com>, 
-	James Morris <jmorris@namei.org>, "Serge E. Hallyn" <serge@hallyn.com>, 
-	Jonathan Corbet <corbet@lwn.net>, Randy Dunlap <rdunlap@infradead.org>, linux-mm@kvack.org, 
-	linux-hardening@vger.kernel.org, linux-kselftest@vger.kernel.org, linux-doc@vger.kernel.org, 
-	linux-security-module@vger.kernel.org, linux-trace-kernel@vger.kernel.org, x86@kernel.org, 
-	linux-arm-kernel@lists.infradead.org, loongarch@lists.linux.dev, linux-riscv@lists.infradead.org, 
-	linux-s390@vger.kernel.org, linux-kernel@vger.kernel.org, kernel-team@meta.com, 
-	sashiko-bot@kernel.org, Jiri Olsa <olsajiri@gmail.com>
-Subject: Re: [PATCH v4 0/4] mseal sysmap: Choose system mapping sealing at
- boot
-Message-ID: <axrr8RUUPC7VEBL6@gremlin>
-References: <cover.1796862702.git.chris@chrisdown.name>
- <20261210004620.GDaxn2XBext3fuAx1Q@fat_crate.local>
- <20261209203133.6942f991@robin>
- <axoVBuk0ugHqkcgv@chrisdown.name>
- <20261210030614.GHaxoXJoH2ETOekCxf@fat_crate.local>
- <a54444b6-e156-4ff4-947e-3eadd78dffe6@kernel.org>
- <axqUSAgGO8BFUKu3@gremlin>
- <20261210180105.GAaxro4WjJ4CpZ7U30@fat_crate.local>
+	dkim=pass (2048-bit key) header.d=blockcast.net header.i=@blockcast.net header.a=rsa-sha256 header.s=google header.b=hQTeL4BN
+Received: by mail-yw1-f171.google.com with SMTP id 00721157ae682-8b4e2fcc300so668017b3.2
+        for <linux-hardening@vger.kernel.org>; Thu, 10 Dec 2026 10:28:34 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796927313; cv=none;
+        d=google.com; s=arc-20260327;
+        b=Pd2pfiYSY4ClY+xCgvhsfFuMnfJuWlgRlqCr8I5fZTtzFhz7xhMykk31lF/0t+2rz1
+         Az3fHPH/H0bqmPfFbxcSPGsiyw6iPcAFaXl40iVkbq9x0reT2zlYfPbOO6luSba/wCjD
+         3WzcXWIDx9O5MI32cgYg7J9RiB9yzEMNeK+BbQMBBkJICYyP9qPA/KdzF+x2Gr+N4zUG
+         Fa/ZrW8O53adXaFxR3zBQ/mEELc0ADR/NW3zXBq+EUwg/AJQK0uGNUJHfeixpCA8rUYc
+         b1fFb91XFMccas09bRzKwUj3vAkH/7giptO/TIkFsQWQsyWneNP17Hie9x6QgeERytvn
+         jnGA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=P738f+xO11zc8N8dp059MNnsVTreOoWDl2Fcrf6Aotc=;
+        fh=RjgvHBjyHHXtXXkXHRnshKotmriCw5O59vZAmDx5cqw=;
+        b=baHCmGpM0kzXcZJeHer5h9blxJ22NqLsqRAmHSEg4v9OyyE8+6oFeAkdDmuKwzSCSA
+         G4zFW4uNc+aFhq8j4vxrmSfTcax+xDap1b5ZR0MAZY8N2hB7vOdD3OovGXepTsBqN3LU
+         H3jVOKIvADNqynpuZMbGFM8LjjJTGASPyrzpWCtA+RpCf7Mtjr2JEeyqQAyxMdSNpH3M
+         mPzdNaYA7xjT5aI8GwNtavMEVeYmSwyoxyx+wfPqxv8ZyihNdaqvOs1M6L7OMkMUM5zz
+         v/Vzcb5ToI8uDdR2DFsGW4bIYZKqVMLf1aYvIyKvdLfczFUMzAMbAxCgltNtcGt0QRSe
+         8Q3g==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=blockcast.net; s=google; t=1796927313; x=1797532113; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=P738f+xO11zc8N8dp059MNnsVTreOoWDl2Fcrf6Aotc=;
+        b=hQTeL4BNWO4G0aHhy8NUOPGzG6Yulva+wYm6G/19QekBYxu0Xnh5TKa1oHYG8BxcXg
+         Y6HV+Lc8sSvAcLmzRaL0OM4lULBs9+ePzwUFE6vkp69z2QJFvg01M9MGgs6OuylcXVe4
+         8VPr0plJrXtheZMde/E00UPzvbO9vA6qrQhjMhs9F0p0pw1f8fF93Lx1mUkhlvSgldRo
+         NyGkLjVotyoDy0N0e2gt8FRQAxyr6xhz2ct1aN+c5aX8vzFmbaVg2Au1cPrul7v19prC
+         sX+qWAwPvYEMouyp/RD3cykKz7BrKQ1bC4XyypqhT7j0vGjnTWhTXKtxedMoPi5XPE3v
+         awxg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796927313; x=1797532113;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=P738f+xO11zc8N8dp059MNnsVTreOoWDl2Fcrf6Aotc=;
+        b=205rVJ6DjvQPOC14CWj+W3+q3+1e2qpQmCINaKVABtSdHBk4V6EmUjKCbquz3y3JOL
+         MuEbzhS1GY86b4lnHtQ4L+qJuNNFBehLrihS2aVtspLkLFKG8eXGHuGu1D5K0P1yIIxT
+         hYOdap8tiESPA8cXbrCKl3jei4Jsj2QUREvrhubvw4w2qyccwsWEJZ/nqlBc7M9Vnwj1
+         66Xum371+rbpRdCuFefLUvRkBSf9HeLIwumqtOWlLo57BOwQFDn9AxQpIzscMdiszIEw
+         WDWWf/RUwsLSXO1CfhLlqoHuk6/DPGBBwZPKYa5rku2aR7qF2mjvk9XtLjYVKHWEbM2/
+         wN1g==
+X-Forwarded-Encrypted: i=1; AL+hErHQnTCYy46zU3KejeGh2d+bNrXOamEAqFbDS226Yp03vw/sl/7ALZpQOleVDRws8rqEbKs5HbGTvO9CFhZr9Iw=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9XvIaJV/BsjMc+y1yb11ohWNgktmnS8jQ5cKL4Iuun2g/m0eKk
+	Eo86o+/4rcItx+9t38rkpqiVAt6GIYb5MFaNz3MR+xf8V1Enqus7gS4p7Q0C2+KEPP+Fiw8N0L+
+	zWxq/V/2eyps/jj2XTRQc16lH82KcOduiuKRBks44sA==
+X-Gm-Gg: AZFdTZf00KV29bNm4B0HAxwGb9XmBVj8lryaQDvt+6iQVwvNYeni9mHXpPVDeOC085T
+	GIgH0FMnU7DIIxpLI0l/+tDdifnfBXC1z6sMmZkjrwxZrRWBE148mD7kmbpr9w0orv+ciCkTYNY
+	z4X863vesGuplI6o6Uf4KRgTrqyU5D0kCGhasv28KM38Elisi2i69mtpN7oYARG/WiXwkQTlxDL
+	GpvXqVPr9xTQrWUSVhbqQXuSlb6VK3ru4VrHxhUxokWZWd3T77LOs52RwKPU3lQTnPJfepVfiel
+	VhgXvhMsn0smYx2aLTSqIcSbE4E0qyqzUfRDVUsQKBhUoGW5AkDwT3t1dzTjv70eh9gXtzCksLo
+	sX9ywda4ihAt9jh6o6n8YI8UHQu2nfYd8m/7IpSD2HhdYA/7yPrg1m7FVnvnZfHToxBMicIxB3W
+	r71tjc+r9t+MEXE6Z6z0aONkM0P+o62Yd3Jzge6HZauUWYrRCIpIQOazQzAeC5MRrM2rG1+t1vD
+	/3q0wp4ZOJsguCeAJKW9HQeUo2vGg==
+X-Received: by 2002:a05:690c:7442:b0:8b5:9561:c874 with SMTP id
+ 00721157ae682-8b735af1e1amr28078987b3.59.1796927313236; Thu, 10 Dec 2026
+ 10:28:33 -0800 (PST)
 X-Mailing-List: linux-hardening@vger.kernel.org
 List-Id: <linux-hardening.vger.kernel.org>
 List-Post: <mailto:linux-hardening@vger.kernel.org>
@@ -89,33 +105,74 @@ List-Unsubscribe: <mailto:linux-hardening+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hardening+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261210180105.GAaxro4WjJ4CpZ7U30@fat_crate.local>
+References: <20261107184437.2783174-1-omar@blockcast.net> <20261201003458.3731956-1-antonio@mandelbit.com>
+In-Reply-To: <20261201003458.3731956-1-antonio@mandelbit.com>
+From: Omar Ramadan <omar@blockcast.net>
+Date: Thu, 10 Dec 2026 10:28:21 -0800
+X-Gm-Features: Aa3M54pFwtAX26TbWqBnid-aVugqNx5dplBqrMUVqSTi3uytjptWxHKfQIgpxqk
+Message-ID: <CAEx2XGz_Us1PAX61ikuw74UYXh=5rG+mQYUy8yVN5d746zJbnw@mail.gmail.com>
+Subject: Re: [RFC PATCH net-next 0/9] amt: relay replication offload provider
+ contract (RFC, not for merge, seeking a provider)
+To: Antonio Quartulli <antonio@mandelbit.com>
+Cc: Taehee Yoo <ap420073@gmail.com>, "David S. Miller" <davem@davemloft.net>, 
+	Eric Dumazet <edumazet@google.com>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	michael.chan@broadcom.com, pavan.chebbi@broadcom.com, saeedm@nvidia.com, 
+	leon@kernel.org, tariqt@nvidia.com, mbloch@nvidia.com, brett.creeley@amd.com, 
+	sgoutham@marvell.com, anthony.l.nguyen@intel.com, 
+	przemyslaw.kitszel@intel.com, intel-wired-lan@lists.osuosl.org, 
+	Ido Schimmel <idosch@nvidia.com>, Satish Kharat <satishkh@cisco.com>, 
+	Andrew Lunn <andrew+netdev@lunn.ch>, Simon Horman <horms@kernel.org>, Shuah Khan <shuah@kernel.org>, 
+	Kees Cook <kees@kernel.org>, "Gustavo A. R. Silva" <gustavoars@kernel.org>, linux-kselftest@vger.kernel.org, 
+	linux-hardening@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-On Thu, Dec 10, 2026 at 10:01:05AM -0800, Borislav Petkov wrote:
-> On Thu, Dec 10, 2026 at 12:01:59PM +0000, Lorenzo Stoakes (ARM) wrote:
-> > But to be fair, Chris has been doing review :)
->
-> I don't mean Chris only - I'm hoping others will read it too and realize that
-> the current situation is simply impossible to keep long-term.
+On Tue, 01 Dec 2026 01:34:47 +0100, Antonio Quartulli wrote:
+> I'd shrink it to "member added/removed" notifications plus an
+> offloaded state, and leave retry and capacity decisions to the driver
 
-I agree with you wholeheartedly, as somebody who does
-disproportionately-more-review-than-most in mm, and who has been burned badly by
-the AI slop wave, I'd like to see more of a balance.
+Agreed, and thank you for building it. I checked your points against
+the branch: all held, in whole or in part.
 
-But sloppers in general are not going to do that. They're not going to do
-anything you want. They just need to be ignored, long-term, it's the only
-solution.
+v2 will be rebased on net-next once the amt series it depends on
+(limits and IPv6 respins, on the list) have applied, so that NIPA and
+Sashiko can review it. It will:
 
-'Write-only' developers need to step up though, especially now.
+- put an ops pointer in struct net_device, no registry: bind, unbind,
+  member_add, member_del and xmit (consumed or fallback);
+- drop epochs, generations, op_timeout_ms, the op budget, the ENOSPC
+  hysteresis, replay, ingress and the punt rule;
+- go netlink only: NLA_POLICY_MAX on the mode, read-only state, counters
+  in IFLA_STATS_LINK_XSTATS and OFFLOAD_XSTATS, health in the driver's
+  devlink, no sysfs or module parameters, with the rt-link.yaml entry
+  for amt as a separate first patch;
+- move the selftest to drivers/net/netdevsim with lib.sh and YNL, and
+  KUnit to its own file. The AMT=y, KUNIT=m link failure is only in v1,
+  not in the posted series.
 
-I already dropped my reviewerships because I simply don't have the bandwidth for
-this any more, I know many people who've stepped back from review who used to it
-more, it's really a time that people need to step up.
+One part is still more than you asked for. So that a joining gateway
+is not left without traffic, amt serves a group in software while a
+member change is queued, which needs a small relay-owned object per
+(family, group) and a bounded per-relay event queue. Is that too much
+for the core?
 
-The silently relying on the 'usual suspects' to do the work thanklessly is just
-not working any more.
+> Please explain in the cover letter why neither fits.
+
+I will. v1's claim that nothing models one-to-N replication was wrong:
+TC flower with N tunnel_key and mirred does it, and so does the VXLAN
+MDB for VXLAN. What they do not model is membership learned in-band from
+IGMPv3/MLDv2 inside authenticated Membership Updates and expiring on a
+timer. Only that is fundamental, and I will say what building on flower
+would cost.
+
+Two questions, since there is no real driver yet:
+
+- amt has no changelink, so switching a relay to offload recreates it
+  and drops its tunnels. Acceptable for v1?
+- For a stream_dev that is a VLAN, bond or macvlan over the capable
+  port: forward the ops pointer, walk the lower devices, or no offload
+  in v1?
+
 
 --
-Cheers, Lorenzo
+Omar
