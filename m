@@ -1,62 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.175.24.41
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796999099;
-	b=fT0aWdPiIE3jn8vFI6PWQFmOwdK8S1Yt333ZbPdhrRkdw13BGhi0rnAiha8y4OafxzFj
-	 y4eNExtJj4v6ExiW3X/hf1C2GKoLxwFONPJyXGW9+biGBsdNu4Kfs9SeGO7pTlD8Of9bo
-	 KafbxrNdRClBC2N+giBAUf0HJ5uG9WhSQAcJBNy9u41RdQWd6TFebvCUEYqdLZBUhyDQj
-	 c0fQvX+dmYFlLumgxgPxEVHiLeP30aPpfNeuwKvfOSPivHgW5uU9KBz6hBO4tdeU4nFZp
-	 4DYJR18ROVWPba+HdEil711UwWnbPuTyfU/CuoyiAqQrFj2zedX7Jxddx8iNa6CkYpg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796999099;
-	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=byV7JF1k3p+ZI+wXtKBn9074Q5J92NqrBkFN3/ybNCE=;
-	b=A0c7QEd9gKsU1uxk3WTUnFf7lJr4m7GbQNHuWPWTkx6KEETj7ovLK61YG3ToTIhTYOsX
-	 omEB9lb2u9+NdX+L0td6F0cHEoeu3WbVOHa5uitqBFgVCKDiESqZrr0T+ZXir+gj2vxW5
-	 XQr7IkZkvzA6h1E2o0ffk//GAZfTg7HZBsx0iaNSyNSITL8xl2inZqcTsvcnGRAAvRGKK
-	 VeFgECnfvb6ujo19xb61E7bNyK7Hy/2jE8/+hFk1IBj5VbL5Cxr/2pAXSH+4vdR/toCnL
-	 Tg2ONCjZNn0kEzaYm+z1S9AkDmy1sR9YXr7V7cTJi/PmUbUShsvHXhXJLeVALuNWL8A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=alpha.franken.de;
-	spf=pass smtp.mailfrom=alpha.franken.de;
-	arc=none smtp.remote-ip=193.175.24.41
-Received: from elvis.franken.de (elvis.franken.de [193.175.24.41])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.44
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796999213;
+	b=V81f4Ju/immI6frCDISZomhzUlLGA6OxcgwwaAObM4m+qQDfKBcbS0xDITV2yHxTkrna
+	 ZQXJ92fvHwsLfVHsS/jsL0BQZ+ltcleWJkDQ6yRnrbtX+7HkCSjCl1DWI7ryBldLlS0lB
+	 zs3syc+yRgb9WI2vLj1rx5tiqzc1nco96wyWSp+8PgCFX7/4iIqAhRF6yyMnO8LgWK+u9
+	 TYJus2eBo95P2PepJmFLYfijUrnWvMSMJtFy8jyrnUOiWx92uyZo39g2J5fgTfMXQ/1FP
+	 4b0yXX2CCrcvJHz40XFObUbRncHCRGCyKfPphOY+nmIFfUmAJyrsbigQ56cOzMIFApA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796999213;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=fT9RdGwYZCVnQ9PKBjTwh31PVjLHTaagA1l3lIqBUSs=;
+	b=bOviqHheYwCroVhYJC3ujLVDKp3FcrjAQrervLrf5b8YdTLrGJ+pJbLlDufUQzetCEuA
+	 EYyjVxHuE4ZJo+6uQXA0KcuJPYVwMWxYOIWTo0nMysW90oekqHCnylQBLY6r1S4pPyySn
+	 qpWVTWNnM6HIlteH0MIIuMfmSPCi7XKG99XuLmSc4SqVrDW8atsRa6P228RpDWMCISQS0
+	 FTVs+VEz7q3B92F0RYbyQmGUYQGpBD4xbxUNZuLs8x8ndfBAi8+WRbq2+J5ubrwziHgi9
+	 jaYd3gkUKsuSQQgygnVYFhosqnyR+MPoNJIDy52d3OWlFYylx8WVI0WtlVXpOxVKFuw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ybHHxUFS;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.44
+Received: from mail-yx1-f44.google.com (mail-yx1-f44.google.com [74.125.224.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92C2F606A32D;
-	Fri, 11 Dec 2026 14:24:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 92C2F606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=alpha.franken.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=alpha.franken.de
-Received: by elvis.franken.de (Postfix, from userid 10)
-	id A66FD100417; Fri, 11 Dec 2026 15:24:56 +0100 (CET)
-Received: by alpha.franken.de (Postfix, from userid 1000)
-	id 1CBC8C07CF; Fri, 11 Dec 2026 15:21:34 +0100 (CET)
-Date: Fri, 11 Dec 2026 15:21:34 +0100
-From: Thomas Bogendoerfer <tsbogend@alpha.franken.de>
-To: Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>
-Cc: Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
-	Clark Williams <clrkwllms@kernel.org>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>, Will Deacon <will@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>, Kees Cook <kees@kernel.org>,
-	"Gustavo A. R. Silva" <gustavoars@kernel.org>,
-	=?iso-8859-1?Q?Beno=EEt?= Monin <benoit.monin@bootlin.com>,
-	Gregory CLEMENT <gregory.clement@bootlin.com>,
-	=?iso-8859-1?Q?Th=E9o?= Lebrun <theo.lebrun@bootlin.com>,
-	Fu Chao-Ying <chao-ying.fu@globalfoundries.com>,
-	linux-mips@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-rt-devel@lists.linux.dev, linux-doc@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-perf-users@vger.kernel.org, linux-hardening@vger.kernel.org
-Subject: Re: [PATCH v4 4/6] perf: add MIPS Coherence Manager 3 (CM3) PMU
- driver
-Message-ID: <axwG7qh4Xn0X22f0@alpha.franken.de>
-References: <20261123-i6500-cm3-pmu-v4-0-5a9f5351688f@mobileye.com>
- <20261123-i6500-cm3-pmu-v4-4-5a9f5351688f@mobileye.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4145C606A334
+	for <linux-hardening@vger.kernel.org>; Fri, 11 Dec 2026 14:26:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4145C606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ybHHxUFS
+Received: by mail-yx1-f44.google.com with SMTP id 956f58d0204a3-67da69e7c31so989121d50.3
+        for <linux-hardening@vger.kernel.org>; Fri, 11 Dec 2026 06:26:53 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796999212; cv=none;
+        d=google.com; s=arc-20260327;
+        b=g/8QCMO176ab5WFojadnTiuK+2cxpz2nCYYO2HVDKZv1Yl1wTRBrg6COL2mYnbHqUy
+         2VtbU6CphU59YDQGgl4J3gLJYRumPSW5DGkDV0ugFCWe57sa4RqecWpJob2svlDpDLn9
+         IPGkRArCASqemaqH2/e1p2EJayFnV8LkME3tBNf9WWf76N0UwcQjsez3Ot5HMoi+n0N1
+         LE3hhzOmYDgFxqPnvX+K3QUZcqdZwHEG45UTELUJIZJL1xuJ22lw9iKRdsB2IPYm4DFL
+         z43dUSh5l51oxHOaToOuTPKOZE/G0O5i5Mco52KkGUr+KJMUXsB7obW/7YuisuYyuucj
+         ng1g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=fT9RdGwYZCVnQ9PKBjTwh31PVjLHTaagA1l3lIqBUSs=;
+        fh=MXm2EwL7fR7oHPi2mPkY2Wg8e3v7RNqF+ATQoio3DeQ=;
+        b=lIME4+tW8z5BukvVmmFD7s85gDO3B2pLTQhwW6o22QvX8ldB/zHW8i7CT606R6Ur5T
+         Wv7OKNCIERk4i9JNAxkn71Qv1JnQSN/icVB7x3Oi/sXsmQi19HsguuhthW0Xmq9UQSUr
+         vBS5gJgLLwy+waQkefHoGYkPki5ZOghLl16SB+aH8h6bgBzJLvZD4RE/mUaGgMUAU051
+         e1ZTfPUpLbEqYkYsdxy2HI8TiO7Kv5onc5l1KUorOKrRRfgJCH7N0GdN/Zxz29YfKsxu
+         RLqHFouBJEUNS+KozWkU/PwQV6gRwRC9XnYP/oAe6oExUkvj+FnrpCl6ABuOTj70NSXI
+         nNmw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796999212; x=1797604012; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=fT9RdGwYZCVnQ9PKBjTwh31PVjLHTaagA1l3lIqBUSs=;
+        b=ybHHxUFS+a2B4NDNsmli9f0xEP1smutZB+CenP9Mc+uQ5xvsLNvFZg9TSnYx2APl6V
+         Z7o6DZdBm3wTWptrXAHmDVaNPuqT73s0wdKLN7buto2qUc6VH96x6FvkvawlbxSYqsRo
+         r0hdL7ZMsYlwkSWsMRCnC2biev7dbertI95dfQlMFVZUFdvQNhPTZz6/uFp0L7y1MFMa
+         I8E7r+18pTxuZoSuPxuQ2s67GvS0T/p4nSWdaw0VgSRl9X5ha9Q6Mu04zqygfVaDvQ4X
+         6od8ViVXsG9Y7hRM7uAC9v3YVp9beXM6L5OKs01pZPrdYY3hH3+jJK+5DT7hBO2RTTIK
+         /T4g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796999212; x=1797604012;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=fT9RdGwYZCVnQ9PKBjTwh31PVjLHTaagA1l3lIqBUSs=;
+        b=X7yV9fMoszMpdB4Fbnxw4isBjXxnXM5ZqOOhbAmAUZixW9L6ily8eAteBYGMmiAYJy
+         vYnFqGfen7ZpWWDGKqX9m/EZiW1gCH+U6JB+S3/fzkmrfucnsAmnSzLhAa+05ZPPjgK3
+         scCYJ5Q65dxk93HNcv2b3geOfjaRJazNLjyIdXqRxzNobXdLPwnpDHQlrhrTqFEoCQcT
+         nWADT1zurnsq4DSTak11d/tx5H/3UGB+XiZb4iPLEj56yfOrvZBjN06IpPwDtl6L82O8
+         jmzRSfe06Lpv3W/JcBZQXxyOGf2C4sUzsaBcfVzPLrrdRnH8WSF1GpYuES6rtRx8jfj2
+         JMGQ==
+X-Forwarded-Encrypted: i=1; AL+hErGjw0Yfjhx0dRe10QD7ZZ+YCPQ17GqdkTFG2ELc0TTUplOYnypJhGodwrBQlQ4dQYf8awATgc5PEH2afJOAS1s=@vger.kernel.org
+X-Gm-Message-State: AB4q+uELY/e1fyf1PdHW9z3P3E2w23CSDl/FUL3VmvOmT3YkZ92Pj0I3
+	DSDXb/d/jGFoiIYDVZ+Nt1nW3UP+24pIhYj+JkMXCCk2w84kgJSLll2GTlth7o1GQIBhWi1STB6
+	X6bSh3r0q+0HJClqLgW2Sq6ydKpbTIyI=
+X-Gm-Gg: AZFdTZfE45//N4rqjt4hNqP1m45eXWD6W6vyNqAS1ivSRecj7yFccSGPl4I03Xs182M
+	6Inocj5SYAmLYSR9FoV0Ct/2os5CQSOjpwCSLQu6YUn3AXoRXw6EGivo7JvHVViC5xLKqXJGWB6
+	0BGX58T729dki0SzW0j39ZvBDCIn/qPSZEaWZv9bn9CN8YD3B2f6UIUGugNuniuok+voroqfuMy
+	N3ULB/SsD/W7VnhKYHhbStFc1UzOxieNJLI2qDmePehhGukNiQ7nwWMmeGxAO7doDx++fsixWCS
+	2ZNYjom4m4naJylVosTrHspWjYcl29wtuoqDRBbODxciUNDPCOCbQ2fVLosHzUD+ti6hxBbwmSG
+	bpxZhvt5EB6ylafjSDES0eYO7CwxFUBtHsBviVyby16Ciym9zL0mEhW1CJ5QpM1elO5cuEeZUHU
+	Ug6lco1Wx/AGxogIx/P96F9GZjtsck2j4jDoZ/zPSsTrHN3DfJTqbW75u74O6JQXzzW8a1GcXIR
+	l6H1LQtIqSaZVg7yDUdTsynLmmNxnksUHITl1qQMzo4kJ5e5zpB+Tltx+mXYw==
+X-Received: by 2002:a05:690e:13cf:b0:67d:b34d:1315 with SMTP id
+ 956f58d0204a3-680500d6327mr1803211d50.51.1796999212232; Fri, 11 Dec 2026
+ 06:26:52 -0800 (PST)
 X-Mailing-List: linux-hardening@vger.kernel.org
 List-Id: <linux-hardening.vger.kernel.org>
 List-Post: <mailto:linux-hardening@vger.kernel.org>
@@ -66,66 +106,118 @@ List-Unsubscribe: <mailto:linux-hardening+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hardening+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261123-i6500-cm3-pmu-v4-4-5a9f5351688f@mobileye.com>
+References: <20261210183019.17580-1-daspreetam4@gmail.com>
+In-Reply-To: <20261210183019.17580-1-daspreetam4@gmail.com>
+From: Andy Shevchenko <andy.shevchenko@gmail.com>
+Date: Fri, 11 Dec 2026 16:26:15 +0200
+X-Gm-Features: Aa3M54qWkgD8Ym2oYRKDDg_CZnMBWTXvNgtMyBqvU_b14NNIBuvexQ5Kgwo8CcQ
+Message-ID: <CAHp75Veym6_e6eSzsrG0tdx+rEjwu7POvZfbu-=WR+Y_nmpvhQ@mail.gmail.com>
+Subject: Re: [PATCH v2] lib: add KUnit tests for parse_int_array()
+To: Preetam Sundar Das <daspreetam4@gmail.com>
+Cc: kees@kernel.org, andy@kernel.org, andriy.shevchenko@intel.com, 
+	linux-hardening@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Mon, Nov 23, 2026 at 01:37:14PM +0200, Vladimir Kondratiev wrote:
-> The CM3 of the MIPS I6500 multiprocessing system serializes the requests
-> of all cores, IOCUs and the hardware prefetcher before they reach the
-> shared L2 and the memory interface. It provides two programmable 32-bit
-> event counters and a 32-bit cycle counter to observe this traffic:
-> coherence manager requests, I/O and memory interface requests, AXI bus
-> utilization and PDTrace statistics. Each event is refined by a 64-bit
-> qualifier split into groups of bits (port, thread, command, CCA, L1/L2
-> state, ...), where a request is counted when it matches a set bit in
-> every group.
-> 
-> Expose the counters as uncore PMUs bound to the coherency-manager DT
-> node, using the GCR block already mapped by mips_cm_probe(). Events are
-> described by 'event' (config:0-8, 0x100 selecting the cycle counter)
-> and 'qual' (config1:0-63); a qualifier of 0 picks a per-event default
-> that counts every occurrence. Named events are provided for the common
-> combinations and double as templates for custom qualifiers.
-> 
-> Every cluster has its own CM3 and its own counters, so one PMU named
-> mips_cm3_pmu_<cluster> is registered per cluster found in GCR_CONFIG.
-> A cluster does not need CPUs, online or at all, for its L2 and memory
-> interface to be busy, so the counters of other clusters are accessed
-> through the GCR redirect block from whichever CPU runs the PMU. This
-> only requires the CM of that cluster to be powered, which is checked
-> in the CPC (CM core STAT_CONF) when an event is opened: the counters
-> of a powered down cluster are initialized lazily on first use and
-> events on it fail with -ENODEV meanwhile. A cluster that Linux booted
-> powers down with the last of its cores (CPC_PWRUP_CTL.CM_PWRUP is
-> left clear), so when the last online CPU of a cluster goes offline
-> its PMU is paused: counts are harvested, running events keep their
-> state but stop counting, new events are refused; it resumes when a
-> CPU of the cluster comes back. The counters are shared by the whole
-> cluster: events are system-wide only, pinned to a single CPU which
-> follows CPU hotplug; sampling, task events and the exclude_*
-> attributes are rejected.
-> 
-> Overflow interrupt not used, counters are polled with 250ms interval,
-> it is sufficient to guarantee no overflow with reasonable CPU
-> frequencies
-> 
-> Document the perf interface, the event numbers and the qualifier layouts
-> in Documentation/admin-guide/perf/mips_cm3_pmu.rst.
-> 
-> Signed-off-by: Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>
+On Thu, Dec 10, 2026 at 8:30=E2=80=AFPM Preetam Sundar Das
+<daspreetam4@gmail.com> wrote:
+>
+> Add table-driven KUnit coverage for parse_int_array()
+> in lib/tests/string_helpers_kunit.c.
+>
+> Test comma-separated integer lists, range expressions,
+> empty input, and invalid input.
+>
+> Signed-off-by: Preetam Sundar Das <daspreetam4@gmail.com>
 > ---
->  Documentation/admin-guide/perf/index.rst        |    1 +
->  Documentation/admin-guide/perf/mips_cm3_pmu.rst |  317 +++++++
->  drivers/perf/Kconfig                            |   12 +
->  drivers/perf/Makefile                           |    1 +
->  drivers/perf/mips_cm3_pmu.c                     | 1128 +++++++++++++++++++++++
 
-the other parts of this series looks good to me, as this is touching
-drivers/perf I'd like to get a Acked-by before applying it to mips-next.
+It's marked as v2. You forgot a changelog here.
 
-Thomas.
+>  lib/tests/string_helpers_kunit.c | 58 ++++++++++++++++++++++++++++++++
+>  1 file changed, 58 insertions(+)
 
--- 
-Crap can work. Given enough thrust pigs will fly, but it's not necessarily a
-good idea.                                                [ RFC1925, 2.3 ]
+...
+
+> +static void test_parse_int_array(struct kunit *test)
+> +{
+> +       struct parse_int_array_test {
+
+const? static?
+
+> +               const char *in;
+> +               size_t inlen;
+> +               int out_ret;
+> +               int out[5];
+> +               size_t out_count;
+> +       } test_cases[] =3D {
+> +               {
+> +                       .in =3D "1,2,3",
+> +                       .inlen =3D strlen("1,2,3"),
+> +                       .out_ret =3D 0,
+> +                       .out =3D { 3, 1, 2, 3 },
+> +                       .out_count =3D 4,
+> +               },
+> +               {
+> +                       .in =3D "2-4,7",
+> +                       .inlen =3D strlen("2-4,7"),
+> +                       .out_ret =3D 0,
+> +                       .out =3D { 4, 2, 3, 4, 7 },
+> +                       .out_count =3D 5,
+> +               },
+> +               {
+> +                       .in =3D "",
+> +                       .inlen =3D 0,
+> +                       .out_ret =3D -ENOENT,
+> +               },
+> +               {
+> +                       .in =3D "not-a-number",
+> +                       .inlen =3D strlen("not-a-number"),
+> +                       .out_ret =3D -ENOENT,
+> +               },
+> +       };
+> +       int i;
+
+Why signed?
+
+> +       for (i =3D 0; i < ARRAY_SIZE(test_cases); i++) {
+
+The 'i' is local to the loop
+
+  for (unsigned int i =3D 0; ...
+
+> +               int *array =3D NULL;
+> +               int ret;
+> +
+> +               ret =3D parse_int_array(test_cases[i].in,
+> +                                     test_cases[i].inlen, &array);
+> +               KUNIT_EXPECT_EQ(test, ret, test_cases[i].out_ret);
+> +
+> +               if (test_cases[i].out_ret) {
+> +                       KUNIT_EXPECT_PTR_EQ(test, array, NULL);
+> +                       continue;
+> +               }
+> +
+> +               KUNIT_ASSERT_EQ(test, ret, 0);
+> +               KUNIT_ASSERT_NOT_NULL(test, array);
+> +               KUNIT_EXPECT_MEMEQ(test, array, test_cases[i].out,
+> +                                  test_cases[i].out_count * sizeof(int))=
+;
+> +               kfree(array);
+> +       }
+> +}
+
+...
+
+>  static struct kunit_case string_helpers_test_cases[] =3D {
+> +       KUNIT_CASE(test_parse_int_array),
+
+In the code (string_helpers.c) it goes after get_size, so I would
+expect to have some correlations here as well.
+
+>         KUNIT_CASE(test_get_size),
+>         KUNIT_CASE(test_upper_lower),
+>         KUNIT_CASE(test_unescape),
+
+--=20
+With Best Regards,
+Andy Shevchenko
