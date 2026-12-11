@@ -1,88 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.17
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797006583;
-	b=U9sKOAQGgjIRQnkOafqeNcC7gw/6a+CT9fvKyYiEMyTZpP0TEvSD0zZHXNo2xOuYTdN/
-	 hQs4CQrKcU0+tF9L6KfUMKgxoMoXhzy0HfhomScYga6R8YtBNgBB8C8yfKi8ULNX34M8e
-	 flz7yYwfP7tzdNfELTnbPR3m5va8n7DvuBLzE9sqTUlnVqfLPa7FeMUmWvC0ov7lJrINA
-	 ZGnQd7SjNH5CoDbQFPHfXy778s2LDC0vy0JWebKaMLE58dOltVmoOuTDjz/Z2H6eeJKy3
-	 N3Qw4XPE9JTraVwaCAZcn6cypqjE3rK7VB47V8eRireZm3648ffgVWACyAkAuuiQJiA==
+	t=1797007556;
+	b=JuH+LtZhhHtxUm8gLjG75vqak3efcM6XRDOr9uXEKaX6p8OKL6InCQBoUGjwyPEKgOb3
+	 6eF/Q8q8tEhk6YTa6plXhAcvtDCWipLV3IDPw6/W6BdqOAx2YKq0eplcebWd5+xJZrMmQ
+	 VeNOLUyjFICrP+KloEYOx3q8OUvBxXuYUV6rlKsUqx30oJUOds2TB9CSRfEuOii53LCBk
+	 stesLaloeND6SLAKujATCVg/ItwHrVPNJb2leCnWFuU9spPKWhjsSKeVsYbnOlikKHcJX
+	 AN+GXT/3mhY50Yy5hGuv7+GPAinNJ1Xh4yMBz7Oouw9zMAjDrCGgvVA3200n0hrv32w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797006583;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=+blxTaKbmTxdHg3FaltMf296XX54d03qD/42Yw7HdRw=;
-	b=SfhUhywAJwa0TR9DfpTxekpk7tOcg9nNVFCco51ww90CDM3wnvOkVCzrmc4TR5eck4rg
-	 LQjGP5OvoYvl0xUV29fdCU/7nCuIinQBWaxxCAvPtk23Y81bJufAq3vIbGIGKXS23ypWt
-	 MIJwTzAO1YTiEyudiWUKNT7913Sk/iNRi+WJ/CCCOeRsIRnRzp+s2+jSZC94hSH3aU/ui
-	 YLmzxm96QNleZJ872Sj4LtQ+9QBIIC50P5wwMSNADv8UiHF5e4ID9fXmmd1adbXzeA6iV
-	 zeMXNFFz7NK41Z5RFpQbxDgPmbUAZP1yDVd90hiubM4l8CGnvhY1MyBAFV3Nny3NS/Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797007556;
+	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Rspamd-Server:X-Rspamd-Queue-Id:
+	 X-Stat-Signature:X-Spam-Status:X-Session-Marker:X-Session-ID:
+	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
+	bh=Ih/989HXs6y/Q1GU+T4MGfuutmaQRxU2sFFOE4fX8VY=;
+	b=zS4VPaDeSa4rNIijw4s78rJqmbY69yoCJQVhMAXiZF3eREkpU7C92O+gxXlhpyK5/cVP
+	 Mo7SaYRaaiYIxil0E4XQW+Rwk7Zxwxtl6T2yMuZeDxLkXnOymHTc54mO7lwsYJML5a2tK
+	 psddu+qgGvWxoNKrom0FilIQceF2KEOitmMP1LWy81EY9TbdCs6X8EWhf03rdXXdLLmzU
+	 U7J3XUPkVxB3wU0K2s7QN5lx3gWYn581ncR1gHev9Nn6EFTSk0nOz9iUIOhX2B4kMTmXt
+	 1Lpc25K8qREvV+wsK6onYZXn4rI/YSuKHSL4KE0rZlZoH0cS8KMIUy4BLsHXeYz8P7w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=cTyh4wef;
-	arc=none smtp.remote-ip=209.85.128.48
-Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=goodmis.org;
+	spf=pass smtp.mailfrom=goodmis.org;
+	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b="61vs/D+k";
+	arc=none smtp.remote-ip=216.40.44.17
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21E25606A31A
-	for <linux-hardening@vger.kernel.org>; Fri, 11 Dec 2026 16:29:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 21E25606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06280606A330;
+	Fri, 11 Dec 2026 16:45:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 06280606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=cTyh4wef
-Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4ba013938d7so10244675e9.2
-        for <linux-hardening@vger.kernel.org>; Fri, 11 Dec 2026 08:29:42 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1797006581; x=1797611381; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=+blxTaKbmTxdHg3FaltMf296XX54d03qD/42Yw7HdRw=;
-        b=cTyh4wef3/+9IOilXmFqfrYaUMTdkRa/5CNaU4J0psqZ9+uHAbFE4gxwMJDsCnJlWp
-         +5Jk1nvhmXri/t7MXtYYKLIofETb+VbttAlHc+iBJIZ+YJTEx7b9ehUV2lDCQ4hLBIhQ
-         Ajci0l3P2lvJlYWwV44OZD5sIk1TKClblPMBSmKLx4yybR/5wmQwatXBmSsIjZ+w358M
-         ENau1ABgQB68IklwPHG+brerFAoF/Afil96VaRUAj36RMa6odZbTkDh+x4rBLQtsfIv7
-         O1fhp2VPfHdZNdn/qkRHQvELQqtxWYPZ49lVhVim4RjpYXOVA3MWVDKauf5klTaG99kQ
-         04+A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797006581; x=1797611381;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=+blxTaKbmTxdHg3FaltMf296XX54d03qD/42Yw7HdRw=;
-        b=K5crAH5fDwk/QOoIBGH4dVb/l/MK0IqzqYjEEj76J8SLi24HS2z7r2jwQCUVF+q9Nh
-         Evk1D1DchGzU2t+pYpLOvmD/Drg/dylAYfCO82UyW/EfIKFDtjIsoK8C9JHhGJvgTNxX
-         7kFrRmE6EeSVredKhJWX95zCXZ0EB6hT8IgfNVRWNYT2AjFRiOFQgjeBRzZkMlx6fjtd
-         8QGcqGkmOoozPYLcSsxlR/JQSftlnQ6EEptBUD9DNGv5E9RWqVwOMbPcbLSutMA7yh1t
-         YSLCDybdk8SREtlZv11wLr0HmQsnmwEuszQQxR+N9t3/MtJxRUCBK8XZvJoMD1ZqtEVr
-         7K0A==
-X-Forwarded-Encrypted: i=1; AL+hErGEG9eHmSUZc74eAzVxbBs3LLzf9HYre6wyPDLoSF5bwy1ytti4iW8I3zLiZkfuN7h4oX9b2iYpk0gQ129eLfk=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8ozxHvEmRJeee/08+CmvGA09pJQQUtL1sEieEHk+vYz+0JuxOh
-	j+ydz1aCAIe8w/sz82vIrd/yqK4a6n1Q3wN2nfQosyJL08a9eRNn3yHJcxdFzdrguZM=
-X-Gm-Gg: AZFdTZf9UfufsdvXW0jLpDdZb7O2CEFEY4j1e5jfzJ/b80d/qNFyb3IcpM5VnizSvx4
-	iIHVKRyupfdx7LAxZa/jB+SAkSFNHppBDkw32qdStNlSTqM+YX4Pk76GV2DtAZ9RC9o4AAq8nJU
-	g9KtnCmK/gtYzUVmts4/keqUvlv/GUQVRQ+tq41xYj+W3/KXbFcQKxAK1FgUv+I+X0m9RuODkWI
-	SgQy373nmqdD534fE1rUtzI5jX49Ey5Kc0WpLcLzXNrPN1ABhP3ydE3kdxfiLgftmulsgDWnNOq
-	Hlv2mhyPx6b6Tg1x+KRRQqa9lv3NwiRHE0sUMVd+DTkeyyS19xmddjAy/kEYqj9HFTvlnxF6JUR
-	57rLDbksQrEk6qa8FpLwKZtrT6HYbDGIobYq6UVcvvRlVmbtxnEo1K6TzMtdIHfw3wZZQnYAbpI
-	oGwuYRZA4cCZTGiA5LorrIRPv1S5/CjjAMnArhG61Nz6f0t4gqbu36TyYKq33KU1AwM9J2vrD7y
-	FwEGDuImBupVzq2ZRFEIMZEqiF3tnT/lGDAGhEejWD3n6PdihL9eKcgDsTzBzb59mIlrTlMQ6ac
-	h09K78JZ2gixH3nYKjWRHPrX0Ro4gry6LmlJYQ==
-X-Received: by 2002:a05:600c:6995:b0:4bb:d46d:a400 with SMTP id 5b1f17b1804b1-4bc27a47310mr64536645e9.25.1797006581309;
-        Fri, 11 Dec 2026 08:29:41 -0800 (PST)
-Received: from [10.11.12.111] ([79.115.63.240])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e34290bd2esm7108966f8f.47.2026.12.11.08.29.39
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 11 Dec 2026 08:29:40 -0800 (PST)
-Message-ID: <84b1f79e-b57a-4ed0-aea5-54b678da4032@linaro.org>
-Date: Fri, 11 Dec 2026 18:29:39 +0200
+	dkim=pass (1024-bit key, unprotected) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=61vs/D+k
+Received: from omf02.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id 0164EA8892;
+	Fri, 11 Dec 2026 16:45:46 +0000 (UTC)
+Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf02.hostedemail.com (Postfix) with ESMTPA id CABFE8000F;
+	Fri, 11 Dec 2026 16:45:26 +0000 (UTC)
+Date: Fri, 11 Dec 2026 11:45:24 -0500
+From: Steven Rostedt <rostedt@goodmis.org>
+To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+Cc: Borislav Petkov <bp@alien8.de>, Chris Down <chris@chrisdown.name>,
+ Andrew Morton <akpm@linux-foundation.org>, "Liam R. Howlett"
+ <liam@infradead.org>, Jeff Xu <jeffxu@google.com>, David Hildenbrand
+ <david@kernel.org>, Vlastimil Babka <vbabka@kernel.org>, Jann Horn
+ <jannh@google.com>, Pedro Falcato <pfalcato@suse.de>, Mike Rapoport
+ <rppt@kernel.org>, Suren Baghdasaryan <surenb@google.com>, Michal Hocko
+ <mhocko@suse.com>, Kees Cook <kees@kernel.org>, Andrey Vagin
+ <avagin@gmail.com>, Alexander Mikhalitsyn <alexander@mihalicyn.com>, Shuah
+ Khan <shuah@kernel.org>, Oleg Nesterov <oleg@redhat.com>, Masami Hiramatsu
+ <mhiramat@kernel.org>, Peter Zijlstra <peterz@infradead.org>, Jiri Olsa
+ <jolsa@kernel.org>, Thomas Gleixner <tglx@kernel.org>, Ingo Molnar
+ <mingo@redhat.com>, Dave Hansen <dave.hansen@linux.intel.com>, "H. Peter
+ Anvin" <hpa@zytor.com>, Andy Lutomirski <luto@kernel.org>, Catalin Marinas
+ <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, Mark Rutland
+ <mark.rutland@arm.com>, Huacai Chen <chenhuacai@kernel.org>, WANG Xuerui
+ <kernel@xen0n.name>, Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt
+ <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti
+ <alex@ghiti.fr>, Heiko Carstens <hca@linux.ibm.com>, Vasily Gorbik
+ <gor@linux.ibm.com>, Alexander Gordeev <agordeev@linux.ibm.com>, Christian
+ Borntraeger <borntraeger@linux.ibm.com>, Sven Schnelle
+ <svens@linux.ibm.com>, Vincenzo Frascino <vincenzo.frascino@arm.com>, Paul
+ Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>, "Serge E.
+ Hallyn" <serge@hallyn.com>, Jonathan Corbet <corbet@lwn.net>, Randy Dunlap
+ <rdunlap@infradead.org>, linux-mm@kvack.org,
+ linux-hardening@vger.kernel.org, linux-kselftest@vger.kernel.org,
+ linux-doc@vger.kernel.org, linux-security-module@vger.kernel.org,
+ linux-trace-kernel@vger.kernel.org, x86@kernel.org,
+ linux-arm-kernel@lists.infradead.org, loongarch@lists.linux.dev,
+ linux-riscv@lists.infradead.org, linux-s390@vger.kernel.org,
+ linux-kernel@vger.kernel.org, kernel-team@meta.com, sashiko-bot@kernel.org,
+ Jiri Olsa <olsajiri@gmail.com>
+Subject: Re: [PATCH v4 0/4] mseal sysmap: Choose system mapping sealing at
+ boot
+Message-ID: <20261211114524.5ce24fe2@gandalf.local.home>
+In-Reply-To: <axq_lF4hftlq50IK@gremlin>
+References: <cover.1796862702.git.chris@chrisdown.name>
+	<20261210004620.GDaxn2XBext3fuAx1Q@fat_crate.local>
+	<20261209203133.6942f991@robin>
+	<20261210015921.GGaxoHed-JVVbEFUVN@fat_crate.local>
+	<20261210092313.78d1a4a0@gandalf.local.home>
+	<axq_lF4hftlq50IK@gremlin>
+X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-hardening@vger.kernel.org
 List-Id: <linux-hardening.vger.kernel.org>
 List-Post: <mailto:linux-hardening@vger.kernel.org>
@@ -92,100 +94,246 @@ List-Unsubscribe: <mailto:linux-hardening+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hardening+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 4/4] mailbox: goog-mba: Introduce the goog-mba mailbox
- driver
-To: Douglas Anderson <dianders@chromium.org>,
- Jassi Brar <jassisinghbrar@gmail.com>
-Cc: Krzysztof Kozlowski <krzk@kernel.org>,
- Joonwon Kang <joonwonkang@google.com>,
- =?UTF-8?Q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>,
- Subhash Jadavani <sjadavani@google.com>, Lucas Wei <lucaswei@google.com>,
- =?UTF-8?Q?Uwe_Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>,
- Brian Norris <briannorris@chromium.org>,
- Peter Griffin <peter.griffin@linaro.org>,
- "Gustavo A. R. Silva" <gustavoars@kernel.org>, Kees Cook <kees@kernel.org>,
- linux-arm-kernel@lists.infradead.org, linux-hardening@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-samsung-soc@vger.kernel.org,
- Juan Yescas <jyescas@google.com>
-References: <20261211025619.3129204-1-dianders@chromium.org>
- <20261210185604.v4.4.I5cef580a62c86ba6c3465ad336fa509afbdf1476@changeid>
-Content-Language: en-US
-From: Tudor Ambarus <tudor.ambarus@linaro.org>
-In-Reply-To: <20261210185604.v4.4.I5cef580a62c86ba6c3465ad336fa509afbdf1476@changeid>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
+X-Rspamd-Server: rspamout04
+X-Rspamd-Queue-Id: CABFE8000F
+X-Stat-Signature: sn7idtxhcrhqexoi8gfha3ram6ewhp1d
+X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
+X-Session-ID: U2FsdGVkX18BG5ZyKF2EbnCfwtbglRs068RRTx3q1Oo=
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=Ih/989HXs6y/Q1GU+T4MGfuutmaQRxU2sFFOE4fX8VY=; b=61vs/D+kb3TPJCaHKMGygMWGwPqgo4tMfiIXUtSXJ9oWckkBDbcBgJZWdNlnNeemabWZ4NetII//xV/wpkZc9ci6oViZXgF6f5MwA78+Hknspr3z3gxjV8H34C8Ujtq5h0JIhnDnNI/3dv8lu2ue7zg9ps0i9eGTYKI3X+Gbhyw=
+X-HE-Tag: 1797007526-374734
+X-HE-Meta: U2FsdGVkX1966hcgjh7hudlIhxoXk+Nkn4s+pXn/QbIoqSxFcTG0ZBCGddR8vedyeQyGaV3TjMZdQfwwlNAH8JngLaO19wU1jyI4RjxkjI/a2krPfl4l+jKzZA0wGThssvl4B2ApsUh6tXn1jrF/kssoIaYLzKGYE26tE6Ro2WDoYvh5Dfl2OR+4AuTNjPd5Y29bHD3HhnEfqsqdxPs0B8uKh3ewLKt32u5qLoUmfzOoitnZ3lF8GggabmtEOLEWJ/PbKRSDFN++T8+A1ym+CdeRtb5KMBfCRTvgwSkoZc+YcnhjCZO1rPgvJm3lXAgXsqSCCjq7l0aLAfGob15UdADq/Q5Vd4r3
 
-Hi, Douglas,
+On Thu, 10 Dec 2026 15:30:00 +0000
+"Lorenzo Stoakes (ARM)" <ljs@kernel.org> wrote:
 
-Reviewed-by: Tudor Ambarus <tudor.ambarus@linaro.org>
+> TL;DR - (IMO...) Boris is right. Steven is confused.
 
-A few comments below, none blocking.
+Funny, because I thought Boris and I are in agreement ;-)
 
-> +/**
-> + * goog_mba_rxq_send_data() - Mailbox send_data op for RX queue mode.
-> + * @chan: The Linux mbox_chan structure associated with the mailbox.
-> + * @msg: Unused; TX is not supported on RX-only queued mailboxes.
-> + *
-> + * Return: Always -EINVAL.
-> + */
-> +static int goog_mba_rxq_send_data(struct mbox_chan *chan, void *msg)
-> +{
-> +	struct goog_mbox_info *goog_mbox = chan->con_priv;
-> +
-> +	dev_err_ratelimited(goog_mbox->mba->dev,
-> +			    "%pfwP: Cannot TX on RX-only queued mailbox\n",
-> +			    goog_mbox->mbox.fwnode);
-> +	return -EINVAL;
+> 
+> On Thu, Dec 10, 2026 at 09:23:13AM -0500, Steven Rostedt wrote:
+> > On Wed, 9 Dec 2026 17:59:21 -0800
+> > Borislav Petkov <bp@alien8.de> wrote:
+> >  
+> > > People have gone nuts with that LLM gunk and trust it almost blindly. Yeah,
+> > > yeah, it does find a lot of sh*t but sometimes it is just way off.  
+> >
+> > Yep. But it does help in the review workload for me. When I see sashiko
+> > responses to new patches, I'll read them before reading the patch to make
+> > sure that sashiko's reviews are not bogus, and let the author know if they
+> > are. But if sashiko's reviews are fine, I just wait for another version
+> > before even looking at the patches. I'll read the change log to see if the
+> > work is useful or not, so the author doesn't do too much work fixing
+> > sashiko issues when I'll nak it anyway ;-)  
+> 
+> Since we're chatting on a series I'm maintainer for, let me be clear - no
+> to this concept :)
+> 
+> Based on my experience (and I'm getting exasperated trying to talk on AI threads
+> based on actual experience to what feels like a brick wall) this isn't the case.
 
-maybe -EOPNOTSUPP?
+I'm sure you and I probably have different experiences here. The above is
+*my* workflow. I wasn't telling others what to do.
 
-Either way the client never sees it: msg_submit() treats every
-send_data() error as "retry later", so a refused message stays at the
-head of the channel's queue, no tx_done() is called, and a blocking
-mbox_send_message() only returns -ETIME after the timeout.
+> 
+> People send total crap we don't want. They get a sashiko report. They respin
+> it. They respin it again. Sashiko gets stuff wrong. They respin it wrong. It
+> gets stuff right, they respin it using a crap solution.
+> 
+> And that can go on FOREVER by the way. And don't get me started on the 'not this
+> patch but' stuff.
+> 
+> Now you have 10x the amount of mail to get through/mark read/figure out,
+> the code has expanded significantly and the whole thing is total nonsense
+> anyway.
+> 
+> Sashiko is a very useful tool as a BUG CATCHER. It doesn't do REVIEW.
 
-I think the core should fail messages the controller can never send:
-keep retrying -EBUSY, plus -EAGAIN and -ENOSPC which some controllers
-use for a full queue, but drop the message on any other error, report
-the error through tx_done() and a blocking mbox_send_message(), and go
-on with the next queued message. I can send a patch if that sounds
-useful.
+Well, for me, the AI patches I get are mostly bug fixes, so Sashiko has
+been a very good reviewer on those. Because what happens is that the bug
+fix being sent to me can cause another bug, and Sashiko usually catches
+that.
 
-cut
+I haven't received many (any?) patches for new features. Where I can see
+this being a completely different story. If you are receiving AI patches
+for new features, I'm sure you are getting crap you don't want. It's likely
+a "this feature handles my specific situation" where a real change would be
+something that should be much more broad. But people using AI likely don't
+know to do that.
 
-> +	/* Start with all interrupts disabled and cleared */
-> +	writel(0x0, goog_mbox->iomem + GOOG_MBA_CLIENT_IRQ_CONFIG);
-> +	writel(GOOG_MBA_CLIENT_IRQ_STATUS_MSG_INT | GOOG_MBA_CLIENT_IRQ_STATUS_ACK_INT,
-> +	       goog_mbox->iomem + GOOG_MBA_CLIENT_IRQ_STATUS);
-Sashiko flagged this on v3 and again on v4 (part 4 of
-https://sashiko.dev/#/patchset/20261211025619.3129204-1-dianders@chromium.org):
-the startup ops deliberately don't clear MSG_INT so pending RX messages
-aren't lost, but probe does, acking a message the remote posted before
-probe without reading it. Clear only ACK_INT here?
+Thus, for the onslaught of AI patches I'm getting, I like the full AI
+review as I've had many more real bugs reported than "no that's not really
+a bug".
 
-> diff --git a/include/linux/mailbox/goog-mba-message.h b/include/linux/mailbox/goog-mba-message.h
+> 
+> >  
+> > >
+> > > No matter what, the only thing that holds true is that a human needs to look
+> > > over. So yeah, it sure does help with review but at the end, one needs to
+> > > review the review. I am sorry but this is the experience I'm making in recent
+> > > months.  
+> >
+> > Agreed, but I've been of the mind set that the human looks at the code
+> > *after* AI has finished the review. A human should look at the AI comments
+> > to make sure they are not bogus, but when the AI has comments, that patch
+> > falls to the bottom of my priority list until those comments are addressed.  
+> 
+> I mean I'm glad that works for you, as above absolutely the complete opposite in
+> my experience.
+> 
+> You end up with MORE to review, MORE volume, and I find the people are more
+> difficult to deal with because they just respan 7 times (or more likely
+> their LLM did) for sashiko.
 
-> + * 2. Queued RX mode (google,rx-queue-payload-words):
-> + *    Exposes a single receive-only channel backed by a hardware circular queue
-> + *    of fixed-size slots. TX is not supported (send_data() returns -EINVAL).
-cut
+I also use patchwork, and only look at patches that are in patchwork. I
+ignore most the stuff in my INBOX. This makes it really nice for those that
+send you 10 different versions in one day, because patchwork only shows you
+the last version. All the other ones are marked "Superseded". You can look
+at them if you want, but by default, they are hidden.
 
-> + *	  completion before sending regular messages; violating either ordering
-> + *	  requirement triggers a one-time kernel warning and returns -EBUSY
-> + *	  from send_data(). Setting @init on a non-queued mailbox is rejected
-> + *	  by send_data() with -EINVAL.
-The comments might let the reader think that the core does something with
-the failed, but it's not the case as per my goog_mba_rxq_send_data()
-comment.
+> 
+> My inbox is already a disaster and I dropped all my reviewerships over this
+> AI flood (I simply don't have the bandwidth or sanity for that), and yet
+> there is more and more.
 
-Maybe add a short paragraph on the overview and refer to it from both places,
-e.g:
- * Refused messages: a message the driver cannot accept (TX on an RX queue,
- * @init misuse, wrong payload size) is a client bug. The refusal is not
- * reported through mbox_send_message() or tx_done(): the mailbox core keeps
- * the message queued on the channel and may still transmit it later.
+Hence why I use patchwork. I tell people, if they don't Cc'
+linux-trace-kernel, it doesn't exist for me. Now for the patches that don't
+go there, I still have my internal patchwork that reads my INBOX and it too
+only shows me the last version.
 
-Cheers,
-ta
+> 
+> >  
+> > >
+> > > Because even if it says "all good", it still doesn't have the creative
+> > > thinking to actually even question a patch and say: why are you even doing
+> > > this?!? This is a totally stupid thing to do, you should do it this way
+> > > instead, or, no, don't bother doing this at all, this is not going to happen.  
+> >
+> > Agreed. But I have stopped having to tell people to fix the stupid things,
+> > which AI has been good at telling them about. But at the end, it is a human
+> > that makes the final decision.  
+> 
+> Honestly, your recent posts sound like you just woke up yesterday and
+> noticed the AI slop problem.
 
+No, I've been talking about this all year too. I'm the one that first
+brought up that we need a tag to notify maintainers that a submission was
+created by AI. My recent post was about me for the first time using AI for
+a patch and realizing that it really did all the work. It had nothing about
+being on the receiving end but everything to do with being on the sending
+end.
+
+> 
+> I would suggest listening to those of us who've been dealing with this for
+> months and months and are somewhat at the end of our tether with it.
+> 
+> And again, I'm glad that somehow works for you, but all my experience of
+> this is the complete, diametric opposite.
+
+Perhaps its the tooling you are using. I've given up using my INBOX as a
+patch receiver long ago. I'll still go through it and reply, but I skip a
+lot unless I know the person sending the email. Which is why it hasn't
+bothered me. Yeah, it's annoying going away from your desk and coming back
+with over a 100 email patches. But I use claws-mail which has a quick
+keyboard shortcut to select a thread as "read" and I move on. I'm told mutt
+has similar features.
+
+Masami used AI to create his own custom email client that does all sorts of
+shortcuts. I need to get that from him.
+
+
+> 
+> Sashiko is good at finding the bugs people don't notice. It serves a
+> purpose. But that comes AFTER we decide whether or not we want the thing.
+> 
+> We explicitly have an embargo in mm because of this.
+
+Probably because mm gets many more patches that add enhancements than just
+bug fixes. The tracing subsystem gets mostly bug fixes. I probably can
+thank eBPF  for that, as when people want custom tracing, they most likely
+just create a eBPF program to do it for them and they don't need to modify
+the tracing subsystem.
+
+> 
+> >  
+> > >
+> > > Unless we decide to relinquish control and we all can go shopping and let AI
+> > > do everything. I pity the humans who would do that...  
+> >
+> > One thing I've started noticing is the AI code tends to be harder to
+> > maintain. One specific thing it loves to do is to duplicate code all over
+> > the place. I guess it could be taught not to do that, but for AI, duplicate
+> > code is not an issue. But for us humans, if we make a change, we need to
+> > know where those duplicates are. Having helper functions is much better.  
+> 
+> It's so much more than it is duplicative, in general it _can't write kernel
+> code to save its life_.
+> 
+> Not unless it's _entirely_ mechanical.
+> 
+> BTW I don't know why you write this in a tone like you're trying to save
+> the LLM's feelings though? 'But for us humans'? What?
+
+Heh, interesting take on my "tone". I have no care for an LLM's "feelings".
+The point of the above is that AI can likely handle crappy design better
+than humans can. But that's not an excuse to allow there to be crappy
+design.
+
+> 
+> Either kernel code is upstreamable or it's not, end of discussion.
+
+My comment above did not in any way, shape, or form, disagree with the above
+statement. So there's no discussion to be had. :-/
+
+My discussion was pointing out what AI can handle and what humans can. It
+was not saying that the Linux kernel should allow this shit because AI can
+handle it. Because what's in the kernel should most definitely be something
+a human can read.
+
+> 
+> >
+> > That is just one example. I'm sure there's more where AI's code generation
+> > is great for the current environment, but it may not be best for adapting
+> > for later changes (unless a human tells it to).  
+> 
+> Absolutely ludicrous. Whose feelings are you trying to save here Steven,
+> it's an algorithm??
+
+It's absolutely ludicrous that you think I'm talking about feelings! The
+above is stating that AI can only learn when a *human* teaches it. I'm
+using "human" to point out where humans are needed. It has nothing to do
+with being *nice* to a bot. :-p
+
+> 
+> 'It may not be best for adapting for later changes' IT ISN'T
+> UPSTREAMABLE. It's crap.
+
+Boy, you really are misreading what I'm talking about.
+
+> 
+> The human pass is critical, a human brain is critical.
+> 
+> 	AI + SKEPTICAL expert = force multiplier.
+> 	AI + anything else = complete f-ing disaster.
+> 
+> I deal day-to-day with this crap, banging my head against the wall
+> wondering why I'm having to put up with it.
+
+Unfortunately because it's here to stay. We need to come up with ways to
+handle it. Banning it will only postpone the inevitable.
+
+> 
+> Then I try to give input to AI threads where I have to SHOUT to even be
+> heard while people pontificate about AI this and AI that.
+> 
+> And then I come to a thread on something I maintain here
+> and... yeah. Really looking forward to some time off quite honestly.
+
+Please take some time off and relax. You deserve it. It really sounds like
+this is taking a toll on you and I do care about how *you* feel.
+
+Cheers!
+
+-- Steve
