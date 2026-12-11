@@ -1,116 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=65.109.113.108
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796962689;
-	b=G3sxwrxFBFK7C61w8DC2VYTPhNKrKfXVp4Y9SzKgFxLFlzE+xb5U/NT6VhUVj+1+YzfC
-	 5mZeHPtXpw/FZZIw9kurMJDi00n9r3eeqt6Nt3uNTvrr6WFWh4beULQ1+BVaFCYCKrxrM
-	 tlyMOx+h87VCkAM6LpBiQBzsoxCS+QHtfAFDAcwf2N8LMI4gkNtA5JDkvPuhLx7RnUY9S
-	 OCBhncYPdk25zFbmBD+htyaRrAfu7w6JPAOTMLSXWcyPF74iZ29+/8/IJxVJBVpeMm383
-	 izVoLqnMuMzAObKvAjS+77SssOwD58Azo6hH0KJJedADx/iyDNAhvKNLgjx3pYIxWWQ==
+	t=1796965008;
+	b=HweMOoGuL8tw+sMHmUHPPsdqNKskk5mbgr46fDaYoZSMre/uJEnKDtvquOANTMrMj6Ui
+	 eo0nnKY62IPRownAtzi2mSWhwcG4iP45i3xE+KTVoLc4tVOeEQDPtrazFOCDNdPczntDL
+	 Ca5WaAWXmckgjJMQZgtNVNu5X+l/mW22a9YeeMZi6HA9etuK+5LGrv9WpR85NMnhB4OGq
+	 NB++0fmFMGeClrWuALAQVbMXCoDYyCuW/fYEEpr2rmgN1dRL4AYBTxYP0+B4tMu+NTyR7
+	 t4J7GmBgVa5CWhS+t2zJA8svcaYDBh71ZyRRWzSyuP2HZsTikEDQdnxly8+fFaIvqNA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796962689;
-	h=DMARC-Filter:Received:X-Virus-Scanned:Received:DKIM-Signature:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=duIPwc5EpkkHpss7Cwzm0fEH3lKsD7Gp31weqOw3X7Q=;
-	b=XcDLLrjieD5In/X9Th+C6elrrQtacReul31Z6Wfh9P3j804TxzmggwTBROHNUg+2WZn7
-	 wx7YkDUO6HqmJJMo75PcaMiPieYpiphGIycCMf8BpE+6fbpY+SMKTCqBbVJnkfBGSOM6O
-	 Cd1Z8NJ1k0DrASCPMeHkCaR/E4EW5JpL4O4YCuN/MKHSauU/7c8zOIKAFPiGOUwdmKRnQ
-	 vgMXEIxOq6bQQptGZ0XBXShglwxsgPwOtctoex5xQB/C5TmefpMGPshPu2RaFWq5ULmWA
-	 IMSzXaQowvjHA1/04iLl0/hp+aDpMzLL3oL0QS6O7jxZbp29niVThLWTkhwPOQgsluA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796965008;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:From:Content-Language:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=j0CDF8aOAN5TSdVqRrcoNRxwn8lLpBRBF5fLO7takHY=;
+	b=5SjalexWweOVuD5PfDNULnXsxheFvGd3YzLBsOtFuNafYl5qRFgPs8mFNnQZqUY07qNk
+	 PjK2zU88xlSpvZtZsGFxckSfoWlmNLFfeIEVe8kKrYLsWEVPFKMeFD79nELmfVD79C9pJ
+	 qRVncgToojRR0qDuXm5fgLCN9VZ7Wz1Z0HYPwJHEY/iuuvr/aaZPCpQvgFudJpEbtmKoa
+	 xxoNSliIQVZAUPYnal315uelvQlNM0vvD7+0W8gpZloCG8uARnY6I7VvsmogiQNwho2NT
+	 Ptl1WI+Gauu/CgXyFqtr/MvVhe56AU9X0CwwhqKHkV9wQa7kFnUv6R9Ivkig2T1Y/gA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=alien8.de;
-	spf=pass smtp.mailfrom=alien8.de;
-	dkim=pass header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=amiNVFrc;
-	arc=none smtp.remote-ip=65.109.113.108
-Received: from mail.alien8.de (mail.alien8.de [65.109.113.108])
+	dmarc=pass header.from=collabora.com;
+	spf=pass smtp.mailfrom=collabora.com;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=IGYBv1iY;
+	arc=none smtp.remote-ip=148.251.105.195
+Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F918606A31A;
-	Fri, 11 Dec 2026 04:18:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8F918606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=alien8.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=alien8.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26F2E606A325;
+	Fri, 11 Dec 2026 04:56:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 26F2E606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (4096-bit key) header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=amiNVFrc
-Received: from localhost (localhost.localdomain [127.0.0.1])
-	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTP id 8620340E00B8;
-	Fri, 11 Dec 2026 04:18:06 +0000 (UTC)
-X-Virus-Scanned: Debian amavisd-new at mail.alien8.de
-Received: from mail.alien8.de ([127.0.0.1])
-	by localhost (mail.alien8.de [127.0.0.1]) (amavisd-new, port 10026)
-	with ESMTP id sRQZXi7qWja9; Fri, 11 Dec 2026 04:18:04 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=alien8.de; s=alien8;
-	t=1796962684; bh=duIPwc5EpkkHpss7Cwzm0fEH3lKsD7Gp31weqOw3X7Q=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=amiNVFrcU4vOHNyuKyHDf7CJ4ZlLNYrhSQ56nVdn1JBdIqqNrkMUe2HqfnAGhPtL8
-	 OGRq0DEOtmpKPnH5MSnwS2jtbkNxNGKwynuqIw/Bi+gQ0H161yZcUeiHKQwzkytKrU
-	 EPS5LAhLglN+2fKhgIu24OdsGE7ezdgLZDYZ02jkXVw0AVCrEHTFN2IbdKjzcAkUga
-	 W8kF2TBAQxo5U4WrnQS3AR42+xJV8dl+q/TTj/RUVGIaBUq7zzm5NOQjamuaJKPgCP
-	 jcgqBdiS8eCxRbjq58uSLVLK16Ckcb40wW/2jUXn/lZFDhiGOYM6jOPyCcYlle+MwX
-	 4hlShW4LTdS9IHWIZpqF7OMzHkE20JFdtZd3A7goI+xiiA20A6Zhdjtrkk4p5ru1gg
-	 1qqmbBdLVbJhh0Xzfyke0PZXk+MgIc+U7hPB4QMwxL1o9sLcKMfrQVIMfw985gUL6l
-	 FKS7h9HJ95g1JIrCTkrlRm+U+vv3qSKpWJUabquVS+09F03G55beR34FIBgZPnQ30b
-	 BOPynvoBcUZVCh0cqnmTTDeo/mOqUaq9qsyt3IJsursbOi/mw50lPkwDYooXrk001v
-	 B3lfyC6upxfeE7Sn125EmAkG7rhhKR2u6+WK8iebbuO9RssDxLk4HnJyUuHTSYJB9D
-	 cisZDjkqn/4y2YRpsyWzWgSA=
-Received: from stx.tnic (unknown [IPv6:2600:1700:38ca:c00::2b])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (P-256) server-signature ECDSA (P-256) server-digest SHA256)
+	dkim=pass (2048-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=IGYBv1iY
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
+	s=mail; t=1796965006;
+	bh=OpUTwU7gazq9tSH6iTNEs1crOgKTtNdKqt/Ay1qJObM=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=IGYBv1iYbGzy5VdbrTxbHdp6ix3hEh5Duygk3dZu0YmNd4kN7NPw3wtAZ7gyvUdbZ
+	 Q5mU6oHnvSg50eiRCZT9bFQjOxg/HaFhmPLH9CwPFF3N5+vrmHU7C7tNqL0flbn+PI
+	 JeBK0eol64QGPoIKdkMl/Ak+PYeOr08Xk9rhYA4slalfsOUW0Yrpy9UQBfoCnHM2fO
+	 P5cK83HXnKnNYk1U//46LHYKX3CnNWMLCIN/VieDUADgWPgnIdmUlo02Fw7fF5lEgP
+	 SwNwy4OF+nmdQnOCEGCpyM68yAaNjOFHF6wkN31QAXhV6zU5QWGgRb6oUwpF4MOZ8i
+	 XgQDQDhH7OUTw==
+Received: from [100.64.1.21] (unknown [100.64.1.21])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTPSA id 5BDF640E0219;
-	Fri, 11 Dec 2026 04:17:02 +0000 (UTC)
-Date: Thu, 10 Dec 2026 20:16:59 -0800
-From: Borislav Petkov <bp@alien8.de>
-To: Steven Rostedt <rostedt@goodmis.org>
-Cc: Chris Down <chris@chrisdown.name>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Lorenzo Stoakes <ljs@kernel.org>, Jeff Xu <jeffxu@google.com>,
-	David Hildenbrand <david@kernel.org>,
-	Vlastimil Babka <vbabka@kernel.org>, Jann Horn <jannh@google.com>,
-	Pedro Falcato <pfalcato@suse.de>, Mike Rapoport <rppt@kernel.org>,
-	Suren Baghdasaryan <surenb@google.com>,
-	Michal Hocko <mhocko@suse.com>, Kees Cook <kees@kernel.org>,
-	Andrey Vagin <avagin@gmail.com>,
-	Alexander Mikhalitsyn <alexander@mihalicyn.com>,
-	Shuah Khan <shuah@kernel.org>, Oleg Nesterov <oleg@redhat.com>,
-	Masami Hiramatsu <mhiramat@kernel.org>,
-	Peter Zijlstra <peterz@infradead.org>, Jiri Olsa <jolsa@kernel.org>,
-	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	"H. Peter Anvin" <hpa@zytor.com>, Andy Lutomirski <luto@kernel.org>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
-	Huacai Chen <chenhuacai@kernel.org>,
-	WANG Xuerui <kernel@xen0n.name>, Paul Walmsley <pjw@kernel.org>,
-	Palmer Dabbelt <palmer@dabbelt.com>,
-	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
-	Heiko Carstens <hca@linux.ibm.com>,
-	Vasily Gorbik <gor@linux.ibm.com>,
-	Alexander Gordeev <agordeev@linux.ibm.com>,
-	Christian Borntraeger <borntraeger@linux.ibm.com>,
-	Sven Schnelle <svens@linux.ibm.com>,
-	Vincenzo Frascino <vincenzo.frascino@arm.com>,
-	Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Randy Dunlap <rdunlap@infradead.org>, linux-mm@kvack.org,
-	linux-hardening@vger.kernel.org, linux-kselftest@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-security-module@vger.kernel.org,
-	linux-trace-kernel@vger.kernel.org, x86@kernel.org,
-	linux-arm-kernel@lists.infradead.org, loongarch@lists.linux.dev,
-	linux-riscv@lists.infradead.org, linux-s390@vger.kernel.org,
-	linux-kernel@vger.kernel.org, kernel-team@meta.com,
-	sashiko-bot@kernel.org, Jiri Olsa <olsajiri@gmail.com>
-Subject: Re: [PATCH v4 0/4] mseal sysmap: Choose system mapping sealing at
- boot
-Message-ID: <20261211041659.GIaxt5O1ddU36UjoUz@fat_crate.local>
-References: <cover.1796862702.git.chris@chrisdown.name>
- <20261210004620.GDaxn2XBext3fuAx1Q@fat_crate.local>
- <20261209203133.6942f991@robin>
- <20261210015921.GGaxoHed-JVVbEFUVN@fat_crate.local>
- <20261210092313.78d1a4a0@gandalf.local.home>
+	(Authenticated sender: kholk11)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id B982B17E0183;
+	Fri, 11 Dec 2026 05:56:45 +0100 (CET)
+Message-ID: <51979770-7870-464f-b732-15319fe321c7@collabora.com>
+Date: Fri, 11 Dec 2026 05:56:45 +0100
 X-Mailing-List: linux-hardening@vger.kernel.org
 List-Id: <linux-hardening.vger.kernel.org>
 List-Post: <mailto:linux-hardening@vger.kernel.org>
@@ -120,75 +61,231 @@ List-Unsubscribe: <mailto:linux-hardening+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hardening+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261210092313.78d1a4a0@gandalf.local.home>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 2/2] irqchip: Add support for the MediaTek VDisp Interrupt
+ Crossbar
+To: Thomas Gleixner <tglx@kernel.org>
+Cc: radu@rendec.net, robh@kernel.org, krzk+dt@kernel.org,
+ conor+dt@kernel.org, matthias.bgg@gmail.com, kees@kernel.org,
+ gustavoars@kernel.org, linux-kernel@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-mediatek@lists.infradead.org, linux-hardening@vger.kernel.org,
+ kernel@collabora.com
+References: <20261210115750.120555-1-angelogioacchino.delregno@collabora.com>
+ <20261210115750.120555-3-angelogioacchino.delregno@collabora.com>
+ <87bj6shjt0.ffs@fw13>
+From: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+Content-Language: en-US
+In-Reply-To: <87bj6shjt0.ffs@fw13>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Thu, Dec 10, 2026 at 09:23:13AM -0500, Steven Rostedt wrote:
-> Yep. But it does help in the review workload for me. When I see sashiko
-> responses to new patches, I'll read them before reading the patch to make
-> sure that sashiko's reviews are not bogus, and let the author know if they
-> are. But if sashiko's reviews are fine, I just wait for another version
-> before even looking at the patches. I'll read the change log to see if the
-> work is useful or not, so the author doesn't do too much work fixing
-> sashiko issues when I'll nak it anyway ;-)
+On 12/10/26 23:06, Thomas Gleixner wrote:
+> On Thu, Dec 10 2026 at 12:57, AngeloGioacchino Del Regno wrote:
+>> +/**
+>> + * struct irq_mtk_vdisp_slot - Interrupt crossbar slot
+>> + * @hw_src_id: Identifier of the routed Hardware Interrupt
+>> + * @in_use:    Tracks whether this slot is used
+>> + */
+>> +struct irq_mtk_vdisp_slot {
+>> +	u8 hw_src_id;
+>> +	bool in_use;
+>> +};
+> 
+> Please read and follow:
+> 
+>         https://docs.kernel.org/process/maintainer-tip.html
+> 
 
-Yap, same here. I do like Sashiko's reviews, even if they're wrong. Because
-people need to explain why they're wrong. Either way, it asks good questions
-which hopefully makes the author reflect on their code.
+Was that for the tabular alignment of the struct members or...?
 
-We have an internal Sashiko instance which lets people talk to it and do
-a back'n'forth with it until the patches are ready for human review. I'd like
-to have that for LKML too so that we don't need to pay attention to early
-submissions, where the silly stuff still needs cleaning up.
+>> +/**
+>> + * irq_mtk_vdisp_find_free_slot() - Find a free crossbar slot in controller
+>> + * @vdisp: Main driver structure
+>> + *
+>> + * Return: Number of slot with at least one free entry, or -ENOENT if not found
+>> + */
+>> +static int irq_mtk_vdisp_find_free_slot(struct irq_mtk_vdisp *vdisp)
+>> +{
+>> +	int i;
+>> +
+>> +	for (i = 0; i < vdisp->num_slots; i++) {
+> 
+>          for (int i = 0; ....
+> 
 
-> Agreed, but I've been of the mind set that the human looks at the code
-> *after* AI has finished the review. A human should look at the AI comments
-> to make sure they are not bogus, but when the AI has comments, that patch
-> falls to the bottom of my priority list until those comments are addressed.
+Okay
 
-Agreed. That's what I try to do too. I ask people to address the comments by
-either working them in if they agree or saying why they don't agree. And if
-you do that, you've pretty much taken care of review feedback.
+>> +		if (!vdisp->slots[i].in_use)
+>> +			return i;
+>> +	}
+> 
+>> +static int irq_mtk_vdisp_domain_alloc(struct irq_domain *domain, unsigned int virq,
+>> +				      unsigned int nr_irqs, void *arg)
+>> +{
+>> +	struct irq_mtk_vdisp *vdisp = domain->host_data;
+>> +	struct device *dev = vdisp->dev;
+>> +	struct irq_fwspec *fwspec = arg;
+>> +	struct irq_fwspec parent_fwspec;
+>> +	unsigned long hw_src_id;
+>> +	unsigned int gic_irq;
+>> +	unsigned int type;
+>> +	int slot_idx, ret;
+>> +
+>> +	ret = irq_mtk_vdisp_domain_translate(domain, fwspec, &hw_src_id, &type);
+>> +	if (ret) {
+>> +		dev_err(dev, "IRQ Translate failed\n");
+>> +		return ret;
+>> +	}
+>> +
+>> +	if (hw_src_id == 0 || hw_src_id > REG_SLOT_MASK) {
+>> +		dev_err(dev, "Invalid source ID %lu.\n", hw_src_id);
+>> +		return -EINVAL;
+>> +	}
+>> +
+>> +	scoped_guard(raw_spinlock, &vdisp->lock) {
+>> +		/* Find a free slot in the crossbar... */
+>> +		slot_idx = irq_mtk_vdisp_find_free_slot(vdisp);
+>> +		if (slot_idx < 0) {
+>> +			dev_err(dev, "All IRQ slots are full!\n");
+>> +			return slot_idx;
+>> +		}
+> 
+> That slot search does not require locking. The core code serializes all
+> allocations through domain->root->mutex.
+> 
 
-> Agreed. But I have stopped having to tell people to fix the stupid things,
-> which AI has been good at telling them about. But at the end, it is a human
-> that makes the final decision.
+Right. I'll remove the useless locking here.
 
-Yap.
+>> +		/* ...set the crossbar registers to route the HW interrupt to GIC... */
+>> +		irq_mtk_vdisp_program_hw_slot(vdisp, slot_idx, (u32)hw_src_id);
+>> +
+>> +		/* ...and finally keep track of what gets allocated. */
+>> +		vdisp->slots[slot_idx].in_use = true;
+>> +		vdisp->slots[slot_idx].hw_src_id = hw_src_id;
+>> +	}
+>> +	gic_irq = vdisp->hwdata->gic_hwirq_start + slot_idx;
+>> +
+>> +	dev_dbg(dev, "HW Interrupt %lu routed to GIC IRQ %u\n", hw_src_id, gic_irq);
+>> +
+>> +	/* Crossbar successfully set to route the interrupt, wire it up! */
+>> +	parent_fwspec.fwnode = domain->parent->fwnode;
+>> +	parent_fwspec.param_count = 3;
+>> +	parent_fwspec.param[0] = GIC_SPI;
+>> +	parent_fwspec.param[1] = gic_irq;
+>> +	parent_fwspec.param[2] = type;
+>> +
+>> +	ret = irq_domain_set_hwirq_and_chip(domain, virq, hw_src_id,
+>> +					    &mtk_vdisp_irqchip, vdisp);
+> 
+> Setting hw_src_id as the hw_irq number at this domain level is
+> wrong. The source ID is provided by the caller, but the "hw_irq" at this
+> domain level is the slot index which is used to set up the routing
+> entry. That's what this domain is about, no?
+> 
 
-> One thing I've started noticing is the AI code tends to be harder to
-> maintain. One specific thing it loves to do is to duplicate code all over
-> the place.
+Yeah... I got confused on this for whatever reason.
 
-Yah, that's the taste aspect lacking, I think.
+>> +static void irq_mtk_vdisp_domain_free(struct irq_domain *domain,
+>> +				      unsigned int virq, unsigned int nr_irqs)
+>> +{
+>> +	struct irq_mtk_vdisp *vdisp = domain->host_data;
+>> +	struct irq_data *data = irq_domain_get_irq_data(domain, virq);
+>> +	unsigned long hw_src_id = data->hwirq;
+>> +	int i;
+>> +
+>> +	scoped_guard(raw_spinlock, &vdisp->lock) {
+>> +		for (i = 0; i < vdisp->num_slots; i++) {
+>> +			if (!vdisp->slots[i].in_use || vdisp->slots[i].hw_src_id != hw_src_id)
+>> +				continue;
+> 
+> If you use the slot ID above then you can spare this walk because you
+> have the index ready.
+> 
+>> +	for (i = 0; i < mtk_vdisp->hwdata->num_regs; i++) {
+>> +		bool anything_in_use = false;
+>> +		u32 val = 0;
+>> +		int j;
+>> +
+>> +		for (j = 0; j < SLOTS_PER_REG && slot_idx < mtk_vdisp->num_slots;
+>> +		     j++, slot_idx++) {
+> 
+> So this happily keeps going through num_regs even when the second
+> condition is false.
+> 
+>> +			u8 src_id = 0;
+>> +
+>> +			if (mtk_vdisp->slots[slot_idx].in_use) {
+>> +				src_id = (u8)mtk_vdisp->slots[slot_idx].hw_src_id;
+>> +				anything_in_use = true;
+>> +			}
+>> +
+>> +			val |= ((u32)src_id << (j * BITS_PER_SLOT));
+>> +		}
+>> +
+>> +		if (anything_in_use)
+>> +			writel(val, mtk_vdisp->base +
+>> +			       REG_VDISP_AO_INT_SEL_G0 + (i * SLOTS_PER_REG));
+> 
+> That code makes my eyes bleed.
+> 
 
-> I guess it could be taught not to do that, but for AI, duplicate code is not
-> an issue. But for us humans, if we make a change, we need to know where
-> those duplicates are. Having helper functions is much better.
+Yeah you're right about this, anything_in_use can be replaced with just checking
+for val, as if no slot was ever in use that would remain zero; moreover, the val
+here was always OR'ed with either a zero (what the ...) or a real value, which
+is completely senseless and stupid.
 
-It probably will learn over time. And if you have your own AI session where
-you keep telling it what exactly needs to do, it'll learn some design
-approaches over time when you keep asking it to do it this way or that way.
+Also, this can be a bit simpler, yes.
 
-> That is just one example. I'm sure there's more where AI's code generation
-> is great for the current environment, but it may not be best for adapting
-> for later changes (unless a human tells it to).
+Worst of all is that -> I <- wrote this shame.
 
-Yeah, same experience here.
+>> +static int irq_mtk_vdisp_probe_common(struct platform_device *pdev, struct device_node *parent,
+>> +				      const struct irq_mtk_vdisp_pdata *hwdata)
+>> +{
+>> +	struct device *dev = &pdev->dev;
+>> +	struct irq_mtk_vdisp *vdisp;
+>> +	struct irq_domain *domain;
+>> +	unsigned int slot_num = 0;
+>> +	int i, ret;
+>> +
+>> +	/*
+>> +	 * Find the parent domain for creating the hierarchy later: this is
+>> +	 * done before allocating the vdisp structure to avoid continuously
+>> +	 * allocating and freeing, as that's practically the only thing that
+>> +	 * is more likely to fail in here.
+>> +	 */
+>> +	domain = irq_find_host(parent);
+>> +	if (!domain)
+>> +		return dev_err_probe(dev, -ENODEV, "Cannot find parent domain\n");
+> 
+> Above you have a very elaborate 'anything_in_use' and here you use the
+> most neutral name 'domain', which made me blink when looking at this:
+> 
+>> +	vdisp->domain = irq_domain_create_hierarchy(domain, 0, 0, dev_fwnode(dev),
+>> +						    &irq_mtk_vdisp_domain_ops, vdisp);
+> 
+> It's correct code, but intuitive is something different.
+> 
+>> +	if (!vdisp->domain)
+>> +		return dev_err_probe(dev, -ENOMEM, "Could not create domain hierarchy\n");
+>> +
+>> +	register_syscore(&irq_mtk_vdisp_syscore);
+>> +
+>> +	ret = devm_add_action_or_reset(dev, irq_mtk_vdisp_remove, vdisp);
+>> +	if (ret)
+>> +		return ret;
+> 
+> That ordering of register_syscore is clearly not intuitive either.
+> 
 
-That's why I always say "pfff" to all those "coding is solved" chest-beaters.
-You do you if you think that, I will check everything AI does.
+The ordering of register_syscore is kind of weird because devm_add_action_or_reset
+will call irq_mtk_vdisp_remove() on failure (which also unregisters syscore ops)...
 
-In any case, AI does help in some cases but in others, it actually adds to the
-workload. And I certainly can't stomach all those submitters sending AI
-patches with a wall of bullsh*t text commit message which, after wading
-through, is fixing some stupid error handling corner case.
+> Use devm_irq_domain_instantiate() and you can provide init()/exit()
+> callbacks for the domain in irq_domain_info() and stick the syscore
+> handling into them.
 
-Yeah, no.
+Nice hint, thanks. Will do exactly that, and will come back with a decent v2.
 
--- 
-Regards/Gruss,
-    Boris.
-
-https://people.kernel.org/tglx/notes-about-netiquette
+Cheers,
+Angelo
