@@ -1,62 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=93.77.172.69
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797000447;
-	b=NIisWEI1ttOWFpmvSttRi+Qh5pOrw+ebkrptiCWNEfATjzcuaMRmxiq8MVpe6pmnADm4
-	 g7cHjZnW2UmUC0agkIl/eAfdHUSTCBoG9S2hGSl0h4uBs27oRPjcNbgQ79bFcI0A5ZNT6
-	 z3QLbCGWvKWLD5019OTVXuNRplumIN+nXrcRrAgNguzXTLAYx/GQ0O8j68Q+Awb64wszH
-	 7NZRRSJaaZMJLzsb3LfxVYx4Ks2QcWi6uQ9AMCusM+jf+YR4xSWeQuZfc08xFZiHsp7b3
-	 6Z4iWhIszhSLSHZSYoxZsTxKy6IpRjHTAxBYEitPG5yHgSgG3Pa4uVJIGjHADQpMtyA==
+	t=1797000927;
+	b=pAPb6MzmAl81x9OWUL/7ygNBaauG5RMLp45BhBRBfXA3AI2kLBq5hMiSifN84lA1Gj80
+	 FGpNBdkuZAk18OIqwzu2q2tnoCQrqix5/HVpmKto2nH9+cfx2w7T42d4slfQiYXoj9SaV
+	 U+gTuibwsKjqhVXqG8Csv6XZkp+Xptk2SoXT2060jyuuEHlPCti9psTJ7W8lxybqVpxwk
+	 t9/PrbVcvUskW+dtbZ7a5dBxvN5Rxb9yBFyXJLULEf2eyOGJrB596qFfmVOGzYtzdQmnW
+	 JbDU7iRBlWd0HAQAxBSAeE+lBKLELAD8N+dIBbMK3drXr85Aey1dOP8prdUcfdPNdEA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797000447;
-	h=DMARC-Filter:Received:Received:X-Yandex-Fwd:DKIM-Signature:From:To:
-	 Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=lXMkx3YoePcVSONb24gor6Q1kGOYuYPiHQfYUIlodqI=;
-	b=bcultuus45UKVVudfurxjasR6DyNTS4h6/pAZdO0hRTcemB9T2WUCvGDLzVG0RaoZwKu
-	 ju4RScoM8ACCDj52fVS2dvMYO9zKlqQeFZQAJEgxUa82njJa2EkP4rDfK2e+pCLIGqmVR
-	 RgG7xEKn1HXJNQHep1++SWVlM8s1XR5frqRlhJsS20sULUnotHGIqQyOc7Tr+XRV6qYHr
-	 B5lWNCwAEp1rjt/TP9n89vEzv6RxShSwnEa9jYPdl2g8BrlzbVxJckCcKuvjHN+r7owJm
-	 peFL88q7biTDySirSxTwTeWEu0g6z/NMpUz0abEAVTVRaqhedaqxRCCFJ0hrIsl2FdQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797000927;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=EcdoCynXHsSkKg8vdON0K5lU2K3ymzxg828k/V7v/Y8=;
+	b=juQ779hxJNV16II5BuSyE3/gI9aG96sLaCEoU/MQFW0s2fIkJdw+S5me4aA0BdwdFDTQ
+	 s2Xb8bXxpo5PBtgmrN1i0GjZ7UMNRs8+UKRX/+08ZynHaqUe0MbicCtD2xY5DKthHrmvj
+	 pvy8t1C/GS3j+9kazLs4t5BvnUyrb30ItP05p6OlVb2fIwEfOSBd0pYfj/0peqbYXCIBd
+	 qMdnEZNWbWaXGZS4EycKfTer22iLrm4WLmlHzB0wKFnuVglY6Mpe1oVILUp3WAA7qFDR5
+	 h3a3AUn73Q8r2425VFWoXHog3FYCY5DgthW40nDITLIQAl3dv9R4HHlg+NOnIS7WFTQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=yandex.ru;
-	spf=pass smtp.mailfrom=yandex.ru;
-	dkim=pass header.d=yandex.ru header.i=@yandex.ru header.a=rsa-sha256 header.s=mail header.b=SjHrrMow;
-	arc=none smtp.remote-ip=93.77.172.69
-Received: from forward105e.mail.yandex.net (forward105e.mail.yandex.net [93.77.172.69])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VQlfgng7;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71D52606A31A;
-	Fri, 11 Dec 2026 14:47:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 71D52606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=yandex.ru
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yandex.ru
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8544A606A31A
+	for <linux-hardening@vger.kernel.org>; Fri, 11 Dec 2026 14:55:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=yandex.ru header.i=@yandex.ru header.a=rsa-sha256 header.s=mail header.b=SjHrrMow
-Received: from mail-nwsmtp-smtp-production-main-85 (mail-nwsmtp-smtp-production-main-85.yp-c.yandex.net)
-	by forward105e.mail.yandex.net (postfix) with ESMTPS id 02B03C0012;
-	Fri, 11 Dec 2026 17:47:16 +0300 (MSK)
-Received: by mail-nwsmtp-smtp-production-main-85 with ESMTPSA id ClVFtSOYA4Y0-MAvEE0rm;
-	Fri, 11 Dec 2026 17:47:15 +0300
-X-Yandex-Fwd: 1
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yandex.ru; s=mail;
-	t=1797000435; bh=lXMkx3YoePcVSONb24gor6Q1kGOYuYPiHQfYUIlodqI=;
-	h=Message-ID:Date:Cc:Subject:To:From;
-	b=SjHrrMow8HjO0pkkGUq4wcBuCV5msIzm5krFFdq/acLgbR0NNVNVCdW9QElsWviNj
-	 spHAa3i2KdjFHb8q9ir1qVblBH3VPE6G3aP+Fs0DS29x2J7QZcKrnEQhZsaJWb1aU2
-	 V1uYp4E1ScUi5CoioAn58CzRXEQnwOWQKcY7wpEA=
-Authentication-Results: mail-nwsmtp-smtp-production-main-85; dkim=pass header.i=@yandex.ru
-From: Dmitry Antipov <dmantipov@yandex.ru>
-To: Damien Le Moal <dlemoal@kernel.org>,
-	Niklas Cassel <cassel@kernel.org>,
-	Kees Cook <kees@kernel.org>
-Cc: linux-ide@vger.kernel.org,
-	linux-hardening@vger.kernel.org,
-	Dmitry Antipov <dmantipov@yandex.ru>
-Subject: [PATCH] ata: annotate ports member of struct ata_host with __counted_by()
-Date: Fri, 11 Dec 2026 17:47:11 +0300
-Message-ID: <20261211144711.503834-1-dmantipov@yandex.ru>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VQlfgng7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C3B271F01562;
+	Fri, 11 Dec 2026 14:55:25 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797000927;
+	bh=EcdoCynXHsSkKg8vdON0K5lU2K3ymzxg828k/V7v/Y8=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=VQlfgng7NTb+nx8R+NPA752RPqd0Q6Y7EuA0EdbdONrc6QjWurFlQlR7/AWKL0WV/
+	 yHBafcPWR++t/yshQje37yDSjjALI9kWL12kwpHix4yKfxbN8CfchZ78wA6NoszAiQ
+	 KruXDbhR63qJVJ560sK1Hz5nL9ZBg40E3h50gAsgoFhgpejvOSyQhvO4EaJNTVjBuI
+	 kSWFVhOG8F6N5T2ZJgjDiufdyI/j/2qWBnTXw4oKWDQ5yd2So0u5X1k65eH2YNttaM
+	 yNiBmRCQOCZ2FZJFSormobDT0NRPiimXQH7nVWpgeiOrcy35AYs0EC2ZUHFWZ9MTlK
+	 iMcPUXtUeWinQ==
+Date: Fri, 11 Dec 2026 15:55:23 +0100
+From: Alejandro Colomar <alx+linux-hardening@kernel.org>
+To: Andy Shevchenko <andy.shevchenko@gmail.com>
+Cc: Preetam Sundar Das <daspreetam4@gmail.com>, kees@kernel.org, 
+	andy@kernel.org, andriy.shevchenko@intel.com, linux-hardening@vger.kernel.org
+Subject: Re: [PATCH v2] lib: add KUnit tests for parse_int_array()
+Message-ID: <axwM57uscBuyKHts@devuan>
+References: <20261210183019.17580-1-daspreetam4@gmail.com>
+ <CAHp75Veym6_e6eSzsrG0tdx+rEjwu7POvZfbu-=WR+Y_nmpvhQ@mail.gmail.com>
 X-Mailing-List: linux-hardening@vger.kernel.org
 List-Id: <linux-hardening.vger.kernel.org>
 List-Post: <mailto:linux-hardening@vger.kernel.org>
@@ -66,50 +57,154 @@ List-Unsubscribe: <mailto:linux-hardening+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hardening+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="jvzey2fe25oykwvs"
+Content-Disposition: inline
+In-Reply-To: <CAHp75Veym6_e6eSzsrG0tdx+rEjwu7POvZfbu-=WR+Y_nmpvhQ@mail.gmail.com>
 
-Annotate flexible array member of 'struct ata_host' with '__counted_by()'
-attribute to improve array bounds checking when CONFIG_UBSAN_BOUNDS is
-enabled, and adjust ata_host_alloc() to use convenient kzalloc_flex().
 
-Signed-off-by: Dmitry Antipov <dmantipov@yandex.ru>
----
- drivers/ata/libata-core.c | 4 +---
- include/linux/libata.h    | 2 +-
- 2 files changed, 2 insertions(+), 4 deletions(-)
+--jvzey2fe25oykwvs
+Content-Type: text/plain; protected-headers=v1; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+From: Alejandro Colomar <alx+linux-hardening@kernel.org>
+To: Andy Shevchenko <andy.shevchenko@gmail.com>
+Cc: Preetam Sundar Das <daspreetam4@gmail.com>, kees@kernel.org, 
+	andy@kernel.org, andriy.shevchenko@intel.com, linux-hardening@vger.kernel.org
+Subject: Re: [PATCH v2] lib: add KUnit tests for parse_int_array()
+Message-ID: <axwM57uscBuyKHts@devuan>
+References: <20261210183019.17580-1-daspreetam4@gmail.com>
+ <CAHp75Veym6_e6eSzsrG0tdx+rEjwu7POvZfbu-=WR+Y_nmpvhQ@mail.gmail.com>
+MIME-Version: 1.0
+In-Reply-To: <CAHp75Veym6_e6eSzsrG0tdx+rEjwu7POvZfbu-=WR+Y_nmpvhQ@mail.gmail.com>
 
-diff --git a/drivers/ata/libata-core.c b/drivers/ata/libata-core.c
-index d234c83e0463..50b7ec4ada98 100644
---- a/drivers/ata/libata-core.c
-+++ b/drivers/ata/libata-core.c
-@@ -5898,13 +5898,11 @@ EXPORT_SYMBOL_GPL(ata_host_put);
- struct ata_host *ata_host_alloc(struct device *dev, int n_ports)
- {
- 	struct ata_host *host;
--	size_t sz;
- 	int i;
- 	void *dr;
- 
- 	/* alloc a container for our list of ATA ports (buses) */
--	sz = sizeof(struct ata_host) + n_ports * sizeof(void *);
--	host = kzalloc(sz, GFP_KERNEL);
-+	host = kzalloc_flex(*host, ports, n_ports);
- 	if (!host)
- 		return NULL;
- 
-diff --git a/include/linux/libata.h b/include/linux/libata.h
-index 3bd74d79f812..246e4b65c283 100644
---- a/include/linux/libata.h
-+++ b/include/linux/libata.h
-@@ -641,7 +641,7 @@ struct ata_host {
- 	struct task_struct	*eh_owner;
- 
- 	struct ata_port		*simplex_claimed;	/* channel owning the DMA */
--	struct ata_port		*ports[];
-+	struct ata_port		*ports[] __counted_by(n_ports);
- };
- 
- struct ata_queued_cmd {
--- 
-2.56.1
+Hi Andy,
 
+> Date: 2026-12-11 16:26:15+0200
+> From: Andy Shevchenko <andy.shevchenko@gmail.com>
+>
+[...]
+> > +       int i;
+>=20
+> Why signed?
+>=20
+> > +       for (i =3D 0; i < ARRAY_SIZE(test_cases); i++) {
+>=20
+> The 'i' is local to the loop
+>=20
+>   for (unsigned int i =3D 0; ...
+
+Conversely, why unsigned?  Unsigned integers are generally less safe, as
+the sanitizers and static analyzers can't detect wraparound, so logic
+bugs stay hidden.
+
+I remember Kees has been working on improving this, but I don't know how
+much that work has advanced.
+
+Quoting the Google C++ style guide:
+
+<https://google.github.io/styleguide/cppguide.html#integer-types>
+
+	You should not use the unsigned integer types such as uint32_t,
+	unless there is a valid reason such as representing a bit
+	pattern rather than a number, or you need defined overflow
+	modulo 2N.  In particular, do not use unsigned types to say a
+	number will never be negative.  Instead, use assertions for
+	this.
+
+and
+
+<https://google.github.io/styleguide/cppguide.html#on-unsigned-integers>
+
+	Unsigned integers are good for representing bitfields and
+	modular arithmetic.  Because of historical accident, the C++
+	standard also uses unsigned integers to represent the size of
+	containers - many members of the standards body believe this to
+	be a mistake, but it is effectively impossible to fix at this
+	point.  The fact that unsigned arithmetic doesn=E2=80=99t model the
+	behavior of a simple integer, but is instead defined by the
+	standard to model modular arithmetic (wrapping around on
+	overflow/underflow), means that a significant class of bugs
+	cannot be diagnosed by the compiler.  In other cases, the
+	defined behavior impedes optimization.
+
+	That said, mixing signedness of integer types is responsible for
+	an equally large class of problems.  The best advice we can
+	provide: try to use iterators and containers rather than
+	pointers and sizes, try not to mix signedness, and try to avoid
+	unsigned types (except for representing bitfields or modular
+	arithmetic).  Do not use an unsigned type merely to assert that
+	a variable is non-negative.
+
+All of this applies to C too.
+
+BTW, instead of unsigned int, size_t would be more appropriate, as the
+wraparound becomes less likely.  But int should be fine for a test, IMO.
+
+
+Have a lovely day!
+Alex
+
+>=20
+> > +               int *array =3D NULL;
+> > +               int ret;
+> > +
+> > +               ret =3D parse_int_array(test_cases[i].in,
+> > +                                     test_cases[i].inlen, &array);
+> > +               KUNIT_EXPECT_EQ(test, ret, test_cases[i].out_ret);
+> > +
+> > +               if (test_cases[i].out_ret) {
+> > +                       KUNIT_EXPECT_PTR_EQ(test, array, NULL);
+> > +                       continue;
+> > +               }
+> > +
+> > +               KUNIT_ASSERT_EQ(test, ret, 0);
+> > +               KUNIT_ASSERT_NOT_NULL(test, array);
+> > +               KUNIT_EXPECT_MEMEQ(test, array, test_cases[i].out,
+> > +                                  test_cases[i].out_count * sizeof(int=
+));
+> > +               kfree(array);
+> > +       }
+> > +}
+>=20
+> ...
+>=20
+> >  static struct kunit_case string_helpers_test_cases[] =3D {
+> > +       KUNIT_CASE(test_parse_int_array),
+>=20
+> In the code (string_helpers.c) it goes after get_size, so I would
+> expect to have some correlations here as well.
+>=20
+> >         KUNIT_CASE(test_get_size),
+> >         KUNIT_CASE(test_upper_lower),
+> >         KUNIT_CASE(test_unescape),
+>=20
+> --=20
+> With Best Regards,
+> Andy Shevchenko
+>=20
+
+--=20
+<https://www.alejandro-colomar.es>
+
+--jvzey2fe25oykwvs
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAABCgAdFiEES7Jt9u9GbmlWADAi64mZXMKQwqkFAmscDtUACgkQ64mZXMKQ
+wqkTFw//eErnQmRRgoQNWkcL8+Zcyzyh1bD1RECJq5BbIIYnzI+v2DHA/1UCgs5l
+m02nk+Mso11RC4PqMMB8uWqXkVLYX89ok0u2tuu0MxCucY0hj4/emrWEu2iGcdNz
+IjAVuymE+1OV4Nnq1NgYhrJ+lGW1qWK7kgHq0Zz/t+D5Q1j4AEp79nDm5DeBgoA5
+ylaXtScXhcbqcCJh4gkqwgTO0OYMemavz6CrmauL9lVtjaulr26pFjOLOx2TCkxl
+SB+7Sbyo5Xhfz78m6Jj/+FlF2ICjIzhtJmqJuqldgMXpqMLZilhRj1oY9LX+K7/N
+XLR/FGDZaIZGJCbc883HZLw9YpERn7tGf4cdtsK5c4xcCo3YE29nBiuH0J9hfiFI
+qbYYpa50FdkGTbqv2j6vvGhPrZcmV2MX51CB5EnkVzpFnJMVS5MVqcJMU+Lk7FjI
+InHLe+ujlYBkVa2td2wtT2MPPevZ27sgqEuAlxqpLnKSofIRMrVKVHZ6SyuLioNm
+X2L6W6aJU6xzNwdM/tQJJD4UGTS8H3KRnfkUI+rlC/pULHpEO/u5ByMl7riS/OOz
++n+T3sWSwKtWEKt0k/d5wgihIeyAU1cbIKiYNCCclQfilTOUVOpcVsOrTt8aeRNZ
+fRYnvYqd87y8phAHXZERDgk74NuHrYR+1C50dNMa+nz94UcBm3w=
+=7viv
+-----END PGP SIGNATURE-----
+
+--jvzey2fe25oykwvs--
