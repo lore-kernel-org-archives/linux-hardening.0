@@ -1,89 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796949364;
-	b=W0S6AdaH890DV/6/uOm/16uqyayYC+5XZvpnS3Ld6MYNOL6F7USxY+WbEes//xWPQLVH
-	 MncT9cgty14otRHiRIwCyAeyS/pL9ekq5X/XjURiuMEVY+XJEywyUjyYtJjR7s6XCUOLM
-	 9yTWg70ZF/cD462x2yEs4n9/5GVBgehWw04skxoAt6XiyQu0Aq4imNtvYJ8fGD/Q9Jk+e
-	 1CvqTIrt6DJQ4Np4pL4mD6fLdzysfR+yRZazdhJ05LWXdSmvlcAlDoIfTOZYbe3i90try
-	 HLPbNCt7JLyxGfzvdEI7eS0pkfY+/JzSTitDR3u3aB3GmJZkfaLEzhi5waLAzZuIo+g==
+	t=1796955870;
+	b=dKrKj5/iSZa1kP6eoYFRO83PWDs+qS9yD9D+9CM8x5/RUXLSn5m2vU7mrfYstU86W49X
+	 uWrk9IIgYPR//bB4z6VUoQ7Z13ZojWF3CrZJxCs/DlKyNQ4rbPnCsIMSEAHglJVG6nGuw
+	 QIQJCWr6jnbnVsCepA4x5dA42CH5yisirtcRAK75KUEwkzl/YOrXDUTUA9SfhSbVuJ3Xq
+	 frsAD8bIoi06Xj8GUEw6YUKZFfAqIFEDh+YigDieRcDjQWb9sEJ9W+wBx8ARqADdTU6Jr
+	 Fs7G/g10PM/DR5vUQesGLovPYMASkRa+V62DoZ2MDaBGTFgHNzuqsZL6gz22sJt6aKg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796949364;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=VBja5nAdqvuSBgNfJ/wco/lv56BmQLegVoujRJPKhBU=;
-	b=HARWsUBTZD5wcDF7FKIhfdkV/ZobqnYRQqiPDhaasNfOZhTUqW4PL4lRGYvx/aKzqPqD
-	 KSAPSy1FTJuXDZTl6tBX8YZi7L/UsvRzM0LwYq7g3p4fxbMrC96PMLEzU/GRYCEBSi364
-	 e5YnA+u7WI+EtPG3Ue5FlKSdh/KHVaPuQxh2eaJhErcPnESpTmJGq9YMsJND8qtAHIYf1
-	 q/T6+zJu4JJ2T4gEIjInZzKOsW1wfY8m2gAYX40hzJV35bwSTG+6JQvi+lSamh8yE+VX7
-	 SJC3BzDJxahNwhrhOcEOyjGFE3TSJVSRjv8fWRR+R8Ev4rtjEppRmW4mZv+MATS15gw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796955870;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=yoPuyY9OMaTycLeyhzFtFsqmNaIM3NFkbJMW+yJqyF8=;
+	b=Nnn6zfsucg9F4vdOKajTGpcrd0BK5NUfQj1Y/p+UQWJZ2AyVWCiBacxkEo2uuTsuzotJ
+	 HUmT3bO9qTBOchWAVtENLxCkfEiKa9LOo71UXN2AhsONZneANy7yw0K9xXldg9f8i1SnH
+	 dI8OIjJiQx2PoMMVJ28zo6aDGWX2joyVBeaY4CZb74q0Kr4NC0Noxz2NqwPuLjWGRhjt6
+	 0gExcSsxCawDsVCPXDZolt7mUNoATxeDuWnhXD77qeIgzLgwQVd3J/yAiTiq6G29XtSMr
+	 kDmWefkKGz1xqf1FAVjGODdPAsqizWWaFM3Ezg1ULv3D6IBfoKV9tkQyr8ZiGfIUCjA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=L5O1DZNf;
-	arc=none smtp.remote-ip=209.85.214.171
-Received: from mail-pl1-f171.google.com (mail-pl1-f171.google.com [209.85.214.171])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nWrT4PLE;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF41C606A325
-	for <linux-hardening@vger.kernel.org>; Fri, 11 Dec 2026 00:36:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF41C606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4EEA3606A325;
+	Fri, 11 Dec 2026 02:24:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=L5O1DZNf
-Received: by mail-pl1-f171.google.com with SMTP id d9443c01a7336-2f0918f9e6cso490345ad.1
-        for <linux-hardening@vger.kernel.org>; Thu, 10 Dec 2026 16:36:03 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796949363; x=1797554163; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=VBja5nAdqvuSBgNfJ/wco/lv56BmQLegVoujRJPKhBU=;
-        b=L5O1DZNfnOZM6MMlGDX1dlQ0CwDN22lmfy2XFOibIGpF0DophneIBjiqyzYGdro5TZ
-         UtTPyyufZqkDOO7uQ+7KSMOTh7wJUMmevXL7r1bKWv9eCStoEiPfW4M6bl6VNk7Hjmqf
-         1AGzJhqGe6bcUkCSDwIREgU8ZnNWuikZm3KPYpwPtVjOHaoGNy5ggegxilsMSTo9HB8x
-         AXIZvKISEz3vuBpYaeEE67ZFni491VKzaHJV7O5s861v9bMU03TYc7Akj0tVEYWb0XJr
-         L9NxL9QjLvRZ6X+s7a4IHshuby598povsaABWBcpBskbY6gPlk//wZsyadEy+85pDL5M
-         Z2KQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796949363; x=1797554163;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=VBja5nAdqvuSBgNfJ/wco/lv56BmQLegVoujRJPKhBU=;
-        b=kJiTsOPCD85VO8OHkQGFbXS+nYPPCz66i40kntigfSyEAeNfsswfZKLKf8aRL8l6Pt
-         aHUI4rAUSyXxtoauMoAa/ouAB6++NYuChHNV+oDoKoCNM4mBb2anMbYwdW3CNu+d/0RM
-         moRZyC9sxDteBVFxkQSfDWreVk6PaZ+Td7yKIEPcS4/lD9kUKZk6VNhZ6ObGSq1YJ/X1
-         oGlQp7nufeE+2mTnHuIlF8GhNp1Ziw8lgBuGyOhyd5AfPbYxupCzGXKvg2bt4JO84ww4
-         suuDd6QLl+6AVpgnz+uanvOU7mezCnHPbH3LIZAYNdu4DXg2a1eNaTYEl+yscBhLKZnO
-         Nyuw==
-X-Forwarded-Encrypted: i=1; AL+hErGAQgmdxRevPRX0dNa/UUcOeJwH/lQDg8DuRfTbCr83Y9AoC/Yi5McmXwtlKU+xzttSg8w3JQ2aKL8fLogtFj0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF2tjZpaLQT+MGFST/j/TK15iRI5lnhVY4N6OC/IgDXbWK6Jo4I
-	dPTAh8zNoPTdGHt7gii0cY6149o0bIdhtKhFSCar0138D+q3jShIYQARlE5ISY56
-X-Gm-Gg: AZFdTZf2s2QVB81Lg6D5jD4X3Sa6phNERrHAosBH7KoL4uaIkrj2b12Q5BAJ0JB3TaU
-	sA/HADVqLV5Pc7AW8zkjH+qD0JlXy0OiEtOSn1ixMSM4zrOFeAiQctlhsPYJtD/nG99FrKkeM2c
-	WpG43qOtLWvPsuOkSuTwiAdb15dQBpyVV14be2CM/zTzGJjPdP1+92tSU8A8XK5DmQUSoMEwwVh
-	BFSFGsisvU4iK4F7R2wZL3VRRjWagItWP93976txM8Lop9CW5nqE99Tw53q631nAqxibx0kEZV6
-	hUbuhxk1P6GqMnxFr/KJLYuj7y/hQjjIM3v1E6uGRuo9JPKF9zFSAYJ8oWSPGYVeukJ6T8cMshO
-	MtnM4VYVIGZlRvb8MYLyCKgu3sY3Af2o0n2Po7xSBa17jctkwuhJmL6nP4RrCQSZK7G8vIzgrUu
-	UH5vQCgl/EvAnViOmJUim1/D6AjBsa4b/SnvLvWmk8EGPqZBu7hHO3/Usld4aoqcBiuRyUGBIyQ
-	/1T2gjx4LxVgl8UCVwN4G53G2kzbx4p67L5Pqm6GZV0y78t1/gvXx3BphEFMIuVLYHkOmA2dSLh
-	M8W1PPgxOy4tV1sfdE9yVeRzG2a0zITMhJBAKy+EcmfMOqavskMa01ywTSG5HBE06oj2VZxA/Xk
-	OyJtz
-X-Received: by 2002:a17:903:120b:b0:2ed:1b26:2bf5 with SMTP id d9443c01a7336-2f47ba082cdmr9454785ad.44.1796949363221;
-        Thu, 10 Dec 2026 16:36:03 -0800 (PST)
-Received: from [172.19.1.51] (60-250-196-139.hinet-ip.hinet.net. [60.250.196.139])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f47d990e57sm3495665ad.33.2026.12.10.16.35.59
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 10 Dec 2026 16:36:02 -0800 (PST)
-Message-ID: <a61cd138-8f71-481d-afe8-fe17357e7342@gmail.com>
-Date: Fri, 11 Dec 2026 08:35:58 +0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nWrT4PLE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2E80C1F00A04;
+	Fri, 11 Dec 2026 02:24:29 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796955869;
+	bh=yoPuyY9OMaTycLeyhzFtFsqmNaIM3NFkbJMW+yJqyF8=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=nWrT4PLEIfZo3yIhTVVP80QwITbwEK1CBelWkgHoyBjQOFz4SLdTbRaCdzLwJhp4a
+	 nlvvgcgs0ExNO5xK5r0oFvOw4G+e0wJMOEDys1IRx2cZBLlWKzBJTftFSY4Xgsaohz
+	 hQ743XBnQlCR8Mf5fyCl1PL/212Fri8ZlKgxDokCrCiijLkrCKqTc4mgZMR8ou9qWx
+	 loebHnnOuLLEZYxUY221FGC9qKD4zM3dR+yfCZ1C/+sT/S11dwDfhmv4giz6Hj/J1m
+	 m4xTp3SzvNuigIPDMIJ1Zbjp/S8MO9iTP4kQ4p5+1YGgPVCzE0ArffyeLJBlfAmcTX
+	 A/YqAw6vLh2jQ==
+Date: Fri, 11 Dec 2026 02:24:27 +0000
+From: Eric Biggers <ebiggers@kernel.org>
+To: Hannes Reinecke <hare@suse.de>
+Cc: Hannes Reinecke <hare@kernel.org>, Keith Busch <kbusch@kernel.org>,
+	Jens Axboe <axboe@kernel.dk>, Christoph Hellwig <hch@lst.de>,
+	Sagi Grimberg <sagi@grimberg.me>,
+	Chaitanya Kulkarni <kch@nvidia.com>,
+	David Howells <dhowells@redhat.com>,
+	Jarkko Sakkinen <jarkko@kernel.org>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>, Kees Cook <kees@kernel.org>,
+	"Gustavo A. R. Silva" <gustavoars@kernel.org>,
+	linux-nvme@lists.infradead.org, linux-kernel@vger.kernel.org,
+	keyrings@vger.kernel.org, linux-doc@vger.kernel.org,
+	linux-hardening@vger.kernel.org,
+	Martin Belanger <martin.nvme.dev@gmail.com>
+Subject: Re: [PATCH v8 00/15] nvme-auth: switch to use the kernel keyring
+Message-ID: <20261211022427.GA2514083@google.com>
+References: <20261208-dhchap-keyring-v4-v8-0-78b559207d47@kernel.org>
+ <20261209034938.GE2380@sol>
+ <d434b118-fc9f-4f24-962b-64975b146927@suse.de>
 X-Mailing-List: linux-hardening@vger.kernel.org
 List-Id: <linux-hardening.vger.kernel.org>
 List-Post: <mailto:linux-hardening@vger.kernel.org>
@@ -93,47 +70,90 @@ List-Unsubscribe: <mailto:linux-hardening+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hardening+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 2/2] dmaengine: ma35d1-pdma: Add MA35D1 PDMA driver
-To: Markus Elfring <Markus.Elfring@web.de>, dmaengine@vger.kernel.org,
- devicetree@vger.kernel.org, linux-hardening@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, Conor Dooley <conor+dt@kernel.org>,
- Frank Li <Frank.Li@kernel.org>, "Gustavo A. R. Silva"
- <gustavoars@kernel.org>, Jacky Huang <ychuang3@nuvoton.com>,
- Kees Cook <kees@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Rob Herring <robh@kernel.org>, Vinod Koul <vkoul@kernel.org>
-Cc: Shan-Chun Hung <schung@nuvoton.com>, LKML <linux-kernel@vger.kernel.org>
-References: <20261210000342.1841100-3-shanchun1218@gmail.com>
- <795c41c6-03a1-4cf8-9de7-4caffe07ea33@web.de>
-Content-Language: en-US
-From: Shan-Chun Hung <shanchun1218@gmail.com>
-In-Reply-To: <795c41c6-03a1-4cf8-9de7-4caffe07ea33@web.de>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <d434b118-fc9f-4f24-962b-64975b146927@suse.de>
 
-Hi Markus,
+On Thu, Dec 10, 2026 at 12:15:05PM +0100, Hannes Reinecke wrote:
+> And, of course, I'd be happy to address any other issues you might have.
 
-Thanks for the review.
+Using the keyring to pass keys by serial is okay if really needed.  The
+main question is whether NVMe needs to hold 'struct key' at runtime.
 
-On 12/10/2026 5:20 PM, Markus Elfring wrote:
-> …
->> +++ b/drivers/dma/ma35d1-pdma.c
->> @@ -0,0 +1,685 @@
-> …
->> +/* PDMA registers */
->> +#define PDMA_DSCT_CTL		0x000
->> +#define PDMA_DSCT_SA		0x004
->> +#define PDMA_DSCT_DA		0x008
->> +#define PDMA_DSCT_NEXT		0x00c
-> …
-> 
-> Would any enumerations become helpful for such constant values?
-> 
-> Regards,
-> Markus
+I still think the simplest design is to look up the key once when the
+connect option or sysfs/configfs attribute is written.  The kernel would
+copy the decoded secret into 'struct nvme_dhchap_key', then call
+key_put() right away.
 
-Thanks, I will use an enumeration for the per-channel descriptor 
-registers (PDMA_DSCT_*) in the next version.
+This is how dm-crypt and fscrypt-provisioning work.  It keeps the
+keyrings subsystem out of the runtime authentication path, and it avoids
+keyring lifetime issues on reconnect and re-authentication, where key
+revocation, expiry, or keyring teardown would otherwise break later
+authentication.
 
-Regards,
-Shan-Chun
+It still meets both of your requirements:
+
+- Secrets stay out of command lines, connect strings, config files, and
+  sysfs/configfs output.
+
+- External provisioning still works the same way: an external daemon
+  loads write-only keys into the keyring, and nvme-cli or
+  nvme-keysd/nvme-discd only passes the key serial.  New connections
+  automatically pick up any updated key from the keyring.
+
+- For external rotation on the target, nvmet_host is already per host
+  NQN.  nvmet_setup_auth() reloads the key on each connection or
+  re-authentication, so rotating a key is a single configfs write.
+
+- For external rotation on the host, userspace can scan sysfs for
+  controllers matching the rotated key and write the key serial.  This
+  works for controllers in a reconnect loop too, since sysfs store
+  updates the key even when the controller is not live.
+
+  This is no worse than keyctl update for live controllers or rollback.
+  keyctl update does not trigger re-authentication by itself, so
+  userspace already has to iterate matching controllers via sysfs and
+  handle partial failures either way.  The only case where keyctl update
+  avoids touching sysfs is if you wait for controllers to reconnect on
+  their own.
+
+The tradeoff is just some extra glue in userspace.
+nvme-keysd/nvme-discd or a helper needs sysfs/configfs access to push
+rotations to existing controllers, and it has to account for concurrent
+connects.
+
+Even if you stick with holding 'struct key' so the kernel picks up
+keyctl updates automatically, several issues raised on v6 are still
+unaddressed in v8:
+
+- Raw secrets shouldn't be put in ".nvme".
+
+- "dhchap" keys should be write-only, with no ->read method.
+
+- nvmet's dhchap_key and dhchap_ctrl_key configfs attributes should be
+  mode 0600.
+
+- ".nvme" key description lookup should be dropped.  Userspace can
+  resolve descriptions to serials.
+
+New issues since v6:
+
+- Key lookup should use lookup_user_key(serial, 0, KEY_NEED_SEARCH) so
+  permission checks aren't bypassed.  Sashiko already flagged this and
+  it was wrongly dismissed (all callers of nvme_auth_extract_key() run
+  in userspace syscall context, not a kernel task).
+
+- If keeping 'struct key', then nvmf_ctrl_options and nvmet_host should
+  hold a 'struct key *' instead of a bare serial number.
+
+- Overloading the host's dhchap_secret and the target's dhchap_key with
+  serials, descriptions, and raw secrets creates parsing ambiguities.
+  Separate key-serial options like tls_key=%d would be much cleaner.
+
+With these changes, DH-HMAC-CHAP no longer needs ".nvme" at all.  That
+should simplify the series considerably, and copying the secret out up
+front would simplify it even further.
+
+Please also send the independent patches 2-5 and 12 separately.
+
+- Eric
