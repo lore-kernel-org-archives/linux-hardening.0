@@ -1,87 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796982041;
-	b=xTpZG6ovLKhjHCwU0s7pJxqzGkb3FlItT6hvJ7LQSXXlf85k7ZwBteufeTzttdGTCp1v
-	 os3sIDERnchN+qgSOTJeOFAqUEthPnHeB8u8h/JXDmKur5eHCF/rcASPUrvK0is4XPdjw
-	 ZS7zQhPZ6oYGImkM4tE3wfqx5Prl9KWRb6Dmg4jBW+8HwggLNVwBmQ4hMJIBg4KjjGfWU
-	 /bJlMcN7HptA65ITDYBOqpzt1rkrPtt+4BcYWz1JAEbNjMpe9D6le7c2c2/R9fsQRt36H
-	 COihLY4BPeGb3FP63j895MjoqxHZDpQ8b7GoojYe7oM3P+zhpU3y2M6t5t15By8FiVQ==
+	t=1796987298;
+	b=D1xSKvcbacDNRVWn+H7xpIkllyfGHrBUK3FfjPVStLqXvERP1UTx9Ss46FxPQM8V7K+y
+	 bkLUlJHsO/obRoUbRr5ZC3kKhsCog3PKixSq3cRnTLYzM3FYuqHym0YMSttKhcbxU9MJm
+	 rqvFOEDpEsTO/gSQUjqqjZHKDPoLqRLBOh2E9FeL9wamxqHwwLGouYKb5l2feT1JVXhwx
+	 zoO7wMv10uI9fRATyy1iT3LW0Bio5aHd8xerbWTHDAv7QTGCY/157XsTg4Q9JCimoxB6f
+	 F7zuCOXGfEu5ilmZJlqbtSTGRuJhJ4w3wE+KggKKhTGGSRG/F0j8e+z+CqeXcrKBaFQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796982041;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=Ox0TB+M3U94OGXVkeGi1K0HxSz5h+728Wz/jdeHP/Ig=;
-	b=ePfqLrGKwcbCfANuKebmM41sVSWZnuptXTxS8cjGR/ArtpqAlARMqm7asflL6/ou+Jv4
-	 X6hGlOKV9znbmEgn7fvVBJrlzR4B6ytiJIqKxPIfONfsUic/sZjD/78rHw7GS/2RkUQ+J
-	 f2nP8VoOqag8Tlf++8crYfOlcSfhD+yq/hKeUKx3EjVQdz6RmBQRAORvEdpA2sgESWoPs
-	 94fJ2bLFg6KqixZCJ8oMSqUIodl0zniTzbpA0u9Yin0wAKaDmtZ2F2X9/mVKl+Bm+cB/b
-	 jKa4YshpKQfQK6H6rq3z8Bn9eL3FLHieWji7qNyr7TideuAGcw6wvgPvRzuYQm+CqSA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796987298;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=c9vryEqVCzetkulNzXDXNRsK1Qr13QY6jhcy4DmMrdM=;
+	b=NhNOLSVxYdPzDaoqbWA9IVbLnSYaVCeloIFPnrV2517cJbbzrS3igBVDw4FT+5ul8I/v
+	 C6TXGmSaB6YUUJYvdSVHQq/zHgJyYpC3ywKwE7hMJRCQZQfvFPor9MxI2kul/Q0k/K67L
+	 LT7se7Ynpwd0Yz54mpd5swd/U4fEQVGOmKjjH4OGlJjzobQFRpmzKlsTT1mA6fkx3I5ib
+	 PPhFMUevX/B134dXs8durBvLTkD5RAjLUj3O/XktbYVE4WPomW3UXBs9szW1LLwWn/G7J
+	 3kDNWluco+TvM0YUbx1RmpVZfO9crJ3IqYrXS52/OkNMUFWKS8/dbQSHDW5Lm1yS1Fg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FHHrTAgg;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bD97FMBC;
+	arc=none smtp.remote-ip=74.125.224.131
+Received: from mail-yx2-f3.google.com (mail-yx2-f3.google.com [74.125.224.131])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81D4D606A33B;
-	Fri, 11 Dec 2026 09:40:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34A03606A334
+	for <linux-hardening@vger.kernel.org>; Fri, 11 Dec 2026 11:08:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 34A03606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FHHrTAgg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C2E621F0093B;
-	Fri, 11 Dec 2026 09:40:26 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796982041;
-	bh=Ox0TB+M3U94OGXVkeGi1K0HxSz5h+728Wz/jdeHP/Ig=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=FHHrTAgg3jsWyirf3ufMI3dodKEXBOjrYutAP+/pTTE36DpnTn0pmGXjhIFmR+Cnv
-	 aKTUZqe7Ct3EWuTyDuDNmXYwIkggbYFoY/cBPqxnuUzjl5IPBGxhYDugcCO5h3HUBt
-	 NlAX5g2Sg+Tzl27W1abMQuBKiTtYn96OhVEGNIGO+FrhE4DxOEc6I9QqZpvUBT0zme
-	 Z8kk7MdzcTtjHJSUnfchyph3n6/b9ru8SXT+6S28lRJJw/mG2/1Ay7CR1zEJRm52a8
-	 1U5HgWz0yeTojQ98rCKFXpvErm7DZ86Rgoc07g35aIm50fvv5wIxKpm64t42TEbKrK
-	 azIN7Ia0mazuQ==
-Date: Fri, 11 Dec 2026 09:40:23 +0000
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-To: Borislav Petkov <bp@alien8.de>
-Cc: "David Hildenbrand (Arm)" <david@kernel.org>, 
-	Chris Down <chris@chrisdown.name>, Steven Rostedt <rostedt@goodmis.org>, 
-	Andrew Morton <akpm@linux-foundation.org>, "Liam R. Howlett" <liam@infradead.org>, 
-	Jeff Xu <jeffxu@google.com>, Vlastimil Babka <vbabka@kernel.org>, 
-	Jann Horn <jannh@google.com>, Pedro Falcato <pfalcato@suse.de>, 
-	Mike Rapoport <rppt@kernel.org>, Suren Baghdasaryan <surenb@google.com>, 
-	Michal Hocko <mhocko@suse.com>, Kees Cook <kees@kernel.org>, Andrey Vagin <avagin@gmail.com>, 
-	Alexander Mikhalitsyn <alexander@mihalicyn.com>, Shuah Khan <shuah@kernel.org>, Oleg Nesterov <oleg@redhat.com>, 
-	Masami Hiramatsu <mhiramat@kernel.org>, Peter Zijlstra <peterz@infradead.org>, 
-	Jiri Olsa <jolsa@kernel.org>, Thomas Gleixner <tglx@kernel.org>, 
-	Ingo Molnar <mingo@redhat.com>, Dave Hansen <dave.hansen@linux.intel.com>, 
-	"H. Peter Anvin" <hpa@zytor.com>, Andy Lutomirski <luto@kernel.org>, 
-	Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
-	Mark Rutland <mark.rutland@arm.com>, Huacai Chen <chenhuacai@kernel.org>, 
-	WANG Xuerui <kernel@xen0n.name>, Paul Walmsley <pjw@kernel.org>, 
-	Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
-	Alexandre Ghiti <alex@ghiti.fr>, Heiko Carstens <hca@linux.ibm.com>, 
-	Vasily Gorbik <gor@linux.ibm.com>, Alexander Gordeev <agordeev@linux.ibm.com>, 
-	Christian Borntraeger <borntraeger@linux.ibm.com>, Sven Schnelle <svens@linux.ibm.com>, 
-	Vincenzo Frascino <vincenzo.frascino@arm.com>, Paul Moore <paul@paul-moore.com>, 
-	James Morris <jmorris@namei.org>, "Serge E. Hallyn" <serge@hallyn.com>, 
-	Jonathan Corbet <corbet@lwn.net>, Randy Dunlap <rdunlap@infradead.org>, linux-mm@kvack.org, 
-	linux-hardening@vger.kernel.org, linux-kselftest@vger.kernel.org, linux-doc@vger.kernel.org, 
-	linux-security-module@vger.kernel.org, linux-trace-kernel@vger.kernel.org, x86@kernel.org, 
-	linux-arm-kernel@lists.infradead.org, loongarch@lists.linux.dev, linux-riscv@lists.infradead.org, 
-	linux-s390@vger.kernel.org, linux-kernel@vger.kernel.org, kernel-team@meta.com, 
-	sashiko-bot@kernel.org, Jiri Olsa <olsajiri@gmail.com>
-Subject: Re: [PATCH v4 0/4] mseal sysmap: Choose system mapping sealing at
- boot
-Message-ID: <axu-35HvSjG3AN4u@gremlin>
-References: <cover.1796862702.git.chris@chrisdown.name>
- <20261210004620.GDaxn2XBext3fuAx1Q@fat_crate.local>
- <20261209203133.6942f991@robin>
- <axoVBuk0ugHqkcgv@chrisdown.name>
- <20261210030614.GHaxoXJoH2ETOekCxf@fat_crate.local>
- <a54444b6-e156-4ff4-947e-3eadd78dffe6@kernel.org>
- <axqUSAgGO8BFUKu3@gremlin>
- <20261210180105.GAaxro4WjJ4CpZ7U30@fat_crate.local>
- <axrr8RUUPC7VEBL6@gremlin>
- <20261210201028.GBaxsHNNvTzeM9EWoP@fat_crate.local>
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bD97FMBC
+Received: by mail-yx2-f3.google.com with SMTP id 956f58d0204a3-67de22b31edso324812d50.0
+        for <linux-hardening@vger.kernel.org>; Fri, 11 Dec 2026 03:08:18 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796987297; x=1797592097; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=c9vryEqVCzetkulNzXDXNRsK1Qr13QY6jhcy4DmMrdM=;
+        b=bD97FMBCV0ZyJTwk9otxTFne/1QvjAzHDvzO9qVXqcLL+vHH4V6w8bc/gF+ta3yzlv
+         trM/KFTrdwCto7W9XOHBLuah2qioe7A9BvY2i37hrXW3+RZo3ghqIOdu3uFdYR/LgET/
+         P4dLg/Fym/O0F+WJs+bsa9OBVHb8Pfwl1S1uzsZbb1DG/URvkDbwhBbTirWU6Sa8sOGX
+         t7iGK3d1LLz7TaEIYtomABAWzW+HzR7Ql5ReoT1agTErjFnJMXDVe/znYpn5cZ/V2gY4
+         oGTOCydFFy+ABx/vfIkd45LcriuOffWMSr5dzi5RRerKL1ALjtLgGNxaBfG9T9PnNDJ2
+         gwQw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796987297; x=1797592097;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=c9vryEqVCzetkulNzXDXNRsK1Qr13QY6jhcy4DmMrdM=;
+        b=nIFbz7XnC4qKfp27xPq6RSSjgX7ZmY8T5Bk/ifrLyIbk4z3qCbkYRqgnld/o+0Wi6v
+         sGjEi2FHgxU23m44GyJKP01LHiNYDviq8n8xrsCWMR+PdAT9ntDXPSjaoGBJ1q4e/iIB
+         ChK70cPYnqXYclFG9r8Nieq3AXLH7VrDvePVmyPqIs4hksfFD5knQeITbpVuP7YSL6LG
+         Uo4tnVkmAqi1xjMIdanq6dvWaSaATk9ZusaA8xLAfMK9XOLU0vyZqddC5JZkkMK9fQmS
+         ON49QmKEmHWuaW75Eg/Z/R0eQ9MDFjuDQANqFttqC5mPEqFSLq11LZxOmO030bT4x+m7
+         v5uA==
+X-Forwarded-Encrypted: i=1; AL+hErGU9vDhMtyLsfen5IrdYorwJ0+3C0HY/WQ/Wdtqib3HjAi0eqKacrHuZzy4NAft4YEmOLBf3q6IEso2/dvoGWo=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9sAUumt9j7xqNGp7EC3FcBqb8wRS0XhZfqmgXQQl4xIHpO/Pc/
+	FeY8nlscRZn8To5CS1Fi8gw+VBg1O90NVW1kLJnt+Shla2o9vGaDski+
+X-Gm-Gg: AZFdTZde1yMiDJw7YGz6e37ZO1sSNcbKCkQp9Op5KC6qhtyAk5HCkLZ36aAAgI3axnS
+	y42RNg1M7W5oIVOb+QBAGjtGF/KOK3csSQjzLrrYQdzzdUUYr9nQiVvbxEmRRler6FEflYyUpYf
+	yzzLO4pBHjWtDqAT3f89keGgcC4KEMzXNo5djSSyRNngUIoUFD+kIXpNgcD5VBM4hd45e78Dvfy
+	DZdRTIkAxFK3ub6TcSq1OVhstHsrQTnOUp+TLhZdH28PcT7SUsRbsCvkHQlD4E5ktyZRbX1HOCc
+	A5zEO0kwaoSc2EItS24yrpMXtEltbxmSGCJc1Kpz2M89bwvuszXIhUyOrMxKVozEpn39cQfrO6X
+	FuOoLOoEyjKw96hTwudA5g4Jp1kVYjc1geov6Hfj5ZPJJFQGzDuvx+VzVXpzi4hJk16pPIKjJjg
+	vipQgxFcNMpyp4TZL6QjdZOLwdpX4r90JzZdkNpDn0uOBdHBRGwlbJkxZBtR9OGy22mT+VTBoaR
+	BcvJoDC4nVeZPqheZ2IULdX7BnBRJ405hMqwtkUrGL0K4qtXMuos30747Bf75n+L2D6gHgLsGm7
+	Mnn00Y5yvynEcJuh+m+gAzdutGgZCdAp0us=
+X-Received: by 2002:a05:690e:43d3:b0:67d:a6fc:6ba9 with SMTP id 956f58d0204a3-680501f7f35mr813154d50.106.1796987297116;
+        Fri, 11 Dec 2026 03:08:17 -0800 (PST)
+Received: from [10.0.0.48] ([71.69.222.122])
+        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-68050aec61esm1072184d50.10.2026.12.11.03.08.16
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 11 Dec 2026 03:08:16 -0800 (PST)
+Message-ID: <0cb6c36f-90cb-4bd2-a302-d12af9761b4d@gmail.com>
+Date: Fri, 11 Dec 2026 06:08:16 -0500
 X-Mailing-List: linux-hardening@vger.kernel.org
 List-Id: <linux-hardening.vger.kernel.org>
 List-Post: <mailto:linux-hardening@vger.kernel.org>
@@ -91,51 +92,71 @@ List-Unsubscribe: <mailto:linux-hardening+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hardening+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261210201028.GBaxsHNNvTzeM9EWoP@fat_crate.local>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v8 00/15] nvme-auth: switch to use the kernel keyring
+To: Eric Biggers <ebiggers@kernel.org>, Hannes Reinecke <hare@suse.de>
+Cc: Hannes Reinecke <hare@kernel.org>, Keith Busch <kbusch@kernel.org>,
+ Jens Axboe <axboe@kernel.dk>, Christoph Hellwig <hch@lst.de>,
+ Sagi Grimberg <sagi@grimberg.me>, Chaitanya Kulkarni <kch@nvidia.com>,
+ David Howells <dhowells@redhat.com>, Jarkko Sakkinen <jarkko@kernel.org>,
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
+ Randy Dunlap <rdunlap@infradead.org>, Kees Cook <kees@kernel.org>,
+ "Gustavo A. R. Silva" <gustavoars@kernel.org>,
+ linux-nvme@lists.infradead.org, linux-kernel@vger.kernel.org,
+ keyrings@vger.kernel.org, linux-doc@vger.kernel.org,
+ linux-hardening@vger.kernel.org
+References: <20261208-dhchap-keyring-v4-v8-0-78b559207d47@kernel.org>
+ <20261209034938.GE2380@sol> <d434b118-fc9f-4f24-962b-64975b146927@suse.de>
+ <20261211022427.GA2514083@google.com>
+Content-Language: en-US
+From: Martin Belanger <martin.nvme.dev@gmail.com>
+In-Reply-To: <20261211022427.GA2514083@google.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Thu, Dec 10, 2026 at 12:10:28PM -0800, Borislav Petkov wrote:
-> On Thu, Dec 10, 2026 at 06:15:55PM +0000, Lorenzo Stoakes (ARM) wrote:
-> > I agree with you wholeheartedly, as somebody who does
-> > disproportionately-more-review-than-most in mm, and who has been burned badly by
-> > the AI slop wave, I'd like to see more of a balance.
->
-> Agreed 100%.
->
-> > But sloppers in general are not going to do that. They're not going to do
-> > anything you want. They just need to be ignored, long-term, it's the only
-> > solution.
->
-> Yap, doing it already. IDGF if someone is pinging. People need to understand
-> that this cannot work this way.
->
-> > 'Write-only' developers need to step up though, especially now.
->
-> Absolutely.
->
-> > I already dropped my reviewerships because I simply don't have the bandwidth for
-> > this any more,
->
-> Yes, otherwise burnout. And no money or fame in the world is worth a burnout.
 
-Yup :) I have stepped over this line too many times... not worth it :)
 
->
-> > I know many people who've stepped back from review who used to it
-> > more, it's really a time that people need to step up.
-> >
-> > The silently relying on the 'usual suspects' to do the work thanklessly is just
-> > not working any more.
->
-> The networking people are doing something like a scoring system: whoever does
-> review, gets her patches reviewed first. I really like that approach. I am
-> trying it in a poorman's way, on a piece of paper.
+On 12/10/26 21:24, Eric Biggers wrote:
+> - For external rotation on the host, userspace can scan sysfs for
+>   controllers matching the rotated key and write the key serial.
+[...]
+>   The only case where keyctl update avoids touching sysfs is if you
+>   wait for controllers to reconnect on their own.
 
-Yeah it's definitely interesting, but I fear such a system could be gamed or
-somehow create perverse outcomes/discourage fixes/etc.
+That case is the main one for us. A path failure or a target reboot
+makes controllers reconnect, and each reconnect authenticates again.
+If the kernel holds the key, a rotated key reaches every controller at
+its next authentication, without any action from userspace.
 
-But broadly the idea of a balance obviously is something I agree with!
+nvme-keysd does not know which controllers use a key, by design. It
+only loads keys into the keyring. nvme-discoverd creates connections
+at any time, so a sysfs scan by nvme-keysd races with new connects, as
+you wrote. Holding 'struct key' avoids that race.
 
---
-Cheers, Lorenzo
+So I would prefer that the kernel keeps the 'struct key' reference,
+as Hannes proposes.
+
+> - ".nvme" key description lookup should be dropped.  Userspace can
+>   resolve descriptions to serials.
+[...]
+> - Overloading the host's dhchap_secret and the target's dhchap_key with
+>   serials, descriptions, and raw secrets creates parsing ambiguities.
+>   Separate key-serial options like tls_key=%d would be much cleaner.
+
+Both are fine for us. libnvme will resolve the key name to a serial
+and pass it in the new option. The new option also lets libnvme detect
+kernel support.
+
+> - "dhchap" keys should be write-only, with no ->read method.
+
+Fine for keys loaded by nvme-keysd. nvme-keysd never reads them back.
+
+> - Key lookup should use lookup_user_key(serial, 0, KEY_NEED_SEARCH) so
+>   permission checks aren't bypassed.
+
+Agreed. nvme-keysd will then add search permission for the key owner
+(KEY_USR_SEARCH). By default only a possessor of the key has search
+permission, and the connecting process does not possess a key that is
+linked only into ".nvme".
+
+Martin
