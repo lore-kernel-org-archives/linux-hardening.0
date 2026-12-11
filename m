@@ -1,118 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=65.109.113.108
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797006553;
-	b=RXTLde1cxmU3VyzsCDG7aw4gagVgg6LVAF/IFcVsUstVclDRyFMZF8tM3rE3OTWQzCib
-	 I6jB7pKbyAXvpyvF1OVXlC2+Yk617A6A9ZZ9FZpCi7wCSARey+vmSFmSKmXjw0g/giYAb
-	 OTlgYId7yfUaKPXM2G3d59geYG+QUttX3fjEYHnOhA4hWD66EoqmO6Vi1AQheFrQx6t8y
-	 P/XtDAmfWGYe6XjoXOt9WhYWUsUpHpONHks+eAnLDm3SGPp8gjjHye5vZUJTfGBKZa2Mr
-	 +Anh1qJN8iL//cZOHGwj8tcg/pRomYp/EIMWllGz+07bFKPm4y39IHkN1LFUTTT6fjQ==
+	t=1797006583;
+	b=U9sKOAQGgjIRQnkOafqeNcC7gw/6a+CT9fvKyYiEMyTZpP0TEvSD0zZHXNo2xOuYTdN/
+	 hQs4CQrKcU0+tF9L6KfUMKgxoMoXhzy0HfhomScYga6R8YtBNgBB8C8yfKi8ULNX34M8e
+	 flz7yYwfP7tzdNfELTnbPR3m5va8n7DvuBLzE9sqTUlnVqfLPa7FeMUmWvC0ov7lJrINA
+	 ZGnQd7SjNH5CoDbQFPHfXy778s2LDC0vy0JWebKaMLE58dOltVmoOuTDjz/Z2H6eeJKy3
+	 N3Qw4XPE9JTraVwaCAZcn6cypqjE3rK7VB47V8eRireZm3648ffgVWACyAkAuuiQJiA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797006553;
-	h=DMARC-Filter:Received:X-Virus-Scanned:Received:DKIM-Signature:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=FnZrm1L6WmkDnaouquxtgPCzqe1tKyxREe06QD+w5eU=;
-	b=ffDNNWnk9b/2vV+ZkiAI36gbRx+k66D6CdmtO9xNNSoAEvEWBKWEAAp90pH9M4Pas5/3
-	 dUNxIBK3dm+pG3L+FdjALkg4E8JujHwWiJo9E6ENZjSWzfZqeMLENW6XXIn2rB0O0W6hG
-	 nmfG3zym3SJ0PQttWTP1OP+BeuHOfUhuOVsrIFxnHre8JmNx4T7bizuwHggm+YBjiSHhr
-	 okZwhZQR9tdiBM1BLH6Y8ycSoHn768V93hinoo5OZ4muXA9L6X2+EuJRPHAkfNl1Pl+3Z
-	 Gj3gzvWUOTHWe7gqccRWICYU1IwyvoF6BGbgFkthvqOZZ5OLye+sq+zyFaKo4eBhPWA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797006583;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=+blxTaKbmTxdHg3FaltMf296XX54d03qD/42Yw7HdRw=;
+	b=SfhUhywAJwa0TR9DfpTxekpk7tOcg9nNVFCco51ww90CDM3wnvOkVCzrmc4TR5eck4rg
+	 LQjGP5OvoYvl0xUV29fdCU/7nCuIinQBWaxxCAvPtk23Y81bJufAq3vIbGIGKXS23ypWt
+	 MIJwTzAO1YTiEyudiWUKNT7913Sk/iNRi+WJ/CCCOeRsIRnRzp+s2+jSZC94hSH3aU/ui
+	 YLmzxm96QNleZJ872Sj4LtQ+9QBIIC50P5wwMSNADv8UiHF5e4ID9fXmmd1adbXzeA6iV
+	 zeMXNFFz7NK41Z5RFpQbxDgPmbUAZP1yDVd90hiubM4l8CGnvhY1MyBAFV3Nny3NS/Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=alien8.de;
-	spf=pass smtp.mailfrom=alien8.de;
-	dkim=pass header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=bfiQLXib;
-	arc=none smtp.remote-ip=65.109.113.108
-Received: from mail.alien8.de (mail.alien8.de [65.109.113.108])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=cTyh4wef;
+	arc=none smtp.remote-ip=209.85.128.48
+Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12014606A6A6;
-	Fri, 11 Dec 2026 16:29:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 12014606A6A6
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=alien8.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=alien8.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21E25606A31A
+	for <linux-hardening@vger.kernel.org>; Fri, 11 Dec 2026 16:29:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 21E25606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (4096-bit key) header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=bfiQLXib
-Received: from localhost (localhost.localdomain [127.0.0.1])
-	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTP id BB08740E00B8;
-	Fri, 11 Dec 2026 16:29:10 +0000 (UTC)
-X-Virus-Scanned: Debian amavisd-new at mail.alien8.de
-Received: from mail.alien8.de ([127.0.0.1])
-	by localhost (mail.alien8.de [127.0.0.1]) (amavisd-new, port 10026)
-	with ESMTP id kdGZc_8srwBi; Fri, 11 Dec 2026 16:29:09 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=alien8.de; s=alien8;
-	t=1797006548; bh=FnZrm1L6WmkDnaouquxtgPCzqe1tKyxREe06QD+w5eU=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=bfiQLXibTCFNr3I1Qsn788ozasltAfNQjo59o6EO7/tSuzJKzaJE+SzJ8m2HIfeed
-	 Tl7GIYrJWCtmkcrATjXOK/ql1fRy1A5qXcj+STnYprNZBKYDSMbbD8hWRCP9tBs77a
-	 HqsdGzUXroLhDYKoH7w6upyfIIBXTbOzAVTyUelmOFqUulb4rfLq75PZfHP/lgUm5K
-	 2y1phH0ins0BnQFo6/JjQ9KJNMHA94WEctsvfeOv2+0SquWFAtEP1UoEFS1B6n1g9S
-	 AJAjHhFkp5pyRL6ZYDy/n46l3rK2+jd5WtpmRWeXm7cKYP7NP+ueE8y5Ht/4f/s04D
-	 B4iYsIbOqSXXrt6yxqB5vHNBZpJsJOlhXTM10RNb1k27XF+hf6RGo/l6NKK2utdP9p
-	 s2OV6BzOz8buIEsiJGM8rWpCmdlDCHPxnvuYLRu57c+9eoiQocowWF30cJJZOqR6gg
-	 9Wb5AvvSV0TRjSz2Ia7nfiJ2usHxQujTrtg3d8u16MWl6RbF2qopWmuJ/CBFAiNg9K
-	 AAn1Qo3FjwbuN2TbBwuJg1rMsLLXMHRqE2Y3FAdfp2F4nYTCCu6hILRq8G79HDgoOQ
-	 1TuKtJCI3YQL+/6R8dcuFSiYVbbow0efbYngfEf9ocJTcHlk5Lr+25qxNJlvKntJsg
-	 IGxIy0r3qDwXTs6xZid4O3J4=
-Received: from stx.tnic (unknown [IPv6:2600:1700:38ca:c00::1b])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (P-256) server-signature ECDSA (P-256) server-digest SHA256)
-	(No client certificate requested)
-	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTPSA id C06E640E0232;
-	Fri, 11 Dec 2026 16:28:05 +0000 (UTC)
-Date: Fri, 11 Dec 2026 08:28:02 -0800
-From: Borislav Petkov <bp@alien8.de>
-To: Mark Brown <broonie@kernel.org>
-Cc: Steven Rostedt <rostedt@goodmis.org>, Chris Down <chris@chrisdown.name>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Lorenzo Stoakes <ljs@kernel.org>, Jeff Xu <jeffxu@google.com>,
-	David Hildenbrand <david@kernel.org>,
-	Vlastimil Babka <vbabka@kernel.org>, Jann Horn <jannh@google.com>,
-	Pedro Falcato <pfalcato@suse.de>, Mike Rapoport <rppt@kernel.org>,
-	Suren Baghdasaryan <surenb@google.com>,
-	Michal Hocko <mhocko@suse.com>, Kees Cook <kees@kernel.org>,
-	Andrey Vagin <avagin@gmail.com>,
-	Alexander Mikhalitsyn <alexander@mihalicyn.com>,
-	Shuah Khan <shuah@kernel.org>, Oleg Nesterov <oleg@redhat.com>,
-	Masami Hiramatsu <mhiramat@kernel.org>,
-	Peter Zijlstra <peterz@infradead.org>, Jiri Olsa <jolsa@kernel.org>,
-	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	"H. Peter Anvin" <hpa@zytor.com>, Andy Lutomirski <luto@kernel.org>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
-	Huacai Chen <chenhuacai@kernel.org>,
-	WANG Xuerui <kernel@xen0n.name>, Paul Walmsley <pjw@kernel.org>,
-	Palmer Dabbelt <palmer@dabbelt.com>,
-	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
-	Heiko Carstens <hca@linux.ibm.com>,
-	Vasily Gorbik <gor@linux.ibm.com>,
-	Alexander Gordeev <agordeev@linux.ibm.com>,
-	Christian Borntraeger <borntraeger@linux.ibm.com>,
-	Sven Schnelle <svens@linux.ibm.com>,
-	Vincenzo Frascino <vincenzo.frascino@arm.com>,
-	Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Randy Dunlap <rdunlap@infradead.org>, linux-mm@kvack.org,
-	linux-hardening@vger.kernel.org, linux-kselftest@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-security-module@vger.kernel.org,
-	linux-trace-kernel@vger.kernel.org, x86@kernel.org,
-	linux-arm-kernel@lists.infradead.org, loongarch@lists.linux.dev,
-	linux-riscv@lists.infradead.org, linux-s390@vger.kernel.org,
-	linux-kernel@vger.kernel.org, kernel-team@meta.com,
-	sashiko-bot@kernel.org, Jiri Olsa <olsajiri@gmail.com>
-Subject: Re: [PATCH v4 0/4] mseal sysmap: Choose system mapping sealing at
- boot
-Message-ID: <20261211162802.GAaxwkkrgvRGKa76Ti@fat_crate.local>
-References: <cover.1796862702.git.chris@chrisdown.name>
- <20261210004620.GDaxn2XBext3fuAx1Q@fat_crate.local>
- <20261209203133.6942f991@robin>
- <20261210015921.GGaxoHed-JVVbEFUVN@fat_crate.local>
- <20261210092313.78d1a4a0@gandalf.local.home>
- <20261211041659.GIaxt5O1ddU36UjoUz@fat_crate.local>
- <64fb6b77-54c3-4b2e-a662-8aae28996e31@sirena.org.uk>
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=cTyh4wef
+Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4ba013938d7so10244675e9.2
+        for <linux-hardening@vger.kernel.org>; Fri, 11 Dec 2026 08:29:42 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linaro.org; s=google; t=1797006581; x=1797611381; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=+blxTaKbmTxdHg3FaltMf296XX54d03qD/42Yw7HdRw=;
+        b=cTyh4wef3/+9IOilXmFqfrYaUMTdkRa/5CNaU4J0psqZ9+uHAbFE4gxwMJDsCnJlWp
+         +5Jk1nvhmXri/t7MXtYYKLIofETb+VbttAlHc+iBJIZ+YJTEx7b9ehUV2lDCQ4hLBIhQ
+         Ajci0l3P2lvJlYWwV44OZD5sIk1TKClblPMBSmKLx4yybR/5wmQwatXBmSsIjZ+w358M
+         ENau1ABgQB68IklwPHG+brerFAoF/Afil96VaRUAj36RMa6odZbTkDh+x4rBLQtsfIv7
+         O1fhp2VPfHdZNdn/qkRHQvELQqtxWYPZ49lVhVim4RjpYXOVA3MWVDKauf5klTaG99kQ
+         04+A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797006581; x=1797611381;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=+blxTaKbmTxdHg3FaltMf296XX54d03qD/42Yw7HdRw=;
+        b=K5crAH5fDwk/QOoIBGH4dVb/l/MK0IqzqYjEEj76J8SLi24HS2z7r2jwQCUVF+q9Nh
+         Evk1D1DchGzU2t+pYpLOvmD/Drg/dylAYfCO82UyW/EfIKFDtjIsoK8C9JHhGJvgTNxX
+         7kFrRmE6EeSVredKhJWX95zCXZ0EB6hT8IgfNVRWNYT2AjFRiOFQgjeBRzZkMlx6fjtd
+         8QGcqGkmOoozPYLcSsxlR/JQSftlnQ6EEptBUD9DNGv5E9RWqVwOMbPcbLSutMA7yh1t
+         YSLCDybdk8SREtlZv11wLr0HmQsnmwEuszQQxR+N9t3/MtJxRUCBK8XZvJoMD1ZqtEVr
+         7K0A==
+X-Forwarded-Encrypted: i=1; AL+hErGEG9eHmSUZc74eAzVxbBs3LLzf9HYre6wyPDLoSF5bwy1ytti4iW8I3zLiZkfuN7h4oX9b2iYpk0gQ129eLfk=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8ozxHvEmRJeee/08+CmvGA09pJQQUtL1sEieEHk+vYz+0JuxOh
+	j+ydz1aCAIe8w/sz82vIrd/yqK4a6n1Q3wN2nfQosyJL08a9eRNn3yHJcxdFzdrguZM=
+X-Gm-Gg: AZFdTZf9UfufsdvXW0jLpDdZb7O2CEFEY4j1e5jfzJ/b80d/qNFyb3IcpM5VnizSvx4
+	iIHVKRyupfdx7LAxZa/jB+SAkSFNHppBDkw32qdStNlSTqM+YX4Pk76GV2DtAZ9RC9o4AAq8nJU
+	g9KtnCmK/gtYzUVmts4/keqUvlv/GUQVRQ+tq41xYj+W3/KXbFcQKxAK1FgUv+I+X0m9RuODkWI
+	SgQy373nmqdD534fE1rUtzI5jX49Ey5Kc0WpLcLzXNrPN1ABhP3ydE3kdxfiLgftmulsgDWnNOq
+	Hlv2mhyPx6b6Tg1x+KRRQqa9lv3NwiRHE0sUMVd+DTkeyyS19xmddjAy/kEYqj9HFTvlnxF6JUR
+	57rLDbksQrEk6qa8FpLwKZtrT6HYbDGIobYq6UVcvvRlVmbtxnEo1K6TzMtdIHfw3wZZQnYAbpI
+	oGwuYRZA4cCZTGiA5LorrIRPv1S5/CjjAMnArhG61Nz6f0t4gqbu36TyYKq33KU1AwM9J2vrD7y
+	FwEGDuImBupVzq2ZRFEIMZEqiF3tnT/lGDAGhEejWD3n6PdihL9eKcgDsTzBzb59mIlrTlMQ6ac
+	h09K78JZ2gixH3nYKjWRHPrX0Ro4gry6LmlJYQ==
+X-Received: by 2002:a05:600c:6995:b0:4bb:d46d:a400 with SMTP id 5b1f17b1804b1-4bc27a47310mr64536645e9.25.1797006581309;
+        Fri, 11 Dec 2026 08:29:41 -0800 (PST)
+Received: from [10.11.12.111] ([79.115.63.240])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e34290bd2esm7108966f8f.47.2026.12.11.08.29.39
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 11 Dec 2026 08:29:40 -0800 (PST)
+Message-ID: <84b1f79e-b57a-4ed0-aea5-54b678da4032@linaro.org>
+Date: Fri, 11 Dec 2026 18:29:39 +0200
 X-Mailing-List: linux-hardening@vger.kernel.org
 List-Id: <linux-hardening.vger.kernel.org>
 List-Post: <mailto:linux-hardening@vger.kernel.org>
@@ -122,33 +92,100 @@ List-Unsubscribe: <mailto:linux-hardening+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hardening+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <64fb6b77-54c3-4b2e-a662-8aae28996e31@sirena.org.uk>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 4/4] mailbox: goog-mba: Introduce the goog-mba mailbox
+ driver
+To: Douglas Anderson <dianders@chromium.org>,
+ Jassi Brar <jassisinghbrar@gmail.com>
+Cc: Krzysztof Kozlowski <krzk@kernel.org>,
+ Joonwon Kang <joonwonkang@google.com>,
+ =?UTF-8?Q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>,
+ Subhash Jadavani <sjadavani@google.com>, Lucas Wei <lucaswei@google.com>,
+ =?UTF-8?Q?Uwe_Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>,
+ Brian Norris <briannorris@chromium.org>,
+ Peter Griffin <peter.griffin@linaro.org>,
+ "Gustavo A. R. Silva" <gustavoars@kernel.org>, Kees Cook <kees@kernel.org>,
+ linux-arm-kernel@lists.infradead.org, linux-hardening@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-samsung-soc@vger.kernel.org,
+ Juan Yescas <jyescas@google.com>
+References: <20261211025619.3129204-1-dianders@chromium.org>
+ <20261210185604.v4.4.I5cef580a62c86ba6c3465ad336fa509afbdf1476@changeid>
+Content-Language: en-US
+From: Tudor Ambarus <tudor.ambarus@linaro.org>
+In-Reply-To: <20261210185604.v4.4.I5cef580a62c86ba6c3465ad336fa509afbdf1476@changeid>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Fri, Dec 11, 2026 at 02:12:12PM +0000, Mark Brown wrote:
-> This probably varies with the typical contributor profile for each
-> subsystem but I do find we often need a design gate early on in the
-> process.  You see submitters wasting huge amounts of time polishing
-> something that's going in completely the wrong direction which is
-> frustrating for all concerned once there is actually human review.  
-> 
-> I do also see issues with people spending time addressing bogus Sashiko
-> stuff, usually understandably so due to lack of familiarity with the
-> area in one way or another.  Sometimes it's issues in the "valid but
-> nobody cares" bucket (one case was polishing the UI on a debug tool like
-> it was and end user tool) and people get reasosnably frustrated.
+Hi, Douglas,
 
-Yap, I see both issues.
+Reviewed-by: Tudor Ambarus <tudor.ambarus@linaro.org>
 
-If only we had some time to take a look at patches early and be able to
-comment on the design decision and check the sanity of Sashiko's feedback...
-oh wait, we're swamped with crap.
+A few comments below, none blocking.
 
-:-(
+> +/**
+> + * goog_mba_rxq_send_data() - Mailbox send_data op for RX queue mode.
+> + * @chan: The Linux mbox_chan structure associated with the mailbox.
+> + * @msg: Unused; TX is not supported on RX-only queued mailboxes.
+> + *
+> + * Return: Always -EINVAL.
+> + */
+> +static int goog_mba_rxq_send_data(struct mbox_chan *chan, void *msg)
+> +{
+> +	struct goog_mbox_info *goog_mbox = chan->con_priv;
+> +
+> +	dev_err_ratelimited(goog_mbox->mba->dev,
+> +			    "%pfwP: Cannot TX on RX-only queued mailbox\n",
+> +			    goog_mbox->mbox.fwnode);
+> +	return -EINVAL;
 
--- 
-Regards/Gruss,
-    Boris.
+maybe -EOPNOTSUPP?
 
-https://people.kernel.org/tglx/notes-about-netiquette
+Either way the client never sees it: msg_submit() treats every
+send_data() error as "retry later", so a refused message stays at the
+head of the channel's queue, no tx_done() is called, and a blocking
+mbox_send_message() only returns -ETIME after the timeout.
+
+I think the core should fail messages the controller can never send:
+keep retrying -EBUSY, plus -EAGAIN and -ENOSPC which some controllers
+use for a full queue, but drop the message on any other error, report
+the error through tx_done() and a blocking mbox_send_message(), and go
+on with the next queued message. I can send a patch if that sounds
+useful.
+
+cut
+
+> +	/* Start with all interrupts disabled and cleared */
+> +	writel(0x0, goog_mbox->iomem + GOOG_MBA_CLIENT_IRQ_CONFIG);
+> +	writel(GOOG_MBA_CLIENT_IRQ_STATUS_MSG_INT | GOOG_MBA_CLIENT_IRQ_STATUS_ACK_INT,
+> +	       goog_mbox->iomem + GOOG_MBA_CLIENT_IRQ_STATUS);
+Sashiko flagged this on v3 and again on v4 (part 4 of
+https://sashiko.dev/#/patchset/20261211025619.3129204-1-dianders@chromium.org):
+the startup ops deliberately don't clear MSG_INT so pending RX messages
+aren't lost, but probe does, acking a message the remote posted before
+probe without reading it. Clear only ACK_INT here?
+
+> diff --git a/include/linux/mailbox/goog-mba-message.h b/include/linux/mailbox/goog-mba-message.h
+
+> + * 2. Queued RX mode (google,rx-queue-payload-words):
+> + *    Exposes a single receive-only channel backed by a hardware circular queue
+> + *    of fixed-size slots. TX is not supported (send_data() returns -EINVAL).
+cut
+
+> + *	  completion before sending regular messages; violating either ordering
+> + *	  requirement triggers a one-time kernel warning and returns -EBUSY
+> + *	  from send_data(). Setting @init on a non-queued mailbox is rejected
+> + *	  by send_data() with -EINVAL.
+The comments might let the reader think that the core does something with
+the failed, but it's not the case as per my goog_mba_rxq_send_data()
+comment.
+
+Maybe add a short paragraph on the overview and refer to it from both places,
+e.g:
+ * Refused messages: a message the driver cannot accept (TX on an RX queue,
+ * @init misuse, wrong payload size) is a client bug. The refusal is not
+ * reported through mbox_send_message() or tx_done(): the mailbox core keeps
+ * the message queued on the channel and may still transmit it later.
+
+Cheers,
+ta
+
