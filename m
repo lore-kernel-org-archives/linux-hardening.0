@@ -1,102 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.44
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796999213;
-	b=V81f4Ju/immI6frCDISZomhzUlLGA6OxcgwwaAObM4m+qQDfKBcbS0xDITV2yHxTkrna
-	 ZQXJ92fvHwsLfVHsS/jsL0BQZ+ltcleWJkDQ6yRnrbtX+7HkCSjCl1DWI7ryBldLlS0lB
-	 zs3syc+yRgb9WI2vLj1rx5tiqzc1nco96wyWSp+8PgCFX7/4iIqAhRF6yyMnO8LgWK+u9
-	 TYJus2eBo95P2PepJmFLYfijUrnWvMSMJtFy8jyrnUOiWx92uyZo39g2J5fgTfMXQ/1FP
-	 4b0yXX2CCrcvJHz40XFObUbRncHCRGCyKfPphOY+nmIFfUmAJyrsbigQ56cOzMIFApA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796999213;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=fT9RdGwYZCVnQ9PKBjTwh31PVjLHTaagA1l3lIqBUSs=;
-	b=bOviqHheYwCroVhYJC3ujLVDKp3FcrjAQrervLrf5b8YdTLrGJ+pJbLlDufUQzetCEuA
-	 EYyjVxHuE4ZJo+6uQXA0KcuJPYVwMWxYOIWTo0nMysW90oekqHCnylQBLY6r1S4pPyySn
-	 qpWVTWNnM6HIlteH0MIIuMfmSPCi7XKG99XuLmSc4SqVrDW8atsRa6P228RpDWMCISQS0
-	 FTVs+VEz7q3B92F0RYbyQmGUYQGpBD4xbxUNZuLs8x8ndfBAi8+WRbq2+J5ubrwziHgi9
-	 jaYd3gkUKsuSQQgygnVYFhosqnyR+MPoNJIDy52d3OWlFYylx8WVI0WtlVXpOxVKFuw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ybHHxUFS;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.44
-Received: from mail-yx1-f44.google.com (mail-yx1-f44.google.com [74.125.224.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=93.77.172.69
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797000447;
+	b=NIisWEI1ttOWFpmvSttRi+Qh5pOrw+ebkrptiCWNEfATjzcuaMRmxiq8MVpe6pmnADm4
+	 g7cHjZnW2UmUC0agkIl/eAfdHUSTCBoG9S2hGSl0h4uBs27oRPjcNbgQ79bFcI0A5ZNT6
+	 z3QLbCGWvKWLD5019OTVXuNRplumIN+nXrcRrAgNguzXTLAYx/GQ0O8j68Q+Awb64wszH
+	 7NZRRSJaaZMJLzsb3LfxVYx4Ks2QcWi6uQ9AMCusM+jf+YR4xSWeQuZfc08xFZiHsp7b3
+	 6Z4iWhIszhSLSHZSYoxZsTxKy6IpRjHTAxBYEitPG5yHgSgG3Pa4uVJIGjHADQpMtyA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797000447;
+	h=DMARC-Filter:Received:Received:X-Yandex-Fwd:DKIM-Signature:From:To:
+	 Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=lXMkx3YoePcVSONb24gor6Q1kGOYuYPiHQfYUIlodqI=;
+	b=bcultuus45UKVVudfurxjasR6DyNTS4h6/pAZdO0hRTcemB9T2WUCvGDLzVG0RaoZwKu
+	 ju4RScoM8ACCDj52fVS2dvMYO9zKlqQeFZQAJEgxUa82njJa2EkP4rDfK2e+pCLIGqmVR
+	 RgG7xEKn1HXJNQHep1++SWVlM8s1XR5frqRlhJsS20sULUnotHGIqQyOc7Tr+XRV6qYHr
+	 B5lWNCwAEp1rjt/TP9n89vEzv6RxShSwnEa9jYPdl2g8BrlzbVxJckCcKuvjHN+r7owJm
+	 peFL88q7biTDySirSxTwTeWEu0g6z/NMpUz0abEAVTVRaqhedaqxRCCFJ0hrIsl2FdQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=yandex.ru;
+	spf=pass smtp.mailfrom=yandex.ru;
+	dkim=pass header.d=yandex.ru header.i=@yandex.ru header.a=rsa-sha256 header.s=mail header.b=SjHrrMow;
+	arc=none smtp.remote-ip=93.77.172.69
+Received: from forward105e.mail.yandex.net (forward105e.mail.yandex.net [93.77.172.69])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4145C606A334
-	for <linux-hardening@vger.kernel.org>; Fri, 11 Dec 2026 14:26:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4145C606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71D52606A31A;
+	Fri, 11 Dec 2026 14:47:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 71D52606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=yandex.ru
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yandex.ru
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ybHHxUFS
-Received: by mail-yx1-f44.google.com with SMTP id 956f58d0204a3-67da69e7c31so989121d50.3
-        for <linux-hardening@vger.kernel.org>; Fri, 11 Dec 2026 06:26:53 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796999212; cv=none;
-        d=google.com; s=arc-20260327;
-        b=g/8QCMO176ab5WFojadnTiuK+2cxpz2nCYYO2HVDKZv1Yl1wTRBrg6COL2mYnbHqUy
-         2VtbU6CphU59YDQGgl4J3gLJYRumPSW5DGkDV0ugFCWe57sa4RqecWpJob2svlDpDLn9
-         IPGkRArCASqemaqH2/e1p2EJayFnV8LkME3tBNf9WWf76N0UwcQjsez3Ot5HMoi+n0N1
-         LE3hhzOmYDgFxqPnvX+K3QUZcqdZwHEG45UTELUJIZJL1xuJ22lw9iKRdsB2IPYm4DFL
-         z43dUSh5l51oxHOaToOuTPKOZE/G0O5i5Mco52KkGUr+KJMUXsB7obW/7YuisuYyuucj
-         ng1g==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=fT9RdGwYZCVnQ9PKBjTwh31PVjLHTaagA1l3lIqBUSs=;
-        fh=MXm2EwL7fR7oHPi2mPkY2Wg8e3v7RNqF+ATQoio3DeQ=;
-        b=lIME4+tW8z5BukvVmmFD7s85gDO3B2pLTQhwW6o22QvX8ldB/zHW8i7CT606R6Ur5T
-         Wv7OKNCIERk4i9JNAxkn71Qv1JnQSN/icVB7x3Oi/sXsmQi19HsguuhthW0Xmq9UQSUr
-         vBS5gJgLLwy+waQkefHoGYkPki5ZOghLl16SB+aH8h6bgBzJLvZD4RE/mUaGgMUAU051
-         e1ZTfPUpLbEqYkYsdxy2HI8TiO7Kv5onc5l1KUorOKrRRfgJCH7N0GdN/Zxz29YfKsxu
-         RLqHFouBJEUNS+KozWkU/PwQV6gRwRC9XnYP/oAe6oExUkvj+FnrpCl6ABuOTj70NSXI
-         nNmw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796999212; x=1797604012; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=fT9RdGwYZCVnQ9PKBjTwh31PVjLHTaagA1l3lIqBUSs=;
-        b=ybHHxUFS+a2B4NDNsmli9f0xEP1smutZB+CenP9Mc+uQ5xvsLNvFZg9TSnYx2APl6V
-         Z7o6DZdBm3wTWptrXAHmDVaNPuqT73s0wdKLN7buto2qUc6VH96x6FvkvawlbxSYqsRo
-         r0hdL7ZMsYlwkSWsMRCnC2biev7dbertI95dfQlMFVZUFdvQNhPTZz6/uFp0L7y1MFMa
-         I8E7r+18pTxuZoSuPxuQ2s67GvS0T/p4nSWdaw0VgSRl9X5ha9Q6Mu04zqygfVaDvQ4X
-         6od8ViVXsG9Y7hRM7uAC9v3YVp9beXM6L5OKs01pZPrdYY3hH3+jJK+5DT7hBO2RTTIK
-         /T4g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796999212; x=1797604012;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=fT9RdGwYZCVnQ9PKBjTwh31PVjLHTaagA1l3lIqBUSs=;
-        b=X7yV9fMoszMpdB4Fbnxw4isBjXxnXM5ZqOOhbAmAUZixW9L6ily8eAteBYGMmiAYJy
-         vYnFqGfen7ZpWWDGKqX9m/EZiW1gCH+U6JB+S3/fzkmrfucnsAmnSzLhAa+05ZPPjgK3
-         scCYJ5Q65dxk93HNcv2b3geOfjaRJazNLjyIdXqRxzNobXdLPwnpDHQlrhrTqFEoCQcT
-         nWADT1zurnsq4DSTak11d/tx5H/3UGB+XiZb4iPLEj56yfOrvZBjN06IpPwDtl6L82O8
-         jmzRSfe06Lpv3W/JcBZQXxyOGf2C4sUzsaBcfVzPLrrdRnH8WSF1GpYuES6rtRx8jfj2
-         JMGQ==
-X-Forwarded-Encrypted: i=1; AL+hErGjw0Yfjhx0dRe10QD7ZZ+YCPQ17GqdkTFG2ELc0TTUplOYnypJhGodwrBQlQ4dQYf8awATgc5PEH2afJOAS1s=@vger.kernel.org
-X-Gm-Message-State: AB4q+uELY/e1fyf1PdHW9z3P3E2w23CSDl/FUL3VmvOmT3YkZ92Pj0I3
-	DSDXb/d/jGFoiIYDVZ+Nt1nW3UP+24pIhYj+JkMXCCk2w84kgJSLll2GTlth7o1GQIBhWi1STB6
-	X6bSh3r0q+0HJClqLgW2Sq6ydKpbTIyI=
-X-Gm-Gg: AZFdTZfE45//N4rqjt4hNqP1m45eXWD6W6vyNqAS1ivSRecj7yFccSGPl4I03Xs182M
-	6Inocj5SYAmLYSR9FoV0Ct/2os5CQSOjpwCSLQu6YUn3AXoRXw6EGivo7JvHVViC5xLKqXJGWB6
-	0BGX58T729dki0SzW0j39ZvBDCIn/qPSZEaWZv9bn9CN8YD3B2f6UIUGugNuniuok+voroqfuMy
-	N3ULB/SsD/W7VnhKYHhbStFc1UzOxieNJLI2qDmePehhGukNiQ7nwWMmeGxAO7doDx++fsixWCS
-	2ZNYjom4m4naJylVosTrHspWjYcl29wtuoqDRBbODxciUNDPCOCbQ2fVLosHzUD+ti6hxBbwmSG
-	bpxZhvt5EB6ylafjSDES0eYO7CwxFUBtHsBviVyby16Ciym9zL0mEhW1CJ5QpM1elO5cuEeZUHU
-	Ug6lco1Wx/AGxogIx/P96F9GZjtsck2j4jDoZ/zPSsTrHN3DfJTqbW75u74O6JQXzzW8a1GcXIR
-	l6H1LQtIqSaZVg7yDUdTsynLmmNxnksUHITl1qQMzo4kJ5e5zpB+Tltx+mXYw==
-X-Received: by 2002:a05:690e:13cf:b0:67d:b34d:1315 with SMTP id
- 956f58d0204a3-680500d6327mr1803211d50.51.1796999212232; Fri, 11 Dec 2026
- 06:26:52 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=yandex.ru header.i=@yandex.ru header.a=rsa-sha256 header.s=mail header.b=SjHrrMow
+Received: from mail-nwsmtp-smtp-production-main-85 (mail-nwsmtp-smtp-production-main-85.yp-c.yandex.net)
+	by forward105e.mail.yandex.net (postfix) with ESMTPS id 02B03C0012;
+	Fri, 11 Dec 2026 17:47:16 +0300 (MSK)
+Received: by mail-nwsmtp-smtp-production-main-85 with ESMTPSA id ClVFtSOYA4Y0-MAvEE0rm;
+	Fri, 11 Dec 2026 17:47:15 +0300
+X-Yandex-Fwd: 1
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yandex.ru; s=mail;
+	t=1797000435; bh=lXMkx3YoePcVSONb24gor6Q1kGOYuYPiHQfYUIlodqI=;
+	h=Message-ID:Date:Cc:Subject:To:From;
+	b=SjHrrMow8HjO0pkkGUq4wcBuCV5msIzm5krFFdq/acLgbR0NNVNVCdW9QElsWviNj
+	 spHAa3i2KdjFHb8q9ir1qVblBH3VPE6G3aP+Fs0DS29x2J7QZcKrnEQhZsaJWb1aU2
+	 V1uYp4E1ScUi5CoioAn58CzRXEQnwOWQKcY7wpEA=
+Authentication-Results: mail-nwsmtp-smtp-production-main-85; dkim=pass header.i=@yandex.ru
+From: Dmitry Antipov <dmantipov@yandex.ru>
+To: Damien Le Moal <dlemoal@kernel.org>,
+	Niklas Cassel <cassel@kernel.org>,
+	Kees Cook <kees@kernel.org>
+Cc: linux-ide@vger.kernel.org,
+	linux-hardening@vger.kernel.org,
+	Dmitry Antipov <dmantipov@yandex.ru>
+Subject: [PATCH] ata: annotate ports member of struct ata_host with __counted_by()
+Date: Fri, 11 Dec 2026 17:47:11 +0300
+Message-ID: <20261211144711.503834-1-dmantipov@yandex.ru>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-hardening@vger.kernel.org
 List-Id: <linux-hardening.vger.kernel.org>
 List-Post: <mailto:linux-hardening@vger.kernel.org>
@@ -106,118 +66,50 @@ List-Unsubscribe: <mailto:linux-hardening+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hardening+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261210183019.17580-1-daspreetam4@gmail.com>
-In-Reply-To: <20261210183019.17580-1-daspreetam4@gmail.com>
-From: Andy Shevchenko <andy.shevchenko@gmail.com>
-Date: Fri, 11 Dec 2026 16:26:15 +0200
-X-Gm-Features: Aa3M54qWkgD8Ym2oYRKDDg_CZnMBWTXvNgtMyBqvU_b14NNIBuvexQ5Kgwo8CcQ
-Message-ID: <CAHp75Veym6_e6eSzsrG0tdx+rEjwu7POvZfbu-=WR+Y_nmpvhQ@mail.gmail.com>
-Subject: Re: [PATCH v2] lib: add KUnit tests for parse_int_array()
-To: Preetam Sundar Das <daspreetam4@gmail.com>
-Cc: kees@kernel.org, andy@kernel.org, andriy.shevchenko@intel.com, 
-	linux-hardening@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Thu, Dec 10, 2026 at 8:30=E2=80=AFPM Preetam Sundar Das
-<daspreetam4@gmail.com> wrote:
->
-> Add table-driven KUnit coverage for parse_int_array()
-> in lib/tests/string_helpers_kunit.c.
->
-> Test comma-separated integer lists, range expressions,
-> empty input, and invalid input.
->
-> Signed-off-by: Preetam Sundar Das <daspreetam4@gmail.com>
-> ---
+Annotate flexible array member of 'struct ata_host' with '__counted_by()'
+attribute to improve array bounds checking when CONFIG_UBSAN_BOUNDS is
+enabled, and adjust ata_host_alloc() to use convenient kzalloc_flex().
 
-It's marked as v2. You forgot a changelog here.
+Signed-off-by: Dmitry Antipov <dmantipov@yandex.ru>
+---
+ drivers/ata/libata-core.c | 4 +---
+ include/linux/libata.h    | 2 +-
+ 2 files changed, 2 insertions(+), 4 deletions(-)
 
->  lib/tests/string_helpers_kunit.c | 58 ++++++++++++++++++++++++++++++++
->  1 file changed, 58 insertions(+)
+diff --git a/drivers/ata/libata-core.c b/drivers/ata/libata-core.c
+index d234c83e0463..50b7ec4ada98 100644
+--- a/drivers/ata/libata-core.c
++++ b/drivers/ata/libata-core.c
+@@ -5898,13 +5898,11 @@ EXPORT_SYMBOL_GPL(ata_host_put);
+ struct ata_host *ata_host_alloc(struct device *dev, int n_ports)
+ {
+ 	struct ata_host *host;
+-	size_t sz;
+ 	int i;
+ 	void *dr;
+ 
+ 	/* alloc a container for our list of ATA ports (buses) */
+-	sz = sizeof(struct ata_host) + n_ports * sizeof(void *);
+-	host = kzalloc(sz, GFP_KERNEL);
++	host = kzalloc_flex(*host, ports, n_ports);
+ 	if (!host)
+ 		return NULL;
+ 
+diff --git a/include/linux/libata.h b/include/linux/libata.h
+index 3bd74d79f812..246e4b65c283 100644
+--- a/include/linux/libata.h
++++ b/include/linux/libata.h
+@@ -641,7 +641,7 @@ struct ata_host {
+ 	struct task_struct	*eh_owner;
+ 
+ 	struct ata_port		*simplex_claimed;	/* channel owning the DMA */
+-	struct ata_port		*ports[];
++	struct ata_port		*ports[] __counted_by(n_ports);
+ };
+ 
+ struct ata_queued_cmd {
+-- 
+2.56.1
 
-...
-
-> +static void test_parse_int_array(struct kunit *test)
-> +{
-> +       struct parse_int_array_test {
-
-const? static?
-
-> +               const char *in;
-> +               size_t inlen;
-> +               int out_ret;
-> +               int out[5];
-> +               size_t out_count;
-> +       } test_cases[] =3D {
-> +               {
-> +                       .in =3D "1,2,3",
-> +                       .inlen =3D strlen("1,2,3"),
-> +                       .out_ret =3D 0,
-> +                       .out =3D { 3, 1, 2, 3 },
-> +                       .out_count =3D 4,
-> +               },
-> +               {
-> +                       .in =3D "2-4,7",
-> +                       .inlen =3D strlen("2-4,7"),
-> +                       .out_ret =3D 0,
-> +                       .out =3D { 4, 2, 3, 4, 7 },
-> +                       .out_count =3D 5,
-> +               },
-> +               {
-> +                       .in =3D "",
-> +                       .inlen =3D 0,
-> +                       .out_ret =3D -ENOENT,
-> +               },
-> +               {
-> +                       .in =3D "not-a-number",
-> +                       .inlen =3D strlen("not-a-number"),
-> +                       .out_ret =3D -ENOENT,
-> +               },
-> +       };
-> +       int i;
-
-Why signed?
-
-> +       for (i =3D 0; i < ARRAY_SIZE(test_cases); i++) {
-
-The 'i' is local to the loop
-
-  for (unsigned int i =3D 0; ...
-
-> +               int *array =3D NULL;
-> +               int ret;
-> +
-> +               ret =3D parse_int_array(test_cases[i].in,
-> +                                     test_cases[i].inlen, &array);
-> +               KUNIT_EXPECT_EQ(test, ret, test_cases[i].out_ret);
-> +
-> +               if (test_cases[i].out_ret) {
-> +                       KUNIT_EXPECT_PTR_EQ(test, array, NULL);
-> +                       continue;
-> +               }
-> +
-> +               KUNIT_ASSERT_EQ(test, ret, 0);
-> +               KUNIT_ASSERT_NOT_NULL(test, array);
-> +               KUNIT_EXPECT_MEMEQ(test, array, test_cases[i].out,
-> +                                  test_cases[i].out_count * sizeof(int))=
-;
-> +               kfree(array);
-> +       }
-> +}
-
-...
-
->  static struct kunit_case string_helpers_test_cases[] =3D {
-> +       KUNIT_CASE(test_parse_int_array),
-
-In the code (string_helpers.c) it goes after get_size, so I would
-expect to have some correlations here as well.
-
->         KUNIT_CASE(test_get_size),
->         KUNIT_CASE(test_upper_lower),
->         KUNIT_CASE(test_unescape),
-
---=20
-With Best Regards,
-Andy Shevchenko
