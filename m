@@ -1,62 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.133
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797076185;
-	b=kdJMptZYY0siNip4YGNVKLQXlNESlOdHttx5DyLsGn5Gket+Zi/DIuSL7viQO4FpJcyd
-	 gr6ZTJPc3YMkkgFn5xGO3G+VaVTuViGwQ79STiYS5S2CwS4rqHsv7AkVQhiU53d73oc6t
-	 M/esd6hUMwO/Wqa6YdFKicMTqLKkhSYyGfhrXmqf7+bnnm58a6k547N+xlhXw6Z5GH/Ft
-	 f12hNq4S9GSxgBxCVPZPQDocRMN9YdC9et2pMzoKXGx9XzOwQ13UW9fTmpSCf+RLLmCDr
-	 u+vkqV9/CzfTpBOoyA9PnJY1A2FjeWE5Wcd3OVn6WJwEb7TayeIU8zgRBez8W8zaJxQ==
+	t=1797080237;
+	b=Hu3jJIAsnBpz+c0dHUFHkIqZZ+2XFNQmruUyE8531njJRogElvOoLhKeDVf3EK1abiJ8
+	 YZ9f2mDE+MYWDwu57yltEVFXbO5YkoSrKiS2thieJDNTfyE8a71QVGwl+SYsCdL3OUTCC
+	 VwBKGb6aGlLi1j3mQGFVOej/Q9or83VvLqJlqZPjpJeDVtkBRWhlJ/blRxD4/r51dpgTH
+	 E/AA0eEGKZSrZmvNKVWYnkkOtQdKh5U4vmuJQ8eOrzyIE4lIlM8H4yerst7wrZjxI+WMi
+	 4HcB6RRvhQHYd/4kF6lpwL1h9LHp/+qX6IKy9jvTuuxTxp0HheuECH7daXwvpwkTwVg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797076185;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:CC:Subject:In-Reply-To:
-	 Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=619eBpVetlMsrgJeCpQ6LAgCNjCXQKCm1WUkM46H62w=;
-	b=XCOxRqdDk9Ej+SQIL0A23SHSfn233XBh/DenG+gjj/1YTyrDO4BN5equn8JCaMOGOFEP
-	 YHLA30/OenS50+OY8pzR65ueXSADnSA3EL8vqfQUwbUB40k38UbEF66B2yB8LrmW/pzzP
-	 0NaVG9RhRYcQ6wGU668ha0pEidqf27SU9rj4vK0ZqJtlPun3GrXWmwH4o/eeHSDrJgn7V
-	 gYC1uOSpV3VzJYKUdG86qV+n30bTQZR95biRdrvwNX8nzm49ZZvQuNRbZ7ePNX4/A9IYn
-	 qQ0iDuuqtUv2SkqHGXL2VWGtFLw9Bm5j0zViqoLn41cuG6uftHFmiEHMhIfWITVevUw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797080237;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=BLVXXgZuqMjggucW2aT/iofsyxqbj34QzLQMVoNMPzY=;
+	b=PMsY0BmnHWS+eVC/SnD/ojaZWjYC9T0S6nHDbKgc9mZDNeOTbV57Ryge+TwXisT6ytBf
+	 h8wgvIR+vcw1V5UJPv64hJ4YsY2ad1y3WCS9bUOEvWgm3yE+JWTM2fk+xGsz2eQEqTc2Y
+	 i08koPFz2QXYdVoqU56zX4PoPQi5cP+Q+vhcNr/1itix7Sdpl88MB6A9nYlJ8gPT/tlRP
+	 7xEAfD852T/teIx2WGVhUxygE6beUmLewXcRMlFZYAGK2cIjmEj04JEDMuSX46G8qCJaY
+	 Wl1oU5+W35bBDfRoZ/2I6niY2/67PQdkBKr15fQh0FbqBBK9qGdipV3YOg1eejTaBCA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=EO3eiWf7;
-	arc=none smtp.remote-ip=95.215.58.133
-Received: from mta1.migadu.com (out-133.mta1.migadu.com [95.215.58.133])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KuHjzzNw;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0874606A325
-	for <linux-hardening@vger.kernel.org>; Sat, 12 Dec 2026 11:49:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C0874606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17948606A31A;
+	Sat, 12 Dec 2026 12:57:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=EO3eiWf7
-X-Envelope-To: linux-hardening@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=TtvmZTbkjb+x12GPYx3jxXszGqlGZAAe5GiZN9r0OeI=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797076182; v=1; x=1797680982;
- b=EO3eiWf7A/3rPRT4KiFIxskKjg4AxUPaQuph5Ufceb4AeVQfvIjKzeroHOs5hqNY4XDXzOqV
- 4iN12yYlplC5GnfZOOaw/Q1Rq9TsA3SOkoDkYk7FebHxH3hj02ESYbwE5CXtZD1CgrT1TiK3RpB
- tMR6xJdOcYnVVVjdSReFooJk=
-X-Envelope-To: linux-hardening@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id dd0a38cb5d48068e;
-	Sat, 12 Dec 2026 11:49:42 +0000
-X-Mizu-Trace-ID: dd0a38cb5d48068e
-X-Migadu-Flow: FLOW_OUT
-Date: Sat, 12 Dec 2026 11:49:41 +0000
-From: Bradley Morgan <bradley.morgan@linux.dev>
-To: lwmacct@icloud.com
-CC: brauner@kernel.org, kees@kernel.org, linux-hardening@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
- luto@amacapital.net, oleg@redhat.com, shuah@kernel.org, tycho@tycho.pizza,
- wad@chromium.org
-Subject: =?US-ASCII?Q?Re=3A_=5BPATCH_0/2=5D_seccomp=3A_avoid_spuri?=
- =?US-ASCII?Q?ous_EPOLLERR_in_seccomp=5Fnotify=5Fpoll=28=29?=
-In-Reply-To: <20261212052654.422921-1-lwmacct@icloud.com>
-Message-ID: <3C50887C-111E-4C12-BEA4-4C6F0306A15F@linux.dev>
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KuHjzzNw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D32ED1F00936;
+	Sat, 12 Dec 2026 12:57:14 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797080236;
+	bh=BLVXXgZuqMjggucW2aT/iofsyxqbj34QzLQMVoNMPzY=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=KuHjzzNwSlX0kaENBAHe9sRT90gOsgqG9JpiBOv3v8l+N65WcMBW/0ASgbxBN17i+
+	 HuTQM2sz52NdgdaSlJQBh084yObcYHm5N0iLTNE/LT2WY3PzUNr27hkuLPEwjNkzgw
+	 KmqXOhyLU4AmubVtnnmee0i4Pm/Ewt1xgo4AwgCmNFBSTUS9uQvkEcwZdYTa1p9Sv3
+	 iyoEtPnGQAT83OX+/shTGREe6OScvpI4ztAgrLxEkyigCnwVgQOlIp5K/V6oFVgE6s
+	 DlEinW6huwFK06Juv00b9ioXZu0LueLuOlH4iLyeF5A1ITbTV47XUO/y+GG9tY1tDd
+	 xMistjZgx6ODg==
+Date: Sat, 12 Dec 2026 13:57:12 +0100
+From: Alejandro Colomar <alx+linux-hardening@kernel.org>
+To: Mariia Nikitash <nikitash.mariiaw@gmail.com>
+Cc: arend.vanspriel@broadcom.com, linux-wireless@vger.kernel.org, 
+	brcm80211@lists.linux.dev, brcm80211-dev-list.pdl@broadcom.com, 
+	linux-hardening@vger.kernel.org, morbo@google.com, kees@kernel.org, justinstitt@google.com, 
+	pkshih@realtek.com
+Subject: Re: [PATCH v2] wifi: brcmfmac: Replace strlcat() with snprintf() in
+ brcmf_fw_alloc_request()
+Message-ID: <ax1DOBv2Z2OfcxcK@devuan>
+References: <20261212071910.311041-1-nikitash.mariiaw@gmail.com>
 X-Mailing-List: linux-hardening@vger.kernel.org
 List-Id: <linux-hardening.vger.kernel.org>
 List-Post: <mailto:linux-hardening@vger.kernel.org>
@@ -66,56 +59,137 @@ List-Unsubscribe: <mailto:linux-hardening+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hardening+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain;
- charset=utf-8
-Content-Transfer-Encoding: 8bit
-
-On 12 December 2026 05:26:52 GMT, Wenmeng Luo <lwmacct@icloud.com> wrote:
->This series fixes a bug in seccomp_notify_poll() where a signal
->interrupting mutex_lock_interruptible(&filter->notify_lock) causes
->->poll() to return EPOLLERR on a healthy seccomp user notification
->listener file descriptor, and adds a kselftest regression test.
->
->In real-world Go-based container supervisors (which receive frequent
->SIGURG asynchronous preemption signals and SIGCHLD), concurrent
->notification traffic under filter->notify_lock contention triggers
->spurious POLLERR on poll(2) / epoll_wait(2). Supervisors that treat
->POLLERR as a fatal listener error close the notify fd, leaving all
->traced processes permanently failing trapped syscalls with -ENOSYS.
->
->Patch 1 switches seccomp_notify_poll() from mutex_lock_interruptible()
->to mutex_lock(), matching other core ->poll() implementations
->(perf_poll(), ep_eventpoll_poll()) and preserving exact readiness
->reporting for poll(2), epoll(7), select(2), and io_uring.
->
->Patch 2 adds a user_notification_poll_signal test to seccomp_bpf.c.
->
->Verification (arm64 4-vCPU QEMU on kees/linux.git for-next/seccomp,
->e32008340585):
->- Before patch 1: user_notification_poll_signal fails reliably with
->  spurious POLLERR (reproduced in <0.2s).
->- After patch 1: user_notification_poll_signal passes cleanly alongside
->  user_notification_{basic,signal,filter_empty}, while poll(2) still
->  returns -EINTR on pending signals when no events are ready.
->
->Wenmeng Luo (2):
->  seccomp: do not return EPOLLERR when seccomp_notify_poll() is
->    interrupted
->  selftests/seccomp: test that poll() does not return spurious POLLERR
->    on signal
-
-Whole series:
-
-Reviewed-by: Bradley Morgan <bradley.morgan@linux.dev>
-
->
-> kernel/seccomp.c                              |   3 +-
-> tools/testing/selftests/seccomp/seccomp_bpf.c | 192 ++++++++++++++++++
-> 2 files changed, 193 insertions(+), 2 deletions(-)
->
->
->base-commit: e32008340585a12783045c4426fbb963cfa11b7e
->
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="j2n465yrqpfhacqo"
+Content-Disposition: inline
+In-Reply-To: <20261212071910.311041-1-nikitash.mariiaw@gmail.com>
 
 
---- Thanks!
+--j2n465yrqpfhacqo
+Content-Type: text/plain; protected-headers=v1; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+From: Alejandro Colomar <alx+linux-hardening@kernel.org>
+To: Mariia Nikitash <nikitash.mariiaw@gmail.com>
+Cc: arend.vanspriel@broadcom.com, linux-wireless@vger.kernel.org, 
+	brcm80211@lists.linux.dev, brcm80211-dev-list.pdl@broadcom.com, 
+	linux-hardening@vger.kernel.org, morbo@google.com, kees@kernel.org, justinstitt@google.com, 
+	pkshih@realtek.com
+Subject: Re: [PATCH v2] wifi: brcmfmac: Replace strlcat() with snprintf() in
+ brcmf_fw_alloc_request()
+Message-ID: <ax1DOBv2Z2OfcxcK@devuan>
+References: <20261212071910.311041-1-nikitash.mariiaw@gmail.com>
+MIME-Version: 1.0
+In-Reply-To: <20261212071910.311041-1-nikitash.mariiaw@gmail.com>
+
+Hi Mariia,
+
+> Date: 2026-12-11 23:19:10-0800
+> From: Mariia Nikitash <nikitash.mariiaw@gmail.com>
+>
+> From: Bill Wendling <morbo@google.com>
+>=20
+> brcmf_fw_alloc_request() constructs firmware file paths by chaining
+> strscpy() and multiple strlcat() calls for the module parameter path,
+> separator, base name, and extension.
+>=20
+> In preparation for removing the deprecated strlcat() API[1], format the
+> complete firmware path in a single snprintf() call.
+>=20
+> Link: https://github.com/KSPP/linux/issues/370 [1]
+> Signed-off-by: Bill Wendling <morbo@google.com>
+> Signed-off-by: Mariia Nikitash <nikitash.mariiaw@gmail.com>
+> ---
+> Changes in v2:
+> - Consolidate the two snprintf() calls into one, using mp_path_len
+>   to preserve the empty firmware path behavior (thanks to Kees
+>   and Arend).
+> - Drop the inherited CodeMender Cc and Assisted-by trailers.
+>=20
+> v1: https://lore.kernel.org/all/20261014005553.71803-1-nikitash.mariiaw@g=
+mail.com/
+>=20
+> I am shepherding this patch from Bill Wendling's original strlcat()
+> removal series:
+> https://lore.kernel.org/all/20260915081910.4142719-1-morbo@google.com/
+>=20
+> The initial implementation was developed with the assistance of
+> Google's CodeMender agent.
+>=20
+>  .../broadcom/brcm80211/brcmfmac/firmware.c    | 19 +++----------------
+>  1 file changed, 3 insertions(+), 16 deletions(-)
+>=20
+> diff --git a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/firmware.c =
+b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/firmware.c
+> index a2ee7b43aa21..bf2330abe79d 100644
+> --- a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/firmware.c
+> +++ b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/firmware.c
+> @@ -850,22 +850,9 @@ brcmf_fw_alloc_request(u32 chip, u32 chiprev,
+>  	fwreq->n_items =3D n_fwnames;
+> =20
+>  	for (j =3D 0; j < n_fwnames; j++) {
+> -		fwreq->items[j].path =3D fwnames[j].path;
+> -		fwnames[j].path[0] =3D '\0';
+> -		/* check if firmware path is provided by module parameter */
+> -		if (brcmf_mp_global.firmware_path[0] !=3D '\0') {
+
+What happened to the conditional?  Why is it being removed?
+
+I see kees mentioned in v1 that it was confusing, but it might be even
+more confusing to remove it silently in a commit about strlcat(3) and
+snprintf(3).  The commit message should say something about it.  How
+about doing that in a preceding commit?
+
+
+Have a lovely day!
+Alex
+
+> -			strscpy(fwnames[j].path, mp_path,
+> -				BRCMF_FW_NAME_LEN);
+> -
+> -			if (end !=3D '/') {
+> -				strlcat(fwnames[j].path, "/",
+> -					BRCMF_FW_NAME_LEN);
+> -			}
+> -		}
+> -		strlcat(fwnames[j].path, mapping_table[i].fw_base,
+> -			BRCMF_FW_NAME_LEN);
+> -		strlcat(fwnames[j].path, fwnames[j].extension,
+> -			BRCMF_FW_NAME_LEN);
+> +		snprintf(fwnames[j].path, BRCMF_FW_NAME_LEN, "%s%s%s%s", mp_path,
+> +			 (mp_path_len && end !=3D '/') ? "/" : "",
+> +			 mapping_table[i].fw_base, fwnames[j].extension);
+>  		fwreq->items[j].path =3D fwnames[j].path;
+>  	}
+> =20
+>=20
+> base-commit: c7e6e95444f8ce006354c276220cbcf1948d086a
+> --=20
+> 2.43.0
+>=20
+>=20
+
+--=20
+<https://www.alejandro-colomar.es>
+
+--j2n465yrqpfhacqo
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAABCgAdFiEES7Jt9u9GbmlWADAi64mZXMKQwqkFAmsdRKIACgkQ64mZXMKQ
+wqk4mxAAjRkaRjwMRqFJa4rPdKWCsNer+LLAo273Z8veRMHrjdaioEiDp5grPG7W
+jaT0FFz3FE5+QfSDbvewfiwUAW5cKqoCFX7eiu7GRsM7wPnmAcsR115h3diBiAzu
+bKpTg1aiWK6DqEAjbbipvVdIuhJqPZgPCTPtIWoVwLxJDpHYAxTrkHHCGCrKNXgL
+fIvA4qCR6a9xyXNP3GYyQZEWebYOpgIE1DS+/URz89AZYJVutzTd/5v9m0eXUZeW
+5Ab01j1PJdyLb3zLI+i+CkyDRl9iE0m4wcfVIzIpY0h/GBCixc06JGQ6X1dpz7Qt
+nfmtCSn4NHKhMSleGuSV7k5eqtuqRNXnJrtcJD9cspb6oEn/JMxaBVn5sibJzxRM
+SsKI/D29xvXpuMeokUVqmIVbUQ1ETqnYdUlGHRURsnvTfKgHA3eZhCncPRKbhaEN
+SrQIlX52lcQ04ON0iGO7mOBvUnhL0Tsj0Gn5JyTuDzBxdrG93KFtSSP3lhKeSrGi
+DD4zoOJDSzJ1ToN+rX58HNWNwTTySeCHVAaUvi5U7zsLaKguXDvBld27sXaEkg3y
+dm2IBl+pD4HPFbjfndEAkCCJPDQVllaaAUgJPhjA19n1wBNPITYnuJVWUC1XB66y
+0ibaF0T34iXXztXBLSx6/gTYt8HNp6jp76m0HgsUx7c8e1unuPM=
+=ziAt
+-----END PGP SIGNATURE-----
+
+--j2n465yrqpfhacqo--
