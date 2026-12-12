@@ -1,92 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797059056;
-	b=auqQd1mqaynkLxg/tlep4B4Mc3t2N9YX+eQb4UFey2VY+gVVScpxl4P35eiWvu5XOH3s
-	 mTz2qBEvHdoK6DdXqqgjlbiG1+bJvh7e7PJcUwLxZ33UScORMBlpHTQ66YzHGamunc57s
-	 mimxjKvXc6ePwsyeCWRe6j4tHLKab4zU+lsDxfc8MyA65cXUUdQzXYKZoTkj96PbhI82T
-	 xREtmlr4HURgCIPwlWOtXwgm5rm2zEEV3VodWRHFPtyHOx6zO33QmWv8Zn130ZcLQUQ1o
-	 fdMNTL9UTa5dUQvf8KicevQlJCaRZyNlfsaX8EQhCzGks2VJil22lfEeMv64WXBTc9w==
+	t=1797059957;
+	b=UkuObzlyoX4w9X4u15snJKK7C5clEVNsmiirWVeralTUN6Iu83TKsyom3oXHmGt4wNjK
+	 VzrZ0BwM6+u0FX+sHL1bF/N+eQ8pEz0vnN+ZfnjfHiQNKnZIEpDOVc6jw15K7SjxpUEi2
+	 X6oxny6IvM8mIGzm6xAVgS82iOAZquEhFQazLCsLbyxqfqsFaDsKgJU83YhRXhK0CCoq4
+	 68oMLBQYcc8zxTVtHupdFZI2Mn79kU2w598xgAsFAXO6s4dxebDNp/DPpwu3B76OyPQcW
+	 w67TkAoKHSRy3f3O+EOAaJkAs8TdAj3hG+34QJsFYpkIV1qHxcDysTViWLrSzbwBjxQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797059056;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797059957;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=IqxYuGJu7I19E7Xpi/+Dlfq4y2c3Jglj9DfBxBTNvGk=;
-	b=Ga0ML1D3k9teaJtqWBXma6K5fLDVnQkXclLVqs4OVgbF9H+tW30UHuHbO3rCfcDh0GQf
-	 R/QoV0lEmTYL+sulpAn1Vbbb5dJKCtl96w7a+TieCSfj7Y0j+qx8rBgT39p93EausUw2U
-	 fgs7YcM5NVZGzYz0YbZ6zH3sA2qqi6hsaAnAyF+2LUfd/WXN0ZJv6uaCkvTJsEGqL0tYd
-	 YVPJDnO+G6OhaWR0GpVgE6iQFetbV2OF7dnr8OIhC87iOdU4MZorTKRUC3wK0iZ97RVjV
-	 Z7F4MtgJPOIvqSIwXgRAQX7Tgp4oORh/SqDB7MhX+5K+uAemqd/WlAcZCJizygqrFqA==
+	bh=T3F/9ePDYxzekasCUbDV11bswOkO9xM30CYU0TIgeeQ=;
+	b=huW07Np2li9iDKD54bAlaRspPL9Ke3+2q/lhe3gzvBV4Ym/c5eS/KlQRy0IJ6Ffx/wZX
+	 COJnvzrxkhycMOjKGlYfcbVasqCFy5VW9y4h7wfEH2GYbI6TyFeduTV+hgavvfaGix1Gg
+	 15z+bFxrmtIMP2VciRODMBkILPjqPHx9bzOyhN7P970/2ym0+/U9vOYiSI6GOVJY7JG9I
+	 dewi7+ghQWVKiJgenVJogSVBmPO0n46zUhMtYm/q7TvAqzgyzvTd33sQ6Agp4dR0wRUzf
+	 VYAHeX6j+8ro4b7Jktmm1JNatWKT8oPsaYlAXmP2lBcF4wQBSdqCc2XqOFacDMgObpA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hH7cJnMl;
-	arc=none smtp.remote-ip=209.85.214.172
-Received: from mail-pl1-f172.google.com (mail-pl1-f172.google.com [209.85.214.172])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZaQxtmrQ;
+	arc=none smtp.remote-ip=74.125.82.44
+Received: from mail-dl1-f44.google.com (mail-dl1-f44.google.com [74.125.82.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10A9E606A31A
-	for <linux-hardening@vger.kernel.org>; Sat, 12 Dec 2026 07:04:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 10A9E606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C8DD606A31D
+	for <linux-hardening@vger.kernel.org>; Sat, 12 Dec 2026 07:19:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4C8DD606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hH7cJnMl
-Received: by mail-pl1-f172.google.com with SMTP id d9443c01a7336-2f04f61282dso9444295ad.1
-        for <linux-hardening@vger.kernel.org>; Fri, 11 Dec 2026 23:04:15 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZaQxtmrQ
+Received: by mail-dl1-f44.google.com with SMTP id a92af1059eb24-15ea896ddc8so2321193c88.0
+        for <linux-hardening@vger.kernel.org>; Fri, 11 Dec 2026 23:19:16 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797059055; x=1797663855; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797059955; x=1797664755; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=IqxYuGJu7I19E7Xpi/+Dlfq4y2c3Jglj9DfBxBTNvGk=;
-        b=hH7cJnMlk2TQwUR/ZH+hhKw9RWtZ1vnEDOuGqdPjKUHjxF8Q3zqyRE1KXIsyiA/FV0
-         SoS3qTnsid5qGyKE1Z+j5o5Oy8VdFKpQ8XwGJ0D8nLiD43N5qgdBOIvkC1rqjEWALYjs
-         d5jsTgknMfrMPI022CMyS8QfrLtPWB2llHC7zBrVAy783etNDNlAoKnuvJFSwix+02W0
-         /jany2o0WI3Mkae0t5O9HVU9dnDdYbuRu+CoE55QDo5/atTBUl4OFqPvfHdF2otw9hXu
-         7uBnogQFBgwJp73KvxrLMt4jCuAOKycxV090igLVS5u/HiQURHLdPJSiO0Eed+L0IMSI
-         kkvg==
+        bh=T3F/9ePDYxzekasCUbDV11bswOkO9xM30CYU0TIgeeQ=;
+        b=ZaQxtmrQsiTR2VSHL0iIMbgz3jEmTchM3OTmS92dS14uE+hM0QcJwUPrgyFthOByeL
+         4aIDsij59+vtYUV2F58ycSx1LvxZMV77xBdZUfiQ9SS/7ej7BjgG2eWgWfgLCsbApji/
+         QVGBSnm/sKnltP1uZtySrriFmhokU8MylvJzfLvl4o1aeLPfmrqUwT0Lolc+MgKgDIGS
+         nOSYufQQp5wb7AVbcmIKb0mWxFdF6smSKi1/gW3dwsjWq0WNuECb4JvFDTvgAPZdPWhS
+         wifLbRK/poofVYXXB2hLt+iM2QBMzeAZwMiaFaBa+15Pbvep2Km8zCm4AXdK8YDcnzej
+         uouw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797059055; x=1797663855;
+        d=1e100.net; s=20260707; t=1797059955; x=1797664755;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=IqxYuGJu7I19E7Xpi/+Dlfq4y2c3Jglj9DfBxBTNvGk=;
-        b=ocb8l9VaX9ykrHiOeMYSfudOF5ZgEmTcthWtJ9/TzKoxlnutHv4MqH06BOgwxMNdf9
-         DoM2fSAImCt/0MwAghqx3Pp/afKZVTzqS13qTxgUl8whffdQ2Oh2XmZeEsT65p0fqB8C
-         KB2zofyeCbjug5Via32HONQUcN8yZH/l68E4VebxfqhW83PXllEsbdF/RjhzMs3u8J1a
-         WEdKmuvpqETUeoMGCuFxgj2azwAaS6wbHtxajudb05AWt/Odd4MlstIFqBD9U5K4y32q
-         PWacH139AZubDmsz9wnYNE58hyihhc788Dq/6AET0aXf4C3zfGwNM6Y9hl8MNdNP74Hi
-         Hupg==
-X-Forwarded-Encrypted: i=1; AL+hErFiFjA40+uLLbOu9zdt3xUgJH+JQXADVubHDJpILUjqITRJVApSe/Paqf+m3Oex4a8v7HvqB112A7XQ2UkQ6Ow=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH1Q4txvaWPVJH/x2OsOIwx+JNFkpn/VWuzs9oaa6ORMMTQnz6W
-	H9KZqCz5rVUYVh6D7jnNj20D0+Gpg+P8wkurpDgJfP2nUVQgqc3BxAAP
-X-Gm-Gg: AZFdTZfOoIoqhy675G2bBQ5UUHkEMaOuYjSMaOS6hZocRyWxafCFzQ0rHMq1IywXG3f
-	vQx1r/jCWMJOQQ1fPY/qVGFW/2kC4A8zQYJ6dg8Rgf2bAlNxkIWKDy9QTQFLcAJiHMcMU1PDKjK
-	sJ8xNfzO6vjRvGz64U0djBh9OZE+f0doOanvZiyHdxBP7si7ubgs+YEumsL1vC2oYCNcqt2WhiB
-	CF12zvDoflUm2YZhCQWCKMi1yN7Z+7gPo5geOHoihDCw/vv3kcgTSK9Ltc1Qs/fB2S4bixZcSgJ
-	byxhLUWgPPHFoB8I9nInpayl0ru3NeZBFgKcVZzv1qkrAAs8uXO2e7cWa0xuiReWSmEtCgnFnFP
-	7rMPPiX2fJ4n7qv/zG6sKK//wOgMqDnMv4Otmn5dXO2lFrBd7xSSCbb81uVcMKRlZlZEsmiHfhw
-	9sKvCaaOYJichqnKV3a4L/psaDV1hqrrMEvoqDePH094L7+BETT9A0hiSNsQD7XtLqh2H17VY2j
-	4zOaxJ8y5Z13USpEHgj22Xls5CsmlQLng+Zg4foPefEUuHKIZUAdRf7VbWKCN4ywY8sz+dwqBY/
-	AmVcUhjY0NNtG6a136ut5IXMmp6hYj7Azcl516DfOdR/N1zzCo0cPVeyf7FsFVuUVjKZdgAPYA=
-	=
-X-Received: by 2002:a17:903:13cf:b0:2f0:2207:f163 with SMTP id d9443c01a7336-2f4a93e4078mr1793965ad.59.1797059055062;
-        Fri, 11 Dec 2026 23:04:15 -0800 (PST)
-Received: from jets-psd-laptop ([2401:4900:ab88:8534:7fdb:4d7b:40af:5fb6])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f4ad493adcsm141735ad.1.2026.12.11.23.04.07
+        bh=T3F/9ePDYxzekasCUbDV11bswOkO9xM30CYU0TIgeeQ=;
+        b=Km3DUQaQmwiOgRp9uouttm6d8s48i9LJ+g5kTpK6RelkcBpeYDe1TMC3ckzfKMfkq5
+         5JqEjFitaUstraIKE0fi4irBf5LGXnXVsT6rOu6iXSU01Q/4fIYo2uF/W/uDDl72GJwy
+         kquoOUEguGnZpltzCcpVmQTWdss9NieGRGUwNo2WF8x/r9MOF4zalypfXaSH3lsGyRMo
+         1mI86FVkcOjF67LQUXo2e/qVH9Kud/558DWsxZXWMqmljtcvKz65DU5667s8ZvYYDXyl
+         cP1Ph9W+kSzMw5KYhw5rrzoM6G6khRSn35CWBU0P7x+0m3TNDFIq5kKpAwfCkCE/WGwB
+         K+6w==
+X-Forwarded-Encrypted: i=1; AL+hErEPvLWIAOjEv4EZh7bD7HWUc8mSONw323D3Yx4J31kcAxYniu8HDKLwoTiubmr9KvhThGQFl0TxURYtoJJF51w=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE0nIQIVX0x28nT6O1a4S5RAf986vvHRjxFtNI4aeWvfsvU4YkA
+	ev2sngjcJ40KbHXfRsu71tLF9odyBZS40FdXaXhxDxlw6KdN8KG3Y23c
+X-Gm-Gg: AZFdTZfeBMiHvFgXcL1/5ymrP7Qos2MqaE0Dxx/O82BZtmnChouQBbTE68OtFIkGT11
+	QAiVVbY1FnZpujOmV835IS67ugK64lkdQReoCdwd8fO1+GOwxQwJoxI04DK4/UTQi930mbHZfRL
+	h1qZqED85iEadHdfmBcZTkr0fuq/tA3reo6Qqw7KsuBiA0YMPOQjMW4udhDHbXKRJdQ47ampNin
+	jf2pMg3MOG257cUMS1wukRtBc4CN6WqvbtdShNMmSN3xExjwiZXmjVIsVkyRtucSUA5uxu3fChN
+	5HTHQyod52Mu3Wb7DfIDdhu4Qpi12LBNcSmT1NMbQHA2pVyat1nFrrJQ9Chc+NtXH7pgdX+4GQH
+	+yyc+4VrlHnG8kQRpmhbxerFZiugi1919cfgr2nZTwu+RVyfM/sWTLRZG82CBwyBslfRvPt3aDy
+	RPKKcVu63QV9a2p88kDj/jv9u+xzfCx00LuMjDWsnLGLR0CQqCX1vGYddraxVdfMHNKJavbRFUt
+	DackOdvylF8R7MWCSivK6DZwE48TVCaxsYDhBrtVpbsw6l2G8lwCPnf3u35SsnPX20tZHkmj5Cb
+	pGDZKU3A+WOtJwZ9JsMOe7CNwO1QKeuUX6e3FbV7tNZNl/PxO/fREr9tEKI=
+X-Received: by 2002:a05:7301:168c:b0:378:1191:43ca with SMTP id 5a478bee46e88-389fc9450f5mr153841eec.18.1797059955169;
+        Fri, 11 Dec 2026 23:19:15 -0800 (PST)
+Received: from homik.search.charter.net ([2603:8002:ad40:56f0:59e7:b804:1a96:efcc])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-389f7288d2bsm4586158eec.3.2026.12.11.23.19.14
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 23:04:14 -0800 (PST)
-From: Preetam Sundar Das <daspreetam4@gmail.com>
-To: Kees Cook <kees@kernel.org>
-Cc: Andy Shevchenko <andy@kernel.org>,
+        Fri, 11 Dec 2026 23:19:14 -0800 (PST)
+From: Mariia Nikitash <nikitash.mariiaw@gmail.com>
+To: arend.vanspriel@broadcom.com
+Cc: linux-wireless@vger.kernel.org,
+	brcm80211@lists.linux.dev,
+	brcm80211-dev-list.pdl@broadcom.com,
 	linux-hardening@vger.kernel.org,
-	Preetam Sundar Das <daspreetam4@gmail.com>
-Subject: [PATCH] lib: add KUnit tests for string_escape_mem() buffer boundaries
-Date: Sat, 12 Dec 2026 12:33:16 +0530
-Message-ID: <20261212070317.13257-1-daspreetam4@gmail.com>
-X-Mailer: git-send-email 2.53.0
+	morbo@google.com,
+	kees@kernel.org,
+	justinstitt@google.com,
+	pkshih@realtek.com,
+	Mariia Nikitash <nikitash.mariiaw@gmail.com>
+Subject: [PATCH v2] wifi: brcmfmac: Replace strlcat() with snprintf() in brcmf_fw_alloc_request()
+Date: Fri, 11 Dec 2026 23:19:10 -0800
+Message-ID: <20261212071910.311041-1-nikitash.mariiaw@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-hardening@vger.kernel.org
 List-Id: <linux-hardening.vger.kernel.org>
 List-Post: <mailto:linux-hardening@vger.kernel.org>
@@ -98,131 +103,69 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-This patch adds KUnit tests for the string_escape_mem()
-function present in lib/tests/string_helpers_kunit.c
+From: Bill Wendling <morbo@google.com>
 
-Test case 1:tests passthrough characters
-Test case 2:tests space escaping
-Test case 3:tests multi-character output with truncation
-Test case 4:tests special-character escaping
-Test case 5:tests null-byte escaping
-Test case 6:tests octal escaping
-Test case 7:tests hexadecimal escaping
+brcmf_fw_alloc_request() constructs firmware file paths by chaining
+strscpy() and multiple strlcat() calls for the module parameter path,
+separator, base name, and extension.
 
-Signed-off-by: Preetam Sundar Das <daspreetam4@gmail.com>
+In preparation for removing the deprecated strlcat() API[1], format the
+complete firmware path in a single snprintf() call.
+
+Link: https://github.com/KSPP/linux/issues/370 [1]
+Signed-off-by: Bill Wendling <morbo@google.com>
+Signed-off-by: Mariia Nikitash <nikitash.mariiaw@gmail.com>
 ---
- lib/tests/string_helpers_kunit.c | 92 ++++++++++++++++++++++++++++++++
- 1 file changed, 92 insertions(+)
+Changes in v2:
+- Consolidate the two snprintf() calls into one, using mp_path_len
+  to preserve the empty firmware path behavior (thanks to Kees
+  and Arend).
+- Drop the inherited CodeMender Cc and Assisted-by trailers.
 
-diff --git a/lib/tests/string_helpers_kunit.c b/lib/tests/string_helpers_kunit.c
-index 5829218b0e81..8223c8267e73 100644
---- a/lib/tests/string_helpers_kunit.c
-+++ b/lib/tests/string_helpers_kunit.c
-@@ -678,12 +678,104 @@ static void test_escape(struct kunit *test)
- 		test_string_escape(test, "escape 1", escape1, i, TEST_STRING_2_DICT_1);
- }
+v1: https://lore.kernel.org/all/20261014005553.71803-1-nikitash.mariiaw@gmail.com/
+
+I am shepherding this patch from Bill Wendling's original strlcat()
+removal series:
+https://lore.kernel.org/all/20260915081910.4142719-1-morbo@google.com/
+
+The initial implementation was developed with the assistance of
+Google's CodeMender agent.
+
+ .../broadcom/brcm80211/brcmfmac/firmware.c    | 19 +++----------------
+ 1 file changed, 3 insertions(+), 16 deletions(-)
+
+diff --git a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/firmware.c b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/firmware.c
+index a2ee7b43aa21..bf2330abe79d 100644
+--- a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/firmware.c
++++ b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/firmware.c
+@@ -850,22 +850,9 @@ brcmf_fw_alloc_request(u32 chip, u32 chiprev,
+ 	fwreq->n_items = n_fwnames;
  
-+static void test_escape_mem_buffer_boundaries(struct kunit *test)
-+{
-+	static const struct {
-+		const char *src;
-+		size_t isz;
-+		unsigned int flags;
-+		const char *expected;
-+		int expected_len;
-+	} test_cases[] = {
-+		{
-+			.src = "A",
-+			.isz = 1,
-+			.expected = "A",
-+			.expected_len = 1,
-+		},
-+		{
-+			.src = "\n",
-+			.isz = 1,
-+			.flags = ESCAPE_SPACE,
-+			.expected = "\\n",
-+			.expected_len = 2,
-+		},
-+		{
-+			.src = "\nA",
-+			.isz = 2,
-+			.flags = ESCAPE_SPACE,
-+			.expected = "\\nA",
-+			.expected_len = 3,
-+		},
-+		{
-+			.src = "\\",
-+			.isz = 1,
-+			.flags = ESCAPE_SPECIAL,
-+			.expected = "\\\\",
-+			.expected_len = 2,
-+		},
-+		{
-+			.src = "\0",
-+			.isz = 1,
-+			.flags = ESCAPE_NULL,
-+			.expected = "\\0",
-+			.expected_len = 2,
-+		},
-+		{
-+			.src = "\x7f",
-+			.isz = 1,
-+			.flags = ESCAPE_OCTAL,
-+			.expected = "\\177",
-+			.expected_len = 4,
-+		},
-+		{
-+			.src = "\x7f",
-+			.isz = 1,
-+			.flags = ESCAPE_HEX,
-+			.expected = "\\x7f",
-+			.expected_len = 4,
-+		},
-+	};
-+	char dst[8];
-+	size_t i, osz, written, j;
-+	int ret;
-+
-+	for (i = 0; i < ARRAY_SIZE(test_cases); i++) {
-+		for (osz = 0; osz <= test_cases[i].expected_len + 1; osz++) {
-+			memset(dst, 0xa5, sizeof(dst));
-+
-+			ret = string_escape_mem(test_cases[i].src,
-+						test_cases[i].isz,
-+						dst, osz,
-+						test_cases[i].flags, NULL);
-+
-+			KUNIT_EXPECT_EQ_MSG(test, ret,
-+					    test_cases[i].expected_len,
-+					    "case:%zu osz:%zu", i, osz);
-+
-+			written = osz < test_cases[i].expected_len ?
-+				  osz : test_cases[i].expected_len;
-+
-+			KUNIT_EXPECT_MEMEQ_MSG(test, dst,
-+					       test_cases[i].expected,
-+					       written,
-+					       "case:%zu osz:%zu", i, osz);
-+
-+			for (j = written; j < sizeof(dst); j++)
-+				KUNIT_EXPECT_EQ_MSG(test, dst[j], (char)0xa5,
-+						    "case:%zu osz:%zu byte:%zu",
-+						    i, osz, j);
-+		}
-+	}
-+}
-+
- static struct kunit_case string_helpers_test_cases[] = {
- 	KUNIT_CASE(test_parse_int_array),
- 	KUNIT_CASE(test_get_size),
- 	KUNIT_CASE(test_upper_lower),
- 	KUNIT_CASE(test_unescape),
- 	KUNIT_CASE(test_escape),
-+	KUNIT_CASE(test_escape_mem_buffer_boundaries),
- 	{}
- };
+ 	for (j = 0; j < n_fwnames; j++) {
+-		fwreq->items[j].path = fwnames[j].path;
+-		fwnames[j].path[0] = '\0';
+-		/* check if firmware path is provided by module parameter */
+-		if (brcmf_mp_global.firmware_path[0] != '\0') {
+-			strscpy(fwnames[j].path, mp_path,
+-				BRCMF_FW_NAME_LEN);
+-
+-			if (end != '/') {
+-				strlcat(fwnames[j].path, "/",
+-					BRCMF_FW_NAME_LEN);
+-			}
+-		}
+-		strlcat(fwnames[j].path, mapping_table[i].fw_base,
+-			BRCMF_FW_NAME_LEN);
+-		strlcat(fwnames[j].path, fwnames[j].extension,
+-			BRCMF_FW_NAME_LEN);
++		snprintf(fwnames[j].path, BRCMF_FW_NAME_LEN, "%s%s%s%s", mp_path,
++			 (mp_path_len && end != '/') ? "/" : "",
++			 mapping_table[i].fw_base, fwnames[j].extension);
+ 		fwreq->items[j].path = fwnames[j].path;
+ 	}
  
+
+base-commit: c7e6e95444f8ce006354c276220cbcf1948d086a
 -- 
-2.53.0
+2.43.0
 
