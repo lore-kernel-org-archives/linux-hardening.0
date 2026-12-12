@@ -1,55 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797080237;
-	b=Hu3jJIAsnBpz+c0dHUFHkIqZZ+2XFNQmruUyE8531njJRogElvOoLhKeDVf3EK1abiJ8
-	 YZ9f2mDE+MYWDwu57yltEVFXbO5YkoSrKiS2thieJDNTfyE8a71QVGwl+SYsCdL3OUTCC
-	 VwBKGb6aGlLi1j3mQGFVOej/Q9or83VvLqJlqZPjpJeDVtkBRWhlJ/blRxD4/r51dpgTH
-	 E/AA0eEGKZSrZmvNKVWYnkkOtQdKh5U4vmuJQ8eOrzyIE4lIlM8H4yerst7wrZjxI+WMi
-	 4HcB6RRvhQHYd/4kF6lpwL1h9LHp/+qX6IKy9jvTuuxTxp0HheuECH7daXwvpwkTwVg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797080237;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=BLVXXgZuqMjggucW2aT/iofsyxqbj34QzLQMVoNMPzY=;
-	b=PMsY0BmnHWS+eVC/SnD/ojaZWjYC9T0S6nHDbKgc9mZDNeOTbV57Ryge+TwXisT6ytBf
-	 h8wgvIR+vcw1V5UJPv64hJ4YsY2ad1y3WCS9bUOEvWgm3yE+JWTM2fk+xGsz2eQEqTc2Y
-	 i08koPFz2QXYdVoqU56zX4PoPQi5cP+Q+vhcNr/1itix7Sdpl88MB6A9nYlJ8gPT/tlRP
-	 7xEAfD852T/teIx2WGVhUxygE6beUmLewXcRMlFZYAGK2cIjmEj04JEDMuSX46G8qCJaY
-	 Wl1oU5+W35bBDfRoZ/2I6niY2/67PQdkBKr15fQh0FbqBBK9qGdipV3YOg1eejTaBCA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KuHjzzNw;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.52
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797087521;
+	b=BRLhdEaIqn/6VlNCFLiLtyjpwG02+IHLazpRKEKQaHHdRWqaMbZRe0qswzdVbcgyqtpv
+	 G7DeWZN1LYgBO2/Yx208WY2gCsXUnhdhyt7DA1LcxnugDEngQXRISvH1HzcQ5BS0D0erK
+	 M9eEtNQIqoIr1lq23m4oR+FF2SIOELJ6zNE+gW4k8ozwH37uqM9LzR7oRHYKuapayKLeM
+	 OAulX9aUTKZdE2qXw4aZnMbR3D1i3hJN1qio0SqU/lG3CwhrxWcXpYlftJHAmTKtLn6eO
+	 7aeAn9OO4nAjVjPfp4YPJsZZSX6kvtxDDGN65IiGk4hDxlI7ixIxHRP4JVLYJUgNH7A==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797087521;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=Z+w3mZJVkWufVC4NHv5076Kor6E4uAJmk2j9/ogjOnI=;
+	b=PH/DdyKR5Y0Jo4cUDnU+Jh25bIzm8fBpWwdJBR5b1QMoe+Mf9UfGOHKYr9a8ZZYRq60J
+	 9RMYXjHVy4VNjYYhOa7SjKB8iNctVTtTTOobC41G9hyZjAFc7hlfjY0jdaAEJI/WhVM4y
+	 U+wR41/DIm5TrOt/bD4e8bjM6dB8kFCvi94COsWKIPF4oEe9F8T3GXWILF5X/whl+alAS
+	 GlsmF2S/klC59OCrzrn+VWXHA3sAcUdojC1sxhsijHW4NfI4a+IA45n79XNkEXENAXrtC
+	 fYeSxb7tn4pE2NlrunaXHHZQ0OB5MaGfyRkmzJJkhsFlw0G55OTVBbps9eH0vtmG8aw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UjM6U6Yo;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.52
+Received: from mail-yx1-f52.google.com (mail-yx1-f52.google.com [74.125.224.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17948606A31A;
-	Sat, 12 Dec 2026 12:57:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 666D1606A31A
+	for <linux-hardening@vger.kernel.org>; Sat, 12 Dec 2026 14:58:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 666D1606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KuHjzzNw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D32ED1F00936;
-	Sat, 12 Dec 2026 12:57:14 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797080236;
-	bh=BLVXXgZuqMjggucW2aT/iofsyxqbj34QzLQMVoNMPzY=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=KuHjzzNwSlX0kaENBAHe9sRT90gOsgqG9JpiBOv3v8l+N65WcMBW/0ASgbxBN17i+
-	 HuTQM2sz52NdgdaSlJQBh084yObcYHm5N0iLTNE/LT2WY3PzUNr27hkuLPEwjNkzgw
-	 KmqXOhyLU4AmubVtnnmee0i4Pm/Ewt1xgo4AwgCmNFBSTUS9uQvkEcwZdYTa1p9Sv3
-	 iyoEtPnGQAT83OX+/shTGREe6OScvpI4ztAgrLxEkyigCnwVgQOlIp5K/V6oFVgE6s
-	 DlEinW6huwFK06Juv00b9ioXZu0LueLuOlH4iLyeF5A1ITbTV47XUO/y+GG9tY1tDd
-	 xMistjZgx6ODg==
-Date: Sat, 12 Dec 2026 13:57:12 +0100
-From: Alejandro Colomar <alx+linux-hardening@kernel.org>
-To: Mariia Nikitash <nikitash.mariiaw@gmail.com>
-Cc: arend.vanspriel@broadcom.com, linux-wireless@vger.kernel.org, 
-	brcm80211@lists.linux.dev, brcm80211-dev-list.pdl@broadcom.com, 
-	linux-hardening@vger.kernel.org, morbo@google.com, kees@kernel.org, justinstitt@google.com, 
-	pkshih@realtek.com
-Subject: Re: [PATCH v2] wifi: brcmfmac: Replace strlcat() with snprintf() in
- brcmf_fw_alloc_request()
-Message-ID: <ax1DOBv2Z2OfcxcK@devuan>
-References: <20261212071910.311041-1-nikitash.mariiaw@gmail.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UjM6U6Yo
+Received: by mail-yx1-f52.google.com with SMTP id 956f58d0204a3-67dabd38cdfso1678193d50.2
+        for <linux-hardening@vger.kernel.org>; Sat, 12 Dec 2026 06:58:41 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797087520; cv=none;
+        d=google.com; s=arc-20260327;
+        b=GMmZwz6CH8nLnsWFcToQNOnN+Q/U+/UkAexExDx1NTRLSY/PnnlkwQOqqA5PtzM3CY
+         ejEe7x56AQz81TxVHEhA2s/ewhMzkBMLj8mQTvSbnzSsO9teNzOHgvE4B4/2ETJ8WKxR
+         f9RTZfYK7t7jh5DnwpY3GYtbFC99tDti593giJEWlHAyW+SQxCPdT/8Qmbgn1Idb0cCF
+         SBfTuIIat/Dsyu9vdvn43ReY4MDCV/NbicN+U6xCasAW50E4drJBZDXoc59DDel66clc
+         Dv+yrj7uUI/H8SIJyGoL6YH/4fvbeyNqFJb87EjbpvLfU9bUQBsjtfifzsLe6lDEf1dp
+         kGaQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=Z+w3mZJVkWufVC4NHv5076Kor6E4uAJmk2j9/ogjOnI=;
+        fh=YpDnkg7H3V+9mD/rd1FLfOqHApbXF/G1CFxT4AbuJDQ=;
+        b=iGCT7xAlgskTOIY6NcYXWUKv8V8L36JI5LqaQAkCNXv2MhnK9SkSThD2LIxUFjI93c
+         YthmCAM6Kl1UvBVknTSLbjG2c8DLiFRLnzV6InGDHOLBbkFdy1n3oP6ipnWJo4lfzyn3
+         +Aq5S6QZsga4fZRhUe3n+D41kMaVUhUGfvJ6RSmPsEhGtxpA4mftTAbVcBjl2n88jh4q
+         xj9u03V+xRjyZmwSkGKaSVNJe8gdhHjtACap/L5AmN/qy/z0a2K/sRw5Phl6eJmk4FGU
+         JDv2fYzcLQFmb6fZFXI9CmsU2m1BXSgLKhQhTfUhiE/Z9e630lLX/duc/68Rzy4ozJFY
+         evVQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797087520; x=1797692320; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=Z+w3mZJVkWufVC4NHv5076Kor6E4uAJmk2j9/ogjOnI=;
+        b=UjM6U6Youiia13MsTtkzrEhWPV406vGW3yXiltwOjSuEtGjMtggleQB3ujEXcS4Z12
+         /hsotGzMmMOt+EfO+w0+PiM1Rpg8f7vHH+3eW1fdON0cxMr5I75eNiBVOQqEnTI3pIsh
+         nE6DRnQrR5SAJfSkKsZk3djnKkz0HjWfYIvi+GuhKW09fvFeKeAq2rPV+J75p91YK74N
+         OwLQWdg/1Y2VjlWlV9Sqr4UGzk0s71kRhbZYy9gBNmdBmdTvzKk7yjGex2qovyR9F/Bq
+         +vGjrC667rSjxckgvFZIsanACkgJAXMgjBb6WGbPOxGjh8EzBFtJIP/rbbyhPedKZ6S7
+         zKsA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797087520; x=1797692320;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Z+w3mZJVkWufVC4NHv5076Kor6E4uAJmk2j9/ogjOnI=;
+        b=HXGkSGiu9SDhNP+diTctFHh5nQbakdYD04BDYj14z2dqAdWNCNQ07CUaMItNdj07Ri
+         xVR+a6O2jfty1rpv+V/gvGvFaubvUcWlIWnl+cwAA0103KZlusvsHuj+iYaDj0iGqlxt
+         W1SyOYexu8LCVSJu1fCN37LCR0OyTxqcGaAj6HSc7w3iYXj/zvHJ9WcArc7Y++EuPlW6
+         9rtzI4JbHw7ECUnZNMToeuYaz+2O+bJ284qaEWjvuJRj6ykvecSN9W/4r36hv0GT0v5l
+         OZdxo4qfQ+GS5fFFbBd382DVMncVi4v6VRu7XEeUUiV/Q1I1A6Q1wTQ+YpWRSwDC/vAA
+         u/Vw==
+X-Forwarded-Encrypted: i=1; AL+hErEhBJt6m+hlZgzrFCCmrGZWVa0vn2I1QCl3JV7DdCfof7dVZXm4IBGIGb0gB21hoV6Y6c/+3Hu0m5iuWK9iEO8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEppx24+cyDXvz83KXHhndmeNtfvplPS1Mo6NSWpEOtrRVMYPOs
+	CcYPPnLms6J74NUZTCP9zs+6eeZyDg679bDqfMoh5OFWw2/JxpcZ5iWT0qx0NPWUn/VTkB9Eyxu
+	DJUM3anX/q5fJq2HzZv6mfLh9AEH+CeAFQBN/3351QA==
+X-Gm-Gg: AZFdTZfaFYDG3RiyR4ARsi/ewuKfkogu/LlEw5Gx9gAULfoqLR8ByOvLUCt7glI16Jh
+	AV+yyM0OT9+0O8Go3VUTgYeeggxJ9KlfKy3OJF90n482z3ez4Ao4QQ0H8wZkkx+8aKawpjZ/dnl
+	qxrKK0tUGppU1tGjnpgx9B3mra421ljvf+FBI8GpqFG08SDyF9byk+U+PLsx9NjjXBMw/7Z9dS/
+	vZdSehEOd+kbNQ2FwlAteA5ZaBm8rT+Pds7wKcbfSnHe7Q05MCq+mvDWxjmkwuokbEr8GXnZlvu
+	zLjxuvZbUT37lQH/rPvjsr5iFItbjsiS102B9zEpQixohnzWddDL/rOguwBDl4Pd0fe/SuMW4+F
+	bCFPK9cj5cXF3mE+fBjWh50e76rSNV9Ftqg1lwZ3YFGMW/SkAcqe86w1nQKXiSlOQUgbcKKO8FD
+	m4esZ1yRw3N3Ally+Edu26S7urcZZi/2A/iedVjuxe6xwz5p+M
+X-Received: by 2002:a05:690e:408b:b0:67d:d80e:bde with SMTP id
+ 956f58d0204a3-68064381dfbmr653323d50.8.1797087520302; Sat, 12 Dec 2026
+ 06:58:40 -0800 (PST)
 X-Mailing-List: linux-hardening@vger.kernel.org
 List-Id: <linux-hardening.vger.kernel.org>
 List-Post: <mailto:linux-hardening@vger.kernel.org>
@@ -59,137 +105,58 @@ List-Unsubscribe: <mailto:linux-hardening+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hardening+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="j2n465yrqpfhacqo"
-Content-Disposition: inline
-In-Reply-To: <20261212071910.311041-1-nikitash.mariiaw@gmail.com>
-
-
---j2n465yrqpfhacqo
-Content-Type: text/plain; protected-headers=v1; charset=utf-8
-Content-Disposition: inline
+References: <20261212070317.13257-1-daspreetam4@gmail.com> <CAHp75VdWfLHBrPiDihk=gwuOcQZ1TgPdbaXzooaWgbPdM41f+g@mail.gmail.com>
+In-Reply-To: <CAHp75VdWfLHBrPiDihk=gwuOcQZ1TgPdbaXzooaWgbPdM41f+g@mail.gmail.com>
+From: Preetam Sundar Das <daspreetam4@gmail.com>
+Date: Sat, 12 Dec 2026 20:28:26 +0530
+X-Gm-Features: Aa3M54qG_1ZmbLAgCIu_5HlOcLg6kR_xPauTA0G2LrkuZe5RTEs4BCd26i0GYf8
+Message-ID: <CAJK7woOqDM76ZoMeQ=8TGL4h0sUQOmhwS7yEcfBPMnXEaSRrTg@mail.gmail.com>
+Subject: Re: [PATCH] lib: add KUnit tests for string_escape_mem() buffer boundaries
+To: Andy Shevchenko <andy.shevchenko@gmail.com>
+Cc: Kees Cook <kees@kernel.org>, Andy Shevchenko <andy@kernel.org>, linux-hardening@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
-From: Alejandro Colomar <alx+linux-hardening@kernel.org>
-To: Mariia Nikitash <nikitash.mariiaw@gmail.com>
-Cc: arend.vanspriel@broadcom.com, linux-wireless@vger.kernel.org, 
-	brcm80211@lists.linux.dev, brcm80211-dev-list.pdl@broadcom.com, 
-	linux-hardening@vger.kernel.org, morbo@google.com, kees@kernel.org, justinstitt@google.com, 
-	pkshih@realtek.com
-Subject: Re: [PATCH v2] wifi: brcmfmac: Replace strlcat() with snprintf() in
- brcmf_fw_alloc_request()
-Message-ID: <ax1DOBv2Z2OfcxcK@devuan>
-References: <20261212071910.311041-1-nikitash.mariiaw@gmail.com>
-MIME-Version: 1.0
-In-Reply-To: <20261212071910.311041-1-nikitash.mariiaw@gmail.com>
 
-Hi Mariia,
+The description sounds a bit generic because it was written to just
+summarize the testcases. I will make sure to write more descriptive
+messages from now on.
+Regarding the other suggestions I will check and get back with the changes.
 
-> Date: 2026-12-11 23:19:10-0800
-> From: Mariia Nikitash <nikitash.mariiaw@gmail.com>
+Thanks for the response.
+
+On Sat, Dec 12, 2026 at 3:54=E2=80=AFPM Andy Shevchenko
+<andy.shevchenko@gmail.com> wrote:
 >
-> From: Bill Wendling <morbo@google.com>
->=20
-> brcmf_fw_alloc_request() constructs firmware file paths by chaining
-> strscpy() and multiple strlcat() calls for the module parameter path,
-> separator, base name, and extension.
->=20
-> In preparation for removing the deprecated strlcat() API[1], format the
-> complete firmware path in a single snprintf() call.
->=20
-> Link: https://github.com/KSPP/linux/issues/370 [1]
-> Signed-off-by: Bill Wendling <morbo@google.com>
-> Signed-off-by: Mariia Nikitash <nikitash.mariiaw@gmail.com>
-> ---
-> Changes in v2:
-> - Consolidate the two snprintf() calls into one, using mp_path_len
->   to preserve the empty firmware path behavior (thanks to Kees
->   and Arend).
-> - Drop the inherited CodeMender Cc and Assisted-by trailers.
->=20
-> v1: https://lore.kernel.org/all/20261014005553.71803-1-nikitash.mariiaw@g=
-mail.com/
->=20
-> I am shepherding this patch from Bill Wendling's original strlcat()
-> removal series:
-> https://lore.kernel.org/all/20260915081910.4142719-1-morbo@google.com/
->=20
-> The initial implementation was developed with the assistance of
-> Google's CodeMender agent.
->=20
->  .../broadcom/brcm80211/brcmfmac/firmware.c    | 19 +++----------------
->  1 file changed, 3 insertions(+), 16 deletions(-)
->=20
-> diff --git a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/firmware.c =
-b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/firmware.c
-> index a2ee7b43aa21..bf2330abe79d 100644
-> --- a/drivers/net/wireless/broadcom/brcm80211/brcmfmac/firmware.c
-> +++ b/drivers/net/wireless/broadcom/brcm80211/brcmfmac/firmware.c
-> @@ -850,22 +850,9 @@ brcmf_fw_alloc_request(u32 chip, u32 chiprev,
->  	fwreq->n_items =3D n_fwnames;
-> =20
->  	for (j =3D 0; j < n_fwnames; j++) {
-> -		fwreq->items[j].path =3D fwnames[j].path;
-> -		fwnames[j].path[0] =3D '\0';
-> -		/* check if firmware path is provided by module parameter */
-> -		if (brcmf_mp_global.firmware_path[0] !=3D '\0') {
-
-What happened to the conditional?  Why is it being removed?
-
-I see kees mentioned in v1 that it was confusing, but it might be even
-more confusing to remove it silently in a commit about strlcat(3) and
-snprintf(3).  The commit message should say something about it.  How
-about doing that in a preceding commit?
-
-
-Have a lovely day!
-Alex
-
-> -			strscpy(fwnames[j].path, mp_path,
-> -				BRCMF_FW_NAME_LEN);
-> -
-> -			if (end !=3D '/') {
-> -				strlcat(fwnames[j].path, "/",
-> -					BRCMF_FW_NAME_LEN);
-> -			}
-> -		}
-> -		strlcat(fwnames[j].path, mapping_table[i].fw_base,
-> -			BRCMF_FW_NAME_LEN);
-> -		strlcat(fwnames[j].path, fwnames[j].extension,
-> -			BRCMF_FW_NAME_LEN);
-> +		snprintf(fwnames[j].path, BRCMF_FW_NAME_LEN, "%s%s%s%s", mp_path,
-> +			 (mp_path_len && end !=3D '/') ? "/" : "",
-> +			 mapping_table[i].fw_base, fwnames[j].extension);
->  		fwreq->items[j].path =3D fwnames[j].path;
->  	}
-> =20
->=20
-> base-commit: c7e6e95444f8ce006354c276220cbcf1948d086a
-> --=20
-> 2.43.0
->=20
->=20
-
---=20
-<https://www.alejandro-colomar.es>
-
---j2n465yrqpfhacqo
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQIzBAABCgAdFiEES7Jt9u9GbmlWADAi64mZXMKQwqkFAmsdRKIACgkQ64mZXMKQ
-wqk4mxAAjRkaRjwMRqFJa4rPdKWCsNer+LLAo273Z8veRMHrjdaioEiDp5grPG7W
-jaT0FFz3FE5+QfSDbvewfiwUAW5cKqoCFX7eiu7GRsM7wPnmAcsR115h3diBiAzu
-bKpTg1aiWK6DqEAjbbipvVdIuhJqPZgPCTPtIWoVwLxJDpHYAxTrkHHCGCrKNXgL
-fIvA4qCR6a9xyXNP3GYyQZEWebYOpgIE1DS+/URz89AZYJVutzTd/5v9m0eXUZeW
-5Ab01j1PJdyLb3zLI+i+CkyDRl9iE0m4wcfVIzIpY0h/GBCixc06JGQ6X1dpz7Qt
-nfmtCSn4NHKhMSleGuSV7k5eqtuqRNXnJrtcJD9cspb6oEn/JMxaBVn5sibJzxRM
-SsKI/D29xvXpuMeokUVqmIVbUQ1ETqnYdUlGHRURsnvTfKgHA3eZhCncPRKbhaEN
-SrQIlX52lcQ04ON0iGO7mOBvUnhL0Tsj0Gn5JyTuDzBxdrG93KFtSSP3lhKeSrGi
-DD4zoOJDSzJ1ToN+rX58HNWNwTTySeCHVAaUvi5U7zsLaKguXDvBld27sXaEkg3y
-dm2IBl+pD4HPFbjfndEAkCCJPDQVllaaAUgJPhjA19n1wBNPITYnuJVWUC1XB66y
-0ibaF0T34iXXztXBLSx6/gTYt8HNp6jp76m0HgsUx7c8e1unuPM=
-=ziAt
------END PGP SIGNATURE-----
-
---j2n465yrqpfhacqo--
+> On Sat, Dec 12, 2026 at 9:04=E2=80=AFAM Preetam Sundar Das
+> <daspreetam4@gmail.com> wrote:
+> >
+> > This patch adds KUnit tests for the string_escape_mem()
+> > function present in lib/tests/string_helpers_kunit.c
+> >
+> > Test case 1:tests passthrough characters
+> > Test case 2:tests space escaping
+> > Test case 3:tests multi-character output with truncation
+> > Test case 4:tests special-character escaping
+> > Test case 5:tests null-byte escaping
+> > Test case 6:tests octal escaping
+> > Test case 7:tests hexadecimal escaping
+>
+> AI generated?
+>
+> ...
+>
+> > +static void test_escape_mem_buffer_boundaries(struct kunit *test)
+> > +{
+> > +       static const struct {
+> > +               const char *src;
+> > +               size_t isz;
+> > +               unsigned int flags;
+> > +               const char *expected;
+> > +               int expected_len;
+> > +       } test_cases[] =3D {
+>
+> Try to integrate this kind of check to the existing routines.
+>
+> --
+> With Best Regards,
+> Andy Shevchenko
