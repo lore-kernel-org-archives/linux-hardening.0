@@ -1,100 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.53
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797094673;
-	b=4c4wmyBzE2L/+N4SaJOn5q2Imw2WN1GGE3Ak1AH3mlgcoGqxVwNRI6493Uqtjm2GmR1x
-	 1SkbNZsg1OE05TqvBDN2AshKL247opack8kNkDKFuskURHK/uWWfLsRmdXHp+54vokpFZ
-	 XYylJLEflqbZNV79FnMQLQcA7ppWZwyyilxKGYXBpRnf61rME0dG7IhNGZ6kZ/0B8Rct4
-	 orbfPSl8YfKbhFKP7JVTciD5LzCMRhjcHeD+gpMFsyFO/HHIZjvgUv6RGvds+gTstQzrS
-	 vdNg+/kcZZ4kT5Tw3fPfpnHAyXEUnAYL2cH2gjVAiTNvo6zT0Autry1SwAglRVWPzog==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797094673;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:MIME-Version:From:Date:
-	 X-Gm-Features:Message-ID:Subject:To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=MI4OLJHqIJFhS8BGEoZiukHq2bm+Xx+JNtqdW3qicfM=;
-	b=iRmGIpBlGAen3ZyA24ZV7DIQR31p3GA3iHCniyxHy0l6pELtpmdzqQcjdSVXbgl0Vawy
-	 TQZweQcCcPcnHfO60itF7tEtyiYZK1QtzSWVie1nEYuwVR2iwRXynmIC43YYyyBM3wjgs
-	 itkX+iPoCsSwNs5qvbK2MEG9MY2gPywJQ0l8/Ac0oqbWP5d/yfXaeuSE6/VlVxJYhUVNp
-	 Dj2hmag+3HdYTBbHCCBeg6u5Sl5dy2Lifbc97JOBcygedVd7k//OB91BNnAASaGzBrBca
-	 AMlms0crWelyLejM/64+ZtZV1DK3CKIVv30/LLOaBOaHpdscYaRyc4G8pd+F/ZkvZqg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cQrfVFh5;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.53
-Received: from mail-yx1-f53.google.com (mail-yx1-f53.google.com [74.125.224.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.3.242.97
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797193002;
+	b=0v3EAWNK0Rg9TN8C2lNqdys+JabjzY4NLiKNOPRABu3Ji4FBmzjs+0Y6r2g8gavoabbn
+	 XaRyKhnF/iAtS0PaVSiIYU5tswcPmVp/l/hiPJx5mtywNkVIlHZLXWwsaJTqQCarmygM8
+	 okXB6ooEnpqTYhcaetqg1tJh/ezCuUWT6Ab7x1yr9WQbWsAY5DdJHYaug4c4Y+pgbUXFD
+	 DKAzd1b/IjDi0Iz1Kp42B1V1/dZyGIADcXYo9Do/mokiZRCnzQmUzLNpxebkZRz7WsrqO
+	 K8IhJ+JDfLXFDhvgFCKqzqTe2mOsZAPE5jez386f6bp+gVKKA5M+jQbQEY4yh2WteYw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797193002;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-CO-INDEX;
+	bh=KFJk3XMLf4d44U0/jOHxr6Si+vX8zmmjiUXwh97g6A0=;
+	b=C9AMhvlLVa1ncrhforFNTO3nrfUeE/l5stdXrIB2wc3nu+fx6U1q0iEDdBd4iHCSUSPW
+	 awdmJ+MSU4WnI9VDwUExQCNwZY+y1b38LAmdL3RAyfnTOd357OZt34dKOxh7EI78060xA
+	 WzzFqbyulspfMWDPmrjWJqAJg2i4zpohLq6hFZGcQRvxIg6Yl9+MIIqaQRlXArlyF5f0B
+	 NA5W8PeX4V/RtDCnA06xOcWBAspMn5MwjAFEqbRYiEpO/U8+zf404ehjPz6iXkyzyNB8v
+	 NbhxvauVDC+8k3TIDyOSanp/Tf5BeHDVngFAuVCJoPjNeK36BMwZujyIssxjZw6jCdQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=mailfence.com;
+	spf=pass smtp.mailfrom=mailfence.com;
+	dkim=pass header.d=mailfence.com header.i=brianwitte@mailfence.com header.a=rsa-sha256 header.s=20240605-akrp header.b=bc8NiSYg;
+	arc=none smtp.remote-ip=212.3.242.97
+Received: from mailout-l3b-97.contactoffice.com (mailout-l3b-97.contactoffice.com [212.3.242.97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 667E1606A6B5
-	for <linux-hardening@vger.kernel.org>; Sat, 12 Dec 2026 16:57:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 667E1606A6B5
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D22F8606A334;
+	Sun, 13 Dec 2026 20:16:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D22F8606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailfence.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailfence.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cQrfVFh5
-Received: by mail-yx1-f53.google.com with SMTP id 956f58d0204a3-67da564d9f2so2564394d50.1
-        for <linux-hardening@vger.kernel.org>; Sat, 12 Dec 2026 08:57:53 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797094672; cv=none;
-        d=google.com; s=arc-20260327;
-        b=ItDdktCspExcPTKx2UPBt0CJxfPTXyQYAWk9Hq3cv2HTf4fYwET2+BtkPrE/XriXsx
-         8D7ztNtgvkrPHoQ3xjoDpo6WuuiVk/PZD2zCSSlk6zto8jFTdIamf4qFHdj1o9AzIDpf
-         vh8EjRo+LAP/6EWQJl8DuH0hm2ObVdys+JeKIZOUOqj94SSmVlWLlbW4sFe1Yr5Vldkv
-         sZo5rbThZpI5kPvUdfoTlNpm+FG9P2uxD4pMutYiGC/SS3QNltWsNChMx+KnYgR6k0jB
-         QTWOX34eqR2J/E0KTzyerPrY1Xh/8Gvqx8pYRhxkkWqH+ihjS/lplPLLu4HdSK54tRv0
-         Lndw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:to:subject:message-id:date:from
-         :mime-version:dkim-signature;
-        bh=MI4OLJHqIJFhS8BGEoZiukHq2bm+Xx+JNtqdW3qicfM=;
-        fh=cwK4rRt+/Js4c+3VEmbPJ1e8WzcGR27MpunX3j3EkDI=;
-        b=Is1fMe28aTtSV+6VJIDvkFC62kVQqaJCDwIIrybTgw+sa+BoML6IsRN2XKYf93UdUy
-         xPKhSe8K6ZUxMEYqu/31gRU5rFXqlY27wWbuyTPF4CI7oJwIqLR6msGkRk71c7VSP4m/
-         vS/1NeXcVK9M/KEx22iXRXjrgT6RSD2W0FZrlRvepKMXLkp71l3UklOKiy15P442vB26
-         +2i0kCzfZR+MF5Oe0NK/rl8lux8EOK1oyi+yPZE2kmZKWO5zKtx0PdbV2/ysr0pkV//p
-         y14hPFNxw/eVXGMsrEmKuYplMkAvswDrGBHUD55PbRbGykgQ6YLB4tQ+8w/4EjWaZGnN
-         F9Cw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797094672; x=1797699472; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:to:subject:message-id:date
-         :from:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=MI4OLJHqIJFhS8BGEoZiukHq2bm+Xx+JNtqdW3qicfM=;
-        b=cQrfVFh5Ry8wYOTA/WdNgIDFJTa5rX0zRhMot3+JjquoxkL0IeYyW4scIKWKrVbgYP
-         YhLlnI/Zc8YYlnMFcM3PFcTtroSAGsKkX6hJ6JgIrzUJ9EsmVONwxfsO7vWeSvTdtT9L
-         rlWAFXx43ZRARVKqLHSs8SvvW5zXUifFsGDuzSAOHhLRpZuJMb49LXKCw95c8F84lSNF
-         l5ldt3d3N9+b+o1bKuYaC2nn70JU9cxOpgDoBYSmt1Cy5Jnz9RGtZH7GfOw59qhkziQL
-         zIGNAcflk1oeC+N6KIm24NLKASDAMi9Nmv4S2RqhD5mLnSRqL0Vde9KFxAWVNHgOZEYD
-         H1qw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797094672; x=1797699472;
-        h=content-transfer-encoding:content-type:to:subject:message-id:date
-         :from:mime-version:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=MI4OLJHqIJFhS8BGEoZiukHq2bm+Xx+JNtqdW3qicfM=;
-        b=QcuafEAGelVvj96UFiVFnBuuwMifP6iIbgHGqfWVwl0aF8sxraol2dXRDcO5ijx2MJ
-         mF+Tql3B7VlyzGgwBoYVx7jvhvoQuBqQK6aCy10kGU9e/ktPVFh+YLfQeBnzIHFSUksV
-         a0xIrsjrRraN8vEwMxsn9Zt7GEpcNvi6xSIjuiNkhyEF8Fgqk+R+jCqNQojxTzbAyYfH
-         Ym7JcS85Vj4gQ+PWsdBuoK3+ftrWiB7mr147FbsTTU8pRFNA8WgBg9iNnNYQdq0u7ss3
-         JyVBcaM28Ubn13ahQcbyFfNO4+s/90KWiSXAPOG64OJDvXm9PFbpcj1+HJcJUXbK+2VJ
-         UwHA==
-X-Gm-Message-State: AB4q+uFisfmmxOu/mhGPZY6iHITC1XmEzOFl4oN/I/KrWJ1L894ifaK8
-	M2UKFoc+OKzUqa7+m/3bQ7l7CliFFrJ0Ow+5AH2L+K+dca9No4lygjP4otgSNUM2hwytOoEdSJ7
-	IlNWlcM0PjHZwQ23Bz63lNLJ49QafhDWvV5Mn
-X-Gm-Gg: AZFdTZff+MUCGhvlAgz0dTAgFQk2L8gOXZuU3ik9LFfWW0Rd3Zc3zkVzy7OKaXhiJBD
-	YRaVkRPwqvOYd1AOTG+i82QIwy4hiqxazpmHZ2ys9XptiOC7Lf3p+IgQ6ry5njw8LdrSXIneywu
-	Rjwl71lS8TvIwMx0MsH9zKw9SQna7F5Qh0/MAokbkIsfAiNHsxfF6z6H2+V8eJ0NzzNsl1MK9yY
-	okix7m07Tj2zkK03TBYpVXEgWnolYgbzTi5ccoS9PqsjfqsHIyuYNLhO4CkEcuSxyeBGVIYcJRQ
-	nNXQ+aVvyZQrBezIFRy3MHfZkj4NKcF3DGVVpkRNhnr8citF4iiJqTmDIo/yEpL2Ez/Ff7dKDeJ
-	Z7gy5iWQVu5hGGCZA64BVuq/6yBCOds+0a2M3
-X-Received: by 2002:a05:690e:4147:b0:67d:b898:4b30 with SMTP id
- 956f58d0204a3-68067e0f7ecmr451655d50.41.1797094672237; Sat, 12 Dec 2026
- 08:57:52 -0800 (PST)
-Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
- Sat, 12 Dec 2026 10:57:50 -0600
+	dkim=pass (2048-bit key) header.d=mailfence.com header.i=brianwitte@mailfence.com header.a=rsa-sha256 header.s=20240605-akrp header.b=bc8NiSYg
+Received: from smtpauth2.co-bxl (smtpauth2.co-bxl [10.2.0.24])
+	by mailout-l3b-97.contactoffice.com (Postfix) with ESMTP id 3A51029BF;
+	Sun, 13 Dec 2026 21:16:33 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; t=1797192991;
+	s=20240605-akrp; d=mailfence.com; i=brianwitte@mailfence.com;
+	h=Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From;
+	bh=KFJk3XMLf4d44U0/jOHxr6Si+vX8zmmjiUXwh97g6A0=;
+	b=bc8NiSYgyt5KSntFqmfWgjolTipSmShkrdpelJjQ8nnsjPhUvioPn6Ohe79KyfRh
+	epUOwFnnS4fJpK35mKW0RbbLC/jBwqZ1BI9vCokj+91iOlzI/xxsQkNzAPGhh7i4mJc
+	qVW+d5XHC+rUqplcuBXj+FIb1AK+WpAAv/7QeHY9xDKlKDQdJOSavi5DteGKPsD/+QU
+	IHD7Ql8QYaDFvzj+egWiVVwk9IMVoqYcMjgsHJFS6vOk9ObjtFY0j7TbKUMmlgE/B1Q
+	KZXTedbLY4vR5/ExNuMB0db6CwDUov7o3H16JPAcmNu9H8CQKPuPJLt5EkfV+i41caS
+	eIvn+kYCkA==
+Received: by smtp.mailfence.com with ESMTPSA ; Sun, 13 Dec 2026 21:16:30 +0100 (CET)
+From: Brian Witte <brianwitte@mailfence.com>
+To: sashiko-reviews@lists.linux.dev
+Cc: Kees Cook <kees@kernel.org>,
+	Rik van Riel <riel@surriel.com>,
+	Alexander Viro <viro@zeniv.linux.org.uk>,
+	Christian Brauner <brauner@kernel.org>,
+	Jan Kara <jack@suse.cz>,
+	Lorenzo Stoakes <ljs@kernel.org>,
+	Jann Horn <jannh@google.com>,
+	Helge Deller <deller@gmx.de>,
+	Justin Stitt <justinstitt@google.com>,
+	Daniel Micay <danielmicay@gmail.com>,
+	Shuah Khan <shuah@kernel.org>,
+	linux-fsdevel@vger.kernel.org,
+	linux-mm@kvack.org,
+	linux-hardening@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 1/3] selftests/exec: add an address randomization test
+Date: Sun, 13 Dec 2026 21:16:31 +0100 (CET)
+Message-ID: <20261213201612.113812-1-brianwitte@mailfence.com>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <sashiko-outbox-258087@kernel.org>
+References: <20261208060257.644536-1-brianwitte@mailfence.com> <20261208060257.644536-2-brianwitte@mailfence.com> <sashiko-outbox-258087@kernel.org>
 X-Mailing-List: linux-hardening@vger.kernel.org
 List-Id: <linux-hardening.vger.kernel.org>
 List-Post: <mailto:linux-hardening@vger.kernel.org>
@@ -104,31 +80,80 @@ List-Unsubscribe: <mailto:linux-hardening+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hardening+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: zubairraoter@gmail.com
-Date: Sat, 12 Dec 2026 10:57:50 -0600
-X-Gm-Features: Aa3M54qu6ONH0fgzqzCx6tPlNE7vAWMFbhoSUJTYuGtLL5wzK5mgCvCKVY260aM
-Message-ID: <CAN5zFze3yWpjJ6f-ZVxfk1SYyF9xpZX86Vx=J5w9vhge_NkkkA@mail.gmail.com>
-Subject: KSPP #182: Is a mempool allocator-contract pilot available?
-To: linux-hardening@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
+X-CO-INDEX: iuisH7UHdKxY6azihV8HfAkbXxEpPSNabXWeu/j8XHA=
 
-Hi Kees and maintainers,
+v3 will fix six of the seven; the timeout one depends on the target.
 
-I=E2=80=99m interested in KSPP #182. Is there an allocator annotation serie=
-s
-or an existing owner I should coordinate with?
+> Does RANDOM_MIN account for PT_LOAD alignment masking on 32-bit ARM and
+> MIPS?
 
-If there=E2=80=99s an opening, would you welcome a GCC-first mempool pilot?
-I=E2=80=99d like to check whether the scalar allocation APIs can gain usefu=
-l
-diagnostics while preserving bulk releases, allocation profiling and
-inlining behavior. Would you prefer to wait for Clang parity? Which
-branch, reviewer and test coverage would you recommend?
+It does not. With 8 bits of mmap_rnd_bits, 4K pages and a 64K p_align,
+load_bias has 16 possible values. Chance of a false failure in 64
+samples:
 
-https://github.com/KSPP/linux/issues/182
+  RANDOM_MIN   false failure
+  16 (v2)      23.5%
+   8 (for v3)  1e-19
 
-I used ChatGPT to review the public references and help draft this inquiry.
+v3 will lower RANDOM_MIN to 8 and fix the comment, which only counts
+mmap_rnd_bits. In QEMU (multi_v7), 1000 execs gave exactly 16
+placements; the v2 check failed 7 of 40 runs, RANDOM_MIN 8 none.
 
-Thanks,
-Zubair Arshad Raoter
+> Can this compile-time check distinguish native x86 from User Mode Linux
+> (ARCH=um)?
+
+No. arch/um does not select ARCH_HAS_ELF_RANDOMIZE, and the test is the
+same x86 binary on both. Under UML the executable never moved in 1000
+execs and v2 fails 6 cases; v3 will look for "User Mode Linux" in
+/proc/cpuinfo and skip them.
+
+> Can waitpid() fail here and leave status uninitialized?
+
+Yes, v3 will check the return value as have_userns() does.
+
+> Could this fork+execve fan-out hit runner.sh's 45-second timeout on
+> slower targets?
+
+On a debug kernel under emulation, yes. Whole binary, worst of 5 or 10
+runs:
+
+  Cortex-A720                                 1.1 s
+  Cortex-A520                                 1.8 s
+  arm64, QEMU TCG                             9.9 s
+  arm32, QEMU TCG                             9.0 s
+  arm64, QEMU TCG, KASAN + UBSAN + lockdep     65 s
+
+(Cortex: a phone's 7.3 distribution kernel; QEMU: 7.4-rc6 with this
+series; all with the test as changed above.)
+
+runner.sh kills the last at 45 s; that is what --override-timeout is
+for, or exec/settings with timeout=180 if the default should cover it.
+
+Teardown still runs after that kill: each case has its own process
+group, so the case in flight finishes, and no aslr-tmp.* remained. Only
+the harness's 30 s per-case kill would skip it; the slowest case there
+took 2.2 s.
+
+I would keep one region per case: skips are per region (the heap at
+randomize_va_space=1, the ELF regions on UML), and shared samples would
+fold them into one result.
+
+> Will this skip message blame randomize_va_space when the architecture
+> lacks ARCH_HAS_ELF_RANDOMIZE?
+
+Yes, v3 will say which of the two is missing.
+
+> Should setid_ignores_addr_no_randomize also skip when no_new_privs is
+> already set in the test environment?
+
+Yes, v3 will skip it when PR_GET_NO_NEW_PRIVS returns 1.
+
+> Can these two tests silently pass on a nosuid mount without exercising
+> no_new_privs or user-namespace mapping checks?
+
+Yes: bprm_fill_uid() returns at mnt_may_suid() first, so from a nosuid
+/tmp both pass. v3 will skip them on a nosuid mount, and skip the
+fixed-placement tests when the region is not randomized at all.
+
+Brian
