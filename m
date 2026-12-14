@@ -1,88 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.193
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.86
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797254581;
-	b=V55b37LDJ3AChGaU33jYym+vjkEpzIfFYrxsOFyJp6/6xtolef7JptxvI6oCC4vj3YDc
-	 v/OvOB261pjnmfT0Rbgps/dZjF/13i6SZ2r1ChHwWC6DX9AyTDfYk0JQylUGkW2FaRgoH
-	 sV+IhBpaZ8+7gcd3ja872R7GHBqeeLEvUG1qwYB5p3J/ThfPBBqI5RIX6MP1tvgmG+wED
-	 6VzHKtlCkOLLlRweZx2X7bbt7v8Opnyc+vzdWxreHf3QEmJfw9KPFT4rUYyZxNvn1LnUF
-	 gGC07f/8KYxfOJ4hwE3p/tuiDTrg8pyT75AN1W9ifnMUr6y2NGhLGPCf7344ZGcuGWA==
+	t=1797262999;
+	b=gGyJZLxB0VPvd2e9vCCYdZ4e4fuAbwbnnpXNNVC8qKvIKPbO4SGxwzES6xtNVoZWt6RZ
+	 hSkDiBKGLTIAIUFPsdgc/6ApKYWQ/8AkpYIIkaKcdu9MCpsbkUrBK4EYx+9HOFxHCSFpY
+	 Wz6OwaAWu0Eht6k0ptjsH1D/kSDhHuIPXmn8u6yIsLx635DfvM+M1M7mzBT6UrgekjeZC
+	 3xOptY6aL4ZRh6ZRyahttooR6RxPeUkxHehpxOG2zKb6pIlSdvYGTu6pz3weHCf772kVV
+	 JdfpuVfvbn59K8X68kKtxZ6zhoqmSurm5bcfg2abFT6DomYkACTjW9r+xNsP9kQM9jg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797254581;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797262999;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=dZO9QuT6/nCfLQKuWaTc7Xjqj8wCRM9azre59Wqe/DQ=;
-	b=xIOZ+gFFyPQKhDRPVwadNf/S0SRW0wt91oFtFZNWMTLmxjC1J7rTqDltVrayfJ06xkhb
-	 G4vEqmaP19xdhPXnMmm397U5rPFxbuXF/op//zTUpF4CmQpCnVIO00pxpfzta5KJ1CGmS
-	 7QQpAdAth/5APonmgjnKlRExuwVRgWmMFO8yrGVv5ppOQ6LBh7h3C7FYEFkIiU6cVcrIM
-	 334ob2nhTnpIBtWKTxvRBO+HBZlR+fzc6mVZbDY9cNnoL8DvsTL1sW9paEHKfBHIa95P1
-	 ARshFr7FxAAASra66XLpXBxu14yBatF0OF++cvPzKfLkT2DH7UKvcM42x8L+gJo2PZw==
+	bh=M6sPa76falif2rBniksiPGmxPNPpZP87BZDMYrTjgFg=;
+	b=DhjisoQK9RkvQQl5SdnDq6EDcD5VoaD9wejIx+Vvyj63KDrcuZA6RwhjGpSkM2AV4RjR
+	 q20AuahZ68c2xmeNVVqKLX2vcYk9m21qIorIcJ0MbMzBpxnbebTVAWkxia08B+gaSXfT9
+	 xWYICOuU9faCPMlVp0G+fI8cpA/Rm2v6u3QA7lpgaJ6eFrpVU9InHCPNj5EL4QAqTcM+8
+	 8lPtGcLuiH6d+865Bwg7H3sDoSO+b5SH7xH8KwbjJtcnuPx4MfKq8B4eCkPcLOJOVr/If
+	 TxYVtjSMT2O476uBYWbCElDh0l6yysC9qeh7MGz97AWzk63TA1dnTU3oT+K46acyr6g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OEXGUTQz;
-	arc=none smtp.remote-ip=209.85.128.193
-Received: from mail-yw1-f193.google.com (mail-yw1-f193.google.com [209.85.128.193])
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="Z/Fg3W5A";
+	arc=none smtp.remote-ip=95.215.58.86
+Received: from mta1.migadu.com (out-86.mta1.migadu.com [95.215.58.86])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68A16606A327
-	for <linux-hardening@vger.kernel.org>; Mon, 14 Dec 2026 13:23:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 68A16606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D60C7606A329
+	for <linux-hardening@vger.kernel.org>; Mon, 14 Dec 2026 15:43:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D60C7606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OEXGUTQz
-Received: by mail-yw1-f193.google.com with SMTP id 00721157ae682-8b51871c5c4so20736877b3.1
-        for <linux-hardening@vger.kernel.org>; Mon, 14 Dec 2026 05:23:01 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797254580; x=1797859380; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=dZO9QuT6/nCfLQKuWaTc7Xjqj8wCRM9azre59Wqe/DQ=;
-        b=OEXGUTQzSPSKBpzPyCkgiPxV+/MRZKEzWwvfQ6QxxclW/5LlD7ubTb/6M/pzpORo/+
-         yiQChjNhsVSQ0Tjv7lONGYvVAXnZGy7oQUym3emIGFZxF6n8ghKvOrftGzoKY0SG5Pvo
-         oK/g0ebkte0K3qj2WTIGk0GXy8E3DbXopVXuYHkVq522PWPE1J2KfeN6lQm2GNZbHnR4
-         wR7zBbgyFQCJ0ilh1xsbiqtTdHqIRoRvKgYEL2ZUgGyMzj8CSMNKnigb2bqIkfEC3vOM
-         mjDBW6SI52DFXfyivT8VbS5GiCRvIMDthkchcXme2YfV8J5FgoZ6LRFrXQjrHOma8m4J
-         MhTQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797254580; x=1797859380;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=dZO9QuT6/nCfLQKuWaTc7Xjqj8wCRM9azre59Wqe/DQ=;
-        b=OklhEitmRKp11LpO0eDi2xpWvPTi7H2bpMS/RHZHmXv7lqDmBYCwjETvEaC1yuibbg
-         pWLyhqAfgSYPM3tP81uP8qLPVN4gdzoRyX7fgOQ5iaB6oAhuoF950tdwROzEh3271Er4
-         ceUBT3byCSuNMCxDSYY0Rw5W5ZR61pK5tN71msyqh6Z62xKf+xYIWs/24k00R3WnCLJ1
-         BbMKPqE4ltQbIAp+gNi4sQWh1JKtnaruSC7IIPk4cE+XE7ohuRpo+Pn+ZN8PmcPeBt35
-         v1N2Ei7KsTKHjZRT929ndhBg7p2fO2ZU4/oAjXFnEBDXppI1ky9+j6SqsmoP2a85UCLi
-         xZhw==
-X-Forwarded-Encrypted: i=1; AL+hErHe/rElxklADotvC4WGC5RJ0PRBzdsxhqCxdHzHfU3FE8lnheclS666mBa0FIPiH6ipKNLz0aOZDGxgXhyUHU8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGhFojgZ2vcFY13ZMXnkHisa1buoZQLf97zdGo7Q/rjGSeV1Ziw
-	+msKercrjr+JCHhcT/QSoLE5obXNBl8LE2AHSGe7BdKR7q1yF0O/sPjP
-X-Gm-Gg: AZFdTZd3OHbTa34KPEaMUoKMrOoyHTaASfp/cm6Zs+i8MvzmoGPVTzE68IIl3dPtT3M
-	xxJF5FZtjBTLSZkNqjXIrzOPWB/PbJMURmYaVeDLGdSSXcgSFACqqxMpsTwXt22FtrhI2+cOMnK
-	jPe/lU9XZm/JKtF4nGno/gywkmqSe8/rYEjz9ixaHK0/BQKhCaqcWsDsgQ6XWL3VvyUVHUfmr9H
-	EKg5HmniwEwexMEBvGPpy46hn7UMuO20A/g0tll5SHGappHRDA+B7+viojSKuhii4K95IuK830L
-	yy/o+u30HuorqlSw+4byRllaS87Qb/TXt+X/Sl7RTpwlilIs69/lL1aqBxOOc5TDFglfS10HzL7
-	WgTh27Me+UH5n92GJUxHm+i4JBLMI6dfUDfzQxKf+OoQcgIFWJrHEtd3Cp8kI6RyYOKSII1QJlS
-	I5sB1ELMk2nIy2kcVbg7dyMPZcqJbg7JrY3CMlCOEJing0I0SqAyJGPV+V1lmEQkEyBSVGCD+Y9
-	8P0znIJlvVrkjfw9asGZHrM1L/EcUvL5KZ/yEJu53IuKgMfiaQatvE9GsRp6688jXyG4MmprH0h
-	STCscQu1WFzICf4sPWBR5incO2FKfOaaC1U1
-X-Received: by 2002:a05:690c:4983:b0:8b0:a01e:2ce2 with SMTP id 00721157ae682-8b76f34a42amr32289867b3.15.1797254580429;
-        Mon, 14 Dec 2026 05:23:00 -0800 (PST)
-Received: from [10.0.0.48] ([71.69.222.122])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b77b811ffasm25310257b3.16.2026.12.14.05.22.59
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 14 Dec 2026 05:23:00 -0800 (PST)
-Message-ID: <0590a2a4-eb7e-43db-a04c-3530e4ee1d20@gmail.com>
-Date: Mon, 14 Dec 2026 08:22:59 -0500
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Z/Fg3W5A
+X-Envelope-To: linux-hardening@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=9Us3Rl+YAiIMSCTC8lQmoWDT8QFgoZlVSPx3v5ZJyQw=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797262995; v=1; x=1797867795;
+ b=Z/Fg3W5AXYyD95bILN2LDmOvKBSTpttTDKZqidy+Nf+WrdQ9iWJ+KFnZTibg9+HqK4IBFXoG
+ iVJqwRY15qYDHHX5rHUdkH74XUTEJXDxOp+pqee+GG4E7QduP4TNAiDgn+65g1/sHkyqMwIsnLc
+ Elbv3s18juwiZYd8Na/wi4oc=
+X-Envelope-To: linux-hardening@vger.kernel.org
+Received: by mta11.migadu.com with ESMTPS id 8c6ecd2fefbc4d8e;
+	Mon, 14 Dec 2026 15:43:15 +0000
+X-Mizu-Trace-ID: 8c6ecd2fefbc4d8e
+X-Migadu-Flow: FLOW_OUT
+From: Usama Arif <usama.arif@linux.dev>
+To: David Laight <david.laight.linux@gmail.com>
+Cc: Usama Arif <usama.arif@linux.dev>,
+	tglx@kernel.org,
+	mingo@redhat.com,
+	bp@alien8.de,
+	dave.hansen@linux.intel.com,
+	x86@kernel.org,
+	kees@kernel.org,
+	peterz@infradead.org,
+	hpa@zytor.com,
+	gustavoars@kernel.org,
+	ardb@kernel.org,
+	hca@linux.ibm.com,
+	nathan@kernel.org,
+	ndesaulniers@google.com,
+	morbo@google.com,
+	justinstitt@google.com,
+	linux-hardening@vger.kernel.org,
+	llvm@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	riel@surriel.com,
+	shakeel.butt@linux.dev,
+	kernel-team@meta.com,
+	rkeilty@meta.com,
+	atish.patra@linux.dev,
+	dgreid@meta.com
+Subject: Re: [PATCH v2 2/2] x86/kstack_erase: Use memset64() for large stack fills
+Date: Mon, 14 Dec 2026 07:43:06 -0800
+Message-ID: <20261214154307.1884525-1-usama.arif@linux.dev>
+X-Mailer: git-send-email 2.53.1
+In-Reply-To: <20261207193524.6bdda201@pumpkin>
+References: 
 X-Mailing-List: linux-hardening@vger.kernel.org
 List-Id: <linux-hardening.vger.kernel.org>
 List-Post: <mailto:linux-hardening@vger.kernel.org>
@@ -92,71 +89,181 @@ List-Unsubscribe: <mailto:linux-hardening+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hardening+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v8 00/15] nvme-auth: switch to use the kernel keyring
-To: Hannes Reinecke <hare@suse.de>, Eric Biggers <ebiggers@kernel.org>,
- Hannes Reinecke <hare@kernel.org>
-Cc: Keith Busch <kbusch@kernel.org>, Jens Axboe <axboe@kernel.dk>,
- Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>,
- Chaitanya Kulkarni <kch@nvidia.com>, David Howells <dhowells@redhat.com>,
- Jarkko Sakkinen <jarkko@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
- Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
- <rdunlap@infradead.org>, Kees Cook <kees@kernel.org>,
- "Gustavo A. R. Silva" <gustavoars@kernel.org>,
- linux-nvme@lists.infradead.org, linux-kernel@vger.kernel.org,
- keyrings@vger.kernel.org, linux-doc@vger.kernel.org,
- linux-hardening@vger.kernel.org
-References: <20261208-dhchap-keyring-v4-v8-0-78b559207d47@kernel.org>
- <20261209034938.GE2380@sol> <d434b118-fc9f-4f24-962b-64975b146927@suse.de>
- <0df6c252-2172-490c-8085-3aaa5c158be9@gmail.com>
- <c3c6d04e-4462-480f-96c6-3b3081a249f8@suse.de>
- <11d7af44-74f4-407a-9fdd-3721197baa94@gmail.com>
- <1c025ac9-d69e-4adf-bc3c-85f8dc59f444@suse.de>
-Content-Language: en-US
-From: Martin Belanger <martin.nvme.dev@gmail.com>
-In-Reply-To: <1c025ac9-d69e-4adf-bc3c-85f8dc59f444@suse.de>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
+On Mon, 7 Dec 2026 19:35:24 +0000 David Laight <david.laight.linux@gmail.com> wrote:
 
-
-On 12/14/26 07:57, Hannes Reinecke wrote:
-
-> Yeah, that's the problem with the dhchap keys; host and target
-> implementations have different lifetimes. For the host implementation
-> the current model of using (and updating) keys by reference works
-> nicely, but for the target implementation it doesn't:
-> We can't update the per-controller keys, we can only update the
-> host keys from which all controllers derive their keys.
-> The only chance we have to get to the per-controller keys on the
-> target side is via debugfs, and I'm not sure if we should do that
-> for normal operations.
-> So if have no good way of invalidating the generated keys for the
-> target implementation, and we either risk of invalidating keys
-> while they are still in use or not invalidate the generated keys,
-> causing issues when lookup up these keys.
-
-Hannes,
-
-Thanks. For the host, please keep this model in v9: a reconnect
-after "keyctl update" must use the new secret. If v9 adds a copy per
-controller on the host, please take the copy at the start of each
-authentication, not once at connect.
-
-In my use case the storage side is a storage array with its own
-NVMe stack, not necessarily nvmet. So the nvmet side is your call.
-
-Regards,
-Martin
-
+> On Mon, 23 Nov 2026 09:46:39 -0800
+> Usama Arif <usama.arif@linux.dev> wrote:
 > 
-> Hmm. But maybe we can make the generated keys _not_ show up during
-> lookup (ie disable the SEARCH attribute), then we can leave them
-> as they are and wait for the last reference to drop.
+> > With KSTACK_ERASE, every return to user space poisons the part of the
+> > task stack that was used since the previous return. The generic
+> > __stackleak_poison() does that one word per loop iteration, so a syscall
+> > that went 1-2 KiB deep pays for 128-256 separate stores. On Meta hosts
+> > running many small VMs, stackleak_erase() accounts for about 1.5% of
+> > non-idle host kernel cycles.
+> > 
+> > Override __stackleak_poison() on x86-64, as s390 already does, through
+> > the hook added by commit 491a78663e03 ("stackleak: allow to specify arch
+> > specific stackleak poison function"). Fill spans larger than 512 bytes
+> > with memset64(), which is a single REP STOSQ, and keep the word loop for
+> > shorter ones, where the startup cost of REP STOSQ does not pay off. REP
+> > STOSQ starts to win at about 320 bytes on Cooper Lake and 430 bytes on
+> > Zen 5c, so on both no span gets slower.
 > 
-> Let me check.
-> 
-> Cheers,
-> 
-> Hannes
+> I've done a whole load more benchmarking since I last commented on this code.
+> In all my tests 'rep stosq' beat the code loop (even one that writes twice
+> as fast as yours) for all lengths on all the cpu I tested provided that the
+> loop count is different from the previous value.
 
+Hi David,
+
+Thanks, I tried both suggestions in the kernel, in KVM guests on Zen 5c
+and Cooper Lake and on a bare-metal Cooper Lake host, averaging each
+kernel over 8 code placements.
+
+memset64() for every length makes the short syscalls slower: getppid()
+by 7.4% and epoll_wait() with a zero timeout by 3.7% on Zen 5c, and by
+2.0% and 1.8% on Cooper Lake (2.9% and 1.7% on bare metal). The deep
+ones (futex, Unix socket, procfs) do not change. In this mix about 60%
+of returns poison only 64-128 bytes, and in the getppid() and
+epoll_wait() loops three in four erases have the same length as the one
+before, so the loop's exit is mostly predicted and 8-16 stores are
+cheaper than starting REP STOSQ.
+
+Rounding erase_low down to 64 bytes is safe, as the words below it are
+already poison (apart from STACK_END_MAGIC on a new task's first erase,
+which needs a CMOV). But it makes the fill longer, and on Zen 5c it
+pushes those 64-128 byte spans past the 128-byte step in your numbers:
+getppid() got 20% slower than v2 (5.5% on bare-metal Cooper Lake).
+Aligning only the REP STOSQ above 512 bytes gained nothing measurable.
+
+So the numbers show that the current revision is best.
+
+
+> Basically the branch misprediction cost ends up being larger than the
+> setup cost for 'rep stosq'.
+> 
+> A quick summary.
+> Ivy bridge (if anyone really cares):
+> 	Abs max 16 bytes/clock.
+> 	stosb:	0 to 3 bytes all cost ~10 clocks,
+> 		4 to 80 bytes ~90 + 1/byte.
+> 		then ~160 + 1/16 bytes for lengths (n + 0x40 + 0x10) extra
+> 		bytes cost a clock each.
+> 	stosq:	0 to 96 bytes all cost ~40 clocks.
+> 		104 to 608 ~32 + 1/8 bytes.
+> 		Larger, odd multiples of 32 are best at ~56 + 1/16 bytes
+> 		+ ~6 clocks for each extra 8 bytes.
+> 
+> Haswell (erms):
+> 	Abs max 32 bytes/clock, achieved for aligned buffers.
+> 	Misaligned writes 20 bytes/clock for all alignments and both stos[bq].
+> 	stosb is ~20 clocks faster than stosq for all lengths.
+> 	(I've no idea why, I failed to note the actual cost.)
+> 
+> Kaby Lake (7th gen):
+> 	32 bytes/clock for aligned buffers, 20 otherwise.
+> 	stosq is the same as stosb.
+> 	Lengths upto 128 bytes all cost ~40 clocks.
+> 
+> zen5:
+> 	Max 64 bytes/clock (kernel code loop can do 16).
+> 	stosq is 10 clocks slower than stosb for length 0.
+> 	0 to 127 bytes, fixed cost ~24 clocks (lengths < 8 might be cheaper).
+> 	>= 128 ~55 + 1/64 bytes, less 5 if the address and length are
+> 	both multiples of 64, plus 5 if the transfer doesn't end on a 64 byte
+> 	boundary (regardless of the start address alignment).
+> 
+> The quick summary is that 'rep stosq' wins for the first (and often
+> second) memset() of a new length.
+> For long lengths it is much faster if the destination is aligned.
+> This isn't really a FSRM (or FSRS) feature - since they refer to short
+> lengths and 'rep stosb' wins on Haswell.
+> 
+> (If anyone wants the test program I can send them a copy.)
+> 
+
+Yes please, could you send it.
+
+Thanks,
+Usama 
+
+> For fast stack clearing you really do want do align the base address.
+> Either by using the same 'magic value' for the stack limit or rounding up
+> and ignoring that fact the the lowest word might not be cleared.
+> (You might manage to use a CMOV to avoid the stack limit, but you don't
+> really want a branch the might get mispredicted - costs 40 clocks....)
+> 
+> David
+> 
+> > 
+> > stackleak_erase() is noinstr, so make memset64() __always_inline. With
+> > KMSAN, x86 does not provide memset64() and the out-of-line lib/string.c
+> > version would be called, so KMSAN kernels keep the generic loop.
+> > 
+> > In a Zen 5c KVM guest, stackleak_erase() got 32% cheaper per return to
+> > user space (68 ns to 47 ns, scan included) over a futex, epoll, procfs
+> > and Unix socket syscall mix. Same-vCPU futex wake/wait and Unix socket
+> > sendmsg()/recvmsg() ping-pong round trips got about 6% faster.
+> > 
+> > Signed-off-by: Usama Arif <usama.arif@linux.dev>
+> > ---
+> >  arch/x86/include/asm/processor.h | 21 +++++++++++++++++++++
+> >  arch/x86/include/asm/string_64.h |  2 +-
+> >  2 files changed, 22 insertions(+), 1 deletion(-)
+> > 
+> > diff --git a/arch/x86/include/asm/processor.h b/arch/x86/include/asm/processor.h
+> > index 77488ff5eb8c7c..3d205ae8566114 100644
+> > --- a/arch/x86/include/asm/processor.h
+> > +++ b/arch/x86/include/asm/processor.h
+> > @@ -28,6 +28,7 @@ struct vm86;
+> >  #include <asm/vmxfeatures.h>
+> >  #include <asm/vdso/processor.h>
+> >  #include <asm/shstk.h>
+> > +#include <asm/string.h>
+> >  
+> >  #include <linux/personality.h>
+> >  #include <linux/cache.h>
+> > @@ -580,6 +581,26 @@ static __always_inline bool on_thread_stack(void)
+> >  			       current_stack_pointer) < THREAD_SIZE;
+> >  }
+> >  
+> > +#if defined(CONFIG_X86_64) && !defined(CONFIG_KMSAN)
+> > +#define __stackleak_poison __stackleak_poison
+> > +static __always_inline void __stackleak_poison(unsigned long erase_low,
+> > +					       unsigned long erase_high,
+> > +					       unsigned long poison)
+> > +{
+> > +	/* Short spans do not amortize the startup cost of REP STOSQ. */
+> > +	if (erase_high <= erase_low + 512) {
+> > +		while (erase_low < erase_high) {
+> > +			*(unsigned long *)erase_low = poison;
+> > +			erase_low += sizeof(unsigned long);
+> > +		}
+> > +		return;
+> > +	}
+> > +
+> > +	memset64((u64 *)erase_low, poison,
+> > +		 (erase_high - erase_low) / sizeof(u64));
+> > +}
+> > +#endif
+> > +
+> >  #ifdef CONFIG_PARAVIRT_XXL
+> >  #include <asm/paravirt.h>
+> >  #else
+> > diff --git a/arch/x86/include/asm/string_64.h b/arch/x86/include/asm/string_64.h
+> > index 2dae70c2b01465..73cc91254b1381 100644
+> > --- a/arch/x86/include/asm/string_64.h
+> > +++ b/arch/x86/include/asm/string_64.h
+> > @@ -54,7 +54,7 @@ static inline void *memset32(uint32_t *s, uint32_t v, size_t n)
+> >  }
+> >  
+> >  #define __HAVE_ARCH_MEMSET64
+> > -static inline void *memset64(uint64_t *s, uint64_t v, size_t n)
+> > +static __always_inline void *memset64(uint64_t *s, uint64_t v, size_t n)
+> >  {
+> >  	const auto s0 = s;
+> >  	asm volatile (
+> 
+> 
