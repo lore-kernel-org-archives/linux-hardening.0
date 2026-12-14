@@ -1,134 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797241218;
-	b=vGO3vsaHSQpdDbyoiZDUpqncgQ1wvRzQpPW/mTKnyGFUGJjk0fCL8S4RNMo8qUc3DyCQ
-	 QEMGtSgEYj8Bn+NOKh5NCMhislIeGytI5OVQglFm9+oC0lYQ/3zed56nqV8Md24OXpoQb
-	 qQnDHpOFbipw8mAygeJGYp6hsZHYDu9q/dnlocbSYwfT18zw2c7yx39vt4qiphBcUBb7H
-	 aJt/EPlP8yleCNe3P/8BKs/xId9qgVfvnR+/aT7XnkzvaJaB24tWc6z3pj08Cbf3G1FLB
-	 2t1m1mjGP5Ing8LT68Z55733v8WJC0Fa0ww+On2tpWD6EHNGX9APqwmre9Q8tX5VguA==
+	t=1797242156;
+	b=Bo3RluGsLK1oL4qVMVY1K9X/sovztVKj+n2TaLAV8MkQh06tlWLSY0lTSJvH3PZzd7GG
+	 a/21MAkxgzrEY3FckFEPrt1gMiecI6E5Alv3rd50398JH0zVaw6m/Xf6b8cLR2kSmCD7R
+	 FqF7+b5KsmHvDBijVA8HSFKaLuKj8kG+YTbYs0Ks2c1nO2Qyfq0aTVZfMmUBt2eGTrMav
+	 tlMvDhf4TDFHhJA//JptJM8t2TcMIARyr+tW185fiNwSF64cIo4HLITc5mL+0RLTjpVRm
+	 rRWOuxdO7ghMNWdqFkv5I9GIrQVWs22rH98PEZd/kzTAwjmbGka0pZ1G/HJfl7JRWxQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797241218;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:X-Google-Original-From:Date:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=3vLBYcY7ojIJYjWsY1IZuPmHkzjQHXyv3vShLSTsO5s=;
-	b=csLXThIv8jQGWx9qpE7TQ2AgMrS5mJm9F47XINIojktPvcHncULt+zqRyvbo/DuWHsnH
-	 vXWLT1FQi0j60b+RTM2a0hJsOGg3tlBkRTXk2H4L0hIxsXhu0gTCoGwmvhD/k18188eit
-	 Tg9sJej3w1fZEEmZiLiK8MV/8DsEjFVDs7Fxi/ZX9ODETLdy7jEqZWnmaBFC+kKBDuYN5
-	 3blz481w65MyzrMH4DcMg4lxJen1sLtQD35/BqzrA4TpBVuDCKN++5IYREsYUIDq1fHDO
-	 RmaYOM0IX17rmwuSy9OnXtXSsQfyFbcm/I1xfttrkutbV3+7nE3smZXRUjV2M3KCnwg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797242156;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=Zb5W8yN9Bk5Dn/u9pOPFm66PxmRZBGkLzsOyvvlKj98=;
+	b=oaRc4JSQIflqM6u23Cibf9M5ZJVfS11hAUGhTKyT48+wg7QN/zjBTQ4id386YBQgqoEt
+	 o531yzXd0wG0hXTV1mlJ3EXeKgcx9GQVq6AaAL15PxTnbNZsogcz07bzfg21I5BYkyInq
+	 k7A4RGA4NJkN0EYzLzfd7OREhnbotfEv7XHaIW8tPmewnY6/ka9a4Bz0z41ICdGJ7p+jM
+	 PLsQLTi9YbLaKVt4hYgDtA+hq6b/cCPHMnPoCSH2i2GlH/50JFdLuujKz/KAWV0pF3Q4A
+	 dVBLViQgHueyaU8qDUwiSERnuGAH1EILyRmOfsnjaBEqHjLqrwaTJ2TMGmYwWXVkJNg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="bro/h44Q";
-	arc=none smtp.remote-ip=209.85.221.50
-Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YZNUBZXw;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F0E4606A331
-	for <linux-hardening@vger.kernel.org>; Mon, 14 Dec 2026 09:40:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5F0E4606A331
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33FF4606A329;
+	Mon, 14 Dec 2026 09:55:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bro/h44Q
-Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-4cf418d85bbso1726597f8f.2
-        for <linux-hardening@vger.kernel.org>; Mon, 14 Dec 2026 01:40:17 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797241216; x=1797846016; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:date:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=3vLBYcY7ojIJYjWsY1IZuPmHkzjQHXyv3vShLSTsO5s=;
-        b=bro/h44Q7nOn81u+8e2cYFNHK3pBxq/9PKM7O/HDjLXIGzkj0G+ufO8ZUlK4MVD/nl
-         Z2tbTJ7vc9DprN+mmZxzYhxwqX7YOg52q9Avu9pK3m4SaeuoujOZTlU+MIvIlqrDsbsx
-         mCCe1sequKkM9KAILzAprsSr+K5EK941BVEeU1K8f9Ma152G0glDvzRGQvBqBVV6OKHK
-         M+gcBCk5YRReu75mSAxWZTXiFRl5RaCRfgVDgkEpzBiYf5MwSBowFxJwE6q5PMPA67oy
-         ZIR6e96h3+MEIjSCP4c9pMfz0meyNDtN+RwnDgtk6R2gtWXWkyL1YRlGL/RhRX4SUTrb
-         H0Ww==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797241216; x=1797846016;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=3vLBYcY7ojIJYjWsY1IZuPmHkzjQHXyv3vShLSTsO5s=;
-        b=gqlKiFRfr8IgHVo0HJ2ztQ38gG8Xu69OkfKallv1LkHnkMLNRqzTn9K6orkS6NcTVy
-         HMK+4wPLU1Rg5i8yV2482MV8aeQsEgswURGHJKDv0wj/2GCtTGENwTm5urF6tJCx25Az
-         EDXVyOHDnX2M/0WZRY9N/719BQ6PP+Bu3+QMbAxCwJSvZwQcXMt1dNEMMD7bKvU9ifO8
-         bkqvdakd87IpH+VtG2ycdpfTkCklfubXihoeKhiHKxYFnwnf1RzM1NJCh8K5GIQLovtM
-         uSdMYUbCqqF0DyU46fhdhNiDOmj1WQJVOiseULbMq4FOxR6DPzvDSB4AZPOFQyTkQosL
-         KcLQ==
-X-Forwarded-Encrypted: i=1; AL+hErFFpQALLdGeH/seW5WJ5ZUpO/b0tyL9ncQopMI8uq0oBQnUvWmPu+dAv05olcu4xY3Ay+QYrUd/D7Ch2fQ8Jfs=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE9nTp9ZpbnYWaW9JQR/GkHeRG1FOE+MgSSbyfPhBA6JCSZLDYt
-	iAXoM1ASmzN2kyGl1FGkRnz7s0JCcHz+UJDUQWlg56KLCcpkbE5aAxBC
-X-Gm-Gg: AZFdTZfyGjnOcvOKy/gkxIYZEs/ojLb1NXNuWjk3Sg1+bvgzx66y+iBYLTyYoq0kalt
-	gTgkU4XCYBlAtkOS091EwgLvwggPSAlFAeAp2rIoMkADBuBv1Q4f6qhsYSPcz2x3g326/lg+Wlg
-	hAznGOqek6aCcF2N4KmEacF6G86XgM+/GFZUkHmUsNekybaYK6N7RGkOODNwVFRUMllPcw/owXM
-	cIRFaMB1aIaitpa3M/CnSqosM+31vWkizkmXore2VNiR4JX/r0XA1v9dSErszuG8DZZxu1qfZ6f
-	R4y7mG3e3JOUsUH9ZYvur0WJULJ4l8+sjDTYroOFxZzV9+BM6ziKmE9CNlHiaVykqjcgykYOF7J
-	VU5SHcbyux5yiBQNt/NRAksZ1obmpHI8D9kD/8Gf+nL5Gle3vR1kqivUJDPxE9i0dYLIUr4p++X
-	D3R4IzXRnXPUIMz8xNlpDTg3YtO6FixakpicxQYxUappPtfBewEnpmn2gl9edP98cLWK88sExDo
-	gX6garUd+uaa/XCMB4W4uucRyxg3gKvTS+Z8+phrN6NGP5yuwkkOiIdmnRcjZ/VwGqv1npTIsyr
-	8Q==
-X-Received: by 2002:a5d:5c81:0:b0:492:20e0:f200 with SMTP id ffacd0b85a97d-4e4e472a57fmr9512794f8f.14.1797241215436;
-        Mon, 14 Dec 2026 01:40:15 -0800 (PST)
-Received: from krava ([2a02:8308:a00c:e200::25dc])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e64d261772sm9237747f8f.51.2026.12.14.01.40.12
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 01:40:15 -0800 (PST)
-From: Jiri Olsa <olsajiri@gmail.com>
-X-Google-Original-From: Jiri Olsa <jolsa@kernel.org>
-Date: Mon, 14 Dec 2026 10:40:11 +0100
-To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-Cc: Chris Down <chris@chrisdown.name>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	"Liam R. Howlett" <liam@infradead.org>, Jeff Xu <jeffxu@google.com>,
-	David Hildenbrand <david@kernel.org>,
-	Vlastimil Babka <vbabka@kernel.org>, Jann Horn <jannh@google.com>,
-	Pedro Falcato <pfalcato@suse.de>, Mike Rapoport <rppt@kernel.org>,
-	Suren Baghdasaryan <surenb@google.com>,
-	Michal Hocko <mhocko@suse.com>, Kees Cook <kees@kernel.org>,
-	Andrey Vagin <avagin@gmail.com>,
-	Alexander Mikhalitsyn <alexander@mihalicyn.com>,
-	Shuah Khan <shuah@kernel.org>, Oleg Nesterov <oleg@redhat.com>,
-	Masami Hiramatsu <mhiramat@kernel.org>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
-	Borislav Petkov <bp@alien8.de>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	"H. Peter Anvin" <hpa@zytor.com>, Andy Lutomirski <luto@kernel.org>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
-	Huacai Chen <chenhuacai@kernel.org>,
-	WANG Xuerui <kernel@xen0n.name>, Paul Walmsley <pjw@kernel.org>,
-	Palmer Dabbelt <palmer@dabbelt.com>,
-	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
-	Heiko Carstens <hca@linux.ibm.com>,
-	Vasily Gorbik <gor@linux.ibm.com>,
-	Alexander Gordeev <agordeev@linux.ibm.com>,
-	Christian Borntraeger <borntraeger@linux.ibm.com>,
-	Sven Schnelle <svens@linux.ibm.com>,
-	Vincenzo Frascino <vincenzo.frascino@arm.com>,
-	Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Randy Dunlap <rdunlap@infradead.org>, linux-mm@kvack.org,
-	linux-hardening@vger.kernel.org, linux-kselftest@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-security-module@vger.kernel.org,
-	linux-trace-kernel@vger.kernel.org, x86@kernel.org,
-	linux-arm-kernel@lists.infradead.org, loongarch@lists.linux.dev,
-	linux-riscv@lists.infradead.org, linux-s390@vger.kernel.org,
-	linux-kernel@vger.kernel.org, kernel-team@meta.com,
-	sashiko-bot@kernel.org, Jiri Olsa <olsajiri@gmail.com>
-Subject: Re: [PATCH v4 1/4] uprobes/x86: Don't warn if the new trampoline
- can't be unmapped
-Message-ID: <ax-5e60hEViZVZSn@krava>
-References: <cover.1796862702.git.chris@chrisdown.name>
- <f6373a87b56071441bcae1febb9649f9a96c5da0.1796862702.git.chris@chrisdown.name>
- <axrwVvcMM0ROzTFG@gremlin>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YZNUBZXw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0677E1F00936;
+	Mon, 14 Dec 2026 09:55:49 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797242155;
+	bh=Zb5W8yN9Bk5Dn/u9pOPFm66PxmRZBGkLzsOyvvlKj98=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=YZNUBZXwk2ezdX3ty4crv5FzuCNNLKBjGf3vx69iHPukkeY8q+vFJkYpxfDqYd37C
+	 EuCqCfCwxObNWf3KuK5nx8hBg3+y1qnhdoyB6Uw2ufO0KtX2ZV5RRK2VdlhqtMvDcY
+	 MrsYzsStx3JvOsXrzZvt/y/mFnR4PcuRhuM/lFu8fcP+Ozaem8JRxLWACQrFZbp73n
+	 PpxkTkL+n1QVo3Jhi9QdCUgEto5yAbj/MXJcI10RpRH1bpnRXNqeUmFBG2Apvx5UII
+	 oI1YKKUGp1zP2neWfL45sf+dGU4xmgvSFCp3NnzMxzQT5MZvr68hLkWKcC8yVDf2+7
+	 6Kk6Cb2d6QQnA==
+Date: Mon, 14 Dec 2026 10:55:46 +0100
+From: Alejandro Colomar <alx+linux-hardening@kernel.org>
+To: Bartosz Golaszewski <brgl@kernel.org>, Kees Cook <kees@kernel.org>
+Cc: Alejandro Colomar <alx@kernel.org>, Andy Shevchenko <andy@kernel.org>, 
+	Steven Rostedt <rostedt@goodmis.org>, linux-hardening@vger.kernel.org, 
+	Krzysztof Kozlowski <krzk@kernel.org>, "Maciej W. Rozycki" <macro@orcam.me.uk>, 
+	Geert Uytterhoeven <geert@linux-m68k.org>, Andreas Schwab <schwab@linux-m68k.org>, 
+	Daniel Scally <djrscally@gmail.com>, Danilo Krummrich <dakr@kernel.org>, 
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Hans Verkuil <hverkuil-cisco@xs4all.nl>, 
+	Heikki Krogerus <heikki.krogerus@linux.intel.com>, Joe Perches <joe@perches.com>, Johan Hovold <johan@kernel.org>, 
+	Laurent Pinchart <laurent.pinchart@ideasonboard.com>, Len Brown <lenb@kernel.org>, 
+	Linus Torvalds <torvalds@linux-foundation.org>, Linus Walleij <linusw@kernel.org>, 
+	Namhyung Kim <namhyung@kernel.org>, "Rafael J. Wysocki" <rafael@kernel.org>, 
+	Rob Herring <robh@kernel.org>, Sakari Ailus <sakari.ailus@linux.intel.com>, 
+	Saravana Kannan <saravanak@kernel.org>, Tom Zanussi <zanussi@kernel.org>, linux-acpi@vger.kernel.org, 
+	driver-core@lists.linux.dev, linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, 
+	linux-gpio@vger.kernel.org
+Subject: Re: Ping^2: [PATCH v8 0/4] Add strprefix() and fix a bug with it
+Message-ID: <ax-7osoH3KkgNPTB@devuan>
+References: <cover.1793876837.git.alx@kernel.org>
+ <cover.1795695151.git.alx@kernel.org>
+ <axKxwhUiNoSqZ4kt@devuan>
+ <ax1nWvlI-uZIE6DF@devuan>
+ <phi3jwiankunasrthvqfdbns2exineeemqwnqoogptahong3vi@f6or7afh46tk>
 X-Mailing-List: linux-hardening@vger.kernel.org
 List-Id: <linux-hardening.vger.kernel.org>
 List-Post: <mailto:linux-hardening@vger.kernel.org>
@@ -138,74 +72,99 @@ List-Unsubscribe: <mailto:linux-hardening+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hardening+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="wzd7rtqapn2zxogp"
 Content-Disposition: inline
-In-Reply-To: <axrwVvcMM0ROzTFG@gremlin>
-
-On Thu, Dec 10, 2026 at 06:39:47PM +0000, Lorenzo Stoakes (ARM) wrote:
-> On Wed, Dec 09, 2026 at 07:32:54PM -0500, Chris Down wrote:
-> > If swbp_optimize() fails, __arch_uprobe_optimize() unmaps the
-> > trampoline it has just created. The next patch seals all special
-> > mappings when CONFIG_MSEAL_SYSTEM_MAPPINGS is enabled, which includes
-> > uprobe trampolines, and then this do_munmap() would fail with -EPERM
-> > and warn a second time.
-> >
-> > Nothing is really leaked if the trampoline stays mapped, since
-> 
-> Really? The commit that established the WARN_ON_ONCE() is commit 07c308eb2bcf
-> ("uprobes/x86: Do not leak trampoline vma mapping on optimization failure")
-> whose whole raison d'etre was to eliminate a leak.
-> 
-> And this seems contradictory to the documented requirement of mseal sysmap (even
-> though it's already incorrect in practice) that you're not allowed to remap or
-> unmap special mappings over their lifetime, but here you now are in fact doing
-> that and just hiding the error?
-> 
-> That seems broken?
-> 
-> > get_uprobe_trampoline() reuses any existing trampoline which is in
-> > reach of the probe. The failed optimisation has already warned as
-> > well, so let's just drop the warning on do_munmap().
-> 
-> But the warning is now a direct product of this not being sealed?
-> 
-> This feels like a lazy fix - honestly I think the series must actually establish
-> the invariant that mseal sysmaps was supposed to have, i.e. figure out a way not
-> to unmap if you really want something sealed, or if it's sensible to unmap, then
-> don't seal.
-
-ok, I think it's better to keep unmapping the trampoline when the
-optimization fails.. is there a way we could seal the mapping only
-after the optimization succeeds? from that point on it needs to
-stay mapped anyway
-
-jirka
+In-Reply-To: <phi3jwiankunasrthvqfdbns2exineeemqwnqoogptahong3vi@f6or7afh46tk>
 
 
-> 
+--wzd7rtqapn2zxogp
+Content-Type: text/plain; protected-headers=v1; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+From: Alejandro Colomar <alx+linux-hardening@kernel.org>
+To: Bartosz Golaszewski <brgl@kernel.org>, Kees Cook <kees@kernel.org>
+Cc: Alejandro Colomar <alx@kernel.org>, Andy Shevchenko <andy@kernel.org>, 
+	Steven Rostedt <rostedt@goodmis.org>, linux-hardening@vger.kernel.org, 
+	Krzysztof Kozlowski <krzk@kernel.org>, "Maciej W. Rozycki" <macro@orcam.me.uk>, 
+	Geert Uytterhoeven <geert@linux-m68k.org>, Andreas Schwab <schwab@linux-m68k.org>, 
+	Daniel Scally <djrscally@gmail.com>, Danilo Krummrich <dakr@kernel.org>, 
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Hans Verkuil <hverkuil-cisco@xs4all.nl>, 
+	Heikki Krogerus <heikki.krogerus@linux.intel.com>, Joe Perches <joe@perches.com>, Johan Hovold <johan@kernel.org>, 
+	Laurent Pinchart <laurent.pinchart@ideasonboard.com>, Len Brown <lenb@kernel.org>, 
+	Linus Torvalds <torvalds@linux-foundation.org>, Linus Walleij <linusw@kernel.org>, 
+	Namhyung Kim <namhyung@kernel.org>, "Rafael J. Wysocki" <rafael@kernel.org>, 
+	Rob Herring <robh@kernel.org>, Sakari Ailus <sakari.ailus@linux.intel.com>, 
+	Saravana Kannan <saravanak@kernel.org>, Tom Zanussi <zanussi@kernel.org>, linux-acpi@vger.kernel.org, 
+	driver-core@lists.linux.dev, linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, 
+	linux-gpio@vger.kernel.org
+Subject: Re: Ping^2: [PATCH v8 0/4] Add strprefix() and fix a bug with it
+Message-ID: <ax-7osoH3KkgNPTB@devuan>
+References: <cover.1793876837.git.alx@kernel.org>
+ <cover.1795695151.git.alx@kernel.org>
+ <axKxwhUiNoSqZ4kt@devuan>
+ <ax1nWvlI-uZIE6DF@devuan>
+ <phi3jwiankunasrthvqfdbns2exineeemqwnqoogptahong3vi@f6or7afh46tk>
+MIME-Version: 1.0
+In-Reply-To: <phi3jwiankunasrthvqfdbns2exineeemqwnqoogptahong3vi@f6or7afh46tk>
+
+Hi Bartosz, Kees,
+
+> Date: 2026-12-14 09:47:32+0100
+> From: Bartosz Golaszewski <brgl@kernel.org>
+>
+> On Sat, Dec 12, 2026 at 04:28:47PM +0100, Alejandro Colomar wrote:
+> > Ping^2
+> >=20
+> > Hi Kees, Andy, Steven,
+> >=20
+> > Are there any issues with the patch set?  Or is it just lack of
+> > maintainer/reviewer's time?
+> >=20
+> > I wouldn't normally be concerned with my patch taking time to get
+> > merged, but since Bartosz's patch set depends on mine, I'm a bit nervous
+> > about it (I don't want to be blocking Bartosz's work).
 > >
-> > Reviewed-by: Jeff Xu <jeffxu@google.com>
-> > Signed-off-by: Chris Down <chris@chrisdown.name>
-> > ---
-> >  arch/x86/kernel/uprobes.c | 2 +-
-> >  1 file changed, 1 insertion(+), 1 deletion(-)
-> >
-> > diff --git a/arch/x86/kernel/uprobes.c b/arch/x86/kernel/uprobes.c
-> > index fc07bcd0f462..f3e99ec2c635 100644
-> > --- a/arch/x86/kernel/uprobes.c
-> > +++ b/arch/x86/kernel/uprobes.c
-> > @@ -1184,7 +1184,7 @@ static int __arch_uprobe_optimize(struct arch_uprobe *auprobe, struct mm_struct
-> >  		return PTR_ERR(tramp);
-> >  	ret = swbp_optimize(auprobe, vma, vaddr, tramp->vm_start);
-> >  	if (WARN_ON_ONCE(ret) && new_mapping)
-> > -		WARN_ON_ONCE(do_munmap(mm, tramp->vm_start, PAGE_SIZE, NULL));
-> > +		do_munmap(mm, tramp->vm_start, PAGE_SIZE, NULL);
-> >  	return ret;
-> >  }
-> >
-> > --
-> > 2.56.1
-> >
-> 
-> --
-> Cheers, Lorenzo
+>=20
+> I think it's not clear from the cover letter what the merging strategy
+> is for this series.
+
+I don't know about merging strategies.  I've only contributed a few
+patches here and there in the kernel.
+
+> I'd suggest an Ack from Kees and have it go through
+> the driver core tree but it's not explicitly said anywhere.
+
+Thanks!!  I'll resend the series with that information, adding
+driver-core@.
+
+Kees, would you mind reviewing the patch set?
+
+
+Have a lovely day!
+Alex
+
+--=20
+<https://www.alejandro-colomar.es>
+
+--wzd7rtqapn2zxogp
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAABCgAdFiEES7Jt9u9GbmlWADAi64mZXMKQwqkFAmsfvRoACgkQ64mZXMKQ
+wqk1HA//UR5dDKAY/Qg6jSNnA9V52NR2GnbkWHI3MfgKprl400BJTXMY4dOCT81d
+2l05puu4QiANXx1FvQzucM3eloJPIMwjegeWkDo3W5o0O24AC2EhQZbAexlMeFCw
+U+CQ3O6vxVgdnBtc14ST+Py0TaNUUISd0qq2/c3wblI+O353NNWduJpvI+6LstBy
+PHlYbSJ+RdEXutjBiBqLNdGcltWQlDM12NanQ+7FqUj8t1VagompUbdrOjRkcN0K
+GiIWS2htLCq4AGpqiJePuZpdJAZv/2mNhfcDw0kDNffulkd9/K9S818pd/LNFxK2
+3SrVKYQMwgLBvAao6BsucynpzzjHZDXvoZ9pFSpsKsYXWPf/+4tIPNtdzPsFbm+D
+3Ugktp8WwmIIXYH97xumueZXqvD2xpW1XTqZt9lv1i7qyMyMcRkk6Q+HG13eMPgf
++ExMMH4fNPxIdsBzvvTTIpllgK6iY7p/jy0mh8+MlvmO7otVqoyYMsveXYCBP5eF
+zahO6zb63jP0GUhCRmQkjngYbXs2F8EUCk5iKelIUo3J0G3/m6PlQyWOIP9yd3vo
+YwG6hrDseTo9NsS1X13ZfhhABerbYObxmDjfwpqHxk0lgX6sKq3EC7LllW8Fgp8p
+TbTsBCS8fPlH3SiBOomPaD6OPqQy/jREbyi/2yQrzVcRwH7J8Ts=
+=qbqk
+-----END PGP SIGNATURE-----
+
+--wzd7rtqapn2zxogp--
