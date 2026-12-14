@@ -1,68 +1,85 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797242156;
-	b=Bo3RluGsLK1oL4qVMVY1K9X/sovztVKj+n2TaLAV8MkQh06tlWLSY0lTSJvH3PZzd7GG
-	 a/21MAkxgzrEY3FckFEPrt1gMiecI6E5Alv3rd50398JH0zVaw6m/Xf6b8cLR2kSmCD7R
-	 FqF7+b5KsmHvDBijVA8HSFKaLuKj8kG+YTbYs0Ks2c1nO2Qyfq0aTVZfMmUBt2eGTrMav
-	 tlMvDhf4TDFHhJA//JptJM8t2TcMIARyr+tW185fiNwSF64cIo4HLITc5mL+0RLTjpVRm
-	 rRWOuxdO7ghMNWdqFkv5I9GIrQVWs22rH98PEZd/kzTAwjmbGka0pZ1G/HJfl7JRWxQ==
+	t=1797242604;
+	b=yYsDyNQGpjXwKEVqjaM//sQ5pDvzVsOVc5fcdNHQKBImTGtx1D18KWoMd1kdwJpePiT9
+	 eLiMVU6xdfJRKmuWH61/zQD17HafyiY1t5ldiUsPCckGzjpEI0+22tay6zIfmiV/yq2cA
+	 QLHpNGqMehwidQj+lIR4aiQVHF38K7CCdUuXfwahXKZvbCbcq62X1wcXEJewmNQUsIGwZ
+	 jCxDxG2ikLnE/Vvzu01KOvGvNrm5fLJTa62eR1inALtzhjIt9pBXO/VMTXfnJmygdwrgq
+	 TBTCe89Q7gRr2C9SWJ2cNwCdcSB0DfdBpxNf3h9aEZiRu3JhlMp63kVvZXFT3yx+udg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797242156;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797242604;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=Zb5W8yN9Bk5Dn/u9pOPFm66PxmRZBGkLzsOyvvlKj98=;
-	b=oaRc4JSQIflqM6u23Cibf9M5ZJVfS11hAUGhTKyT48+wg7QN/zjBTQ4id386YBQgqoEt
-	 o531yzXd0wG0hXTV1mlJ3EXeKgcx9GQVq6AaAL15PxTnbNZsogcz07bzfg21I5BYkyInq
-	 k7A4RGA4NJkN0EYzLzfd7OREhnbotfEv7XHaIW8tPmewnY6/ka9a4Bz0z41ICdGJ7p+jM
-	 PLsQLTi9YbLaKVt4hYgDtA+hq6b/cCPHMnPoCSH2i2GlH/50JFdLuujKz/KAWV0pF3Q4A
-	 dVBLViQgHueyaU8qDUwiSERnuGAH1EILyRmOfsnjaBEqHjLqrwaTJ2TMGmYwWXVkJNg==
+	bh=mOFkMU2iZ0yZZyiLugjCTPzx9xyxeg3kIGJ1It0bGuw=;
+	b=h5ypwZF0vJD4spyAbCjnephhwq1Yfapxv5sF480UTtZjPYNJY+v6O4sM2/PuAWsoaLbm
+	 yYXWzDVIGLGa5Hc1zYbdC5NEgHBtQWConR2dvgdj07Lf4r4pmGhawFu8tVH0TZmIYPxL5
+	 QSh5D/jPpCrnLk+jehmH19cjUJknNJvmewRxI3oXEMowHhyE5xWZsETCJ4ecA6Gj/k5z+
+	 gh98CD//53iH0Cmd2XUhdEAQtkZ5U8mq0+TN0ZPQLMq11odImfUuW2wiDv5hZgFHph5Un
+	 u2Ym3YEp3DEtyGym6TONVc2jEGYIvm/rtgzM6yirn8pa85VbhV1hbIpHGyQEFagTvpg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YZNUBZXw;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NbtfANcs;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33FF4606A329;
-	Mon, 14 Dec 2026 09:55:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CAA7C606A31D;
+	Mon, 14 Dec 2026 10:03:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YZNUBZXw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0677E1F00936;
-	Mon, 14 Dec 2026 09:55:49 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NbtfANcs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 67D641F00936;
+	Mon, 14 Dec 2026 10:03:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797242155;
-	bh=Zb5W8yN9Bk5Dn/u9pOPFm66PxmRZBGkLzsOyvvlKj98=;
+	s=k20260515; t=1797242604;
+	bh=mOFkMU2iZ0yZZyiLugjCTPzx9xyxeg3kIGJ1It0bGuw=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=YZNUBZXwk2ezdX3ty4crv5FzuCNNLKBjGf3vx69iHPukkeY8q+vFJkYpxfDqYd37C
-	 EuCqCfCwxObNWf3KuK5nx8hBg3+y1qnhdoyB6Uw2ufO0KtX2ZV5RRK2VdlhqtMvDcY
-	 MrsYzsStx3JvOsXrzZvt/y/mFnR4PcuRhuM/lFu8fcP+Ozaem8JRxLWACQrFZbp73n
-	 PpxkTkL+n1QVo3Jhi9QdCUgEto5yAbj/MXJcI10RpRH1bpnRXNqeUmFBG2Apvx5UII
-	 oI1YKKUGp1zP2neWfL45sf+dGU4xmgvSFCp3NnzMxzQT5MZvr68hLkWKcC8yVDf2+7
-	 6Kk6Cb2d6QQnA==
-Date: Mon, 14 Dec 2026 10:55:46 +0100
-From: Alejandro Colomar <alx+linux-hardening@kernel.org>
-To: Bartosz Golaszewski <brgl@kernel.org>, Kees Cook <kees@kernel.org>
-Cc: Alejandro Colomar <alx@kernel.org>, Andy Shevchenko <andy@kernel.org>, 
-	Steven Rostedt <rostedt@goodmis.org>, linux-hardening@vger.kernel.org, 
-	Krzysztof Kozlowski <krzk@kernel.org>, "Maciej W. Rozycki" <macro@orcam.me.uk>, 
-	Geert Uytterhoeven <geert@linux-m68k.org>, Andreas Schwab <schwab@linux-m68k.org>, 
-	Daniel Scally <djrscally@gmail.com>, Danilo Krummrich <dakr@kernel.org>, 
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Hans Verkuil <hverkuil-cisco@xs4all.nl>, 
-	Heikki Krogerus <heikki.krogerus@linux.intel.com>, Joe Perches <joe@perches.com>, Johan Hovold <johan@kernel.org>, 
-	Laurent Pinchart <laurent.pinchart@ideasonboard.com>, Len Brown <lenb@kernel.org>, 
-	Linus Torvalds <torvalds@linux-foundation.org>, Linus Walleij <linusw@kernel.org>, 
-	Namhyung Kim <namhyung@kernel.org>, "Rafael J. Wysocki" <rafael@kernel.org>, 
-	Rob Herring <robh@kernel.org>, Sakari Ailus <sakari.ailus@linux.intel.com>, 
-	Saravana Kannan <saravanak@kernel.org>, Tom Zanussi <zanussi@kernel.org>, linux-acpi@vger.kernel.org, 
-	driver-core@lists.linux.dev, linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, 
-	linux-gpio@vger.kernel.org
-Subject: Re: Ping^2: [PATCH v8 0/4] Add strprefix() and fix a bug with it
-Message-ID: <ax-7osoH3KkgNPTB@devuan>
-References: <cover.1793876837.git.alx@kernel.org>
- <cover.1795695151.git.alx@kernel.org>
- <axKxwhUiNoSqZ4kt@devuan>
- <ax1nWvlI-uZIE6DF@devuan>
- <phi3jwiankunasrthvqfdbns2exineeemqwnqoogptahong3vi@f6or7afh46tk>
+	b=NbtfANcs23Fdh1zoZDm3DCLZp3BiPqe6B7v3KtndH0ykqJ+7DGWBS+2+pKc73FYMB
+	 Rk1MPDoB1pFDAHIAtkBHa9dCZaxvqgup6t8BcH7vYSA7g4YEBxsO5O2ZXqJtQtByBp
+	 VyI2+zAIzEB9nz1+CkBkS6au5eR0QK/9N+WF8hu5so/qSXTG3qdv+cFvmcyzAxNDff
+	 TQhpGqkdR77ebCAprZGvFHzdma3NpeRmz/xynqmNHMwA0ce7iM13o9855qjIiRgIb+
+	 X5iL8j3S9AaQskd0SPRZEeOyRS2Os0dsekdYDf2BqHZirDBzi9SAPiNz5Lv39sQcX9
+	 9/YhU+8hBmzCg==
+Date: Mon, 14 Dec 2026 10:03:08 +0000
+From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+To: Steven Rostedt <rostedt@goodmis.org>
+Cc: Borislav Petkov <bp@alien8.de>, Chris Down <chris@chrisdown.name>, 
+	Andrew Morton <akpm@linux-foundation.org>, "Liam R. Howlett" <liam@infradead.org>, 
+	Jeff Xu <jeffxu@google.com>, David Hildenbrand <david@kernel.org>, 
+	Vlastimil Babka <vbabka@kernel.org>, Jann Horn <jannh@google.com>, Pedro Falcato <pfalcato@suse.de>, 
+	Mike Rapoport <rppt@kernel.org>, Suren Baghdasaryan <surenb@google.com>, 
+	Michal Hocko <mhocko@suse.com>, Kees Cook <kees@kernel.org>, Andrey Vagin <avagin@gmail.com>, 
+	Alexander Mikhalitsyn <alexander@mihalicyn.com>, Shuah Khan <shuah@kernel.org>, Oleg Nesterov <oleg@redhat.com>, 
+	Masami Hiramatsu <mhiramat@kernel.org>, Peter Zijlstra <peterz@infradead.org>, 
+	Jiri Olsa <jolsa@kernel.org>, Thomas Gleixner <tglx@kernel.org>, 
+	Ingo Molnar <mingo@redhat.com>, Dave Hansen <dave.hansen@linux.intel.com>, 
+	"H. Peter Anvin" <hpa@zytor.com>, Andy Lutomirski <luto@kernel.org>, 
+	Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
+	Mark Rutland <mark.rutland@arm.com>, Huacai Chen <chenhuacai@kernel.org>, 
+	WANG Xuerui <kernel@xen0n.name>, Paul Walmsley <pjw@kernel.org>, 
+	Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
+	Alexandre Ghiti <alex@ghiti.fr>, Heiko Carstens <hca@linux.ibm.com>, 
+	Vasily Gorbik <gor@linux.ibm.com>, Alexander Gordeev <agordeev@linux.ibm.com>, 
+	Christian Borntraeger <borntraeger@linux.ibm.com>, Sven Schnelle <svens@linux.ibm.com>, 
+	Vincenzo Frascino <vincenzo.frascino@arm.com>, Paul Moore <paul@paul-moore.com>, 
+	James Morris <jmorris@namei.org>, "Serge E. Hallyn" <serge@hallyn.com>, 
+	Jonathan Corbet <corbet@lwn.net>, Randy Dunlap <rdunlap@infradead.org>, linux-mm@kvack.org, 
+	linux-hardening@vger.kernel.org, linux-kselftest@vger.kernel.org, linux-doc@vger.kernel.org, 
+	linux-security-module@vger.kernel.org, linux-trace-kernel@vger.kernel.org, x86@kernel.org, 
+	linux-arm-kernel@lists.infradead.org, loongarch@lists.linux.dev, linux-riscv@lists.infradead.org, 
+	linux-s390@vger.kernel.org, linux-kernel@vger.kernel.org, kernel-team@meta.com, 
+	sashiko-bot@kernel.org, Jiri Olsa <olsajiri@gmail.com>
+Subject: Re: [PATCH v4 0/4] mseal sysmap: Choose system mapping sealing at
+ boot
+Message-ID: <ax-7G6j0FSo5NoCF@gremlin>
+References: <cover.1796862702.git.chris@chrisdown.name>
+ <20261210004620.GDaxn2XBext3fuAx1Q@fat_crate.local>
+ <20261209203133.6942f991@robin>
+ <20261210015921.GGaxoHed-JVVbEFUVN@fat_crate.local>
+ <20261210092313.78d1a4a0@gandalf.local.home>
+ <axq_lF4hftlq50IK@gremlin>
+ <20261211114524.5ce24fe2@gandalf.local.home>
+ <axw2Y8yWLYpODdz-@gremlin>
+ <20261211140704.755b7980@gandalf.local.home>
 X-Mailing-List: linux-hardening@vger.kernel.org
 List-Id: <linux-hardening.vger.kernel.org>
 List-Post: <mailto:linux-hardening@vger.kernel.org>
@@ -72,99 +89,77 @@ List-Unsubscribe: <mailto:linux-hardening+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hardening+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="wzd7rtqapn2zxogp"
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <phi3jwiankunasrthvqfdbns2exineeemqwnqoogptahong3vi@f6or7afh46tk>
+In-Reply-To: <20261211140704.755b7980@gandalf.local.home>
 
-
---wzd7rtqapn2zxogp
-Content-Type: text/plain; protected-headers=v1; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-From: Alejandro Colomar <alx+linux-hardening@kernel.org>
-To: Bartosz Golaszewski <brgl@kernel.org>, Kees Cook <kees@kernel.org>
-Cc: Alejandro Colomar <alx@kernel.org>, Andy Shevchenko <andy@kernel.org>, 
-	Steven Rostedt <rostedt@goodmis.org>, linux-hardening@vger.kernel.org, 
-	Krzysztof Kozlowski <krzk@kernel.org>, "Maciej W. Rozycki" <macro@orcam.me.uk>, 
-	Geert Uytterhoeven <geert@linux-m68k.org>, Andreas Schwab <schwab@linux-m68k.org>, 
-	Daniel Scally <djrscally@gmail.com>, Danilo Krummrich <dakr@kernel.org>, 
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Hans Verkuil <hverkuil-cisco@xs4all.nl>, 
-	Heikki Krogerus <heikki.krogerus@linux.intel.com>, Joe Perches <joe@perches.com>, Johan Hovold <johan@kernel.org>, 
-	Laurent Pinchart <laurent.pinchart@ideasonboard.com>, Len Brown <lenb@kernel.org>, 
-	Linus Torvalds <torvalds@linux-foundation.org>, Linus Walleij <linusw@kernel.org>, 
-	Namhyung Kim <namhyung@kernel.org>, "Rafael J. Wysocki" <rafael@kernel.org>, 
-	Rob Herring <robh@kernel.org>, Sakari Ailus <sakari.ailus@linux.intel.com>, 
-	Saravana Kannan <saravanak@kernel.org>, Tom Zanussi <zanussi@kernel.org>, linux-acpi@vger.kernel.org, 
-	driver-core@lists.linux.dev, linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, 
-	linux-gpio@vger.kernel.org
-Subject: Re: Ping^2: [PATCH v8 0/4] Add strprefix() and fix a bug with it
-Message-ID: <ax-7osoH3KkgNPTB@devuan>
-References: <cover.1793876837.git.alx@kernel.org>
- <cover.1795695151.git.alx@kernel.org>
- <axKxwhUiNoSqZ4kt@devuan>
- <ax1nWvlI-uZIE6DF@devuan>
- <phi3jwiankunasrthvqfdbns2exineeemqwnqoogptahong3vi@f6or7afh46tk>
-MIME-Version: 1.0
-In-Reply-To: <phi3jwiankunasrthvqfdbns2exineeemqwnqoogptahong3vi@f6or7afh46tk>
-
-Hi Bartosz, Kees,
-
-> Date: 2026-12-14 09:47:32+0100
-> From: Bartosz Golaszewski <brgl@kernel.org>
+On Fri, Dec 11, 2026 at 02:07:04PM -0500, Steven Rostedt wrote:
+> On Fri, 11 Dec 2026 18:19:26 +0000
+> "Lorenzo Stoakes (ARM)" <ljs@kernel.org> wrote:
 >
-> On Sat, Dec 12, 2026 at 04:28:47PM +0100, Alejandro Colomar wrote:
-> > Ping^2
-> >=20
-> > Hi Kees, Andy, Steven,
-> >=20
-> > Are there any issues with the patch set?  Or is it just lack of
-> > maintainer/reviewer's time?
-> >=20
-> > I wouldn't normally be concerned with my patch taking time to get
-> > merged, but since Bartosz's patch set depends on mine, I'm a bit nervous
-> > about it (I don't want to be blocking Bartosz's work).
+> > > Well, for me, the AI patches I get are mostly bug fixes, so Sashiko has
+> > > been a very good reviewer on those. Because what happens is that the bug
+> > > fix being sent to me can cause another bug, and Sashiko usually catches
+> > > that.
 > >
->=20
-> I think it's not clear from the cover letter what the merging strategy
-> is for this series.
+> > Yeah that might explain some of the difference in experience
+> > here. Obviously get plenty of those too in mm, but also feature series as
+> > well.
+>
+> mm is also a much bigger subsystem than tracing is so I can imagine you see
+> a lot more crap than I do. I've been very lucky as it's basically 3 to 1
 
-I don't know about merging strategies.  I've only contributed a few
-patches here and there in the kernel.
+Yeah, I think people seem to target mm for some reason for a lot of this stuff
+too :)
 
-> I'd suggest an Ack from Kees and have it go through
-> the driver core tree but it's not explicitly said anywhere.
+> signal to noise for me with the AI patches. The bugs they find are
+> legitimate bugs. That's probably because there's a lot of rarely used
+> tracing features that have a lot of bugs in them when used excessively.
+> Specifically the histogram and synthetic events (which really need a full
+> rewrite, and I may even use AI to do that! ;-)
 
-Thanks!!  I'll resend the series with that information, adding
-driver-core@.
+Yup we're seeing 'certain' areas of mm we knew were iffy getting actually very
+valid fixes, so alongside the slop there's some good being done there.
 
-Kees, would you mind reviewing the patch set?
+>
+> I usually send Linus fixes in two or maybe three release candidates. Now I'm
+> sending a list of fixes *every* rc release! That has never been the case
+> before.
+>
+> It does make my workload higher, but I actually like the fact that bugs are
+> being fixed. Even if they are for rarely used features. I'm working on making
+> them more known and using them more.
 
+One hopes the fix wave will calm down, time will tell...
 
-Have a lovely day!
-Alex
+But valid AI stuff != slop.
 
---=20
-<https://www.alejandro-colomar.es>
+>
+>
+> > > Please take some time off and relax. You deserve it. It really sounds like
+> > > this is taking a toll on you and I do care about how *you* feel.
+> >
+> > Thanks that's kind of you to say. Sorry if I sound irate here, I mean I am
+> > irate, but at the schloppers more than anything/anybody else...
+>
+> Hey no problem, I fully understand your frustration.
 
---wzd7rtqapn2zxogp
-Content-Type: application/pgp-signature; name="signature.asc"
+Thanks :) Will buy you a pint at $NEXT_CONF :)
 
------BEGIN PGP SIGNATURE-----
+>
+> BTW, completely off topic, but I did order your book and received the
+> digital copy of it, but when am I supposed to get the hard copy?
 
-iQIzBAABCgAdFiEES7Jt9u9GbmlWADAi64mZXMKQwqkFAmsfvRoACgkQ64mZXMKQ
-wqk1HA//UR5dDKAY/Qg6jSNnA9V52NR2GnbkWHI3MfgKprl400BJTXMY4dOCT81d
-2l05puu4QiANXx1FvQzucM3eloJPIMwjegeWkDo3W5o0O24AC2EhQZbAexlMeFCw
-U+CQ3O6vxVgdnBtc14ST+Py0TaNUUISd0qq2/c3wblI+O353NNWduJpvI+6LstBy
-PHlYbSJ+RdEXutjBiBqLNdGcltWQlDM12NanQ+7FqUj8t1VagompUbdrOjRkcN0K
-GiIWS2htLCq4AGpqiJePuZpdJAZv/2mNhfcDw0kDNffulkd9/K9S818pd/LNFxK2
-3SrVKYQMwgLBvAao6BsucynpzzjHZDXvoZ9pFSpsKsYXWPf/+4tIPNtdzPsFbm+D
-3Ugktp8WwmIIXYH97xumueZXqvD2xpW1XTqZt9lv1i7qyMyMcRkk6Q+HG13eMPgf
-+ExMMH4fNPxIdsBzvvTTIpllgK6iY7p/jy0mh8+MlvmO7otVqoyYMsveXYCBP5eF
-zahO6zb63jP0GUhCRmQkjngYbXs2F8EUCk5iKelIUo3J0G3/m6PlQyWOIP9yd3vo
-YwG6hrDseTo9NsS1X13ZfhhABerbYObxmDjfwpqHxk0lgX6sKq3EC7LllW8Fgp8p
-TbTsBCS8fPlH3SiBOomPaD6OPqQy/jREbyi/2yQrzVcRwH7J8Ts=
-=qbqk
------END PGP SIGNATURE-----
+Ah well yeah :) Let me say that I am as eager as anybody to get the hardback,
+and sorry to everybody who pre-ordered and is still waiting.
 
---wzd7rtqapn2zxogp--
+So we're currently still in the edit (though making good progress), and hope to
+get things sorted early next year.
+
+Hopefully you should have access to the early access PDF which has the full
+text, albeit unedited.
+
+Thanks for buying the book :)
+
+--
+Cheers, Lorenzo
