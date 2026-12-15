@@ -1,62 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797306928;
-	b=K4MdXR7zOrAky6WFYQ7yKSZ9r2T/cruippooVZUV8KZ3sU6q4P4QUoWeTkwIoGYVHhCm
-	 DDtmFMpN7YG/C3wjRhIogDc/Qyqy2/aFsVmfK7kxm+WGCjpmAzOfUH0lyUFOdkrirqDP/
-	 pPF4NgqDF9SAE/8Yza0MuNVw83RHy3jtvJvyLdVUTfy6fNRnybXeS9NLobOSx3DjcqoeL
-	 YHdwem5nQ5lZf4irDb3Z2+4hZ4h71L4tJv/vOUfBfWicrAtSsW564VZ6TG4W1JoZt4svd
-	 aejTXuhwAUgdLG/2/0XJTAYjcWNR0u0YfqDmTlho0ov8ufm+WfhvrM0NKmrFjT968Yg==
+	t=1797309540;
+	b=NSyWkNrWDBX+cXP9VaJLQRrGd2l5xBwSChZ6k/2rPC6IZL8/wp3j8vVeIn1vX9ny6Lrp
+	 KB5ZabmWPkPOyop51JCB6awxwCXCu7mFxw6KV8794GlKKcyU7jLb18zVB7FXgOgBbCK6E
+	 6ZS8aqblQUOtjFMXLCo53sRVT0TOWsyzQGRgdWAG1h2RTIt4Dx2uOJTiAa12gUzekajR6
+	 ojnryHUvO87WHPqwbj0OPoJPKlK8g170qgyh+nrbx/K2BuFkvGkk811VjnkwFmfORjQSQ
+	 af+IsKI69y8BbUvZR812cvQlOuYl27nP0bv/kBlao+cFuL1PuBWm/Apgn0Ssz201ymQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797306928;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=46Ozr9IajPP3jzXejBpBVaGq9Mlbo2gfsyWmj45YHHc=;
-	b=b8Hyi3rFPj6nTKP7W+1slkcU3tsFCKHloeYOrFWE6usq0i9T1G6ApUXkwLkLIkI4OW6N
-	 cY/HnkvQ+4FkMdpgxPezlrz863NBoc31cdMBih1jXmUEaNrqvOdcKp82razyY22x8slkL
-	 zgrdiR6DSS9q5e2rr2XCc1akQ41ODApsWEF+Xi+3wcPWaRPcxaGe8b3ITps6ZkRrXlac+
-	 RfWxeX4chA/CdLR0KyKuZizCKguKB14Z4LdPzg2ZMGKg8zlB0+O6mvCbzisbJK5HjvM1S
-	 4dwlmAg1Rw39tcPg7YFgxfa13AU/8uMTcnfuc/tVefXkOn8vRU+AEcTuW4fjxSSF9jw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797309540;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=rE9/aRBvLRHW9ZpYCV7kgyLeMrcaifmE8zDLq4KArbs=;
+	b=QtKv9MIFFnOm+TJ9njKVprqGudmGBV2ZeN6XBAnqcIV9E3tNBvDGO7GgagUdaM74RTtg
+	 P23gKgwRg7ttDqO1VU+3DTYqsZvMZmgAvHT9ybsluNIeVRPzPHJJP/XF2nhtTwVY/SZgV
+	 +pU9nf7JdFtsTINvlcxt1EYCC5eTgxL1S0ci1jYMbv/9L/TJsIn2qRlV77pdSBwMdoNjd
+	 oUqzMlq0b04McD94efhsJ4kHpdo07l1xd6IlarPY83aMaN0hFgnxmzt1EhH+yVbuM9eg6
+	 Z9Ds2/ZpDTxcYqetU340kwcasG3mB4WPQ4haYDaEaO5S0/x7E7XmUZzuOWihpg140IA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dWJCAu9Q;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NqsH6ycW;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D540F606A31D;
-	Tue, 15 Dec 2026 03:55:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2CF5E606A31D;
+	Tue, 15 Dec 2026 04:38:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dWJCAu9Q
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7289E1F00936;
-	Tue, 15 Dec 2026 03:55:28 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NqsH6ycW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4DE7E1F00936;
+	Tue, 15 Dec 2026 04:38:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797306928;
-	bh=46Ozr9IajPP3jzXejBpBVaGq9Mlbo2gfsyWmj45YHHc=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=dWJCAu9QMpqW1joUXEWkyIuHBBQynlYSBAWmuIXwF6hbqv3OtjPvgU0HIqCbyC2ef
-	 Ufv95OmX7L2PCI2OK3S4CdnLxxGtOQpR6Ov4cs3uvMpemo8WOJid7r/cH2+5ad1Uxa
-	 XCyzYJtmZrcrWel548NIltAiJcqQ8xCdjroXoPX14xNuEH3hQxw3MOe9pwF5Tf8ljP
-	 U85PJl6yfQJkkXJM2LHbdIyCfHa+p0mDoR7CwCiIcWhlAy9U2wB/qm2flToiqJIZNt
-	 FtAIQjfyaHIKyXhsywAyprwqO95uZm2SmXl0SXe8cZclDT9UO82dJmIIw6C8EgJ9GH
-	 fIHXjGXctnKJA==
+	s=k20260515; t=1797309539;
+	bh=rE9/aRBvLRHW9ZpYCV7kgyLeMrcaifmE8zDLq4KArbs=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=NqsH6ycW3K82nwLedp22Dx79lUjiKn0/27BA0rdSXXHASh9ooQaQpctbDIY8WugV4
+	 URf4DHRqxjpZMuiWk7jNH+GKbhEvkD4nIjJ72q8awH9berBFuzWZNMf8j5sKfu0ps0
+	 u81BysnCW6swt9nY2XievslkX7HusPppSnLzy46qgPT8NpusXuLT6n3FmaUC4wpakL
+	 xqAV0w1shjTvVRIhRELa+V5sOYDsYjfYtaJmFD7jxFMTsetsiszpUl6h2jkXiMeomj
+	 PttNIXS/9rqq9g4sTP/b9L4l/IuiXITkbe0T7HRKOuR4XfNCCZxEl2oVCKxf5TdyG5
+	 r/s8+3gwTZgyw==
+Date: Mon, 14 Dec 2026 20:38:59 -0800
 From: Kees Cook <kees@kernel.org>
-To: Sasha Levin <sashal@kernel.org>
-Cc: Kees Cook <kees@kernel.org>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Nathan Chancellor <nathan@kernel.org>,
-	Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
-	Petr Mladek <pmladek@suse.com>,
-	linux-hardening@vger.kernel.org,
-	llvm@lists.linux.dev,
-	oe-kbuild-all@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2] seq_buf: always inline seq_buf_terminate() and the helpers around it
-Date: Mon, 14 Dec 2026 19:55:16 -0800
-Message-ID: <179730689678.3544338.10412772844099624794.b4-ty@kernel.org>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261116022004.2373108-1-sashal@kernel.org>
-References: <20261116022004.2373108-1-sashal@kernel.org>
+To: David Laight <david.laight.linux@gmail.com>
+Cc: Usama Arif <usama.arif@linux.dev>, tglx@kernel.org, mingo@redhat.com,
+	bp@alien8.de, dave.hansen@linux.intel.com, x86@kernel.org,
+	peterz@infradead.org, hpa@zytor.com, gustavoars@kernel.org,
+	ardb@kernel.org, hca@linux.ibm.com, nathan@kernel.org,
+	ndesaulniers@google.com, morbo@google.com, justinstitt@google.com,
+	linux-hardening@vger.kernel.org, llvm@lists.linux.dev,
+	linux-kernel@vger.kernel.org, riel@surriel.com,
+	shakeel.butt@linux.dev, kernel-team@meta.com, rkeilty@meta.com,
+	atish.patra@linux.dev, dgreid@meta.com
+Subject: Re: [PATCH v2 2/2] x86/kstack_erase: Use memset64() for large stack
+ fills
+Message-ID: <202612142037.3DA1709B0@keescook>
+References: <20261123174703.133167-1-usama.arif@linux.dev>
+ <20261123174703.133167-3-usama.arif@linux.dev>
+ <20261207193524.6bdda201@pumpkin>
 X-Mailing-List: linux-hardening@vger.kernel.org
 List-Id: <linux-hardening.vger.kernel.org>
 List-Post: <mailto:linux-hardening@vger.kernel.org>
@@ -66,26 +66,32 @@ List-Unsubscribe: <mailto:linux-hardening+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hardening+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261207193524.6bdda201@pumpkin>
 
-On Sun, 15 Nov 2026 21:20:04 -0500, Sasha Levin wrote:
-> Commit 7b8cd26b6aab8 ("seq_buf: Mark a seq_buf overflowed when terminating
-> it loses a byte") made __seq_buf_terminate() bigger, and clang no longer
-> inlines seq_buf_terminate() into its two callers in
-> kernel/trace/trace_events.c. Both pass bootup_event_seq, which is
-> __initdata, so the out-of-line copy sits in .text with that address in it
-> and modpost warns:
+On Mon, Dec 07, 2026 at 07:35:24PM +0000, David Laight wrote:
+> I've done a whole load more benchmarking since I last commented on this code.
+> In all my tests 'rep stosq' beat the code loop (even one that writes twice
+> as fast as yours) for all lengths on all the cpu I tested provided that the
+> loop count is different from the previous value.
+
+Shouldn't the compiler be lowering this loop into a rep stosq already?
+
+> For long lengths it is much faster if the destination is aligned.
+> This isn't really a FSRM (or FSRS) feature - since they refer to short
+> lengths and 'rep stosb' wins on Haswell.
 > 
-> [...]
+> (If anyone wants the test program I can send them a copy.)
+> 
+> For fast stack clearing you really do want do align the base address.
+> Either by using the same 'magic value' for the stack limit or rounding up
+> and ignoring that fact the the lowest word might not be cleared.
+> (You might manage to use a CMOV to avoid the stack limit, but you don't
+> really want a branch the might get mispredicted - costs 40 clocks....)
 
-Applied to for-linus/hardening, thanks!
-
-[1/1] seq_buf: always inline seq_buf_terminate() and the helpers around it
-      https://git.kernel.org/kees/c/47ddd141dad0
-
-Take care,
+All of this I would really expect the compiler to notice the word-size
+assignments.
 
 -- 
 Kees Cook
-
