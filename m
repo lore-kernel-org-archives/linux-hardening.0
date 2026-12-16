@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.200
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.71
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797416624;
-	b=APnOwiw/wHNGwzfvZ2LAuLKZKeghSWdi5Tkwzi9LrHAqEYZ6Pwq/WYGu++dvFKvrnQV3
-	 vkAY9SIXpBSCslGyL6cmDnvn7orQcJei7ksDZ/UKwPMfOCofqMoDptWvW9iGbdOn+Hcis
-	 mxtCEEYXlZoEaOapQ8OKTocv9HhXjuGh1kDEa2J/VD9/dNVvWIAc5S8PfwmkrjocGrAfK
-	 mQyEgDwUl7rW8WHf5OMJrIOpXUZ9pQeknOk8xxcMioc/TAQcMsnf4V08LZYUZWNkWhgLD
-	 oy6F+T+UJTIsj+HheqvjbqfV76k0tlI3TXibp3i7akZ+AZzGJRBXSu0aVXVZOhj6Zpg==
+	t=1797416625;
+	b=JOAZHcDsTgg/cn3nmM6PmjOZN7//7DjbH8t3WjHcK8izw6anaBl+FNGSjyelLqpa310v
+	 PhqJZuzERfjb8RWMRUyD750r1y7Jjrvu2pzcqD8dVAhZjDOPlQgnp+DsOwh7Ie90X4cNw
+	 pKMcclqNC7oFZjg+MKW8agU6KHIV5gW2bwIwjovYKG242GWzioGGxteKjRc091kBix7FL
+	 6RFjiMu0ij2jmLaQkvheQQmAk00QbSVBTOSonD2bX7u/HAYO79LpApKy5qVz/xtTBucTK
+	 h1+fFJhueny9fuGStKp9/IF3L3+NxfkgqfH/+wPadyWBEuIqcUJyCJ+JTF7/MNHcqRA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797416624;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797416625;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=iaGezvcVhoC37b3IX6i9TOKFrPkx0wSNVZc05kYRy5U=;
-	b=34cwX5nPynlEO/zcImBiDY9GH208VkJ5gX5gAW0Wccdnjvo1lMfaow6A04j1f8qpPpOE
-	 qV+/BTFgc8bu0Tn5YDR8w8G1FMOfu0SK/2xKt1KtaeBl2LL4GEtn7UftRHT56WPwasReF
-	 UzOte6Jnloj/X5XvWcQscV7ybOj2oNQoxNB1slQwJfJnihySWtk5h9eJ01JaTd38QQ5t1
-	 0sVHEx8cQnSVCi1LjHsBIXsfHIxst8dzJokYIqRY/Vl7H38ceJadQfUfWBe6sm40gl7eQ
-	 PdIN2y2hO1MDlQW1iCgaxBMSjSMK7Wiaya4SJbfkZgLm0xUnIt6vvBjd1r9c8CwjCSg==
+	bh=f1XYFrUWiCYLLbaeqi4tavy3qc39Y4uU4yh/5SzRQrs=;
+	b=SIwCTMObe65VIUNJHS16neFosPjZSr6dUlJHWLgFKXXWuPSAp1fQi/UFvWN64cnQ7NH9
+	 yDP4ATP1Uscf6apAaNW6FpCcF4Xteb3v+1qLtAUSGP15Tl5CPIEyYCPDhNwGTmu5aXGRb
+	 bV/uPFFjRJQq+87OUbK4+zcQ7k/WlCJowArOu7tPiGl7xSCVY1Br5hHf3kXXiRltJsN0X
+	 RgQmjQOYKrl53bHeS1d3HKFTeJSnisknbB+U/R6DpBxK7oWFgUv+SPvodukAsCNp/XBXy
+	 lA75I8mlx8X6L30jga5KFkrvstA25AF4If0W4SaOECvph3g8UW3//L2md7yNRxBOcxA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--stani.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=nvjogF8L;
-	arc=none smtp.remote-ip=209.85.222.200
-Received: from mail-qk1-f200.google.com (mail-qk1-f200.google.com [209.85.222.200])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=iZcmMSUC;
+	arc=none smtp.remote-ip=209.85.219.71
+Received: from mail-qv1-f71.google.com (mail-qv1-f71.google.com [209.85.219.71])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D40E6606A33F
-	for <linux-hardening@vger.kernel.org>; Wed, 16 Dec 2026 10:23:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D40E6606A33F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7F2860A263C
+	for <linux-hardening@vger.kernel.org>; Wed, 16 Dec 2026 10:23:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B7F2860A263C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--stani.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=nvjogF8L
-Received: by mail-qk1-f200.google.com with SMTP id af79cd13be357-93f2373e9b4so226816285a.1
-        for <linux-hardening@vger.kernel.org>; Wed, 16 Dec 2026 02:23:43 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=iZcmMSUC
+Received: by mail-qv1-f71.google.com with SMTP id 6a1803df08f44-923f23c7782so35560466d6.1
+        for <linux-hardening@vger.kernel.org>; Wed, 16 Dec 2026 02:23:44 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797416623; x=1798021423; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1797416624; x=1798021424; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=iaGezvcVhoC37b3IX6i9TOKFrPkx0wSNVZc05kYRy5U=;
-        b=nvjogF8L06YN3jsHrspn6hllGMKlBqEM8+Rq4MiG1jn8sro+1L2gBfdZxHZnpWjzW9
-         Yl2Y68uVIdXkAlThjc03spbxw2s6Q4rMWy7m9Hj146spZSalYfux8ce4fpD/SjVZqXR8
-         ITD9grDwXJKeSMxepjMJHHLtr14OHuYUySG40B7Ic/kwKND+GcuqyhNT9LuhFN2B01zb
-         LcEvmyTgPYDtUGY61VkTGSwcedxezRYd8WEqe8vSOFff8ky425lf2873Rk4NBj1zvkVD
-         6Ls+krFvq0a7V7XFJpLbFE6EKFwYGNSWl30RL3D9JfL0Nrn88/zGYeBEukxjiia3P4NA
-         8eRQ==
+        bh=f1XYFrUWiCYLLbaeqi4tavy3qc39Y4uU4yh/5SzRQrs=;
+        b=iZcmMSUCVih0wlSArs5kVRmvOwfti1PmprRW5Y8jAy5qj0D1gTLG/T8I4V1HrWyvPF
+         GZp85YrUuZj64vD3uvKi0LRGhEhv/rP/ZwnMNAENHOOEOgrzeb+PcG9d0nHf5tm/4XJF
+         r4HCrsK2wb3cKABqKuhacuHbGCSLtuSfTN3+7Qh9DQuuQyqh54jpqlGe5zIMCOV0A6YH
+         RypsUwCZI7oz6iKdIn4xevU3ttQ0nXwr1PwzvWca/GpG0/ihFgp+83kzkChG0gNa+XRN
+         4FrJc90RRYTflZpJTkjFZ1rddUM4noYLfj+3dcAvPqNHcO4JTbqfeqcfvHewsf1xtLOM
+         RmqA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797416623; x=1798021423;
+        d=1e100.net; s=20260707; t=1797416624; x=1798021424;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=iaGezvcVhoC37b3IX6i9TOKFrPkx0wSNVZc05kYRy5U=;
-        b=crpagAIH5wHsi3YuPeomVZRvzy+sckRT/4RWPMWhYFgPA8Syf1hMAWe0VpGDSp8Kxf
-         AS3RBNJol8IC5Rv+PZ+hX/9zp7Olugh5AnqrCia6zMmTyzaHv9fLPaY+XfrOKkrD3Btb
-         GqN4F7bAmmOOa2W43OMVN53dVj+ZXu1Ii8aPpzg5FOkc6DTWrH/4XuS4Kzpuv47VBpkG
-         n5HalgF4SD1MpoLcHaw+OB9Zfb1+hifoVv3ECOzPgbsOjbhAgZQPEuYAPHYDUo7P+K9l
-         0NHxKAhRJMxTZDjUA9T1qWER0Y6AYFmfi0FSDJI5EtDmfcU1tshyKAK/SrBtXi9RxsY7
-         GQFw==
-X-Forwarded-Encrypted: i=1; AL+hErEfE6XxWtaKgZlHYUsJQFXpFET9S+g0jNv/By5U48KeMzjnGUYvjo18I2QXgyXIetv8p2wnlxA7BO7YJoYpgJ8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHEPut6xSWgkA0DbvAvb93syOJ1Q/hBatA8U/cJn2LuAHCPL64P
-	lWYa/xV+ZgY64+xANqSKG7Lz5QcL9rj5O6YQRF4k3t+Yg5zJfKYkL0bmfOpg8c60x6wEWrUY6M+
-	EWQ==
-X-Received: from qkaw20-n2.prod.google.com ([2002:a05:620a:a2d4:20b0:93d:62ab:cee6])
- (user=stani job=prod-delivery.src-stubby-dispatcher) by 2002:a05:620a:5383:20b0:94a:d096:ff9d
- with SMTP id af79cd13be357-94d80bfe36emr196276285a.62.1797416622674; Wed, 16
- Dec 2026 02:23:42 -0800 (PST)
-Date: Wed, 16 Dec 2026 10:23:22 +0000
+        bh=f1XYFrUWiCYLLbaeqi4tavy3qc39Y4uU4yh/5SzRQrs=;
+        b=NPkgzHYI0OEDVa40V7co76V20a1nF7/WlZiv6f2ElcjgGZvOJysSBiYrKwGN7wM6hv
+         HK4BdXGmi/c4gHPWjKtKE60HZ8K40PhKDnUFAuFJ2bZUZq6IFO3B8KDWNjreCUDPbOyT
+         GbFPI+844l1+tsr2Zfhuxb1CSdxiPpajHjapK8RlY91NCwpXN/YysXHrQ4YXnOgoIc7o
+         6FErzK9lDQkyjgAMZ/zDiSrvuI0zkBCJ242MLKMN71C8s5PjP+F3ueHbBViNyGWOFmN2
+         uW0mhaMwwh16JT+din1zPpjg2zeqDiKdxj5XhXa1Kw6B/Cy5dC9rRLiC2iG+cziLEZux
+         bd3A==
+X-Forwarded-Encrypted: i=1; AL+hErFhoHk/fM36FTyv6J2um+mBBAaSjicZAhzh4ckTRR2gUkbAU2n4HFytGcHHHgMmsMN49o7uHKBgG6Fw3w24E7o=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH8dzv7s1rQHfKKfvbY1BJCBmA8IRANMCevBqMxWSYdNZ7Uv1A7
+	+83QOoOIl1orWzttuO+d8adAAcmTbWqRLVXSXiMdZrP575Rv5n6fsfo16JKOyAxDEHOCBQ7lRcm
+	gkw==
+X-Received: from qvbqm6.prod.google.com ([2002:a05:6214:5686:b0:921:d5a2:54ff])
+ (user=stani job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6214:19ec:b0:91e:9b7a:7f12
+ with SMTP id 6a1803df08f44-92436803346mr35075406d6.9.1797416623443; Wed, 16
+ Dec 2026 02:23:43 -0800 (PST)
+Date: Wed, 16 Dec 2026 10:23:23 +0000
 In-Reply-To: <20261216102331.1525250-1-stani@google.com>
 X-Mailing-List: linux-hardening@vger.kernel.org
 List-Id: <linux-hardening.vger.kernel.org>
@@ -81,8 +81,8 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261216102331.1525250-1-stani@google.com>
 X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
-Message-ID: <20261216102331.1525250-6-stani@google.com>
-Subject: [PATCH iwl-next v2 05/14] idpf: psp: add support for crypto capabilities
+Message-ID: <20261216102331.1525250-7-stani@google.com>
+Subject: [PATCH iwl-next v2 06/14] idpf: psp: add support for psp capabilities
 From: Stan Iliev <stani@google.com>
 To: Tony Nguyen <anthony.l.nguyen@intel.com>, 
 	Przemek Kitszel <przemyslaw.kitszel@intel.com>, "David S. Miller" <davem@davemloft.net>, 
@@ -94,300 +94,246 @@ Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
 	Brian Vazquez <brianvv@google.com>, Li Li <boolli@google.com>, 
 	Alexander Lobakin <aleksander.lobakin@intel.com>, Daniel Zahka <daniel.zahka@gmail.com>, 
 	Willem de Bruijn <willemdebruijn.kernel@gmail.com>, Kees Cook <kees@kernel.org>, 
-	"Gustavo A. R. Silva" <gustavoars@kernel.org>, linux-hardening@vger.kernel.org, 
-	Aleksandr Loktionov <aleksandr.loktionov@intel.com>
+	"Gustavo A. R. Silva" <gustavoars@kernel.org>, linux-hardening@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 
-Add support for negotiating the crypto offload capabilities:
-- Introduce VIRTCHNL2_OP_CRYPTO_GET_CAPS (564),
-  enum virtchnl2_cap_crypto and struct virtchnl2_crypto_get_caps.
-- Implement idpf_send_get_crypto_caps() in the new
-  idpf_psp_virtchnl.c and call it from idpf_psp_negotiate_caps() in
-  idpf_psp_init(). PSP stays disabled, without failing probe, unless
-  PSP crypto offload and SADB entries are granted with a 21 or 26 bit
-  SA index width, and the SA indexes of all the SADB entries fit in
-  the width.
-- Store the SADB size and the SA index width of the adapter in
-  adapter->psp.sadb_entries and adapter->psp.saidx_width.
+Add support for negotiating the PSP capabilities:
+- Introduce VIRTCHNL2_OP_PSP_GET_CAPS (565), enum virtchnl2_psp_caps
+  and struct virtchnl2_psp_get_caps (64 bytes, sent from the stack).
+- Introduce the common PSP key definitions:
+  enum virtchnl2_psp_key_type, VIRTCHNL2_PSP_KEY_SIZE_V0/V1,
+  enum virtchnl2_psp_domain_type and struct virtchnl2_psp_key_domain.
+- Implement idpf_send_get_psp_caps(), which requests all PSP
+  capabilities, and call it from idpf_psp_negotiate_caps(). PSP stays
+  disabled unless PSP version 0 keys are granted. The granted
+  capabilities are stored in adapter->psp.psp_caps.
 
 Signed-off-by: Stan Iliev <stani@google.com>
-Reviewed-by: Aleksandr Loktionov <aleksandr.loktionov@intel.com>
 ---
- drivers/net/ethernet/intel/idpf/Makefile      |  2 +-
- drivers/net/ethernet/intel/idpf/idpf_psp.c    | 61 ++++++++++++++++
- .../net/ethernet/intel/idpf/idpf_psp_def.h    | 10 +++
- .../ethernet/intel/idpf/idpf_psp_virtchnl.c   | 71 +++++++++++++++++++
- .../ethernet/intel/idpf/idpf_psp_virtchnl.h   | 13 ++++
- include/linux/net/intel/virtchnl2.h           | 26 +++++++
- 6 files changed, 182 insertions(+), 1 deletion(-)
- create mode 100644 drivers/net/ethernet/intel/idpf/idpf_psp_virtchnl.c
- create mode 100644 drivers/net/ethernet/intel/idpf/idpf_psp_virtchnl.h
+ drivers/net/ethernet/intel/idpf/idpf_psp.c    | 15 ++++-
+ .../net/ethernet/intel/idpf/idpf_psp_def.h    |  3 +
+ .../ethernet/intel/idpf/idpf_psp_virtchnl.c   | 66 +++++++++++++++++++
+ .../ethernet/intel/idpf/idpf_psp_virtchnl.h   |  2 +
+ include/linux/net/intel/virtchnl2.h           | 62 +++++++++++++++++
+ 5 files changed, 147 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/net/ethernet/intel/idpf/Makefile b/drivers/net/ethernet/intel/idpf/Makefile
-index 3162ea913417..8db28c228e04 100644
---- a/drivers/net/ethernet/intel/idpf/Makefile
-+++ b/drivers/net/ethernet/intel/idpf/Makefile
-@@ -21,7 +21,7 @@ idpf-$(CONFIG_IDPF_SINGLEQ)	+= idpf_singleq_txrx.o
- idpf-$(CONFIG_PTP_1588_CLOCK)	+= idpf_ptp.o
- idpf-$(CONFIG_PTP_1588_CLOCK)	+= idpf_virtchnl_ptp.o
- 
--idpf-$(CONFIG_INET_PSP)		+= idpf_psp.o
-+idpf-$(CONFIG_INET_PSP)		+= idpf_psp.o idpf_psp_virtchnl.o
- 
- idpf-y				+= xdp.o
- idpf-y				+= xsk.o
 diff --git a/drivers/net/ethernet/intel/idpf/idpf_psp.c b/drivers/net/ethernet/intel/idpf/idpf_psp.c
-index 16b5354b02c4..8d371a3a446a 100644
+index 8d371a3a446a..1164698a7060 100644
 --- a/drivers/net/ethernet/intel/idpf/idpf_psp.c
 +++ b/drivers/net/ethernet/intel/idpf/idpf_psp.c
-@@ -3,6 +3,59 @@
- #include <net/psp.h>
+@@ -18,8 +18,9 @@
+ static int idpf_psp_negotiate_caps(struct idpf_adapter *adapter)
+ {
+ 	struct virtchnl2_crypto_get_caps crypto_caps = { };
++	struct virtchnl2_psp_get_caps psp_caps = { };
+ 	struct device *dev = &adapter->pdev->dev;
+-	u32 sadb_entries;
++	u32 caps, sadb_entries;
+ 	int err;
  
- #include "idpf_psp.h"
-+#include "idpf_psp_virtchnl.h"
-+
-+/**
-+ * idpf_psp_negotiate_caps - Negotiate the crypto and PSP capabilities
-+ * @adapter: private data struct
-+ *
-+ * Query the crypto and PSP capabilities granted by the CP, check that they
-+ * cover what the driver implements and apply the negotiated values. Must only
-+ * be called if VIRTCHNL2_CAP_CRYPTO was negotiated.
-+ *
-+ * Return: 0 if PSP offload can be used, negative error code otherwise.
-+ */
-+static int idpf_psp_negotiate_caps(struct idpf_adapter *adapter)
-+{
-+	struct virtchnl2_crypto_get_caps crypto_caps = { };
-+	struct device *dev = &adapter->pdev->dev;
-+	u32 sadb_entries;
-+	int err;
-+
-+	err = idpf_send_get_crypto_caps(adapter, &crypto_caps);
+ 	err = idpf_send_get_crypto_caps(adapter, &crypto_caps);
+@@ -51,6 +52,18 @@ static int idpf_psp_negotiate_caps(struct idpf_adapter *adapter)
+ 		return -EOPNOTSUPP;
+ 	}
+ 
++	err = idpf_send_get_psp_caps(adapter, &psp_caps);
 +	if (err)
 +		return err;
 +
-+	if (!(le32_to_cpu(crypto_caps.crypto_caps) & VIRTCHNL2_CAP_CRYPTO_PSP)) {
-+		dev_notice(dev, "PSP crypto offload not granted by CP\n");
++	/* The driver only allocates and inserts PSP version 0 keys */
++	caps = le32_to_cpu(psp_caps.psp_caps);
++	if (!(caps & VIRTCHNL2_CAP_PSP_PROTO_V0)) {
++		dev_notice(dev, "PSP version 0 keys not granted by CP\n");
 +		return -EOPNOTSUPP;
 +	}
 +
-+	if (crypto_caps.saidx_width != IDPF_PSP_SAIDX_WIDTH_21 &&
-+	    crypto_caps.saidx_width != IDPF_PSP_SAIDX_WIDTH_26) {
-+		dev_err(dev, "Unsupported PSP SA index width %u\n",
-+			crypto_caps.saidx_width);
-+		return -EOPNOTSUPP;
-+	}
-+
-+	sadb_entries = le32_to_cpu(crypto_caps.num_sadb_entries);
-+	if (!sadb_entries) {
-+		dev_notice(dev, "No PSP SADB entries granted by CP\n");
-+		return -EOPNOTSUPP;
-+	}
-+
-+	/* The SA indexes of all the SADB entries must fit in the width */
-+	if (sadb_entries > BIT(crypto_caps.saidx_width)) {
-+		dev_err(dev, "%u PSP SADB entries don't fit in %u bit SA indexes\n",
-+			sadb_entries, crypto_caps.saidx_width);
-+		return -EOPNOTSUPP;
-+	}
-+
-+	adapter->psp.sadb_entries = sadb_entries;
-+	adapter->psp.saidx_width = crypto_caps.saidx_width;
-+
-+	return 0;
-+}
- 
- /**
-  * idpf_psp_init - Initialize PSP offload
-@@ -18,6 +71,7 @@ void idpf_psp_init(struct idpf_adapter *adapter)
- {
- 	struct idpf_adapter_psp *psp = &adapter->psp;
- 	struct device *dev = &adapter->pdev->dev;
-+	int err;
- 
- 	WRITE_ONCE(psp->enabled, false);
- 
-@@ -26,6 +80,13 @@ void idpf_psp_init(struct idpf_adapter *adapter)
- 		return;
- 	}
- 
-+	err = idpf_psp_negotiate_caps(adapter);
-+	if (err) {
-+		dev_warn(dev, "PSP disabled, capability negotiation failed: %d\n",
-+			 err);
-+		return;
-+	}
-+
- 	WRITE_ONCE(psp->enabled, true);
- }
++	adapter->psp.psp_caps = caps;
+ 	adapter->psp.sadb_entries = sadb_entries;
+ 	adapter->psp.saidx_width = crypto_caps.saidx_width;
  
 diff --git a/drivers/net/ethernet/intel/idpf/idpf_psp_def.h b/drivers/net/ethernet/intel/idpf/idpf_psp_def.h
-index 2edb114784c1..3a9e40284106 100644
+index 3a9e40284106..0829d0bbd92b 100644
 --- a/drivers/net/ethernet/intel/idpf/idpf_psp_def.h
 +++ b/drivers/net/ethernet/intel/idpf/idpf_psp_def.h
-@@ -5,15 +5,25 @@
- 
- #include <net/psp.h>
- 
-+/* SA index widths supported by the driver, negotiated per adapter with
-+ * VIRTCHNL2_OP_CRYPTO_GET_CAPS, see idpf_psp_negotiate_caps().
-+ */
-+#define IDPF_PSP_SAIDX_WIDTH_21		21
-+#define IDPF_PSP_SAIDX_WIDTH_26		26
-+
- /**
-  * struct idpf_adapter_psp - PSP offload state of an adapter
-  * @enabled: PSP was negotiated with the CP in the last core init, see
+@@ -17,6 +17,8 @@
   *	     idpf_is_psp_ena()
-+ * @sadb_entries: SADB size granted by VIRTCHNL2_OP_CRYPTO_GET_CAPS
-+ * @saidx_width: SA index width granted by VIRTCHNL2_OP_CRYPTO_GET_CAPS
+  * @sadb_entries: SADB size granted by VIRTCHNL2_OP_CRYPTO_GET_CAPS
+  * @saidx_width: SA index width granted by VIRTCHNL2_OP_CRYPTO_GET_CAPS
++ * @psp_caps: PSP capabilities granted by VIRTCHNL2_OP_PSP_GET_CAPS, see
++ *	      enum virtchnl2_psp_caps
   * @psp_dev: the PSP device, see idpf_psp_register()
   * @caps: capabilities of @psp_dev
   */
- struct idpf_adapter_psp {
+@@ -24,6 +26,7 @@ struct idpf_adapter_psp {
  	bool enabled;
-+	u32 sadb_entries;
-+	u8 saidx_width;
+ 	u32 sadb_entries;
+ 	u8 saidx_width;
++	u32 psp_caps;
  	struct psp_dev *psp_dev;
  	struct psp_dev_caps caps;
  };
 diff --git a/drivers/net/ethernet/intel/idpf/idpf_psp_virtchnl.c b/drivers/net/ethernet/intel/idpf/idpf_psp_virtchnl.c
-new file mode 100644
-index 000000000000..65f7a9f63f90
---- /dev/null
+index 65f7a9f63f90..ba114324d818 100644
+--- a/drivers/net/ethernet/intel/idpf/idpf_psp_virtchnl.c
 +++ b/drivers/net/ethernet/intel/idpf/idpf_psp_virtchnl.c
-@@ -0,0 +1,71 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+
-+#include "idpf_psp_virtchnl.h"
-+#include "idpf_virtchnl.h"
+@@ -69,3 +69,69 @@ int idpf_send_get_crypto_caps(struct idpf_adapter *adapter,
+ 	libie_ctlq_release_rx_buf(&xn_params.recv_mem);
+ 	return err;
+ }
 +
 +/**
-+ * idpf_print_crypto_caps - Print values inside virtchnl2_crypto_get_caps
++ * idpf_print_psp_caps - Print values inside virtchnl2_psp_get_caps
 + * @adapter: Driver specific private structure
-+ * @caps: Pointer to virtchnl2_crypto_get_caps structure
++ * @caps: Pointer to virtchnl2_psp_get_caps structure
 + */
-+static void idpf_print_crypto_caps(struct idpf_adapter *adapter,
-+				   const struct virtchnl2_crypto_get_caps *caps)
++static void idpf_print_psp_caps(struct idpf_adapter *adapter,
++				const struct virtchnl2_psp_get_caps *caps)
 +{
-+	u32 num_sadb_entries = le32_to_cpu(caps->num_sadb_entries);
-+	u32 crypto_caps = le32_to_cpu(caps->crypto_caps);
++	u32 psp_caps = le32_to_cpu(caps->psp_caps);
 +
 +	dev_dbg(&adapter->pdev->dev,
-+		"virtchnl2_crypto_get_caps: crypto_caps=0x%08x (PSP=%u), num_sadb_entries=%u, saidx_width=%u\n",
-+		crypto_caps, !!(crypto_caps & VIRTCHNL2_CAP_CRYPTO_PSP),
-+		num_sadb_entries, caps->saidx_width);
++		"virtchnl2_psp_get_caps: psp_caps=0x%08x (PROTO_V0=%u, PROTO_V1=%u, REQUEST_ROTATION=%u, DOMAIN=%u)\n",
++		psp_caps,
++		!!(psp_caps & VIRTCHNL2_CAP_PSP_PROTO_V0),
++		!!(psp_caps & VIRTCHNL2_CAP_PSP_PROTO_V1),
++		!!(psp_caps & VIRTCHNL2_CAP_PSP_REQUEST_ROTATION),
++		!!(psp_caps & VIRTCHNL2_CAP_PSP_DOMAIN));
 +}
 +
 +/**
-+ * idpf_send_get_crypto_caps - Send VIRTCHNL2_OP_CRYPTO_GET_CAPS request to CP
++ * idpf_send_get_psp_caps - Send VIRTCHNL2_OP_PSP_GET_CAPS request to CP
 + * @adapter: Driver specific private structure
-+ * @caps: Output buffer for virtchnl2_crypto_get_caps
++ * @caps: Output buffer for virtchnl2_psp_get_caps
 + *
-+ * Request the PSP crypto offload. Must only be sent if VIRTCHNL2_CAP_CRYPTO
-+ * was granted.
++ * Request all PSP capabilities, PSP capabilities that are not requested are
++ * not available.
 + *
 + * Return: 0 on success, negative on failure.
 + */
-+int idpf_send_get_crypto_caps(struct idpf_adapter *adapter,
-+			      struct virtchnl2_crypto_get_caps *caps)
++int idpf_send_get_psp_caps(struct idpf_adapter *adapter,
++			   struct virtchnl2_psp_get_caps *caps)
 +{
 +	struct libie_ctlq_xn_send_params xn_params = {
-+		.chnl_opcode	= VIRTCHNL2_OP_CRYPTO_GET_CAPS,
++		.chnl_opcode	= VIRTCHNL2_OP_PSP_GET_CAPS,
 +		.timeout_ms	= IDPF_VC_XN_DEFAULT_TIMEOUT_MSEC,
 +	};
-+	struct virtchnl2_crypto_get_caps *send_caps;
++	struct virtchnl2_psp_get_caps send_caps = {
++		.psp_caps = cpu_to_le32(VIRTCHNL2_CAP_PSP_PROTO_V0 |
++					VIRTCHNL2_CAP_PSP_PROTO_V1 |
++					VIRTCHNL2_CAP_PSP_REQUEST_ROTATION |
++					VIRTCHNL2_CAP_PSP_DOMAIN),
++	};
 +	int err;
 +
-+	/* Too large to be sent from the stack */
-+	send_caps = kzalloc_obj(*send_caps);
-+	if (!send_caps)
-+		return -ENOMEM;
-+
-+	send_caps->crypto_caps = cpu_to_le32(VIRTCHNL2_CAP_CRYPTO_PSP);
-+
-+	err = idpf_send_mb_msg_kfree(adapter, &xn_params, send_caps,
-+				     sizeof(*send_caps));
++	err = idpf_send_mb_msg_stack(adapter, &xn_params, &send_caps);
 +	if (err) {
-+		dev_err(&adapter->pdev->dev, "Failed to get crypto caps: %d\n",
++		dev_err(&adapter->pdev->dev, "Failed to get PSP caps: %d\n",
 +			err);
 +		return err;
 +	}
 +
 +	if (xn_params.recv_mem.iov_len < sizeof(*caps)) {
-+		dev_err(&adapter->pdev->dev, "Invalid crypto caps reply size: %zu\n",
++		dev_err(&adapter->pdev->dev, "Invalid PSP caps reply size: %zu\n",
 +			xn_params.recv_mem.iov_len);
 +		err = -EIO;
 +		goto release_rx;
 +	}
 +
 +	memcpy(caps, xn_params.recv_mem.iov_base, sizeof(*caps));
-+	idpf_print_crypto_caps(adapter, caps);
++	idpf_print_psp_caps(adapter, caps);
 +
 +release_rx:
 +	libie_ctlq_release_rx_buf(&xn_params.recv_mem);
 +	return err;
 +}
 diff --git a/drivers/net/ethernet/intel/idpf/idpf_psp_virtchnl.h b/drivers/net/ethernet/intel/idpf/idpf_psp_virtchnl.h
-new file mode 100644
-index 000000000000..cf82ac9182ef
---- /dev/null
+index cf82ac9182ef..b1c64575b417 100644
+--- a/drivers/net/ethernet/intel/idpf/idpf_psp_virtchnl.h
 +++ b/drivers/net/ethernet/intel/idpf/idpf_psp_virtchnl.h
-@@ -0,0 +1,13 @@
-+/* SPDX-License-Identifier: GPL-2.0-only */
-+
-+#ifndef _IDPF_PSP_VIRTCHNL_H_
-+#define _IDPF_PSP_VIRTCHNL_H_
-+
-+#include <linux/net/intel/libie/controlq.h>
-+
-+#include "idpf_psp.h"
-+
-+int idpf_send_get_crypto_caps(struct idpf_adapter *adapter,
-+			      struct virtchnl2_crypto_get_caps *caps);
-+
-+#endif /* !_IDPF_PSP_VIRTCHNL_H_ */
+@@ -9,5 +9,7 @@
+ 
+ int idpf_send_get_crypto_caps(struct idpf_adapter *adapter,
+ 			      struct virtchnl2_crypto_get_caps *caps);
++int idpf_send_get_psp_caps(struct idpf_adapter *adapter,
++			   struct virtchnl2_psp_get_caps *caps);
+ 
+ #endif /* !_IDPF_PSP_VIRTCHNL_H_ */
 diff --git a/include/linux/net/intel/virtchnl2.h b/include/linux/net/intel/virtchnl2.h
-index 926396e4410c..9df7e417e2ce 100644
+index 9df7e417e2ce..98f6795ae534 100644
 --- a/include/linux/net/intel/virtchnl2.h
 +++ b/include/linux/net/intel/virtchnl2.h
-@@ -84,6 +84,8 @@ enum virtchnl2_op {
- 	VIRTCHNL2_OP_ADD_FLOW_RULE			= 551,
- 	VIRTCHNL2_OP_GET_FLOW_RULE			= 552,
+@@ -86,6 +86,7 @@ enum virtchnl2_op {
  	VIRTCHNL2_OP_DEL_FLOW_RULE			= 553,
-+	/* Crypto/PSP opcodes */
-+	VIRTCHNL2_OP_CRYPTO_GET_CAPS			= 564,
+ 	/* Crypto/PSP opcodes */
+ 	VIRTCHNL2_OP_CRYPTO_GET_CAPS			= 564,
++	VIRTCHNL2_OP_PSP_GET_CAPS			= 565,
  };
  
  /**
-@@ -1819,4 +1821,28 @@ struct virtchnl2_flow_rule_add_del {
+@@ -1845,4 +1846,65 @@ struct virtchnl2_crypto_get_caps {
  };
- VIRTCHNL2_CHECK_STRUCT_LEN(8, virtchnl2_flow_rule_add_del);
+ VIRTCHNL2_CHECK_STRUCT_LEN(256, virtchnl2_crypto_get_caps);
  
-+/* Generic crypto offload types */
-+enum virtchnl2_cap_crypto {
-+	VIRTCHNL2_CAP_CRYPTO_PSP			= BIT(0),
++/* PSP capability flags */
++enum virtchnl2_psp_caps {
++	/* PSP capability 0 is reserved */
++	VIRTCHNL2_CAP_PSP_PROTO_V0			= BIT(1),
++	VIRTCHNL2_CAP_PSP_PROTO_V1			= BIT(2),
++	VIRTCHNL2_CAP_PSP_REQUEST_ROTATION		= BIT(3),
++	/* If not granted, the domain field of PSP requests is ignored */
++	VIRTCHNL2_CAP_PSP_DOMAIN			= BIT(4),
 +};
 +
 +/**
-+ * struct virtchnl2_crypto_get_caps - Crypto global capabilities
-+ * @crypto_caps: See enum virtchnl2_cap_crypto
-+ * @num_sadb_entries: Number of SADB entries of the function, not shared with
-+ *		      the other functions of the device
-+ * @saidx_width: SA index width in bits
-+ * @padding: Padding to 256 bytes
++ * struct virtchnl2_psp_get_caps - PSP global capabilities
++ * @psp_caps: See enum virtchnl2_psp_caps
++ * @padding: Padding to 64 bytes
 + *
-+ * Request and response of VIRTCHNL2_OP_CRYPTO_GET_CAPS. On input @crypto_caps
-+ * holds the requested capabilities, on output the granted ones.
++ * Request and response of VIRTCHNL2_OP_PSP_GET_CAPS. PSP capabilities are set
++ * per function: a capability that is not requested is not available.
 + */
-+struct virtchnl2_crypto_get_caps {
-+	__le32 crypto_caps;
-+	__le32 num_sadb_entries;
-+	u8 saidx_width;
-+	u8 padding[247];
++struct virtchnl2_psp_get_caps {
++	__le32 psp_caps;
++	u8 padding[60];
 +};
-+VIRTCHNL2_CHECK_STRUCT_LEN(256, virtchnl2_crypto_get_caps);
++VIRTCHNL2_CHECK_STRUCT_LEN(64, virtchnl2_psp_get_caps);
++
++enum virtchnl2_psp_key_type {
++	VIRTCHNL2_PSP_KEY_TYPE_V0			= 1,
++	VIRTCHNL2_PSP_KEY_TYPE_V1			= 2,
++};
++
++#define VIRTCHNL2_PSP_KEY_SIZE_V0			16
++#define VIRTCHNL2_PSP_KEY_SIZE_V1			32
++
++/* PSP key domain types. Types VIRTCHNL2_PSP_DOMAIN_RESERVED_START to
++ * VIRTCHNL2_PSP_DOMAIN_RESERVED_END are reserved for future versions of the
++ * API.
++ */
++enum virtchnl2_psp_domain_type {
++	VIRTCHNL2_PSP_DOMAIN_NONE			= 0,
++	VIRTCHNL2_PSP_DOMAIN_RESERVED_START		= 1,
++	VIRTCHNL2_PSP_DOMAIN_RESERVED_END		= 0x7fff,
++	/* 0x8000 to 0xFFFF are reserved */
++};
++
++/**
++ * struct virtchnl2_psp_key_domain - PSP key domain
++ * @type: See enum virtchnl2_psp_domain_type
++ * @pad: Reserved/padding
++ * @value: Security context used as part of the PSP SPI binding, must be 0
++ *	   if @type is VIRTCHNL2_PSP_DOMAIN_NONE
++ *
++ * Key domains prevent steering attacks: PSP does not authenticate the IP
++ * header, so a compromised VM changing the destination IP address must not
++ * be able to decrypt the packets of another VM on the same host.
++ */
++struct virtchnl2_psp_key_domain {
++	__le16 type;
++	u8 pad[6];
++	__le64 value;
++};
++VIRTCHNL2_CHECK_STRUCT_LEN(16, virtchnl2_psp_key_domain);
 +
  #endif /* _VIRTCHNL_2_H_ */
 -- 
