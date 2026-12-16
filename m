@@ -1,132 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.155
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.167
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797428227;
-	b=vQCNsGByQGcDGN2Cp6/r+qKRTAsaoWJb1ho7KnMLnmyeouTdsYTZTuyERdcObm45GMoX
-	 1D8wAn1nEsI4uI2BDfQCRIVlJLJiA4OyGG6RoKXC/Fp2yUPUN42/8drLo/xmgiIV1XTFJ
-	 GzdVYCHHWscpK7uIf0triJ66TsiL1c+XdabPS7mttsn62L+3Va/E3d4hSY76ttAfFw38Y
-	 Gj3Zjc3T5qHwHC5XyzvuCe/JAtTaZ/KDcs67LV4M5vx9YZnwCAlFpuaMC6qHJ/JdaiTSs
-	 1BOS/lUa9K90ESqLojJCZlFO1GsSU/1DjIyhxitXqnHbKKBYlVLzr8u6SsuwdUpsWKg==
+	t=1797430160;
+	b=WIjeuMV1afk8JVhfTnoqFGrfEE/7rvIRIv0Y1AMN2qESEUKG/A1B3hXvLPy5ym9o9/3y
+	 TkY44qiagL+JCModJ/jlg0wCxBf4sdO+N0ENZPTs780+KaWWLUc9FODVf1lySakxG/YH2
+	 fOyydEZiXtS+JsZk+p98fXZyar6eyqmRXyykHpZoWC/ePm1w+2LmpA0/XirCNKOmYis1S
+	 Jna7brudlJ9ZLPKe2M2o66eBE06HKxcWE9OsKVuCs3TW2069S12ps8uZuT/hwEYPUZdvp
+	 V6aP+n7/zZnpLJS4Vy/O99cmSxVMWM2aYz7Z6e3Yv82qGlnAPdj7XceSugWneTcG6eQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797428227;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Date:From:To:Cc:Subject:Message-ID:Reply-To:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To:User-Agent;
-	bh=T6m794GeqzMRPfTXHzyRYHAddEq3byD6/ajoeOzMPWo=;
-	b=qsJ4BJezwjVheZe/qzrq9a95kbvSxyRpl0yjAaHpEkV0KdhM2+8cidqqx+RZWPuppvzM
-	 Cp3j/2SMXQS0ezRuK04cYGYOWhvbKmyIx/M2lEDr2wmBXHxgaVuF07ELLXuW6GTzo6+V5
-	 tqhanzeH0XyQNuzMLSEvWNUH5vuzXob58G8XCRiYi7V2VN3isXLpA3ldRmrtkRl0RuiGm
-	 tnPHNViNw+hi7WWWHJAQSvhnwu5GDiXKnBNdkimAalsUJHvdhDX1kYEdBm3KRnaaIWJYs
-	 FqaDhb7+gtmRXDioDyjBr8sMPxh9A4zqOnrmcnpUuBksZvc2vubi14c3krGTTUXDaGg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797430160;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=7+1CkjX+czYFcCLZPkuOu+6zhp7UZDj1XWFHS/eps00=;
+	b=y+JFdZjPs39WIyh8IKmXwgJaH4Y+k7jVrX50cxWZugTMF4rQtzkKUrHaQ3UJvFpjh1XW
+	 2hxBAtuTzPFVLH0rcONrNfLpTcsyl10D1P85gINppQ99Xqx2yCq9HFtmAaQ2mcKPKkYu6
+	 K6hGmNugzX8IG5RyeDkYSNyljk9L7OXX1KeUtEpwz971KyHk4iMK6JnUpGwq2v7+8HB57
+	 eZJRl6IVCRjTJTLj+LhZuncLo8UlJXTxT8JHogrQfBQrik0IviaAlE3LhTiqZbrV5t2n5
+	 gWrItf7GCPbGOtEfIdsdEgc5/nsXg6Erjs9s+tddaGg/8/dRw/eO/fjP6Wm71br001A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=benboeckel.net;
-	spf=pass smtp.mailfrom=benboeckel.net;
-	dkim=pass header.d=benboeckel.net header.i=@benboeckel.net header.a=rsa-sha256 header.s=fm3 header.b=JEx6atHQ;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=ypBVza2z;
-	arc=none smtp.remote-ip=103.168.172.155
-Received: from fhigh-a4-smtp.messagingengine.com (fhigh-a4-smtp.messagingengine.com [103.168.172.155])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=IUqMp2xs;
+	arc=none smtp.remote-ip=91.218.175.167
+Received: from mta0.migadu.com (out-167.mta0.migadu.com [91.218.175.167])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4BD30606A31D
-	for <linux-hardening@vger.kernel.org>; Wed, 16 Dec 2026 13:37:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4BD30606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=benboeckel.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=benboeckel.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D66E606A320
+	for <linux-hardening@vger.kernel.org>; Wed, 16 Dec 2026 14:09:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2D66E606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=benboeckel.net header.i=@benboeckel.net header.a=rsa-sha256 header.s=fm3 header.b=JEx6atHQ;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=ypBVza2z
-Received: from phl-compute-12.internal (phl-compute-12.internal [10.202.2.52])
-	by mailfhigh.phl.internal (Postfix) with ESMTP id 7BCC814001FC
-	for <linux-hardening@vger.kernel.org>; Wed, 16 Dec 2026 08:37:05 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-12.internal (MEProxy); Wed, 16 Dec 2026 08:37:05 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=benboeckel.net;
-	 h=cc:cc:content-type:content-type:date:date:from:from
-	:in-reply-to:in-reply-to:message-id:mime-version:references
-	:reply-to:reply-to:subject:subject:to:to; s=fm3; t=1797428224;
-	 x=1797514624; bh=T6m794GeqzMRPfTXHzyRYHAddEq3byD6/ajoeOzMPWo=; b=
-	JEx6atHQINEJdUQqiImuUXirWYI+T6A4UZEGcON8XvN6INSligvm3mUB5J8HZzEM
-	I45SnfMqqTQJQa7nyXPlv1jSKK26NVQ9vVYMhVsljU/rviC+4L+3MLd2n4X9hGqO
-	foLzPL9AOEbviNa+t72y5w4tCrUhQoD2PWbEnifXOZqFpNOHLPxxq9Wn0T8IA8er
-	vFm+8O+QSBzD3X3h8i0+nJh40fIt20Ix7qL2l7R4T7Vm+Icdqm+GRmifoy+Nf+lU
-	0aRIMu/IcA1oIB2/2xRQrIiDf9jJbEaBfyglQtQ6FU5XcElgu7wr6X/iAjDiPrPv
-	xUzNh6Y5PAy59gdFkkxqaA==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-type:content-type:date:date
-	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
-	:message-id:mime-version:references:reply-to:reply-to:subject
-	:subject:to:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=
-	fm1; t=1797428224; x=1797514624; bh=T6m794GeqzMRPfTXHzyRYHAddEq3
-	byD6/ajoeOzMPWo=; b=ypBVza2z1ePNdkc0OfxsUe8fcAapIECkWrTR6LWMGD1s
-	TlUELFUAwOIFPdoYVufGAIjYZP1HZySZXROaxr8J2cUBAep9beRqNdlnEMT21n/3
-	wMYoRa2HbL8IB3okpr5crpBwb+3AtO31x689Er3uemQQp3wODQdyMW7L4TJ0Aw2s
-	1uBpCUEBG0aNRp0Uug5eyv32TVrg0CtuWNWMlqynoObCd662SACHwqEpHLJBPQC6
-	bYp02sY99J6nS+Q78jy5mdawFiceryaz83XZ2RcRGF1dfjkgayn12vImNyGVf3E8
-	Nb8JmyI5p81qCIGCx+jikqCl+GYn3eDD+0YOma/Z5w==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=benboeckel.net a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797428224; d=benboeckel.net;
-	mf=PG1lQGJlbmJvZWNrZWwubmV0Pg==;
-	rt=PGxpbnV4LWhhcmRlbmluZ0B2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm3:rsa-sha256:rJD3pmSIux6TKzM9B9JOynC6yP+UrcQNIeuk7ywUId92/dH
-	hcxyEZvbSVFHv5taN9ATfgG5iwvoLRjspHMpA3d8jYVlaXVptpRmyKspfyiSEK4j
-	Fx4EaPFX+Dzwb0jQHRxhoOKDPG0eCHjAYKg/exlTNkW/pGbuvEnqXM6cfc5kNEbW
-	oh6KTMhO8o1cXBu4Fnim8JI4XTo4xO7cv+LnyGDK8qSr5hzWSo2fHzLCEtNPKFpJ
-	pO8G/Ge2Gq+PK7rmMA1kXzw6fJk4yeHsTGh+jOuE9GtWv4lKfkC+/KY0rJDjzDtF
-	mSwDeMamXSPjgd0UG9ZSVj/YiBgQ6slZkdi+fHA==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=14;
-	hn=cc,content-disposition,content-type,date,feedback-id,from,
-	in-reply-to,message-id,mime-version,references,reply-to,subject,
-	to,user-agent;
-Message-Instance: m=1; h=sha256:Wn8E7FDCexQ4azqmn3i4Qr15ytU+p9SGYWqMZHQQugw=:CPCb9MF01VXYGICllHY7vk9ExmENf6M/W9jQg1fTKpI=;
-X-ME-Sender: <xms:_5MiayvBg_fh6Jo-42krBtyidgSa5ipGF-UVgb4J3gyKmZwFO_FD1g>
-    <xme:_5Mia13LvHN2OSTBgzJ1ry99psnlngaQx-7O7YeMZxJGGiF_pk5NmTAz-HEyDHm7-
-    EE15DltrWYbfgNzEf1VZwy8hievinPPi_1HA_3re_bOCvnRXBtowTtgKg>
-X-ME-Received: <xmr:_5Mia5zdP4HA45eXoV3XRirEvAiQOoO-O_78Oge5pbsdcifcrtnX3Ia4_w>
-X-ME-Proxy-Cause: dmFkZTEvELWZDRx8sweyYU0ItI2DTDK6z/qgop1Fmt/zb1RZkVX+qt5S5hYzzYtVbGLVS6
-    f405KkX9PliHnIHxbjMqrMEhWhBc+PlSlBRLsELCDgGcOUSmdM7YbKGd7fdZE47z3HKCF7
-    VGbNNcvZUcKZyvnByJgz+j2+ObEKkKFXun+4FhE41JSZmYr8XB4NrfwewlPKdrQrQJNuLK
-    Xb+dbJZnm/Io21rwjgFOFBAb8j09SvJ+iWjyxXP4iBwlj7wGxGVRjVv26Qm8QFBJIcle7y
-    hY+qqlhsk3Mm9CJbI2aWIoAk7Oa6b22aX3sJejI4yZzxwSB93s+7nEYIWBzQiahpVX5jav
-    ruAVGO61H+RRMgBeALIcahSRWUnxBGede91Zoxo1A0UD5KEdng8eY33B7BplyugEh+V5Nx
-    gA2K1i/0rblGRcNN3jfXZG8reTOO3sBV26izrYbe6HurCy7RBuLb7KUsPFylt8UY3F0rtj
-    HePtuADLilT6xzdmbhgDA9F2cqKAS2BWNP2+KZY3vZ3Q6ujllge1yFUMiZ+kPBgh2f8Y6C
-    isFtG83EpH7CZW5fZdIcEFbKQH2vh7mKSsecyuFhiC/sRJEcMg3HHjWII9s7QwVuxToeko
-    VIMYsFl9Vo0ayQneeQOoirN9zme2k3RAIF+qhxIgVgbXhAikpu9SNi0yIdIg
-X-ME-Proxy: <xmx:_5MiawUad72KEJMXGw14-O2jaS9CtpDoDB1HWtNd2-kObKHNVElTTg>
-    <xmx:_5Mia7CzfAlcwtRUmFD3aLqBEGZuDOzfpSGbImmdGvpHfcmzo_PJRQ>
-    <xmx:_5Miax5W1yPHkGQnI2gn9Yfe6b9457dWNB8wcNdAuQ4yhm4Djy8gPA>
-    <xmx:_5Mia3uscKAFNKGXO6ZRmnsmUe4NXb6d4OXBUJWLNC_3SlEEOsKJng>
-    <xmx:AJQia_7fxTfxkXfqOqeMo3nt2EvbMTc7hRl8knUuTeorYI_BeNRwFfE9>
-Feedback-ID: iffc1478b:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Wed,
- 16 Dec 2026 08:37:03 -0500 (EST)
-Date: Wed, 16 Dec 2026 08:37:00 -0500
-From: Ben Boeckel <me@benboeckel.net>
-To: Hannes Reinecke <hare@kernel.org>
-Cc: Keith Busch <kbusch@kernel.org>, Jens Axboe <axboe@kernel.dk>,
-	Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>,
-	Hannes Reinecke <hare@suse.de>, Chaitanya Kulkarni <kch@nvidia.com>,
-	Eric Biggers <ebiggers@kernel.org>,
-	David Howells <dhowells@redhat.com>,
-	Jarkko Sakkinen <jarkko@kernel.org>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>, Kees Cook <kees@kernel.org>,
-	"Gustavo A. R. Silva" <gustavoars@kernel.org>,
-	linux-nvme@lists.infradead.org, linux-kernel@vger.kernel.org,
-	keyrings@vger.kernel.org, linux-doc@vger.kernel.org,
-	linux-hardening@vger.kernel.org
-Subject: Re: [PATCH v9 04/11] Documentation/security/keys: fixup function name
-Message-ID: <ayKT_NCVXxqha0_5@rotor.lan>
-Reply-To: list.lkml.keyrings@me.benboeckel.net
-References: <20261216-dhchap-keyring-v4-v9-0-6fa48550137d@kernel.org>
- <20261216-dhchap-keyring-v4-v9-4-6fa48550137d@kernel.org>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=IUqMp2xs
+X-Envelope-To: linux-hardening@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=nZH4bJzoI9dNnwnGkv4UT168XFTuBkJ8rUMBYCNkP1M=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797430157; v=1; x=1798034957;
+ b=IUqMp2xsew7KC9rrXRzC6Ca8kkhO8VAOKr9fgSwfV9JoKASbDYIE3PSFfXd64kaxXTsYmR8O
+ gzlD0g8dUnL7Ru5YKjp3KUrlthihwfOSBQZsYJ/ly5icriHKc6+Yjk+ETuCuLoPaghkdR+lYTTY
+ oshMK8xyhmEGO4dtWJmFmtw0=
+X-Envelope-To: linux-hardening@vger.kernel.org
+Received: by mta11.migadu.com with ESMTPS id bb21bfdc6a212c5f;
+	Wed, 16 Dec 2026 14:09:16 +0000
+X-Mizu-Trace-ID: bb21bfdc6a212c5f
+X-Migadu-Flow: FLOW_OUT
+From: Usama Arif <usama.arif@linux.dev>
+To: Kees Cook <kees@kernel.org>
+Cc: Usama Arif <usama.arif@linux.dev>,
+	David Laight <david.laight.linux@gmail.com>,
+	tglx@kernel.org,
+	mingo@redhat.com,
+	bp@alien8.de,
+	dave.hansen@linux.intel.com,
+	x86@kernel.org,
+	peterz@infradead.org,
+	hpa@zytor.com,
+	gustavoars@kernel.org,
+	ardb@kernel.org,
+	hca@linux.ibm.com,
+	nathan@kernel.org,
+	ndesaulniers@google.com,
+	morbo@google.com,
+	justinstitt@google.com,
+	linux-hardening@vger.kernel.org,
+	llvm@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	riel@surriel.com,
+	shakeel.butt@linux.dev,
+	kernel-team@meta.com,
+	rkeilty@meta.com,
+	atish.patra@linux.dev,
+	dgreid@meta.com
+Subject: Re: [PATCH v2 2/2] x86/kstack_erase: Use memset64() for large stack fills
+Date: Wed, 16 Dec 2026 06:09:08 -0800
+Message-ID: <20261216140909.1386508-1-usama.arif@linux.dev>
+X-Mailer: git-send-email 2.53.1
+In-Reply-To: <202612142037.3DA1709B0@keescook>
+References: 
 X-Mailing-List: linux-hardening@vger.kernel.org
 List-Id: <linux-hardening.vger.kernel.org>
 List-Post: <mailto:linux-hardening@vger.kernel.org>
@@ -136,35 +89,68 @@ List-Unsubscribe: <mailto:linux-hardening+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hardening+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261216-dhchap-keyring-v4-v9-4-6fa48550137d@kernel.org>
-User-Agent: Mutt/2.4.3 (2026-10-09)
+Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 16, 2026 at 13:04:04 +0100, Hannes Reinecke wrote:
-> The function is called 'key_validate()', not 'validate_key()'.
+On Mon, 14 Dec 2026 20:38:59 -0800 Kees Cook <kees@kernel.org> wrote:
+
+> On Mon, Dec 07, 2026 at 07:35:24PM +0000, David Laight wrote:
+> > I've done a whole load more benchmarking since I last commented on this code.
+> > In all my tests 'rep stosq' beat the code loop (even one that writes twice
+> > as fast as yours) for all lengths on all the cpu I tested provided that the
+> > loop count is different from the previous value.
 > 
-> Signed-off-by: Hannes Reinecke <hare@kernel.org>
-> ---
->  Documentation/security/keys/core.rst | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
+> Shouldn't the compiler be lowering this loop into a rep stosq already?
+
+Hi Kees,
+
+It doesn't: gcc 11 and 15 and clang 22 and 23 all leave it as a loop
+of 8-byte stores (gcc 15 unrolls it by two). With clang 22,
+stackleak_erase() in the unpatched kernel has:
+
+1:      movq   $0xffffffffffff4111,(%rdx)
+        add    $0x8,%rdx
+        cmp    %rdi,%rdx
+        jb     1b
+
+The most a compiler does with a fill loop is call memset(), which
+repeats a single byte, so it can't express this 8-byte poison. And in
+the kernel memset() is REP STOSB or an unrolled loop, not REP STOSQ.
+
+Even if a compiler did emit REP STOSQ here, it would do so for every
+length, as it can't know that most of these fills are only 64-128
+bytes. That is the case I measured as slower: getppid() got about 3%
+slower on bare-metal Cooper Lake than with either v2 or the generic
+loop. So the patch keeps the loop for short spans and calls memset64()
+only above 512 bytes.
+
 > 
-> diff --git a/Documentation/security/keys/core.rst b/Documentation/security/keys/core.rst
-> index 37ed42382f1672a5c822e7a042b077ffb84c7abd..c0f69e93e0c5f0efe0ae2e7a45a3a40391346423 100644
-> --- a/Documentation/security/keys/core.rst
-> +++ b/Documentation/security/keys/core.rst
-> @@ -1306,7 +1306,7 @@ payload contents" for more information.
->  
->   *  To check the validity of a key, this function can be called::
->  
-> -	int validate_key(struct key *key);
-> +	int key_validate(struct key *key);
->  
->      This checks that the key in question hasn't expired or and hasn't been
->      revoked. Should the key be invalid, error EKEYEXPIRED or EKEYREVOKED will
+> > For long lengths it is much faster if the destination is aligned.
+> > This isn't really a FSRM (or FSRS) feature - since they refer to short
+> > lengths and 'rep stosb' wins on Haswell.
+> > 
+> > (If anyone wants the test program I can send them a copy.)
+> > 
+> > For fast stack clearing you really do want do align the base address.
+> > Either by using the same 'magic value' for the stack limit or rounding up
+> > and ignoring that fact the the lowest word might not be cleared.
+> > (You might manage to use a CMOV to avoid the stack limit, but you don't
+> > really want a branch the might get mispredicted - costs 40 clocks....)
+> 
+> All of this I would really expect the compiler to notice the word-size
+> assignments.
+> 
 
-It seems my prior review tag was dropped or missed:
+The compiler can't round erase_low down to an aligned base: that writes
+below the range, which is only safe because those words are already
+poison (except STACK_END_MAGIC on a task's first erase). By hand it did
+not help: aligning the long fills gained nothing measurable, and REP
+STOSQ for every length from a 64-byte aligned base made getppid() 5.5%
+slower than v2. The full numbers are in my reply to David:
+https://lore.kernel.org/all/20261214154307.1884525-1-usama.arif@linux.dev/
 
-Reviewed-by: Ben Boeckel <mathstuf@gmail.com>
+Thanks,
+Usama
 
---Ben
+> -- 
+> Kees Cook
+> 
