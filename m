@@ -1,44 +1,76 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797463540;
-	b=4SQoGB57tZqoh8aXn5/v0d/J3XxsFSbzmErbadzgqZJxrHpJ+nXquVqpNr7OJbZ9BKTg
-	 LqfKJ+vaDAQthtfo4D4LzD4xKIQBWWf00wdb1K1a6MUikuAB6lvHFm+1Q8c4wzocSZvHH
-	 WCrc121b1ZpXuxog89wn+HL5kcXKkN1xuzKvd70nU2XSqBfPyegP+jASRUUElY4PXSeff
-	 fVJXf8M1B/QlUgkXwwuOmrz/0LahhYc3oIPJUj9wOR8+/RMDKS70QvecvHY9B/BL7ZUdb
-	 pKFJSPtAEX8CoIBUryY8MCFr3en3hg9ZBEKYK+yHX4BTjoBLHZ2b4y+MjGBQmP71kXA==
+	t=1797463836;
+	b=re1hDT2KFjHF7EEqKSJJyiKWiX0V0sTcdb/R5yZGFaBrldu4yecKGHCDOip/svjz+hnv
+	 rPdE9Xn49/Bcb748p0RSdgI3WXukFopGJtEe5yvrfNxHkoikeaAYirqZnjREnnlIxrnS2
+	 5qItkyrCcNkor1mqPEoZZBPP0MM3T+eOjAnee0qD8p85JpVoqe1jy1QAC9rQMQYlmKgQR
+	 /AcNDD8Cz1EdsRvOxE8BrzXY3e0HNNlhc4n3zn/4Ff+ymEK63a4XQtO2lkH19GXV1QOWU
+	 TIB48odI54m1JiyLrqqYqxC9r696zH5uLGaISVaTptqsoPMW00A0cOrfcVcclkQtm3g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797463540;
-	h=Received:DKIM-Signature:Mime-Version:Content-Transfer-Encoding:
-	 Content-Type:Date:Message-Id:To:Subject:From:Cc;
-	bh=Kd8bpGwto7Sj7FhhTDYucrLj1XbIMj2+fABHHtcaH8M=;
-	b=5H46Yb/kt4xusRV+KJMVtugA6qdDUnJAL/Qcx5/m76mrAoUEb33hsWvMxwhbdLP3QSkU
-	 37FMVq6giFMRgjEwXFRA91Z1s9geknC3cFPCV0WNEgSKhMlC/YCwfpGN8lppwt32HvJXL
-	 jg/vW3YoOWoXrjaGZt3AmRbYHdXdAdtp1ryya/zBhzD1ZPsm9OI9v+MGapofwwzy7p0So
-	 4rrbbev3khD3LD6UalLCdzYvMB9R4SWp8pSlQTiEkhSIIfHBJqFLNXo0FGWaX8haUbRz9
-	 jCeaMyKJkaflxNJinH7JHpZOvTQBY3LjBMspzcEoFhijwa6us7QWdKcE6eYgqe1vP+A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797463836;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=kmrqnzvrGy1kkYWHvmrEndNSe5EwbVpn7tj0Are7IDg=;
+	b=hebCSrGFl2XNtHGatIB2ARfrskLkcWQEJv6ggQzCX+iTNCdAX2XH0KsI0uaUdTPnO7HD
+	 fYlxULXGItqOIB08O0I5+86I0Gy6jI6spS2eOJDnmZGKarEDsyQpm5AlMQW8Q2DXjHqQA
+	 oob8Eme8hGawx3iHbgWl+Wgt1dB2VLJ1rQaP0TRD7JzHugFvZRb8zxSNOA1urNQo1RoHF
+	 SEDNvthtZnbBxs5ZHhSOfloFFoQQkP7DILmimGzEK7k6FCvvA9xwQ80nAcfW3avOzImGf
+	 N7y5MKUSttVmidSpMRh/sMEyep0IsJqHR5M1xRI3hJ45tKU2+DaUvrPk/x6k2iy708g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Jim/xabB";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JjxsWHrG;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6E14606A31D;
-	Wed, 16 Dec 2026 23:25:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 22B96606A329;
+	Wed, 16 Dec 2026 23:30:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jim/xabB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A7A201F00936;
-	Wed, 16 Dec 2026 23:25:33 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JjxsWHrG
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 3C7991F01565;
+	Wed, 16 Dec 2026 23:30:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797463539;
-	bh=Kd8bpGwto7Sj7FhhTDYucrLj1XbIMj2+fABHHtcaH8M=;
-	h=Date:To:Subject:From:Cc;
-	b=Jim/xabBKZHJ2cZnNpy4p5rIV+xgJIBnsluXEVGaDAxrW2bO1rwzGmSA9eza7x/yb
-	 8ru1TXvGWnEoBs7sxXcViTZsevM4mQUjBxF95RZMlJ7vFLmLE/ovMkDrpRrDvD8ry6
-	 u3Xu5EQggJdzwEbq0cFLwHXBCKFMvKl8RWv5nAk7aHAFJQBvt6N2j78x/yzzac0LHU
-	 ZP37ukDNfXDQHRtzx7oLyv4mp2tKdVW9ZyaFg2lTf5/G1uUJ1olUD71MTytT1S3tmn
-	 PVra1DuMdpiVbDFJQZDwMaSBXPSrFXmgtXvRl1IA32bzlXR4SZYlb+D9goUbX8Bg9h
-	 T+dt8EVu/R9Hg==
+	s=k20260515; t=1797463835;
+	bh=kmrqnzvrGy1kkYWHvmrEndNSe5EwbVpn7tj0Are7IDg=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=JjxsWHrG/bSmI1W3yrPco1H7NJ5SFpKnSwcGCTiuolsm9KIA1XHv/S5HvkvgvFTp4
+	 zUBR2kOUMvwPyYBtYzxi+g+5oxoCalXx5ODfwuwGTULo7Fk5l4tfJCGGTdQj0sVyrt
+	 ASTJiDu5bRP6miqnxZr0YgQBZ2CDn6J7MS7WZq4pmvDEuuN190/e4qwOoBOu4ttF+o
+	 IfYW1cmu19vGB76ypPrnAsI92gkFTX3I33jTNVHUwhWmSvIJXG4SC+z/D+p1wxyinO
+	 pKvNLQA8F4O8fk5tdE3CDpLTpGcP32otRZk9IdEwXL0IAIGPiAU27O5FrBydxOWYlP
+	 ij4WwV/iSt2TA==
+Date: Thu, 17 Dec 2026 01:30:32 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: keyrings@vger.kernel.org
+Cc: linux-crypto@vger.kernel.org, linux-doc@vger.kernel.org,
+	linux-hardening@vger.kernel.org, linux-integrity@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
+	linux-security-module@vger.kernel.org,
+	Ahmad Fatoum <a.fatoum@pengutronix.de>,
+	Ard Biesheuvel <ardb@kernel.org>, David Gstir <david@sigma-star.at>,
+	David Howells <dhowells@redhat.com>,
+	Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
+	Eric Biggers <ebiggers@kernel.org>,
+	Eric Snowberg <eric.snowberg@oracle.com>,
+	"Gustavo A. R. Silva" <gustavoars@kernel.org>,
+	James Bottomley <James.Bottomley@hansenpartnership.com>,
+	James Morris <jmorris@namei.org>,
+	"Jason A. Donenfeld" <Jason@zx2c4.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>, Jonathan Corbet <corbet@lwn.net>,
+	Kees Cook <kees@kernel.org>, Mimi Zohar <zohar@linux.ibm.com>,
+	Paul Moore <paul@paul-moore.com>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Peter Huewe <peterhuewe@gmx.de>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Roberto Sassu <roberto.sassu@huawei.com>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	sigma star Kernel Team <upstream+dcp@sigma-star.at>,
+	Sumit Garg <sumit.garg@kernel.org>
+Subject: Re: [PATCH v3 00/37] KEYS: trusted: Embedded TPMKey policy
+Message-ID: <ayMfGN4s01V-kPKT@kernel.org>
+References: <20261216210111.2704474-1-jarkko@kernel.org>
+ <ayMH1ijKU4wlibYo@kernel.org>
 X-Mailing-List: linux-hardening@vger.kernel.org
 List-Id: <linux-hardening.vger.kernel.org>
 List-Post: <mailto:linux-hardening@vger.kernel.org>
@@ -47,48 +79,26 @@ List-Subscribe: <mailto:linux-hardening+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-hardening+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hardening+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Thu, 17 Dec 2026 00:25:32 +0100
-Message-Id: <DNMJN76PUNIJ.26KSGYRP089N6@kernel.org>
-To: "Kees Cook" <kees@kernel.org>, "Andy Shevchenko" <andy@kernel.org>
-Subject: Re: Ping^2: [PATCH v8 0/4] Add strprefix() and fix a bug with it
-From: "Danilo Krummrich" <dakr@kernel.org>
-Cc: "Bartosz Golaszewski" <brgl@kernel.org>, "Alejandro Colomar"
- <alx+linux-hardening@kernel.org>, "Alejandro Colomar" <alx@kernel.org>,
- "Steven Rostedt" <rostedt@goodmis.org>, <linux-hardening@vger.kernel.org>,
- "Krzysztof Kozlowski" <krzk@kernel.org>, "Maciej W. Rozycki"
- <macro@orcam.me.uk>, "Geert Uytterhoeven" <geert@linux-m68k.org>, "Andreas
- Schwab" <schwab@linux-m68k.org>, "Daniel Scally" <djrscally@gmail.com>,
- "Greg Kroah-Hartman" <gregkh@linuxfoundation.org>, "Hans Verkuil"
- <hverkuil-cisco@xs4all.nl>, "Heikki Krogerus"
- <heikki.krogerus@linux.intel.com>, "Joe Perches" <joe@perches.com>, "Johan
- Hovold" <johan@kernel.org>, "Laurent Pinchart"
- <laurent.pinchart@ideasonboard.com>, "Len Brown" <lenb@kernel.org>, "Linus
- Torvalds" <torvalds@linux-foundation.org>, "Linus Walleij"
- <linusw@kernel.org>, "Namhyung Kim" <namhyung@kernel.org>, "Rafael J.
- Wysocki" <rafael@kernel.org>, "Rob Herring" <robh@kernel.org>, "Sakari
- Ailus" <sakari.ailus@linux.intel.com>, "Saravana Kannan"
- <saravanak@kernel.org>, "Tom Zanussi" <zanussi@kernel.org>,
- <linux-acpi@vger.kernel.org>, <driver-core@lists.linux.dev>,
- <linux-kernel@vger.kernel.org>, <devicetree@vger.kernel.org>,
- <linux-gpio@vger.kernel.org>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <ayMH1ijKU4wlibYo@kernel.org>
 
-(Intentionally dropping In-Reply-To and References for visibility. I notice=
-d
-that some replies reference both the v1 and v8 cover letters, causing some =
-mail
-clients to thread v8 under v1.)
+On Wed, Dec 16, 2026 at 11:51:22PM +0200, Jarkko Sakkinen wrote:
+> On Wed, Dec 16, 2026 at 11:00:34PM +0200, Jarkko Sakkinen wrote:
+> > [4] tpm2-library and tpm2sh
+> >     https://github.com/jarkkojs/tpm2-library
+>  
+> 1. Corrected Git: https://github.com/puavo-org/tpm2-library
+> 2. tpm2sh: https://crates.io/crates/tpm2sh
+> 3. AppImages for tpm2sh (x86, arm64): https://github.com/puavo-org/tpm2-library/releases/tag/1.4.6
 
-On Mon Dec 14, 2026 at 9:47 AM CET, Bartosz Golaszewski wrote:
-> I think it's not clear from the cover letter what the merging strategy is=
- for
-> this series. I'd suggest an Ack from Kees and have it go through the driv=
-er
-> core tree but it's not explicitly said anywhere.
+I'll drop tpm2sh 1.2.7 compatibility hack, and the next version
+will have only single order. I forgot to remove it. I needed
+that for internal needs.
 
-Kees, if this is fine with you I'd queue this up in the driver-core tree.
+I'll spin off because of this v4, so that we can discuss about
+non-ambiguous spec target (and possibly Sashiko issue free but
+that is not relevant as issues were minor).
 
-Thanks,
-Danilo
+Br, Jarkko
