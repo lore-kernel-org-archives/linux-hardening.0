@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797435190;
-	b=Dq+EnK6erjyesyw+23n5Ns4T4Qi1WoOaMYQDUivLc+SaU2TGJdQ4iB59wkjNWuA3lZxx
-	 yCMsh7lcknlva2aQYksW2RbBTDWIOEFd0NtWZZbIFB9QcrpoRr4MLT0Gjqlx9A9SCCdvd
-	 NAL3Dt8tTHV8+f4plRMzKITAo1/vURzk6YqDTqfj2BPNaIIb3BA9NnsvbSW+SdH8l3FMn
-	 K4WG1JyXhCRbMZyVWB/+mXxil3r8P+PlGEbGcmeBf269JcAunc0K+qngVtqs9h1KzWkPI
-	 dwkHsLQZuPG3jCy77EbFZvLD/CY2C/nN63mvycQNE9/lVhB2lL9laK1esRvBasfBIYQ==
+	t=1797435504;
+	b=ey7GqJvjVj7w3qDOgk24xj8a+kfde+IEf2Zb+tWFaWXLFaEQZuHNnLHyg5nDJQdCRfcu
+	 Hj/FONedMw5P2Cq3hfClVeq0Sf6WKVHMyUo6jwpqJFmfb3pg30VXVinVXUG/Uzgqfj1uL
+	 T8bIbOmdjRJY0Eu6fVDfW8OVq2MBamoJ+eNGXtY0ueZ9Q0L9GSzpWKv6ceJ0L3C9O8Gbd
+	 Jpce3hBM/OVOd8Gt0kJtSqIY7STBE4iVY656OzSMhfUGCbLPKDX9YY2M8rRBtmJd7pvMH
+	 SIwLftkt7wppQNsreT8NdjY33HhDbgKrKHhvY2PAccL/lO4kCK7ZlyA+OS2o6Y6lYdg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797435190;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797435504;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=N+qeRtmKzDz2y8Z/hBh0XMwJhRqLsjhDik7p54VIuBY=;
-	b=IAl8cmSPsWY/yP60n9JDIoN/m3hOfp98SyiZ8OmolLvEuYKWdqjWyyOh59ifQMgROWth
-	 pOTXaQnT+jbXNz+BcBw+gmM+3K51VTHb/RbO2J6NOG1pYYAKNhKAVy1IagvVVDKqHr7QF
-	 8WkBMraMcR+L385aKf7pqn1tidnTAvdG61PISjB20FFhCIACsxClAq8atqK/PMdpbidzU
-	 dOmBdtkSxIiFitLMunJ1AzF61Eo+6u1EvKTzmUB4jQyrgP2nzYLLK0TvpZhaDXckyJF8R
-	 fL9/8SS9xKTGOLrJSqrRDavAxMwzkB5bysBc7bFD3sthtip+168wdqSJQxLQF04wstQ==
+	bh=OhJFWG1Z6gS7duwPPyTt5yQumds1wLPvmOBB8Vy+L0c=;
+	b=fF2bDZ+q9CflRkBaQC0/mBlJ/2rMouVzv8PUyGDBEmq8AV0R99nNpFexURDQhto1zit/
+	 R9Lv9JWojvmtWSN+VtzGYPrx0o/5TncTe1Bl6VEzsL3SbG6WohtSRBg+tjKWjHQRrK9tp
+	 trqkgFpEqesxVbS4CX8E12gamA5/4ZqDXzNZ4Rrn0FC6TqShayQKfLTMPyYdOQbhv3HeL
+	 GQ+5zKofsGR09ejZlVgigizuiPklIHbZ7Fpaibg+wi+vVJ2jvcsPacbdMaKzRZu2uD9QL
+	 q9pa7toj1Aysj8mJ47ci+K5Fwok5e61ubnO5Tu5yMCRzBycnCnwjwbPQcZAI7Ug8d6A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LthvA+ON;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oet5sjFW;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id F1EF3606A31D;
-	Wed, 16 Dec 2026 15:33:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 64EEA606A320;
+	Wed, 16 Dec 2026 15:38:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LthvA+ON
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 43A801F00936;
-	Wed, 16 Dec 2026 15:33:09 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oet5sjFW
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 847AA1F00936;
+	Wed, 16 Dec 2026 15:38:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797435189;
-	bh=N+qeRtmKzDz2y8Z/hBh0XMwJhRqLsjhDik7p54VIuBY=;
+	s=k20260515; t=1797435504;
+	bh=OhJFWG1Z6gS7duwPPyTt5yQumds1wLPvmOBB8Vy+L0c=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=LthvA+ON+kb93pgy9gkMHiRQlHjGKu6Y2UqpTa7TGbNlBlXEs8xgeT0nFTyC3gfbk
-	 CDEdYG2x8HnxK+Z+7iz7aqigTXS5WpnjAjEkRBOyZ1H0IpRlnNdwzRk9Kfe0ceJ59Y
-	 +4ncFJOjI/2HK9LS1YHW2vcmyaTtavtpXuZh+BuEd6F7MpuS2aeWB7ZTw64OwtujEP
-	 +Lw1zDf2jBZYmhF4e0hesMR+h8NMy9Xw7CZuz/jOjdaAg5k1jKuw6pR5n8kj+0i3wD
-	 zfsiUHpZ2NvAaRcgwkESK/qwRomemVvT8Z4qZIDoIvgVOrgEniFTnSW15xz9Q1/Pht
-	 HDMRMljyT4Nxg==
-Date: Wed, 16 Dec 2026 17:33:05 +0200
+	b=oet5sjFWfK6DWq9TUySXENo01mFW1JQq9fonFa8dEhULQN6K16rA09gpk2GcFSze+
+	 3BG57jXbYZixIIKsBd1yIsMpXjtmbxzNpVbr6dSnHTrFrncCERi5gEo/TSGnd+eFvO
+	 7btbwiEnsMbdWeW6MCnItldT/0s+XpKZbcwEON5kMAktqFhPnuVmwaLIZdYivdk6B6
+	 +LGfJXx68oTvp7d/+FFenz97PWkhhB+6CyPYmvc94DVxTpk3UVC8m3VfOeuPLfjx6A
+	 dUAvgcBw+/gC29zEA2Q/ArcKfLs4XQwezEmvN93yw7k9fq+82rUTnak/YmNJKStxd3
+	 4dPfO580nywUQ==
+Date: Wed, 16 Dec 2026 17:38:19 +0200
 From: Jarkko Sakkinen <jarkko@kernel.org>
 To: Hannes Reinecke <hare@kernel.org>
 Cc: Keith Busch <kbusch@kernel.org>, Jens Axboe <axboe@kernel.dk>,
@@ -55,9 +55,10 @@ Cc: Keith Busch <kbusch@kernel.org>, Jens Axboe <axboe@kernel.dk>,
 	keyrings@vger.kernel.org, linux-doc@vger.kernel.org,
 	linux-hardening@vger.kernel.org
 Subject: Re: [PATCH v9 07/11] nvme-keyring: add 'dhchap' key type
-Message-ID: <ayKvMc_2DtaacWAn@kernel.org>
+Message-ID: <ayKwaxW4ZSkPc6tE@kernel.org>
 References: <20261216-dhchap-keyring-v4-v9-0-6fa48550137d@kernel.org>
  <20261216-dhchap-keyring-v4-v9-7-6fa48550137d@kernel.org>
+ <ayKvMc_2DtaacWAn@kernel.org>
 X-Mailing-List: linux-hardening@vger.kernel.org
 List-Id: <linux-hardening.vger.kernel.org>
 List-Post: <mailto:linux-hardening@vger.kernel.org>
@@ -69,29 +70,38 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261216-dhchap-keyring-v4-v9-7-6fa48550137d@kernel.org>
+In-Reply-To: <ayKvMc_2DtaacWAn@kernel.org>
 
-On Wed, Dec 16, 2026 at 01:04:07PM +0100, Hannes Reinecke wrote:
-> Add a 'dhchap' keytype to store DH-HMAC-CHAP secret keys.
-> Keys are stored with a 'user-type' compatible payload, such
-> that one can use 'user_read()' to access the raw contents
-> and the 'read()' callback to get the base64-encoded key
-> data in the DH-HMAC-CHAP secret representation.
+On Wed, Dec 16, 2026 at 05:33:10PM +0200, Jarkko Sakkinen wrote:
+> On Wed, Dec 16, 2026 at 01:04:07PM +0100, Hannes Reinecke wrote:
+> > Add a 'dhchap' keytype to store DH-HMAC-CHAP secret keys.
+> > Keys are stored with a 'user-type' compatible payload, such
+> > that one can use 'user_read()' to access the raw contents
+> > and the 'read()' callback to get the base64-encoded key
+> > data in the DH-HMAC-CHAP secret representation.
+> > 
+> > With the upcoming keystore rework each key will hold a
+> > reference on the associated keytype, so we cannot have the
+> > keyring and the keytype definitions in the same file.
+> > So implement keytype 'dhchap' in a separate module to avoid
+> > circular dependencies.
+> > 
+> > Signed-off-by: Hannes Reinecke <hare@kernel.org>
 > 
-> With the upcoming keystore rework each key will hold a
-> reference on the associated keytype, so we cannot have the
-> keyring and the keytype definitions in the same file.
-> So implement keytype 'dhchap' in a separate module to avoid
-> circular dependencies.
+> Great, you go this i.e., it should be along the lines key type
+> dead removal compatible way to add key type :-) It is something
+> I did for v4.5 timeline but decided to postpone v4.6 because
+> dropping assoc_array was enough for one release cycle.
 > 
-> Signed-off-by: Hannes Reinecke <hare@kernel.org>
+> I don't give yet r-by, as did not check the code yet in detail
+> but the basic package is what we want.
 
-Great, you go this i.e., it should be along the lines key type
-dead removal compatible way to add key type :-) It is something
-I did for v4.5 timeline but decided to postpone v4.6 because
-dropping assoc_array was enough for one release cycle.
+I take my review comment also as a review comment for my patch set
+because it is good to document what we expect when defining a new key
+type:
 
-I don't give yet r-by, as did not check the code yet in detail
-but the basic package is what we want.
+1. Own LKM for each key type so that it can be bound from keys.
+2. If a subsystem maintains a key cache of its own, it ought to
+   drain that before phasing out.
 
-BR, Jarkko
+Br, Jarkko
