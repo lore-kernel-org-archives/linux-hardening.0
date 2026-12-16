@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797454889;
-	b=zrH2Thd1UfZed7ioPsjtuHLbXIULPwyh85FqhBzArv9Rnc39e1r+1Nc7oyavDmb4Ojc2
-	 7nmKPDUSVcBhk2yPqGAnYwNOBI8bSH+k3mGXXBXHIa5H0XkB2Dy0o9zoFD80LW5VyRFpa
-	 GDc5aDgYn67szZI6x/6PRbaTgJv2ImZklFAOEcYoZC/9yjh+awP34GSwMkkB4BTeprWj3
-	 ucPKAhzS1073vxF4Rd5aZJTJ62u4tc8jTzH2W9DPGYwTUU4rAv/hiqXIe9T80AG6Y2rRy
-	 4gMJWZkWLAK8Thm4Pg9ri9kLILAYwg1urfLNMllqTojMsN+8NDzrtR3ewtCDoJzHiHQ==
+	t=1797454896;
+	b=G4DSmK6r4wp3p83Qb8zqT6C4Uj933pzFG02Jq92+g4JlzXtS5Jq6fiIdqAilA1GHP5GJ
+	 L3VOBjdoIWiM8FEJpYPQXUPoCGmDP2MbYUKGU1wCxBxghaIQ+uV4aZWH8TAWlzdXDmJqU
+	 b+bvmLhawy7f2cOQMR8jcDzl98Wr/72vxcUQ9WvrnY7Bt3qrJKY/ctwV5u9z/NTlGQaRy
+	 m4NQjsRRrC2fOCyL3eutN9A8iofzXuNt9XnDZfwrtEJHxJmVGj5ya9aI7EChmX6mfxkVV
+	 BDSTlSm476jE5cwHQwjLrpPujcnW24pHgyLqhhT+tISWFfQ42+XjtrmWaTse/HuxIGw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797454889;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797454896;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=Xn5wz7ky13gC4yeqLDjL4Lg/o1V0cgI8XSOht2Drnfc=;
-	b=KDt2m/R9ar+ZqnXj27Jhf0aeva1BWmV35LvAAuPNQFu/xcgsbgGPOpL5zrV2DxSWPCUi
-	 LkRBhGw13yiuJjCM80je6B9yRMrJYLUHTr8OcOXpISqkoE/43qpQX+GTmDkdpoS0DhFZM
-	 4cdnH7Dtk0VCbo1/Rhb10qv3SGNcdvx9Soh7XsBqbCMNiuj8CHxwtNewmHQo9DYPeq71H
-	 vBpODIGQnvSoRlvvhFRI9qNM1TotBN+3YyNQjVBqDcC3GZHl5hFegt2G/t2QwU0lFMmLe
-	 Tqts812sH9jGMBB/MaqUnfuxJFjSYvNYiCX0FIQPyYQjwa5kcWuaYJGsHEs0pPan6AQ==
+	bh=WzVvAPE7SxswSzVKC9g3iBwMdNICyujOM2RMA70vOwc=;
+	b=ereKEuZZ7uVMquSud9eT1AkguWxsZjy2SP0tIESZ2jDyfX1HN/WQ6HeqK9adwHy+8fBZ
+	 AnV2SCPbq+ufp96h3z/PJLtIcRf56mQ3OHvLxlz6hbVRKuRfHluqBBqsx5qiyJdDfkttz
+	 XPcwXmCjBXhACHq1Cgipq4H1l63AGaMzo/WCqlF2PkXBGdfxif6vY8530A9a58vC8avty
+	 g8rCKo/gwMJ62qyugM/roEQvoUDp/AjnETyE6D/Sk8Okgx01z9nhIT3UMgPVdQ9546goH
+	 vfHchNcge6fo4/9R3CPpgqtsF8K3MydmMWgW9G96Kw0qHMwsFp+IfNfwX2vnbebz4mQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L8cFjFEy;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ft85F77d;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 6F9B4606A689;
-	Wed, 16 Dec 2026 21:01:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id CCECB60A383B;
+	Wed, 16 Dec 2026 21:01:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L8cFjFEy
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 5C41B1F0156D;
-	Wed, 16 Dec 2026 21:01:28 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ft85F77d
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id DBD391F01562;
+	Wed, 16 Dec 2026 21:01:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797454888;
-	bh=Xn5wz7ky13gC4yeqLDjL4Lg/o1V0cgI8XSOht2Drnfc=;
+	s=k20260515; t=1797454896;
+	bh=WzVvAPE7SxswSzVKC9g3iBwMdNICyujOM2RMA70vOwc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=L8cFjFEym1t/Deo0cRfV3scl59EtD7zQBC6vIvG4L1LuhfkJSbQJ++nJJnD9kHOqC
-	 w5/JrzXUrFLYyEAWEQT87WbpYI3+N+3a8P9BYlnuwMJciPCF35/zDKk38mKnL1sghS
-	 4QunA9ljBF6CHTutXkARGARdrroZfneAT//ExhpYrGxw5HF2Mos/q91P7/pKzMRiu4
-	 7LXe1HDqfmX0Y+W4Sj2/puaurS61uZ9yLdX9OiXj85OtK1m95aHbBb5pclXZg8kYHG
-	 0Lmq+cGopLclZ2mzfRGGBc9ww82Fuv87n7VHBXygW76QG6opGGmkhUjJrcZ/yN87Wj
-	 O2893xXVJD3Mg==
+	b=Ft85F77dvNhM5wxWTqDGjkrAQ9k2xPiGwwXYLW0E1Lk+TF3Iv4L49f54ad6+o4tGI
+	 qynLE9BJLQWMXBLgINAED/WF5/NQ8alKQS6ygc84wdNLd/axMDBhGSfidTEuL9RkGr
+	 H0VAVlxiJF98mUatzcr1XhvV0AFIQyUJyeDTOEv4YCJBi6VMJxIhNQfA0dB8rQyBM7
+	 VzViacw64oZJv1QU+YEW0p2XNZNpvz4vdGOmx/8zrKtXv6AGFSJb+TPDiSh3QUdcDH
+	 pVuGilHcWvnKc0crvwlo14BAEB1CSSp8pNtFI4/v3WKuhib5kfSpm9cau8tCBJiWDp
+	 BYTwyff6ij4bw==
 From: Jarkko Sakkinen <jarkko@kernel.org>
 To: keyrings@vger.kernel.org
 Cc: Jarkko Sakkinen <jarkko@kernel.org>,
@@ -72,10 +72,11 @@ Cc: Jarkko Sakkinen <jarkko@kernel.org>,
 	"Serge E. Hallyn" <serge@hallyn.com>,
 	Shuah Khan <skhan@linuxfoundation.org>,
 	sigma star Kernel Team <upstream+dcp@sigma-star.at>,
-	Sumit Garg <sumit.garg@kernel.org>
-Subject: [PATCH v3 02/37] tpm: Validate the primary before returning its handle
-Date: Wed, 16 Dec 2026 23:00:36 +0200
-Message-ID: <20261216210111.2704474-3-jarkko@kernel.org>
+	Sumit Garg <sumit.garg@kernel.org>,
+	Jonathan McDowell <noodles@meta.com>
+Subject: [PATCH v3 04/37] tpm: Look up command attributes once per TPM space command
+Date: Wed, 16 Dec 2026 23:00:38 +0200
+Message-ID: <20261216210111.2704474-5-jarkko@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261216210111.2704474-1-jarkko@kernel.org>
 References: <20261216210111.2704474-1-jarkko@kernel.org>
@@ -90,244 +91,184 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-tpm2_parse_create_primary() publishes the handle and point coordinates
-before it has checked the complete reply. A later error can leave the
-transient primary loaded.
+Command validation, command mapping and response mapping each look up the
+same entry in chip->cc_attrs_tbl. Pass the attributes from
+tpm_find_and_validate_cc() to tpm2_map_command() and save them for
+tpm2_map_response_header(). This cuts three table searches to one.
 
-Check the parameter and coordinate lengths, compute the name from the
-public area and compare it with the returned name. Publish the result
-only on success and flush the handle on failure.
-
-Fixes: d2add27cf2b8 ("tpm: Add NULL primary creation")
+Cc: Jason Gunthorpe <jgg@ziepe.ca>
+Cc: Jonathan McDowell <noodles@meta.com>
+Cc: linux-integrity@vger.kernel.org
 Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
 ---
- drivers/char/tpm/tpm2-sessions.c | 113 +++++++++++++++++--------------
- 1 file changed, 61 insertions(+), 52 deletions(-)
+ drivers/char/tpm/tpm2-space.c | 50 +++++++++++++----------------------
+ include/linux/tpm.h           |  2 +-
+ 2 files changed, 19 insertions(+), 33 deletions(-)
 
-diff --git a/drivers/char/tpm/tpm2-sessions.c b/drivers/char/tpm/tpm2-sessions.c
-index 9608e545602c..0ac7386e7d42 100644
---- a/drivers/char/tpm/tpm2-sessions.c
-+++ b/drivers/char/tpm/tpm2-sessions.c
-@@ -1110,17 +1110,20 @@ static int tpm2_parse_create_primary(struct tpm_chip *chip, struct tpm_buf *buf,
- {
- 	struct tpm_header *head = (struct tpm_header *)buf->data;
- 	off_t offset_r = TPM_HEADER_SIZE, offset_t;
--	u16 len = TPM_HEADER_SIZE;
- 	u32 total_len = be32_to_cpu(head->length);
-+	u8 resp_name[TPM2_NULL_NAME_SIZE];
- 	u32 val, param_len, keyhandle;
-+	const u8 *ec_x, *ec_y;
-+	u16 len;
- 
-+	if (tpm_buf_length(buf) < TPM_HEADER_SIZE + 4)
-+		return -EIO;
- 	keyhandle = tpm_buf_read_u32(buf, &offset_r);
--	if (handle)
--		*handle = keyhandle;
--	else
--		tpm2_flush_context(chip, keyhandle);
--
-+	if (total_len < TPM_HEADER_SIZE + 8 || total_len > tpm_buf_length(buf))
-+		goto err_inval;
- 	param_len = tpm_buf_read_u32(buf, &offset_r);
-+	if (param_len > total_len - TPM_HEADER_SIZE - 8)
-+		goto err_inval;
- 	/*
- 	 * param_len doesn't include the header, but all the other
- 	 * lengths and offsets do, so add it to parm len to make
-@@ -1128,140 +1131,146 @@ static int tpm2_parse_create_primary(struct tpm_chip *chip, struct tpm_buf *buf,
- 	 */
- 	param_len += TPM_HEADER_SIZE;
- 
--	if (param_len + 8 > total_len)
--		return -EINVAL;
- 	len = tpm_buf_read_u16(buf, &offset_r);
- 	offset_t = offset_r;
--	if (offset_r + len > tpm_buf_length(buf))
--		return -EINVAL;
--	if (name) {
--		/*
--		 * now we have the public area, compute the name of
--		 * the object
--		 */
--		put_unaligned_be16(TPM_ALG_SHA256, name);
--		sha256(&buf->data[offset_r], len, name + 2);
--	}
-+	offset_r += len;
-+	if (offset_r > param_len || offset_r > tpm_buf_length(buf))
-+		goto err_inval;
-+
-+	put_unaligned_be16(TPM_ALG_SHA256, resp_name);
-+	sha256(&buf->data[offset_t], len, resp_name + 2);
- 
- 	/* validate the public key */
- 	val = tpm_buf_read_u16(buf, &offset_t);
- 
- 	/* key type (must be what we asked for) */
- 	if (val != TPM_ALG_ECC)
--		return -EINVAL;
-+		goto err_inval;
- 	val = tpm_buf_read_u16(buf, &offset_t);
- 
- 	/* name algorithm */
- 	if (val != TPM_ALG_SHA256)
--		return -EINVAL;
-+		goto err_inval;
- 	val = tpm_buf_read_u32(buf, &offset_t);
- 
- 	/* object properties */
- 	if (val != TPM2_OA_NULL_KEY)
--		return -EINVAL;
-+		goto err_inval;
- 
- 	/* auth policy (empty) */
- 	val = tpm_buf_read_u16(buf, &offset_t);
- 	if (val != 0)
--		return -EINVAL;
-+		goto err_inval;
- 
- 	/* symmetric key parameters */
- 	val = tpm_buf_read_u16(buf, &offset_t);
- 	if (val != TPM_ALG_AES)
--		return -EINVAL;
-+		goto err_inval;
- 
- 	/* symmetric key length */
- 	val = tpm_buf_read_u16(buf, &offset_t);
- 	if (val != AES_KEY_BITS)
--		return -EINVAL;
-+		goto err_inval;
- 
- 	/* symmetric encryption scheme */
- 	val = tpm_buf_read_u16(buf, &offset_t);
- 	if (val != TPM_ALG_CFB)
--		return -EINVAL;
-+		goto err_inval;
- 
- 	/* signing scheme */
- 	val = tpm_buf_read_u16(buf, &offset_t);
- 	if (val != TPM_ALG_NULL)
--		return -EINVAL;
-+		goto err_inval;
- 
- 	/* ECC Curve */
- 	val = tpm_buf_read_u16(buf, &offset_t);
- 	if (val != TPM2_ECC_NIST_P256)
--		return -EINVAL;
-+		goto err_inval;
- 
- 	/* KDF Scheme */
- 	val = tpm_buf_read_u16(buf, &offset_t);
- 	if (val != TPM_ALG_NULL)
--		return -EINVAL;
-+		goto err_inval;
- 
- 	/* extract public key (x and y points) */
- 	val = tpm_buf_read_u16(buf, &offset_t);
--	if (val != EC_PT_SZ)
--		return -EINVAL;
--	memcpy(chip->null_ec_key_x, &buf->data[offset_t], val);
-+	if (val != EC_PT_SZ || offset_t + val > offset_r)
-+		goto err_inval;
-+	ec_x = &buf->data[offset_t];
- 	offset_t += val;
- 	val = tpm_buf_read_u16(buf, &offset_t);
--	if (val != EC_PT_SZ)
--		return -EINVAL;
--	memcpy(chip->null_ec_key_y, &buf->data[offset_t], val);
-+	if (val != EC_PT_SZ || offset_t + val > offset_r)
-+		goto err_inval;
-+	ec_y = &buf->data[offset_t];
- 	offset_t += val;
- 
--	/* original length of the whole TPM2B */
--	offset_r += len;
--
- 	/* should have exactly consumed the TPM2B public structure */
- 	if (offset_t != offset_r)
--		return -EINVAL;
--	if (offset_r > param_len)
--		return -EINVAL;
-+		goto err_inval;
- 
- 	/* creation data (skip) */
- 	len = tpm_buf_read_u16(buf, &offset_r);
- 	offset_r += len;
- 	if (offset_r > param_len)
--		return -EINVAL;
-+		goto err_inval;
- 
- 	/* creation digest (must be sha256) */
- 	len = tpm_buf_read_u16(buf, &offset_r);
- 	offset_r += len;
- 	if (len != SHA256_DIGEST_SIZE || offset_r > param_len)
--		return -EINVAL;
-+		goto err_inval;
- 
- 	/* TPMT_TK_CREATION follows */
- 	/* tag, must be TPM_ST_CREATION (0x8021) */
- 	val = tpm_buf_read_u16(buf, &offset_r);
- 	if (val != TPM2_ST_CREATION || offset_r > param_len)
--		return -EINVAL;
-+		goto err_inval;
- 
- 	/* hierarchy */
- 	val = tpm_buf_read_u32(buf, &offset_r);
- 	if (val != hierarchy || offset_r > param_len)
--		return -EINVAL;
-+		goto err_inval;
- 
- 	/* the ticket digest HMAC (might not be sha256) */
- 	len = tpm_buf_read_u16(buf, &offset_r);
- 	offset_r += len;
- 	if (offset_r > param_len)
--		return -EINVAL;
-+		goto err_inval;
- 
- 	/*
- 	 * finally we have the name, which is a sha256 digest plus a 2
- 	 * byte algorithm type
- 	 */
- 	len = tpm_buf_read_u16(buf, &offset_r);
--	if (offset_r + len != param_len + 8)
--		return -EINVAL;
--	if (len != SHA256_DIGEST_SIZE + 2)
--		return -EINVAL;
-+	if (offset_r + len != param_len + 8 || len != sizeof(resp_name))
-+		goto err_inval;
- 
--	if (memcmp(chip->null_key_name, &buf->data[offset_r],
--		   SHA256_DIGEST_SIZE + 2) != 0) {
-+	if (memcmp(resp_name, &buf->data[offset_r], sizeof(resp_name)) != 0) {
-+		dev_err(&chip->dev, "primary key name comparison failed\n");
-+		goto err_inval;
-+	}
-+
-+	if (name == chip->null_key_name) {
-+		memcpy(chip->null_ec_key_x, ec_x, EC_PT_SZ);
-+		memcpy(chip->null_ec_key_y, ec_y, EC_PT_SZ);
-+	} else if (memcmp(chip->null_key_name, resp_name, sizeof(resp_name)) != 0) {
- 		dev_err(&chip->dev, "NULL Seed name comparison failed\n");
--		return -EINVAL;
-+		goto err_inval;
- 	}
- 
-+	if (name)
-+		memcpy(name, resp_name, sizeof(resp_name));
-+
-+	if (handle)
-+		*handle = keyhandle;
-+	else
-+		tpm2_flush_context(chip, keyhandle);
-+
- 	return 0;
-+
-+err_inval:
-+	tpm2_flush_context(chip, keyhandle);
-+	return -EINVAL;
+diff --git a/drivers/char/tpm/tpm2-space.c b/drivers/char/tpm/tpm2-space.c
+index 5b0f233db898..947731e14386 100644
+--- a/drivers/char/tpm/tpm2-space.c
++++ b/drivers/char/tpm/tpm2-space.c
+@@ -221,19 +221,13 @@ static bool tpm2_map_to_phandle(struct tpm_space *space, void *handle)
+ 	return true;
  }
  
- /**
+-static int tpm2_map_command(struct tpm_chip *chip, u32 cc, u8 *cmd)
++static int tpm2_map_command(struct tpm_chip *chip, u32 attrs, u8 *cmd)
+ {
+ 	struct tpm_space *space = &chip->work_space;
+ 	unsigned int nr_handles;
+-	u32 attrs;
+ 	__be32 *handle;
+ 	int i;
+ 
+-	i = tpm2_find_cc(chip, cc);
+-	if (i < 0)
+-		return -EINVAL;
+-
+-	attrs = chip->cc_attrs_tbl[i];
+ 	nr_handles = (attrs >> TPM2_CC_ATTR_CHANDLES) & GENMASK(2, 0);
+ 
+ 	handle = (__be32 *)&cmd[TPM_HEADER_SIZE];
+@@ -247,9 +241,8 @@ static int tpm2_map_command(struct tpm_chip *chip, u32 cc, u8 *cmd)
+ 	return 0;
+ }
+ 
+-static int tpm_find_and_validate_cc(struct tpm_chip *chip,
+-				    struct tpm_space *space,
+-				    const void *cmd, size_t len)
++static int tpm_find_and_validate_cc(struct tpm_chip *chip, const void *cmd,
++				    size_t len, u32 *cc_attrs)
+ {
+ 	const struct tpm_header *header = (const void *)cmd;
+ 	int i;
+@@ -275,7 +268,8 @@ static int tpm_find_and_validate_cc(struct tpm_chip *chip,
+ 	if (len < TPM_HEADER_SIZE + 4 * nr_handles)
+ 		goto err_len;
+ 
+-	return cc;
++	*cc_attrs = attrs;
++	return 0;
+ err_len:
+ 	dev_dbg(&chip->dev, "%s: insufficient command length %zu", __func__,
+ 		len);
+@@ -285,15 +279,15 @@ static int tpm_find_and_validate_cc(struct tpm_chip *chip,
+ int tpm2_prepare_space(struct tpm_chip *chip, struct tpm_space *space, u8 *cmd,
+ 		       size_t cmdsiz)
+ {
++	u32 attrs;
+ 	int rc;
+-	int cc;
+ 
+ 	if (!space)
+ 		return 0;
+ 
+-	cc = tpm_find_and_validate_cc(chip, space, cmd, cmdsiz);
+-	if (cc < 0)
+-		return cc;
++	rc = tpm_find_and_validate_cc(chip, cmd, cmdsiz, &attrs);
++	if (rc)
++		return rc;
+ 
+ 	memcpy(&chip->work_space.context_tbl, &space->context_tbl,
+ 	       sizeof(space->context_tbl));
+@@ -310,13 +304,13 @@ int tpm2_prepare_space(struct tpm_chip *chip, struct tpm_space *space, u8 *cmd,
+ 		return rc;
+ 	}
+ 
+-	rc = tpm2_map_command(chip, cc, cmd);
++	rc = tpm2_map_command(chip, attrs, cmd);
+ 	if (rc) {
+ 		tpm2_flush_space(chip);
+ 		return rc;
+ 	}
+ 
+-	chip->last_cc = cc;
++	chip->last_cc_attrs = attrs;
+ 	return 0;
+ }
+ 
+@@ -356,27 +350,18 @@ static u32 tpm2_map_to_vhandle(struct tpm_space *space, u32 phandle, bool alloc)
+ 	return TPM2_HT_TRANSIENT | (0xFFFFFF - i);
+ }
+ 
+-static int tpm2_map_response_header(struct tpm_chip *chip, u32 cc, u8 *rsp,
+-				    size_t len)
++static int tpm2_map_response_header(struct tpm_chip *chip, u8 *rsp)
+ {
+ 	struct tpm_space *space = &chip->work_space;
+ 	struct tpm_header *header = (struct tpm_header *)rsp;
+ 	u32 phandle;
+ 	u32 phandle_type;
+ 	u32 vhandle;
+-	u32 attrs;
+-	int i;
+ 
+ 	if (be32_to_cpu(header->return_code) != TPM2_RC_SUCCESS)
+ 		return 0;
+ 
+-	i = tpm2_find_cc(chip, cc);
+-	/* sanity check, should never happen */
+-	if (i < 0)
+-		return -EFAULT;
+-
+-	attrs = chip->cc_attrs_tbl[i];
+-	if (!((attrs >> TPM2_CC_ATTR_RHANDLE) & 1))
++	if (!(chip->last_cc_attrs & BIT(TPM2_CC_ATTR_RHANDLE)))
+ 		return 0;
+ 
+ 	phandle = be32_to_cpup((__be32 *)&rsp[TPM_HEADER_SIZE]);
+@@ -416,18 +401,19 @@ struct tpm2_cap_handles {
+ 	__be32 handles[];
+ } __packed;
+ 
+-static int tpm2_map_response_body(struct tpm_chip *chip, u32 cc, u8 *rsp,
+-				  size_t len)
++static int tpm2_map_response_body(struct tpm_chip *chip, u8 *rsp, size_t len)
+ {
+ 	struct tpm_space *space = &chip->work_space;
+ 	struct tpm_header *header = (struct tpm_header *)rsp;
+ 	struct tpm2_cap_handles *data;
++	u32 cc;
+ 	u32 phandle;
+ 	u32 phandle_type;
+ 	u32 vhandle;
+ 	int i;
+ 	int j;
+ 
++	cc = chip->last_cc_attrs & (BIT(TPM2_CC_ATTR_VENDOR) | GENMASK(15, 0));
+ 	if (cc != TPM2_CC_GET_CAPABILITY ||
+ 	    be32_to_cpu(header->return_code) != TPM2_RC_SUCCESS) {
+ 		return 0;
+@@ -525,13 +511,13 @@ int tpm2_commit_space(struct tpm_chip *chip, struct tpm_space *space,
+ 	if (!space)
+ 		return 0;
+ 
+-	rc = tpm2_map_response_header(chip, chip->last_cc, buf, *bufsiz);
++	rc = tpm2_map_response_header(chip, buf);
+ 	if (rc) {
+ 		tpm2_flush_space(chip);
+ 		goto out;
+ 	}
+ 
+-	rc = tpm2_map_response_body(chip, chip->last_cc, buf, *bufsiz);
++	rc = tpm2_map_response_body(chip, buf, *bufsiz);
+ 	if (rc) {
+ 		tpm2_flush_space(chip);
+ 		goto out;
+diff --git a/include/linux/tpm.h b/include/linux/tpm.h
+index 0f97abc82846..be042af1135d 100644
+--- a/include/linux/tpm.h
++++ b/include/linux/tpm.h
+@@ -153,7 +153,7 @@ struct tpm_chip {
+ #endif /* CONFIG_ACPI */
+ 
+ 	struct tpm_space work_space;
+-	u32 last_cc;
++	u32 last_cc_attrs;
+ 	u32 nr_commands;
+ 	u32 *cc_attrs_tbl;
+ 
 -- 
 2.47.3
 
