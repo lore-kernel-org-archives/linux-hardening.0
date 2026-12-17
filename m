@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797466209;
-	b=DJtX10f0N6dlOFW9R3ewO56aRe5+WUArPj13QKWTFPlcCBdJVUk+cVeLwg89M6jkrdZm
-	 aWw3eet9EsbaKTNBQDUJQhr2qvl7nU11MOFrJITaF+UFtKbvhMktY7cjWzi4B2iu9Gc3g
-	 K2wPdTHt9U3+uw+QcIclyZaGCeF12t1q+/ZJhPV+yeflSXacIy6fgqKKb2vZic3qfiFQk
-	 dyGTyqLXNRWUthxCz4AYKNxAsPt1G/h9UM81XyPplA15/kt+CmHrWomPbFpFhLk/VotbD
-	 x8N2z2Wljd+6HIYMJ4UDR30PK9ek6Ioy9x/onnqhdnWysgFr+vboEgNmSofcgmS+Wqw==
+	t=1797466217;
+	b=nwXSu9EIVYsHl9TcTHx6mslyLtILbTCPNGww2UHwlMq+m5g9Z2zia91cioeWUdPdy4uQ
+	 OcEwFy74kq35aEd+eiH3WXIiPNd3BvtuKe7oKQ77GBiNod5vn2PodlJ6Kw/82LVhIsb1B
+	 EsRCM+d5w/6dOiTMEFv+XlosecxlRgXfgUN6jcgfzCkuzQf9D9AEerC11XxJjKOlyLLef
+	 bytqaKCfHnDf0nAsFRkc0FxT2OLOghm2pk2kdvwAr1eCWeAePcUw2pIwmIGZPCjgqp3+5
+	 ZjOrL9qbs1xbiiBJ4RVl9n87MtnYNb0Rk0uIjo7LBCdf7DunHMf4jWqsgdHrz39O5Gw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797466209;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797466217;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=Sd1HfW50D8T2QOiaGmeB86jq/DiSkalKt2ZjhXasX8c=;
-	b=C/5jGxTLBVwloUkxlNEVEk2yHPJ4QXlZ51tc20uTvqM4B+wTxkAxgh5em+SbjileVMJ5
-	 bVSXp7WDolGbT1OQWGMi2E17UopA3M8eE3UVhy65WhiFqZMQNHFcCptX7Qh0DIbn8vLEO
-	 43j8vmqCTr85hxGZdYHO4g595VbFSm3T/zKb37p5Ehw6J5XyjH2eewiO8AOI4WL4EbCB4
-	 QsceqGCNNj0Hm+shF1u3Hx8sxVfM6NAMYQ2Z3b2dqI+kl6/qw0LIOKWCfeWYZkvJZoPSt
-	 wRz09BUc7u/7LVD0bnEVjxvWKaVdetGsnP7yJcaISCP0ozdeR2TMJkzu59C6lPcPArg==
+	bh=S07lCv7T30aGh+9CrHVlVsFJjHLfDJLTi2jlS0d1tJo=;
+	b=M4PYeK8UMfgF+daD151szRPmGuCJ3jbrIxhWq0tKJ2PbSIiE9pZ/xT5o0NWWVQVoC14r
+	 Dc8g2oB8x9cyLM1qLmyHZFWHdnPfup4FII12K873jYQSGjComS7FhwiyUwYO/tKvORGM5
+	 H2tS18JV6AyajdcTDPMnd2KSh+i6uQpOAWuP6NIsvb8Y0bnyqRhJCILRrN1XkljcXOz2p
+	 P41KlFAGWZ4YAF4abzazmQw/a7ysIaucfnSrWF7qjz4KnItvPm/aFy5e0CcOQ4MZzyNh5
+	 Zw7Jru4DkOTRtP/U1mdoYLcLmZ1gQU0uUZm8MzsAq2x+jifcaoI/4j5i/3kGJ8kvZHA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q4QV8W+v;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P3DTUcp2;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 9125B606A320;
-	Thu, 17 Dec 2026 00:10:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 3C550606A6A3;
+	Thu, 17 Dec 2026 00:10:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q4QV8W+v
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 6E9391F01564;
-	Thu, 17 Dec 2026 00:10:08 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P3DTUcp2
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 32CA01F00936;
+	Thu, 17 Dec 2026 00:10:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797466209;
-	bh=Sd1HfW50D8T2QOiaGmeB86jq/DiSkalKt2ZjhXasX8c=;
+	s=k20260515; t=1797466216;
+	bh=S07lCv7T30aGh+9CrHVlVsFJjHLfDJLTi2jlS0d1tJo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Q4QV8W+vXLGT3KBxQ0qw4SxjtmvEedq3BZGBehuzpsxyK0uBKTXthuGu5vPQCV7NM
-	 +vMrQxBNJWNyFT/GCOlBUX8arCOpbR2yAc3Z4W3q6iwUElErFasElSGJYTuN0eIMax
-	 lgrBQ3ogileVlzLrVN+MTKEw5hgQcwFU6Ed/QglkAuQwCohAn374frNH2MW/1TCeO0
-	 h8ZxMavYSAE8rFpEzxMqpGYEjiGZJxpXpwxySLdTFABiV1Q6c+ECMjEInV3AdKIbBa
-	 KI2MYEtq4VLEMYOvJ13sxpScf2py9nRFr1kwPjFswM0Ss/cZ7IJc/6c+xGh39mmPWu
-	 WYQD2eNGpmOVA==
+	b=P3DTUcp2MHHb5HGRxrOuMFGVerAlg1LJ7FITi5wkAAHoWgRPYF+KqXi4sSTYOr1fl
+	 MVk7o7m3EqweUG9AlXqdMlC9KzP3nydkbZm7IqP0ZPddn6q2awAGjU12jE/8cT/x6a
+	 qIOMStb+Lzo8GiZWEQq/9f/t5JUuEkU/bb9UKdk8mswhTe/0qya/qzRvOAMW0kjtH6
+	 gu+KSLiotjQM0jbuzQQDXHU7TGNVUqkTGoToZw1ev3CNG/xQK3GqfbreUoly5c0FC/
+	 Zn+bm+gPkFVcoteDolN2HL38TpDkmLFnUJ73+yS0H7TldLgQnTKPlct57VU+iJloiF
+	 VlER5B1m+bn4Q==
 From: Jarkko Sakkinen <jarkko@kernel.org>
 To: keyrings@vger.kernel.org
 Cc: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>,
@@ -75,9 +75,9 @@ Cc: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>,
 	Shuah Khan <skhan@linuxfoundation.org>,
 	sigma star Kernel Team <upstream+dcp@sigma-star.at>,
 	Sumit Garg <sumit.garg@kernel.org>
-Subject: [PATCH v4 31/37] KEYS: trusted: Size payloads for larger TPMKey policies
-Date: Thu, 17 Dec 2026 02:07:56 +0200
-Message-ID: <20261217000802.3450604-32-jarkko@kernel.org>
+Subject: [PATCH v4 33/37] KEYS: trusted: Support signed TPMKey policies with PolicyAuthorize
+Date: Thu, 17 Dec 2026 02:07:58 +0200
+Message-ID: <20261217000802.3450604-34-jarkko@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261217000802.3450604-1-jarkko@kernel.org>
 References: <20261217000802.3450604-1-jarkko@kernel.org>
@@ -94,712 +94,426 @@ Content-Transfer-Encoding: 8bit
 
 From: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
 
-Eight SHA-512 PCR branches and a PolicyOR list of eight sized digests
-exceed the current limits. Allow 24 commands and TPM blobs up to 2048
-bytes. Allocate policy state only on the first command.
+A school can provision laptops before the PCR values for the next OS image
+are known. Bind each key to a signer and policyRef so the administrator can
+approve an image without resealing every key.
 
-Size the payload and quota charge to the loaded blob, retaining
-MAX_BLOB_SIZE as the minimum capacity and the limit for other backends.
-Share payload setup and cleanup between creation and update. Reuse the
-original capacity and quota on update.
+Adapt James Bottomley's signed policies. Check each branch against the
+first PolicyAuthorize and compute the approved digests before taking the
+TPM, saving one PolicyGetDigest per branch.
 
-Size the TPMKey encoding buffer to the payload instead of a page and check
-the ASN.1 encoder results rather than estimating header sizes.
+Allocate signer state only for PolicyAuthorize. Of 24 commands, the main
+policy takes at least one. Each branch with assertions needs at least two,
+leaving room for 11 distinct digests. Signature-only branches share the
+zero digest in slot 0.
 
+Reuse the PolicyOR loop. Load the signer on the first signature check and
+keep it across retries. Restart only on assertion or signature mismatch.
+Skip branches whose PolicyCommandCode is not TPM2_Unseal, as the TPM
+enforces it only at the authorized command. Use the TPM verification ticket
+to authorize the matching branch, then run the common suffix.
+
+Link: https://www.hansenpartnership.com/draft-bottomley-tpm2-keys.html#section-5
+Link: https://lore.kernel.org/r/20240524130459.21510-7-James.Bottomley@HansenPartnership.com
+Co-developed-by: James Bottomley <James.Bottomley@HansenPartnership.com>
+Signed-off-by: James Bottomley <James.Bottomley@HansenPartnership.com>
 Signed-off-by: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
 ---
- include/keys/trusted-type.h                   |   8 +-
- include/keys/trusted_tpm.h                    |   3 +
- security/keys/trusted-keys/trusted_caam.c     |   2 +-
- security/keys/trusted-keys/trusted_core.c     | 234 +++++++-----------
- security/keys/trusted-keys/trusted_dcp.c      |   2 +-
- security/keys/trusted-keys/trusted_tee.c      |   8 +-
- security/keys/trusted-keys/trusted_tpm1.c     |   1 +
- security/keys/trusted-keys/trusted_tpm2.c     |  70 ++----
- .../keys/trusted-keys/trusted_tpm2_policy.c   |  19 +-
- .../keys/trusted-keys/trusted_tpm2_policy.h   |   2 +-
- 10 files changed, 149 insertions(+), 200 deletions(-)
+ include/linux/tcg.h                           |   3 +
+ include/linux/tpm_command.h                   |   4 +
+ .../keys/trusted-keys/trusted_tpm2_policy.c   | 226 +++++++++++++++++-
+ .../keys/trusted-keys/trusted_tpm2_policy.h   |  13 +
+ 4 files changed, 239 insertions(+), 7 deletions(-)
 
-diff --git a/include/keys/trusted-type.h b/include/keys/trusted-type.h
-index 13519b2967af..594d3ff7c377 100644
---- a/include/keys/trusted-type.h
-+++ b/include/keys/trusted-type.h
-@@ -31,11 +31,12 @@ struct trusted_key_payload {
- 	struct rcu_head rcu;
- 	unsigned int key_len;
- 	unsigned int blob_len;
-+	unsigned int blob_size;
- 	unsigned char migratable;
- 	unsigned char old_format;
--	unsigned char key[MAX_KEY_SIZE + 1];
--	unsigned char blob[MAX_BLOB_SIZE];
- 	bool has_policy;
-+	unsigned char key[MAX_KEY_SIZE + 1];
-+	unsigned char blob[] __counted_by(blob_size);
+diff --git a/include/linux/tcg.h b/include/linux/tcg.h
+index e85ec46d9aa3..cea8f0180ec2 100644
+--- a/include/linux/tcg.h
++++ b/include/linux/tcg.h
+@@ -14,6 +14,9 @@ enum tcg_algorithm {
+ 	TCG_ALG_SHA512		= 0x000D,
+ 	TCG_ALG_NULL		= 0x0010,
+ 	TCG_ALG_SM3_256		= 0x0012,
++	TCG_ALG_RSASSA		= 0x0014,
++	TCG_ALG_RSAPSS		= 0x0016,
++	TCG_ALG_ECDSA		= 0x0018,
+ 	TCG_ALG_ECC		= 0x0023,
+ 	TCG_ALG_CFB		= 0x0043,
+ };
+diff --git a/include/linux/tpm_command.h b/include/linux/tpm_command.h
+index 0528a6e3bf92..ccaf74fab969 100644
+--- a/include/linux/tpm_command.h
++++ b/include/linux/tpm_command.h
+@@ -186,6 +186,7 @@ enum tpm2_structures {
+ 	TPM2_ST_NO_SESSIONS	= 0x8001,
+ 	TPM2_ST_SESSIONS	= 0x8002,
+ 	TPM2_ST_CREATION	= 0x8021,
++	TPM2_ST_VERIFIED	= 0x8022,
  };
  
- struct trusted_key_options {
-@@ -50,6 +51,9 @@ struct trusted_key_ops {
- 	 */
- 	unsigned char migratable;
+ /* Indicates from what layer of the software stack the error comes from */
+@@ -197,6 +198,7 @@ enum tpm2_return_codes {
+ 	TPM2_RC_HASH		= 0x0083, /* RC_FMT1 */
+ 	TPM2_RC_VALUE		= 0x0084,
+ 	TPM2_RC_HANDLE		= 0x008B,
++	TPM2_RC_SIGNATURE	= 0x009B,
+ 	TPM2_RC_INTEGRITY	= 0x009F,
+ 	TPM2_RC_INITIALIZE	= 0x0100, /* RC_VER1 */
+ 	TPM2_RC_FAILURE		= 0x0101,
+@@ -227,6 +229,8 @@ enum tpm2_command_codes {
+ 	TPM2_CC_CONTEXT_LOAD		= 0x0161,
+ 	TPM2_CC_CONTEXT_SAVE		= 0x0162,
+ 	TPM2_CC_FLUSH_CONTEXT		= 0x0165,
++	TPM2_CC_LOAD_EXTERNAL		= 0x0167,
++	TPM2_CC_POLICY_AUTHORIZE	= 0x016A,
+ 	TPM2_CC_POLICY_AUTH_VALUE	= 0x016B,
+ 	TPM2_CC_POLICY_COMMAND_CODE	= 0x016C,
+ 	TPM2_CC_POLICY_COUNTER_TIMER	= 0x016D,
+diff --git a/security/keys/trusted-keys/trusted_tpm2_policy.c b/security/keys/trusted-keys/trusted_tpm2_policy.c
+index 143ad6215f19..41ffdfae2ff6 100644
+--- a/security/keys/trusted-keys/trusted_tpm2_policy.c
++++ b/security/keys/trusted-keys/trusted_tpm2_policy.c
+@@ -31,9 +31,12 @@ int tpm2_key_policy_code(void *context, size_t hdrlen, unsigned char tag,
  
-+	/* Optional: Maximum size of a loaded blob, MAX_BLOB_SIZE if zero. */
-+	unsigned int max_blob_size;
+ 	policy = ctx->policy;
+ 	if (!policy) {
+-		policy = kzalloc_obj(*policy);
++		u8 nr_signers = code == TPM2_CC_POLICY_AUTHORIZE;
 +
- 	/* Initialize key interface. */
- 	int (*init)(void);
++		policy = kzalloc_flex(*policy, signer, nr_signers);
+ 		if (!policy)
+ 			return -ENOMEM;
++		policy->nr_signers = nr_signers;
+ 		ctx->policy = policy;
+ 	} else if (policy->count >= ARRAY_SIZE(policy->cmds)) {
+ 		return -E2BIG;
+@@ -195,7 +198,8 @@ static int tpm2_policy_path(struct tpm2_policy *policy, unsigned int start,
+ 	for (i = start; i < end; i++) {
+ 		struct tpm2_policy_cmd *cmd = &policy->cmds[i];
  
-diff --git a/include/keys/trusted_tpm.h b/include/keys/trusted_tpm.h
-index e099cec33afb..1ceb7c454197 100644
---- a/include/keys/trusted_tpm.h
-+++ b/include/keys/trusted_tpm.h
-@@ -5,6 +5,9 @@
+-		if (cmd->code != TPM2_CC_POLICY_PCR && cmd->code != TPM2_CC_POLICY_COUNTER_TIMER)
++		if (cmd->code != TPM2_CC_POLICY_PCR && cmd->code != TPM2_CC_POLICY_COUNTER_TIMER &&
++		    !(policy->nr_signers && cmd->code == TPM2_CC_POLICY_COMMAND_CODE))
+ 			return -EOPNOTSUPP;
+ 		rc = tpm2_policy_step(policy, cmd, digest);
+ 		if (rc)
+@@ -215,7 +219,7 @@ static int tpm2_policy_or(struct tpm2_policy *policy, u8 *digest)
+ 	unsigned int i;
+ 	int rc;
  
- #include <keys/trusted-type.h>
- 
-+/* Allow for eight SHA-512 PolicyOR branches and their digest list. */
-+#define TPM_MAX_BLOB_SIZE	2048
-+
- extern struct trusted_key_ops trusted_key_tpm_ops;
- 
- struct trusted_key_tpm {
-diff --git a/security/keys/trusted-keys/trusted_caam.c b/security/keys/trusted-keys/trusted_caam.c
-index 33000d7bb1cc..071feb200822 100644
---- a/security/keys/trusted-keys/trusted_caam.c
-+++ b/security/keys/trusted-keys/trusted_caam.c
-@@ -97,7 +97,7 @@ static int trusted_caam_seal(struct trusted_key_payload *p, char *datablob)
- 	int ret;
- 	struct caam_blob_info info = {
- 		.input  = p->key,  .input_len   = p->key_len,
--		.output = p->blob, .output_len  = MAX_BLOB_SIZE,
-+		.output = p->blob, .output_len  = p->blob_size,
- 		.key_mod = KEYMOD, .key_mod_len = sizeof(KEYMOD) - 1,
- 	};
- 
-diff --git a/security/keys/trusted-keys/trusted_core.c b/security/keys/trusted-keys/trusted_core.c
-index 5603718526db..fe5af1e414d2 100644
---- a/security/keys/trusted-keys/trusted_core.c
-+++ b/security/keys/trusted-keys/trusted_core.c
-@@ -2,6 +2,7 @@
- /*
-  * Copyright (C) 2010 IBM Corporation
-  * Copyright (c) 2019-2021, Linaro Limited
-+ * Copyright (C) 2026 Opinsys Oy
-  *
-  * See Documentation/security/keys/trusted-encrypted.rst
-  */
-@@ -66,31 +67,36 @@ DEFINE_STATIC_CALL_NULL(trusted_key_get_random,
- 			*trusted_key_sources[0].ops->get_random);
- static void (*trusted_key_exit)(void);
- static unsigned char migratable __ro_after_init;
-+static unsigned int max_blob_size __ro_after_init;
- 
- enum {
--	Opt_err,
--	Opt_new, Opt_load, Opt_update,
-+	OPT_ERR,
-+	OPT_NEW,
-+	OPT_LOAD,
-+	OPT_UPDATE,
- };
- 
- static const match_table_t key_tokens = {
--	{Opt_new, "new"},
--	{Opt_load, "load"},
--	{Opt_update, "update"},
--	{Opt_err, NULL}
-+	{ OPT_NEW, "new" },
-+	{ OPT_LOAD, "load" },
-+	{ OPT_UPDATE, "update" },
-+	{ OPT_ERR, NULL },
- };
- 
- /*
-- * datablob_parse - parse the keyctl data and fill in the
-- *                  payload structure
-+ * datablob_parse - parse the keyctl data and allocate the payload
-  *
-- * On success returns 0, otherwise -EINVAL.
-+ * Size the payload for a loaded blob. Return the command on success,
-+ * otherwise a negative errno.
-  */
--static int datablob_parse(char **datablob, struct trusted_key_payload *p)
-+static int datablob_parse(char **datablob, struct key *key,
-+			  const struct trusted_key_payload *old,
-+			  struct trusted_key_payload **payload)
- {
- 	substring_t args[MAX_OPT_ARGS];
--	long keylen;
--	int ret = -EINVAL;
--	int key_cmd;
-+	unsigned int key_len = 0, blob_len = 0;
-+	unsigned int blob_size;
-+	int key_cmd, ret;
- 	char *c;
- 
- 	/* main command */
-@@ -98,133 +104,109 @@ static int datablob_parse(char **datablob, struct trusted_key_payload *p)
- 	if (!c)
+-	if (cmd->code != TPM2_CC_POLICY_OR || count < 2 || count > TPM2_MAX_POLICY_BRANCHES ||
++	if (count < 2 || count > TPM2_MAX_POLICY_BRANCHES ||
+ 	    cmd->len != sizeof(u32) + count * (sizeof(u16) + size) ||
+ 	    get_unaligned_be32(p) != count)
  		return -EINVAL;
- 	key_cmd = match_token(c, key_tokens, args);
-+	if (old && key_cmd != OPT_UPDATE)
-+		return -EINVAL;
-+
- 	switch (key_cmd) {
--	case Opt_new:
-+	case OPT_NEW:
- 		/* first argument is key size */
- 		c = strsep(datablob, " \t");
--		if (!c)
--			return -EINVAL;
--		ret = kstrtol(c, 10, &keylen);
--		if (ret < 0 || keylen < MIN_KEY_SIZE || keylen > MAX_KEY_SIZE)
-+		if (!c || kstrtouint(c, 10, &key_len) ||
-+		    key_len < MIN_KEY_SIZE || key_len > MAX_KEY_SIZE)
- 			return -EINVAL;
--		p->key_len = keylen;
--		ret = Opt_new;
- 		break;
--	case Opt_load:
-+	case OPT_LOAD:
- 		/* first argument is sealed blob */
- 		c = strsep(datablob, " \t");
- 		if (!c)
- 			return -EINVAL;
--		p->blob_len = strlen(c) / 2;
--		if (p->blob_len > MAX_BLOB_SIZE)
-+		blob_len = strlen(c) / 2;
-+		if (blob_len > max_blob_size)
- 			return -EINVAL;
--		ret = hex2bin(p->blob, c, p->blob_len);
--		if (ret < 0)
--			return -EINVAL;
--		ret = Opt_load;
- 		break;
--	case Opt_update:
--		ret = Opt_update;
-+	case OPT_UPDATE:
-+		if (!old)
-+			return -EINVAL;
- 		break;
--	case Opt_err:
-+	default:
- 		return -EINVAL;
- 	}
--	return ret;
--}
- 
--static struct trusted_key_payload *trusted_payload_alloc(struct key *key)
--{
--	struct trusted_key_payload *p = NULL;
--	int ret;
--
--	ret = key_payload_reserve(key, sizeof(*p));
--	if (ret < 0)
--		goto err;
--	p = kzalloc_obj(*p);
-+	blob_size = old ? old->blob_size : max(blob_len, MAX_BLOB_SIZE);
-+	if (!old) {
-+		ret = key_payload_reserve(key, struct_size_t(struct trusted_key_payload,
-+							     blob, blob_size));
-+		if (ret)
-+			return ret;
-+	}
-+	struct trusted_key_payload *p __free(kfree_sensitive) =
-+		kzalloc_flex(*p, blob, blob_size);
- 	if (!p)
--		goto err;
-+		return -ENOMEM;
- 
--	p->migratable = migratable;
--err:
--	return p;
-+	p->blob_size = blob_size;
-+	p->migratable = old ? old->migratable : migratable;
-+	p->key_len = old ? old->key_len : key_len;
-+	p->blob_len = blob_len;
-+	if (old)
-+		memcpy(p->key, old->key, old->key_len);
-+	else if (key_cmd == OPT_LOAD && hex2bin(p->blob, c, blob_len))
-+		return -EINVAL;
-+
-+	*payload = no_free_ptr(p);
-+	return key_cmd;
+@@ -237,6 +241,94 @@ static int tpm2_policy_or(struct tpm2_policy *policy, u8 *digest)
+ 	return 0;
  }
  
--/*
-- * trusted_instantiate - create a new trusted key
-- *
-- * Unseal an existing trusted blob or, for a new key, get a
-- * random key, then seal and create a trusted key-type key,
-- * adding it to the specified keyring.
-- *
-- * On success, return 0. Otherwise return errno.
-- */
--static int trusted_instantiate(struct key *key,
--			       struct key_preparsed_payload *prep)
-+static int trusted_set_payload(struct key *key, struct key_preparsed_payload *prep,
-+			       const struct trusted_key_payload *old)
- {
--	struct trusted_key_payload *payload = NULL;
-+	struct trusted_key_payload *payload __free(kfree_sensitive) = NULL;
- 	size_t datalen = prep->datalen;
--	char *datablob, *orig_datablob;
--	int ret = 0;
--	int key_cmd;
--	size_t key_len;
-+	int key_cmd, ret;
- 
- 	if (datalen == 0 || datalen > 32767 || !prep->data)
- 		return -EINVAL;
- 
--	orig_datablob = datablob = kmalloc(datalen + 1, GFP_KERNEL);
--	if (!datablob)
-+	char *data __free(kfree_sensitive) = kmemdup_nul(prep->data, datalen, GFP_KERNEL);
-+	char *datablob = data;
++static void tpm2_policy_hash_ref(const struct tpm2_policy *policy,
++				 union tcg_hash_ctx *hash, u16 alg,
++				 const u8 *digest, u8 *out)
++{
++	const struct tpm2_policy_signer *signer = policy->signer;
++	const u8 *ref;
 +
-+	if (!data)
- 		return -ENOMEM;
--	memcpy(datablob, prep->data, datalen);
--	datablob[datalen] = '\0';
-+	key_cmd = datablob_parse(&datablob, key, old, &payload);
-+	if (key_cmd < 0)
-+		return key_cmd;
- 
--	payload = trusted_payload_alloc(key);
--	if (!payload) {
--		ret = -ENOMEM;
--		goto out;
--	}
-+	dump_payload(payload);
- 
--	key_cmd = datablob_parse(&datablob, payload);
--	if (key_cmd < 0) {
--		ret = key_cmd;
--		goto out;
-+	if (key_cmd == OPT_NEW) {
-+		ret = static_call(trusted_key_get_random)(payload->key, payload->key_len);
-+		if (ret < 0)
-+			return ret;
-+		if (ret != payload->key_len) {
-+			pr_info("key_create failed (%d)\n", ret);
-+			return -EIO;
-+		}
- 	}
- 
--	dump_payload(payload);
--
--	switch (key_cmd) {
--	case Opt_load:
-+	if (key_cmd == OPT_LOAD) {
- 		ret = static_call(trusted_key_unseal)(payload, datablob);
- 		dump_payload(payload);
- 		if (ret < 0)
- 			pr_info("key_unseal failed (%d)\n", ret);
--		break;
--	case Opt_new:
--		key_len = payload->key_len;
--		ret = static_call(trusted_key_get_random)(payload->key,
--							  key_len);
--		if (ret < 0)
--			goto out;
--
--		if (ret != key_len) {
--			pr_info("key_create failed (%d)\n", ret);
--			ret = -EIO;
--			goto out;
--		}
--
-+	} else {
- 		ret = static_call(trusted_key_seal)(payload, datablob);
- 		if (ret < 0)
- 			pr_info("key_seal failed (%d)\n", ret);
--		break;
--	default:
--		ret = -EINVAL;
- 	}
--out:
--	kfree_sensitive(orig_datablob);
--	if (!ret)
--		rcu_assign_keypointer(key, payload);
--	else
--		kfree_sensitive(payload);
--	return ret;
-+	if (ret)
-+		return ret;
-+	rcu_assign_keypointer(key, no_free_ptr(payload));
++	ref = policy->cmds[0].params + signer->pub_len + sizeof(u16);
++	tcg_hash_init(alg, hash);
++	tcg_hash_update(alg, hash, digest, policy->digest_size);
++	tcg_hash_update(alg, hash, ref, signer->ref_len);
++	tcg_hash_final(alg, hash, out);
++}
++
++static int tpm2_policy_signer(struct tpm2_policy *policy, u8 *digest)
++{
++	const struct tpm2_policy_cmd *cmd = &policy->cmds[0];
++	struct tpm2_policy_signer *signer = policy->signer;
++	const u8 *pub = cmd->params;
++	u16 alg = policy->hash_alg;
++	union tcg_hash_ctx hash;
++	unsigned int len, ref;
++
++	if (cmd->len < sizeof(u16))
++		return -EINVAL;
++	len = get_unaligned_be16(pub) + sizeof(u16);
++	if (len < 3 * sizeof(u16) || len + 2 * sizeof(u16) > cmd->len)
++		return -EINVAL;
++	ref = get_unaligned_be16(pub + len);
++	if (ref > TPM2_MAX_DIGEST_SIZE || len + 2 * sizeof(u16) + ref != cmd->len ||
++	    get_unaligned_be16(pub + cmd->len - sizeof(u16)) != TCG_ALG_NULL)
++		return -EINVAL;
++	signer->pub_len = len;
++	signer->ref_len = ref;
++	signer->alg = get_unaligned_be16(pub + 2 * sizeof(u16));
++	if (!tcg_hash_digestsize(signer->alg))
++		return -EOPNOTSUPP;
++
++	put_unaligned_be16(signer->alg, signer->name);
++	tcg_hash_init(signer->alg, &hash);
++	tcg_hash_update(signer->alg, &hash, pub + sizeof(u16), len - sizeof(u16));
++	tcg_hash_final(signer->alg, &hash, signer->name + sizeof(u16));
++
++	tpm2_policy_hash_start(policy, &hash, digest, cmd->code);
++	tcg_hash_update(alg, &hash, signer->name, sizeof(u16) + tcg_hash_digestsize(signer->alg));
++	tcg_hash_final(alg, &hash, digest);
++	tpm2_policy_hash_ref(policy, &hash, alg, digest, digest);
 +	return 0;
 +}
 +
-+static int trusted_instantiate(struct key *key, struct key_preparsed_payload *prep)
++static int tpm2_policy_signed(struct tpm2_policy *policy)
 +{
-+	return trusted_set_payload(key, prep, NULL);
- }
- 
- static void trusted_rcu_free(struct rcu_head *rcu)
-@@ -241,10 +223,7 @@ static void trusted_rcu_free(struct rcu_head *rcu)
- static int trusted_update(struct key *key, struct key_preparsed_payload *prep)
++	const struct tpm2_policy_cmd *root = &policy->cmds[0];
++	struct tpm2_policy_signer *signer = policy->signer;
++	unsigned int prefix = root->len - sizeof(u16);
++	unsigned int n, nr = 0;
++	int rc;
++
++	for (n = 0; n < policy->nr_paths; n++) {
++		unsigned int end = policy->end[n + 1] - 1;
++		unsigned int start = policy->end[n];
++		u8 index = start == end ? 0 : ++nr;
++		struct tpm2_policy_cmd *cmd;
++
++		cmd = &policy->cmds[end];
++		signer->digest_index[n] = index;
++		rc = tpm2_policy_path(policy, start, end, signer->approved[index]);
++		if (rc)
++			return rc;
++		if (cmd->code != TPM2_CC_POLICY_AUTHORIZE || cmd->len <= prefix + 2 * sizeof(u16) ||
++		    memcmp(cmd->params, root->params, prefix))
++			return -EINVAL;
++		cmd->params += prefix;
++		cmd->len -= prefix;
++		switch (get_unaligned_be16(cmd->params)) {
++		case TCG_ALG_RSASSA:
++		case TCG_ALG_RSAPSS:
++		case TCG_ALG_ECDSA:
++			break;
++		default:
++			return -EOPNOTSUPP;
++		}
++		if (get_unaligned_be16(cmd->params + sizeof(u16)) != signer->alg)
++			return -EINVAL;
++	}
++	return 0;
++}
++
+ int tpm2_policy_verify(const struct tpm2_key_context *ctx)
  {
- 	struct trusted_key_payload *p;
--	struct trusted_key_payload *new_p;
--	size_t datalen = prep->datalen;
--	char *datablob, *orig_datablob;
--	int ret = 0;
-+	int ret;
+ 	/* TPM2B size, type, nameAlg, objectAttributes, authPolicy size. */
+@@ -258,7 +350,15 @@ int tpm2_policy_verify(const struct tpm2_key_context *ctx)
+ 		return -EINVAL;
  
- 	if (key_is_negative(key))
- 		return -ENOKEY;
-@@ -253,46 +232,11 @@ static int trusted_update(struct key *key, struct key_preparsed_payload *prep)
- 		return -EOPNOTSUPP;
- 	if (!p->migratable)
- 		return -EPERM;
--	if (datalen == 0 || datalen > 32767 || !prep->data)
--		return -EINVAL;
--
--	orig_datablob = datablob = kmalloc(datalen + 1, GFP_KERNEL);
--	if (!datablob)
--		return -ENOMEM;
--
--	new_p = trusted_payload_alloc(key);
--	if (!new_p) {
--		ret = -ENOMEM;
--		goto out;
--	}
--
--	memcpy(datablob, prep->data, datalen);
--	datablob[datalen] = '\0';
--	ret = datablob_parse(&datablob, new_p);
--	if (ret != Opt_update) {
--		ret = -EINVAL;
--		kfree_sensitive(new_p);
--		goto out;
--	}
- 
--	/* copy old key values, and reseal with new pcrs */
--	new_p->migratable = p->migratable;
--	new_p->key_len = p->key_len;
--	memcpy(new_p->key, p->key, p->key_len);
- 	dump_payload(p);
--	dump_payload(new_p);
--
--	ret = static_call(trusted_key_seal)(new_p, datablob);
--	if (ret < 0) {
--		pr_info("key_seal failed (%d)\n", ret);
--		kfree_sensitive(new_p);
--		goto out;
--	}
--
--	rcu_assign_keypointer(key, new_p);
--	call_rcu(&p->rcu, trusted_rcu_free);
--out:
--	kfree_sensitive(orig_datablob);
-+	ret = trusted_set_payload(key, prep, p);
-+	if (!ret)
-+		call_rcu(&p->rcu, trusted_rcu_free);
- 	return ret;
- }
- 
-@@ -379,6 +323,8 @@ static int __init init_trusted(void)
- 		static_call_update(trusted_key_unseal, trusted_key_sources[i].ops->unseal);
- 		static_call_update(trusted_key_get_random, get_random);
- 		migratable = trusted_key_sources[i].ops->migratable;
-+		max_blob_size = trusted_key_sources[i].ops->max_blob_size ?:
-+				MAX_BLOB_SIZE;
- 
- 		ret = trusted_key_sources[i].ops->init();
- 		if (!ret) {
-diff --git a/security/keys/trusted-keys/trusted_dcp.c b/security/keys/trusted-keys/trusted_dcp.c
-index c078adebe190..d4747330fb65 100644
---- a/security/keys/trusted-keys/trusted_dcp.c
-+++ b/security/keys/trusted-keys/trusted_dcp.c
-@@ -205,7 +205,7 @@ static int trusted_dcp_seal(struct trusted_key_payload *p, char *datablob)
- 	u8 *plain_blob_key;
- 
- 	blen = calc_blob_len(p->key_len);
--	if (blen > MAX_BLOB_SIZE)
-+	if (blen > p->blob_size)
- 		return -E2BIG;
- 
- 	plain_blob_key = kmalloc(AES_KEYSIZE_128, GFP_KERNEL);
-diff --git a/security/keys/trusted-keys/trusted_tee.c b/security/keys/trusted-keys/trusted_tee.c
-index 87ea549f7f0b..b669adab9f5c 100644
---- a/security/keys/trusted-keys/trusted_tee.c
-+++ b/security/keys/trusted-keys/trusted_tee.c
-@@ -79,8 +79,7 @@ static int trusted_tee_seal(struct trusted_key_payload *p, char *datablob)
- 	memset(&inv_arg, 0, sizeof(inv_arg));
- 	memset(&param, 0, sizeof(param));
- 
--	reg_shm = tee_shm_register_kernel_buf(pvt_data.ctx, p->key,
--					      sizeof(p->key) + sizeof(p->blob));
-+	reg_shm = tee_shm_register_kernel_buf(pvt_data.ctx, p->key, sizeof(p->key) + p->blob_size);
- 	if (IS_ERR(reg_shm)) {
- 		dev_err(pvt_data.dev, "shm register failed\n");
- 		ret = PTR_ERR(reg_shm);
-@@ -97,7 +96,7 @@ static int trusted_tee_seal(struct trusted_key_payload *p, char *datablob)
- 	param[0].u.memref.shm_offs = 0;
- 	param[1].attr = TEE_IOCTL_PARAM_ATTR_TYPE_MEMREF_OUTPUT;
- 	param[1].u.memref.shm = reg_shm;
--	param[1].u.memref.size = sizeof(p->blob);
-+	param[1].u.memref.size = p->blob_size;
- 	param[1].u.memref.shm_offs = sizeof(p->key);
- 
- 	ret = tee_client_invoke_func(pvt_data.ctx, &inv_arg, param);
-@@ -134,8 +133,7 @@ static int trusted_tee_unseal(struct trusted_key_payload *p, char *datablob)
- 	memset(&inv_arg, 0, sizeof(inv_arg));
- 	memset(&param, 0, sizeof(param));
- 
--	reg_shm = tee_shm_register_kernel_buf(pvt_data.ctx, p->key,
--					      sizeof(p->key) + sizeof(p->blob));
-+	reg_shm = tee_shm_register_kernel_buf(pvt_data.ctx, p->key, sizeof(p->key) + p->blob_size);
- 	if (IS_ERR(reg_shm)) {
- 		dev_err(pvt_data.dev, "shm register failed\n");
- 		ret = PTR_ERR(reg_shm);
-diff --git a/security/keys/trusted-keys/trusted_tpm1.c b/security/keys/trusted-keys/trusted_tpm1.c
-index a8dbe2cc77fd..338b9171ea8e 100644
---- a/security/keys/trusted-keys/trusted_tpm1.c
-+++ b/security/keys/trusted-keys/trusted_tpm1.c
-@@ -987,6 +987,7 @@ static void trusted_tpm_exit(void)
- 
- struct trusted_key_ops trusted_key_tpm_ops = {
- 	.migratable = 1, /* migratable by default */
-+	.max_blob_size = TPM_MAX_BLOB_SIZE,
- 	.init = trusted_tpm_init,
- 	.seal = trusted_tpm_seal,
- 	.unseal = trusted_tpm_unseal,
-diff --git a/security/keys/trusted-keys/trusted_tpm2.c b/security/keys/trusted-keys/trusted_tpm2.c
-index 9924184b8cd7..ee96f74ba57b 100644
---- a/security/keys/trusted-keys/trusted_tpm2.c
-+++ b/security/keys/trusted-keys/trusted_tpm2.c
-@@ -47,25 +47,21 @@ static int tpm2_key_encode(struct trusted_key_payload *payload,
- 			   const u8 *src, u32 len)
- {
- 	struct trusted_key_tpm *private = options->private;
--	const int SCRATCH_SIZE = PAGE_SIZE;
- 	u8 *scratch __free(kfree) = NULL;
- 	struct tpm2_key_context ctx;
--	u8 *work, *work1;
--	u8 *end_work;
-+	u8 *work, *end_work;
- 	int ret;
- 
- 	ret = tpm2_key_parse_blob(&ctx, src, len);
- 	if (ret)
- 		return ret == -E2BIG ? -EIO : ret;
- 
--	scratch = kmalloc(SCRATCH_SIZE, GFP_KERNEL);
-+	scratch = kmalloc(payload->blob_size, GFP_KERNEL);
- 	if (!scratch)
- 		return -ENOMEM;
- 
--	work = scratch;
--	end_work = scratch + SCRATCH_SIZE;
--
--	work = asn1_encode_oid(work, end_work, tpm2key_oid,
-+	end_work = scratch + payload->blob_size;
-+	work = asn1_encode_oid(scratch, end_work, tpm2key_oid,
- 			       asn1_oid_len(tpm2key_oid));
- 
- 	if (private->blobauth_len == 0) {
-@@ -78,31 +74,18 @@ static int tpm2_key_encode(struct trusted_key_payload *payload,
- 		work = asn1_encode_tag(work, end_work, 0, bool, w - bool);
- 	}
- 
--	/*
--	 * Assume both octet strings will encode to a 2 byte definite length
--	 *
--	 * Note: For a well behaved TPM, this warning should never
--	 * trigger, so if it does there's something nefarious going on
--	 */
--	if (WARN(work - scratch + ctx.pub_len + ctx.priv_len + 14 > SCRATCH_SIZE,
--		 "BUG: scratch buffer is too small")) {
--		return -EINVAL;
--	}
--
- 	work = asn1_encode_integer(work, end_work, private->keyhandle);
- 	work = asn1_encode_octet_string(work, end_work, ctx.pub, ctx.pub_len);
- 	work = asn1_encode_octet_string(work, end_work, ctx.priv, ctx.priv_len);
-+	if (IS_ERR(work))
-+		return PTR_ERR(work);
- 
--	work1 = payload->blob;
--	work1 = asn1_encode_sequence(work1, work1 + sizeof(payload->blob),
--				     scratch, work - scratch);
--	if (IS_ERR(work1)) {
--		ret = PTR_ERR(work1);
--		pr_err("BUG: ASN.1 encoder failed with %d\n", ret);
--		return ret;
--	}
-+	work = asn1_encode_sequence(payload->blob, payload->blob + payload->blob_size,
-+				    scratch, work - scratch);
-+	if (IS_ERR(work))
-+		return PTR_ERR(work);
- 
--	return work1 - payload->blob;
-+	return work - payload->blob;
- }
- 
- static int tpm2_key_decode(struct trusted_key_payload *payload,
-@@ -142,7 +125,7 @@ static int tpm2_key_decode(struct trusted_key_payload *payload,
- 	attrs = get_unaligned_be32(ctx->pub + 3 * sizeof(u16));
- 	payload->migratable = (attrs & fixed) != fixed;
- 
--	if (ctx->policy->count) {
-+	if (ctx->policy) {
- 		if (private->policyhandle)
- 			return -EINVAL;
- 		return tpm2_policy_verify(ctx);
-@@ -419,7 +402,8 @@ static int tpm2_load_cmd(struct tpm_chip *chip,
- 		goto out;
- 	}
- 
--	if (!IS_ENABLED(CONFIG_TCG_TPM2_HMAC) && !ctx->policy->auth_value)
-+	if (!IS_ENABLED(CONFIG_TCG_TPM2_HMAC) &&
-+	    (!ctx->policy || !ctx->policy->auth_value))
- 		goto out;
- 
- 	name_alg = get_unaligned_be16(ctx->pub + 2 * sizeof(u16));
-@@ -461,6 +445,7 @@ static int tpm2_unseal_cmd(struct tpm_chip *chip,
- {
- 	unsigned int min_len = payload->old_format ? MIN_KEY_SIZE : 1;
- 	const struct tpm2_policy *policy = ctx->policy;
-+	bool auth_value = policy && policy->auth_value;
- 	u32 policy_handle = private->policyhandle;
- 	struct tpm_buf *buf = tpm_chip_buf(chip);
- 	off_t offset = TPM_HEADER_SIZE;
-@@ -469,9 +454,8 @@ static int tpm2_unseal_cmd(struct tpm_chip *chip,
- 	u8 *data;
- 	int rc;
- 
--	if (policy->count) {
--		rc = tpm2_start_policy_session(chip, policy->auth_value,
--					       policy->hash_alg, &policy_handle);
-+	if (policy) {
-+		rc = tpm2_start_policy_session(chip, auth_value, policy->hash_alg, &policy_handle);
+ 	if (policy->nr_paths) {
+-		rc = tpm2_policy_or(policy, digest);
++		if (policy->nr_signers) {
++			rc = tpm2_policy_signer(policy, digest);
++			if (!rc)
++				rc = tpm2_policy_signed(policy);
++		} else if (policy->cmds[0].code == TPM2_CC_POLICY_OR) {
++			rc = tpm2_policy_or(policy, digest);
++		} else {
++			return -EINVAL;
++		}
  		if (rc)
  			return rc;
- 		rc = tpm2_policy_run(chip, policy, policy_handle);
-@@ -479,7 +463,7 @@ static int tpm2_unseal_cmd(struct tpm_chip *chip,
- 			goto out_session;
- 	}
- 
--	if (!policy->auth_value) {
-+	if (!auth_value) {
- 		rc = tpm2_start_auth_session(chip);
- 		if (rc)
- 			goto out_session;
-@@ -490,19 +474,19 @@ static int tpm2_unseal_cmd(struct tpm_chip *chip,
- 	if (rc)
- 		goto out_session;
- 
--	if (policy->auth_value || !policy_handle) {
-+	if (auth_value || !policy_handle) {
- 		u8 attrs = IS_ENABLED(CONFIG_TCG_TPM2_HMAC) ? TPM2_SA_ENCRYPT : 0;
- 
- 		tpm_buf_append_hmac_session(chip, attrs, private->blobauth,
- 					    private->blobauth_len);
- 	} else {
- 		/* Only external policy sessions can use PolicyPassword. */
--		unsigned int len = policy->count ? 0 : private->blobauth_len;
-+		unsigned int len = policy ? 0 : private->blobauth_len;
- 
- 		tpm_buf_append_u32(buf, 9 + len);
- 		tpm_buf_append_u32(buf, policy_handle);
- 		tpm_buf_append_u16(buf, 0);
--		tpm_buf_append_u8(buf, policy->count ? TPM2_SA_CONTINUE_SESSION : 0);
-+		tpm_buf_append_u8(buf, policy ? TPM2_SA_CONTINUE_SESSION : 0);
- 		tpm_buf_append_u16(buf, len);
- 		tpm_buf_append(buf, private->blobauth, len);
- 
-@@ -534,16 +518,18 @@ static int tpm2_unseal_cmd(struct tpm_chip *chip,
- 	}
- 	memcpy(payload->key, data, data_len);
- 	payload->key_len = data_len;
--	payload->has_policy = policy->count != 0;
-+	payload->has_policy = !!policy;
- 
- out_session:
--	if (policy->auth_value)
-+	if (auth_value)
- 		tpm2_end_auth_session(chip);
--	else if (policy->count)
-+	else if (policy)
- 		tpm2_flush_context(chip, policy_handle);
- 	return tpm_ret_to_err(rc);
+ 		i = 1;
+@@ -307,15 +407,107 @@ static bool tpm2_policy_mismatch(u32 code, int rc)
+ 	return code == TPM2_CC_POLICY_COUNTER_TIMER && rc == TPM2_RC_POLICY;
  }
  
-+DEFINE_FREE(tpm2_key_context, struct tpm2_key_context, kfree(_T.policy))
++static int tpm2_policy_load_signer(struct tpm_chip *chip,
++				   const struct tpm2_policy *policy, u32 *handle)
++{
++	const struct tpm2_policy_signer *signer = policy->signer;
++	u16 size = tcg_hash_digestsize(signer->alg);
++	struct tpm_buf *buf = tpm_chip_buf(chip);
++	const u8 *pub = policy->cmds[0].params;
++	u16 name_len = sizeof(u16) + size;
++	const u8 *rsp;
++	u32 key;
++	int rc;
 +
- /**
-  * tpm2_unseal_trusted() - unseal the payload of a trusted key
-  *
-@@ -557,12 +543,10 @@ int tpm2_unseal_trusted(struct tpm_chip *chip,
- 			struct trusted_key_payload *payload,
- 			struct trusted_key_options *options)
- {
-+	struct tpm2_key_context ctx __free(tpm2_key_context) = {};
- 	struct trusted_key_tpm *private = options->private;
--	struct tpm2_key_context ctx = {};
--	struct tpm2_policy policy = {};
- 	int rc;
- 
--	ctx.policy = &policy;
- 	rc = tpm2_key_decode(payload, private, &ctx);
- 	if (rc)
- 		return rc;
-diff --git a/security/keys/trusted-keys/trusted_tpm2_policy.c b/security/keys/trusted-keys/trusted_tpm2_policy.c
-index 2e870eab0fc0..68f76466e63b 100644
---- a/security/keys/trusted-keys/trusted_tpm2_policy.c
-+++ b/security/keys/trusted-keys/trusted_tpm2_policy.c
-@@ -21,12 +21,25 @@ int tpm2_key_policy_code(void *context, size_t hdrlen, unsigned char tag,
- {
- 	struct tpm2_key_context *ctx = context;
- 	struct tpm2_policy *policy;
-+	u32 code;
-+	int ret;
-+
-+	ret = tpm2_key_der_u32(value, vlen, &code);
-+	if (ret)
-+		return ret;
- 
- 	policy = ctx->policy;
--	if (policy->count >= ARRAY_SIZE(policy->cmds))
-+	if (!policy) {
-+		policy = kzalloc_obj(*policy);
-+		if (!policy)
-+			return -ENOMEM;
-+		ctx->policy = policy;
-+	} else if (policy->count >= ARRAY_SIZE(policy->cmds)) {
- 		return -E2BIG;
++	tpm_buf_reset(buf, TPM2_ST_NO_SESSIONS, TPM2_CC_LOAD_EXTERNAL);
++	tpm_buf_append_u16(buf, 0);
++	tpm_buf_append(buf, pub, signer->pub_len);
++	tpm_buf_append_u32(buf, TPM2_RH_OWNER);
++	rc = tpm_transmit_cmd(chip, sizeof(key), NULL);
++	if (rc)
++		return rc;
++	rsp = buf->data + TPM_HEADER_SIZE;
++	key = get_unaligned_be32(rsp);
++	if (tpm2_handle_mso(key) != TPM2_MSO_VOLATILE)
++		return -EFAULT;
++	if (buf->length != TPM_HEADER_SIZE + sizeof(key) + sizeof(u16) + name_len ||
++	    get_unaligned_be16(rsp + sizeof(key)) != name_len ||
++	    memcmp(rsp + sizeof(key) + sizeof(u16), signer->name, name_len)) {
++		tpm2_flush_context(chip, key);
++		return -EFAULT;
 +	}
- 
--	return tpm2_key_der_u32(value, vlen, &policy->cmds[policy->count].code);
-+	policy->cmds[policy->count].code = code;
++
++	*handle = key;
 +	return 0;
++}
++
++struct tpm2_verified_ticket {
++	__be16 tag;
++	__be32 hierarchy;
++	__be16 size;
++	u8 digest[TPM2_MAX_DIGEST_SIZE];
++} __packed;
++
++static int tpm2_policy_authorize(struct tpm_chip *chip,
++				 const struct tpm2_policy *policy, u32 handle,
++				 u32 key, unsigned int n)
++{
++	const struct tpm2_policy_cmd *sig = &policy->cmds[policy->end[n + 1] - 1];
++	const struct tpm2_policy_signer *signer = policy->signer;
++	const u8 *approved = signer->approved[signer->digest_index[n]];
++	const size_t header = offsetof(struct tpm2_verified_ticket, digest);
++	const u8 *ref = policy->cmds[0].params + signer->pub_len;
++	u16 size = tcg_hash_digestsize(signer->alg);
++	struct tpm_buf *buf = tpm_chip_buf(chip);
++	struct tpm2_verified_ticket ticket;
++	u16 name_len = sizeof(u16) + size;
++	u8 digest[TPM2_MAX_DIGEST_SIZE];
++	union tcg_hash_ctx hash;
++	u16 len;
++	int rc;
++
++	tpm2_policy_hash_ref(policy, &hash, signer->alg, approved, digest);
++
++	tpm_buf_reset(buf, TPM2_ST_NO_SESSIONS, TPM2_CC_VERIFY_SIGNATURE);
++	tpm_buf_append_u32(buf, key);
++	tpm_buf_append_u16(buf, size);
++	tpm_buf_append(buf, digest, size);
++	tpm_buf_append(buf, sig->params, sig->len);
++	rc = tpm_transmit_cmd(chip, header, NULL);
++	if (rc)
++		return rc;
++
++	len = tpm_buf_length(buf) - TPM_HEADER_SIZE;
++	if (len <= header || len > sizeof(ticket))
++		return -EFAULT;
++	memcpy(&ticket, buf->data + TPM_HEADER_SIZE, len);
++	if (be16_to_cpu(ticket.tag) != TPM2_ST_VERIFIED ||
++	    be32_to_cpu(ticket.hierarchy) != TPM2_RH_OWNER ||
++	    be16_to_cpu(ticket.size) != len - header)
++		return -EFAULT;
++
++	tpm_buf_reset(buf, TPM2_ST_NO_SESSIONS, TPM2_CC_POLICY_AUTHORIZE);
++	tpm_buf_append_u32(buf, handle);
++	tpm_buf_append_u16(buf, policy->digest_size);
++	tpm_buf_append(buf, approved, policy->digest_size);
++	tpm_buf_append(buf, ref, sizeof(u16) + signer->ref_len);
++	tpm_buf_append_u16(buf, name_len);
++	tpm_buf_append(buf, signer->name, name_len);
++	tpm_buf_append(buf, (const u8 *)&ticket, len);
++	return tpm_transmit_cmd(chip, 0, NULL);
++}
++
+ static int tpm2_policy_try_paths(struct tpm_chip *chip,
+ 				 const struct tpm2_policy *policy, u32 handle)
+ {
+ 	struct tpm_buf *buf = tpm_chip_buf(chip);
++	bool authorize = policy->nr_signers;
+ 	unsigned int n, i;
+ 	int rc = -EINVAL;
++	u32 key = 0;
+ 
+ 	for (n = 0; n < policy->nr_paths; n++) {
+-		unsigned int end = policy->end[n + 1];
++		unsigned int end = policy->end[n + 1] - authorize;
+ 
+ 		if (n) {
+ 			tpm_buf_reset(buf, TPM2_ST_NO_SESSIONS, TPM2_CC_POLICY_RESTART);
+@@ -327,15 +519,35 @@ static int tpm2_policy_try_paths(struct tpm_chip *chip,
+ 		for (i = policy->end[n]; i < end; i++) {
+ 			const struct tpm2_policy_cmd *cmd = &policy->cmds[i];
+ 
++			/* The TPM enforces PolicyCommandCode only at Unseal. */
++			if (cmd->code == TPM2_CC_POLICY_COMMAND_CODE &&
++			    get_unaligned_be32(cmd->params) != TPM2_CC_UNSEAL) {
++				rc = -EPERM;
++				break;
++			}
+ 			rc = tpm2_policy_assert(chip, policy, handle, cmd);
+ 			if (tpm2_policy_mismatch(cmd->code, rc))
+ 				break;
++			if (rc)
++				goto out_flush;
++		}
++		if (i != end)
++			continue;
++		if (!authorize)
++			break;
++		if (!key) {
++			rc = tpm2_policy_load_signer(chip, policy, &key);
+ 			if (rc)
+ 				return rc;
+ 		}
+-		if (i == end)
++		rc = tpm2_policy_authorize(chip, policy, handle, key, n);
++		if (rc <= 0 || tpm2_rc_value(rc) != TPM2_RC_SIGNATURE)
+ 			break;
+ 	}
++
++out_flush:
++	if (key)
++		tpm2_flush_context(chip, key);
+ 	return rc;
  }
  
- int tpm2_key_policy_params(void *context, size_t hdrlen, unsigned char tag,
-@@ -38,7 +51,7 @@ int tpm2_key_policy_params(void *context, size_t hdrlen, unsigned char tag,
+@@ -350,7 +562,7 @@ int tpm2_policy_run(struct tpm_chip *chip, const struct tpm2_policy *policy, u32
+ 			return rc;
+ 	}
  
- 	policy = ctx->policy;
- 	/* The preceding commandCode action caps the number of entries. */
--	if (vlen > MAX_BLOB_SIZE)
-+	if (vlen > TPM_MAX_BLOB_SIZE)
- 		return -E2BIG;
- 	cmd = &policy->cmds[policy->count];
- 	cmd->params = value;
+-	for (i = 0; i < policy->end[0]; i++) {
++	for (i = policy->nr_signers; i < policy->end[0]; i++) {
+ 		rc = tpm2_policy_assert(chip, policy, handle, &policy->cmds[i]);
+ 		if (rc)
+ 			return rc;
 diff --git a/security/keys/trusted-keys/trusted_tpm2_policy.h b/security/keys/trusted-keys/trusted_tpm2_policy.h
-index b5a4939cb568..0ec034fbd398 100644
+index 04e800f81c3a..4fc43c246516 100644
 --- a/security/keys/trusted-keys/trusted_tpm2_policy.h
 +++ b/security/keys/trusted-keys/trusted_tpm2_policy.h
-@@ -7,7 +7,7 @@
+@@ -5,9 +5,11 @@
+ #define TRUSTED_TPM2_POLICY_H
+ 
  #include <linux/errno.h>
++#include <linux/math.h>
  #include <linux/tpm.h>
  
--#define TPM2_MAX_POLICY_COMMANDS	8
-+#define TPM2_MAX_POLICY_COMMANDS	24
+ #define TPM2_MAX_POLICY_COMMANDS	24
++#define TPM2_MAX_POLICY_DIGESTS		DIV_ROUND_UP(TPM2_MAX_POLICY_COMMANDS, 2)
  
  struct tpm2_policy_cmd {
  	u32 code;
+@@ -15,6 +17,15 @@ struct tpm2_policy_cmd {
+ 	const u8 *params;
+ };
+ 
++struct tpm2_policy_signer {
++	u16 alg;
++	u16 pub_len;
++	u16 ref_len;
++	u8 name[TPM2_MAX_NAME_SIZE];
++	u8 approved[TPM2_MAX_POLICY_DIGESTS][TPM2_MAX_DIGEST_SIZE];
++	u8 digest_index[TPM2_MAX_POLICY_COMMANDS];
++};
++
+ struct tpm2_policy {
+ 	unsigned int count;
+ 	unsigned int nr_paths;
+@@ -23,7 +34,9 @@ struct tpm2_policy {
+ 	u16 digest_size;
+ 	u8 locality;
+ 	bool auth_value;
++	u8 nr_signers;
+ 	struct tpm2_policy_cmd cmds[TPM2_MAX_POLICY_COMMANDS];
++	struct tpm2_policy_signer signer[] __counted_by(nr_signers);
+ };
+ 
+ struct tpm2_key_context {
 -- 
 2.47.3
 
