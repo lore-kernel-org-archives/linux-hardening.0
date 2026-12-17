@@ -1,77 +1,80 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797487930;
-	b=3CQlcuR1kImHQIK/BUtbyLIDfi3sc4xWsPLum5qJtVu3N3bwDkIP/5zSR9/yst8cDQVZ
-	 i2SUKeETcfdd6nAodMIHxUUbxF8Xqq8sAXGDCncetvu7AjLBdmvssjPlNiNGXLIotR2HJ
-	 yPqemN7Rg+7IG0Zu4Bgx4EQkvhgQw0MhCIdgU9WcyxCzGuWcn2rFiREeSyJWr/8PbMiXB
-	 2Pxmv4Eud2YxDB8lKNHbtcAYsHvNLseHIqzwE8PivjMFY8nSJBjEog3fGqafpRDL9utpf
-	 pUKErYL/YAEm5FzU6BAheT9HFiyEqb6Yo0FGoKCDf0NaOZiSAMcD37soEJwhyrP3Uwg==
+	t=1797488108;
+	b=sLVZ9DbeW9qsXunfY4H7hGGrl1/I1S7E7WxwxZi7qk2o/re+6961rOgl3OAd0fRYSyI4
+	 ifacNaq1dDPpy/s9f2KqO/6D7niFfZJOAFH4pL/h8S+pISGVhNpkio/9Ysj357XYTZErP
+	 e017QND5mW1e16bgV90/V2eUTsrP4LICeEAyrAIz9aXT/gbx/7fmJnY5+/xIoCL85mSzA
+	 2X2svGVYRvzvbpy1dqFX5qeJh1s2xEm+Nd91iKxlKV9Z9p5QetcSk1aE4FgWChIZSyPgN
+	 9kxTXAi/AE0ANSQlSGw7MdjEZ2+6bf7H3f+YiMuDtQqqqVQHpZ0MDIiDWbktAEX7Nfw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797487930;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797488108;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=BWs75cl/H93r/2hZuwXxY/Ixf32zl2uZW8BEZ0AzYgw=;
-	b=s4uqvdbsW/8gVYL4I3Zlpn2uy1ria5nWBdEH4WX1uOHZ8viKsLI/G9hfNl8T1TK9OirJ
-	 KNytflaUb+oe8sXSFsB0dtmSoupIpWEGvoU5aVCBNvJI7x9o6szwumlfp9n1kXAeFJyYu
-	 iW4zKM4jTfKSSkSf/tPt/lTzFIV2mZBh3McRNVIPduBuXB0Hi5L69+YCSzNPNXXwXOb2b
-	 KMwwbE51d50k9k74VkWeSJ+gsYhN2Bh9zbUC5Kys10P2utcA7QbVd2DYUkrjFdCQrdstj
-	 z8QQfRL1Xq+Frnygdt8WjQKw1FoXV9d+eiC0AtpDAmaKVQcZ1NRk5QdemNp8AISjn+Q==
+	bh=8Yzu4D1QWCxtpI2K2sT0EhlhiIq6ZTBTTGtGchBRUcQ=;
+	b=459ukZlE5fjHjcIcda2x9+BHoCJA8UkHzkIM2qlAwxwvluevI02HbXEXq4yHQmh4Wb6c
+	 K8+e4d0p+PQL0hb+EDFJ9UV4XluJ4htB9kUaeBf7uh3Ngr9HyqnS3ZPfkVJC2PvnFOL90
+	 L+KRZxcxtKCUFWWC6E3kv6dKpZab7+JX9SPikAO2VUWXfTQ6C3/9LdwEBqiouw1+kROLN
+	 zwl0ftTcpMg94Og2Wq8WZr13jPRdRPBak9+eNjn7rQMOo2sutbRIfVdaN8RCO78WxkY9w
+	 7mEWxdImPVLOa2vEucTQZBJVwNoPID8HnHTzuLec8RIBE7eOELYA2XKc2oKBVfcJcaw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NkDZs4dk;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IxaSi7xZ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 602B2606A31D;
-	Thu, 17 Dec 2026 06:12:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 20CB6606A31D;
+	Thu, 17 Dec 2026 06:15:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NkDZs4dk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C14E21F00936;
-	Thu, 17 Dec 2026 06:12:09 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IxaSi7xZ
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 4396A1F00936;
+	Thu, 17 Dec 2026 06:15:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797487929;
-	bh=BWs75cl/H93r/2hZuwXxY/Ixf32zl2uZW8BEZ0AzYgw=;
+	s=k20260515; t=1797488108;
+	bh=8Yzu4D1QWCxtpI2K2sT0EhlhiIq6ZTBTTGtGchBRUcQ=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=NkDZs4dk/HKSRMzWIuIcZRVuzYy+O+6gUclRBWFpajyNNGBdWnar14Somei5Kagxj
-	 QLBdC4XiQJ4Oyb3Rks2i//3wteq1ofk11CBpC/MtQ0XuRMPdTn1TwX92kJ9nmMYn5j
-	 LXV5xWgn85xEcum9ZFe0QA6v0mmgATmVYxe7L2ov6wo1VwLSFOrdumefZhl7C6wGHq
-	 pvztPKuF722+s7/ESOyKDGZBXz5JVGUb4TgFunQj05QYvxNGSX3PNU2bzEKTQEV6Kd
-	 UcE9vMrKsDJ+ENoQebamQsod7fU4en7pT+VPCF6/4PfXHnLbbCvX67KKvykI0zRV9Z
-	 7n6edlrA7DbYg==
-Date: Wed, 16 Dec 2026 22:12:09 -0800
-From: Kees Cook <kees@kernel.org>
-To: Danilo Krummrich <dakr@kernel.org>
-Cc: Andy Shevchenko <andy@kernel.org>,
-	Bartosz Golaszewski <brgl@kernel.org>,
-	Alejandro Colomar <alx+linux-hardening@kernel.org>,
-	Alejandro Colomar <alx@kernel.org>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	linux-hardening@vger.kernel.org,
-	Krzysztof Kozlowski <krzk@kernel.org>,
-	"Maciej W. Rozycki" <macro@orcam.me.uk>,
-	Geert Uytterhoeven <geert@linux-m68k.org>,
-	Andreas Schwab <schwab@linux-m68k.org>,
-	Daniel Scally <djrscally@gmail.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Hans Verkuil <hverkuil-cisco@xs4all.nl>,
-	Heikki Krogerus <heikki.krogerus@linux.intel.com>,
-	Joe Perches <joe@perches.com>, Johan Hovold <johan@kernel.org>,
-	Laurent Pinchart <laurent.pinchart@ideasonboard.com>,
-	Len Brown <lenb@kernel.org>,
-	Linus Torvalds <torvalds@linux-foundation.org>,
-	Linus Walleij <linusw@kernel.org>,
-	Namhyung Kim <namhyung@kernel.org>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Sakari Ailus <sakari.ailus@linux.intel.com>,
-	Saravana Kannan <saravanak@kernel.org>,
-	Tom Zanussi <zanussi@kernel.org>, linux-acpi@vger.kernel.org,
-	driver-core@lists.linux.dev, linux-kernel@vger.kernel.org,
-	devicetree@vger.kernel.org, linux-gpio@vger.kernel.org
-Subject: Re: Ping^2: [PATCH v8 0/4] Add strprefix() and fix a bug with it
-Message-ID: <202612162211.49F25A7F0@keescook>
-References: <DNMJN76PUNIJ.26KSGYRP089N6@kernel.org>
+	b=IxaSi7xZDs7uhbX7rS8Z4oeIvcFhuuYWeR0r4z5W8cTI+MJcy+IFSZ2AFiUMS/BdK
+	 RReKDF1Qu1/vEhQbOuHwREJNHH1kT1KrkvMVEVJTBYrxySj8kfTjT7FHf6hNs9IkRI
+	 VKCRBb8labwybBay3h7HSEv0q+CrGi+za3/q8mrWOlFdJ/piLSHpPx9EIpNev7Vw2i
+	 Dh90WfQqEikcHgx6Fw8sitaZoQFqZ8xKV5hNDk+JEcPs71mehMc/dIwmxYfhwxReO4
+	 vcwxHTThfK9ekYAnRhwiHadGeyZ9V8UHgc2gQxe/xvEwqa3//19xvkWxp2Rv9IL+2w
+	 S/U3ndfTjswRA==
+Date: Thu, 17 Dec 2026 08:15:04 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: keyrings@vger.kernel.org
+Cc: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>,
+	linux-crypto@vger.kernel.org, linux-doc@vger.kernel.org,
+	linux-hardening@vger.kernel.org, linux-integrity@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
+	linux-security-module@vger.kernel.org,
+	Ahmad Fatoum <a.fatoum@pengutronix.de>,
+	Ard Biesheuvel <ardb@kernel.org>, David Gstir <david@sigma-star.at>,
+	David Howells <dhowells@redhat.com>,
+	Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
+	Eric Biggers <ebiggers@kernel.org>,
+	Eric Snowberg <eric.snowberg@oracle.com>,
+	"Gustavo A. R. Silva" <gustavoars@kernel.org>,
+	Hannes Reinecke <hare@kernel.org>,
+	James Bottomley <James.Bottomley@hansenpartnership.com>,
+	James Morris <jmorris@namei.org>,
+	"Jason A. Donenfeld" <Jason@zx2c4.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>, Jonathan Corbet <corbet@lwn.net>,
+	Kees Cook <kees@kernel.org>, Mimi Zohar <zohar@linux.ibm.com>,
+	Paul Moore <paul@paul-moore.com>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Peter Huewe <peterhuewe@gmx.de>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Roberto Sassu <roberto.sassu@huawei.com>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	sigma star Kernel Team <upstream+dcp@sigma-star.at>,
+	Sumit Garg <sumit.garg@kernel.org>
+Subject: Re: [PATCH v4 37/37] selftests: trusted-keys: Exercise TPMKey
+ policies and key recovery
+Message-ID: <ayN96CdUfQDO1Mxg@kernel.org>
+References: <20261217000802.3450604-1-jarkko@kernel.org>
+ <20261217000802.3450604-38-jarkko@kernel.org>
+ <ayN5yBOdiMQcgh_x@kernel.org>
 X-Mailing-List: linux-hardening@vger.kernel.org
 List-Id: <linux-hardening.vger.kernel.org>
 List-Post: <mailto:linux-hardening@vger.kernel.org>
@@ -83,23 +86,47 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <DNMJN76PUNIJ.26KSGYRP089N6@kernel.org>
+In-Reply-To: <ayN5yBOdiMQcgh_x@kernel.org>
 
-On Thu, Dec 17, 2026 at 12:25:32AM +0100, Danilo Krummrich wrote:
-> (Intentionally dropping In-Reply-To and References for visibility. I noticed
-> that some replies reference both the v1 and v8 cover letters, causing some mail
-> clients to thread v8 under v1.)
+On Thu, Dec 17, 2026 at 07:57:32AM +0200, Jarkko Sakkinen wrote:
+> On Thu, Dec 17, 2026 at 02:08:02AM +0200, Jarkko Sakkinen wrote:
+> > From: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
+> > 
+> > The TPM2 selftests do not exercise TPMKey policies through trusted keys.
+> > Test hierarchy parents, PolicyAuthValue, PolicyAuthorize and PolicyOR.
+> > Verify that recovered keys unlock dm-crypt volumes and restore EVM keys.
+> > 
+> > For modular trusted keys, also test recovery after reloading trusted.ko
+> > and rebinding the TPM driver.
+> > 
+> > Link: https://lore.kernel.org/r/20261214021420.1799762-1-jarkko@kernel.org/
+> > Link: https://lore.kernel.org/r/f93c6958f38149d82a46a205e94842cd69209dac.camel@HansenPartnership.com/
+> > Signed-off-by: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
 > 
-> On Mon Dec 14, 2026 at 9:47 AM CET, Bartosz Golaszewski wrote:
-> > I think it's not clear from the cover letter what the merging strategy is for
-> > this series. I'd suggest an Ack from Kees and have it go through the driver
-> > core tree but it's not explicitly said anywhere.
+> OK, so this could be whole a lot simpler if written in bash. I was just
+> in mindset that I could not use tpm2sh command in it, and this is why
+> the somewhat large C based kselftest.
 > 
-> Kees, if this is fine with you I'd queue this up in the driver-core tree.
+> If that is fine, I could do that, and this would become much more useful
+> for review purposes. It would of course have `command -v tpm2sh` as the
+> skip-gate.
+> 
+> This is something I wanted to do but somehow ended up into this odd
+> conclusion that I now regret.
+> 
+> I mean this is whole a lot more digestable and easier to cross-check:
+> 
+> 	id=$(tpm2sh load 40000001 --kernel volume -I volume.pem)
+> 	trap 'keyctl unlink "$id" @u' EXIT
+> 	sectors=$(blockdev --getsz /dev/vdc)
+> 	dmsetup create data --table \
+> 	        "0 $sectors crypt aes-xts-plain64 :64:trusted:volume 0 /dev/vdc"
+> 
+> 	# ...
 
-Yes, sorry for the delay! Go ahead. :)
+Another thing I regret was moving tpm_transmit_cmd but it does not
+really change anything functionally. It was just convenient during
+developing this but should have been reordered at the end (but I
+forgot).
 
-Reviewed-by: Kees Cook <kees@kernel.org>
-
--- 
-Kees Cook
+Br, Jarkko
