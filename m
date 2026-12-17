@@ -1,69 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797526036;
-	b=YwTIowlhUiYP+trwetDfXZOOmThwsDD+gdvj5bFlhqHYgLwGtFr9mwyVBSVYnMp3WegQ
-	 2l1XQylqXRbZu4C0844BG1konnLdLUsmrtsr59AxAc3VtF/NwYnm7dUjmyEYPewYbCz7D
-	 2cRmfqyPLL3sg0U/rkz7cCj7tS4KhXMr0tt2ShnuA8DFweIaDq6rtDakeelo0PD8SAJ8+
-	 YfibQep+1UWkZdcv7e4F/Jhh6nsCSNwaI7vU6gYWuJhnJbj3RnMkf8dCOSrnNFSVZ2EK9
-	 M1AqKd0tMSeQt9URnWrqYh5b5nBAtNqo4kpQaZJiTkEjs6E2mUjT5zZU3sV4/XB7dAg==
+	t=1797527500;
+	b=BNQL5qWc9320/huYHo1QjPSsPikQmtZF/faQ+JBYue129NZTZc64Rs0yzFbEhMMVx7n3
+	 2OFSDTMqpSe06d6+hAxcE2PNRGb7MvNGJR4+L/gRIoIt0iRMzngL7LHnkHKclteWx6ubE
+	 DH/Pai3yx8qqhod4UM9MS3EsdbOZL7oZ7RMkoRQhpf7CoRnzXe2uPsqjBS/qQxDTZNJ83
+	 eLbVNUAfwXI/ObLQuF79kuID1HeVE3DMkA71b60pwkBuAYkX2rPy/v1gH9tQ3t5hr5l30
+	 67wGOreQsQhR4FIhEAag0pQt1IEe+671GK/gBgU08Z2TX7DZSL4akI2uKf40//ciyGw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797526036;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=h67PGltCOf/FzINVGKaJa1+6YFJdmCjUQkG0CRaupUQ=;
-	b=N7eMVGL82YofDFMPDhRZj71FyY5FWTVcN//MkKCc3VwDjAUJBD5pNNtbZNrnTLm0Dvkc
-	 cVrPfAFaUg/CCRlyySkEvOx6FCxoXvccm+zJkzjOp5dHwI09Tyf2UAoLP4KNaSCZt29QB
-	 w3zQv4lM6EbpdONNnAslpGieWyUmVloNvuiAO/O0W/t/osp/gJR2vc38mdEKc27ijWW+W
-	 Ck8vAwLlKiFwpA99htarqflIlihgnNYFzddMXWXQDtG77rPcfwvrAAz4+pn+IbJ2LLpEX
-	 igQV/V4DYI6r00C/Zfqy5q0xNrdjfZwLzIjm9KhoMSdLJVMUX2xNncZJvqCv4uxGjAw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797527500;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=35qXbmEf6RDm8Brxx+9LrjQUcsp0iIFA/uK7xY7EgC8=;
+	b=4MaqyO1Iz9SJ024jtfGZaS8Tj1cXrtnZpUr+67wrmWvQQSsBQ9EuKcdr4r5RoTv7gtj6
+	 sgzPLKSMfQNIdoLvrhccZHup+uld38riShbZekCvRTDZs4dMCbsToirTfy3b4ASQh9gJz
+	 jLL8C43iCU+iPZwnHzAelIP8nFBu3SvLHEvC1w+vssToUUNQ4whgFEURY2eb0aXBgyqnX
+	 dA8/66Dw7EE+2hfhvAPkCRsdcO1IfNq8b4jxvsmaTH1VbqCsWalTaKHth+KyAIYViUTHi
+	 4Wt7FHuA7rvL6ORp8E9qB3vuy3u2KNX6zwTlb7eqR9DrRGDhV/WVd+wyxQM4b2b+ZEQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b+jQpZUd;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0qC3VjMP;
+	arc=none smtp.remote-ip=209.85.221.51
+Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id E1706606A31D;
-	Thu, 17 Dec 2026 16:47:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 110A960A3807
+	for <linux-hardening@vger.kernel.org>; Thu, 17 Dec 2026 17:11:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 110A960A3807
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b+jQpZUd
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id C05181F000D9;
-	Thu, 17 Dec 2026 16:47:14 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797526035;
-	bh=h67PGltCOf/FzINVGKaJa1+6YFJdmCjUQkG0CRaupUQ=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=b+jQpZUddrqn30H1/w9AZSRRW8Upy6/3EFocRTx0RNWyuibCsDumGrHwgKQanptuo
-	 2iMdkXK6fU0ogITGPQKmhucL0gK6ecGPSxTCcGYP7VbGY2LrZuo5lvSdvjA7Hfv+Cu
-	 5SyB66tryTyrQKtk4FRvKDdiB84VrzMUnaJPU7b1CxEK8ZuDL/PSR3oU7bbPR3eBul
-	 NPmcXx/qwdVEBI1j9IK8fpFjAHwUineHQgV23WplB2KTz5pONbKg94CLvY3bAiOP3w
-	 zIgC5+qQCkkpznOLJ1XFHRzsobFy6NnG2O2SHQyE017yesF8qwp1P0/5E//z38kayr
-	 3Jpt7Grn/6++A==
-Date: Thu, 17 Dec 2026 18:47:11 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: keyrings@vger.kernel.org
-Cc: jarkko.sakkinen@opinsys.fi, linux-crypto@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-hardening@vger.kernel.org,
-	linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	linux-security-module@vger.kernel.org, a.fatoum@pengutronix.de,
-	ardb@kernel.org, david@sigma-star.at, dhowells@redhat.com,
-	dmitry.kasatkin@gmail.com, ebiggers@kernel.org,
-	eric.snowberg@oracle.com, gustavoars@kernel.org, hare@kernel.org,
-	James.Bottomley@hansenpartnership.com, jmorris@namei.org,
-	Jason@zx2c4.com, jgg@ziepe.ca, corbet@lwn.net, kees@kernel.org,
-	zohar@linux.ibm.com, paul@paul-moore.com, kernel@pengutronix.de,
-	peterhuewe@gmx.de, rdunlap@infradead.org, roberto.sassu@huawei.com,
-	serge@hallyn.com, skhan@linuxfoundation.org,
-	upstream+dcp@sigma-star.at, sumit.garg@kernel.org
-Subject: Re: [PATCH v5 37/37] selftests: trusted-keys: Exercise TPMKey
- policies and key recovery
-Message-ID: <ayQSDzqPPEf38i9Q@kernel.org>
-References: <20261217000802.3450604-38-jarkko@kernel.org>
- <20261217074342.237968-1-jarkko@kernel.org>
- <ayOS3wBg816YgUDh@kernel.org>
- <ayOh0N0rA4LCcEUx@kernel.org>
- <ayP_88KSPe21y09f@kernel.org>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0qC3VjMP
+Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-498f5fa5103so580123f8f.2
+        for <linux-hardening@vger.kernel.org>; Thu, 17 Dec 2026 09:11:39 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797527498; x=1798132298; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=35qXbmEf6RDm8Brxx+9LrjQUcsp0iIFA/uK7xY7EgC8=;
+        b=0qC3VjMPRZA1kvoJT2tl1OXwHBR67/BGDrBz042U+xeCZbHZTldBH1zA6XLnffHO7x
+         55lTlA/4NMyjCuQf1xKb0yExsUb4mSl2DJFlsvMYJINffoiUDjdFoZufhGwoOTMxU8ak
+         W/XkS/Wi8zqWwTtIctuZLzGJxq6gFJpOy4sNm83p4KsR+bgycxbcgqGGuBGzUozXeD8R
+         u1R0QvuLXVFfG0iIj7SpyHB6vvdgZ5GegjheL/OpE/sRIaZ9AXfKxvHhSK59ei6/uFCU
+         1OpBgIJ7ybuDrqdMyah8/pdtwAR7tHOKlPAkfrFWQE4p6p/jdRrKRdhz7b/0d1ADYtZQ
+         0hYg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797527498; x=1798132298;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=35qXbmEf6RDm8Brxx+9LrjQUcsp0iIFA/uK7xY7EgC8=;
+        b=PvVeEyimtibKBjJKDZkxG1XHeRz+jSckkJ+hkUEJduUUS/YnAH8Fxw5r7Be9pi6sWY
+         MxaD/8rt22Oo+HTgbQghDG7LuyT8IGXTeE5yjtrhFSSv2cwfj28LhTb6hKoG5oviRPsX
+         vylDwUhGo9OvSe4Jl6Hsi0GgGafYc3gOyEAYzPTxzy7k82tLK4dLvO2NtX758is3K5wg
+         OtOga/cb4j+9fmWSbf4djCFbaNOKDh93S7Fm49UU9lepxrwSs6DyZV49hZdletm2Hn5s
+         hV5HHRbXlXaeoD5cehb0XFrYmfcHg7Xo6/AUfcAGp0+eOmNx2Ac34icSxxCOtHIsQX/Z
+         Lsmg==
+X-Forwarded-Encrypted: i=1; AL+hErEKN/Nkz0MbKCCxkzgAj/VsPJnB/eY6SYpMoARiR+BgzSQYfkSWY7ZA4UX9owF4ReToSnBrzfJ+el4jgyAdA7A=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGPv6oH3DLlo8mgFGonqZT+DQ+OnmsM+aT1iJ64mu/9N/ciTAuP
+	Pd0Qcqp8i5CVlBQmN/4IKRST0G8/hhaX+1jZYzm1V82j2tai6HRnk9z+uxEezYt1
+X-Gm-Gg: AZFdTZdvzbkbUpKomtcgEJNDvtuu5C6VpH82fSvpIcBE6nMa/zFjBQ/QpCM8Uuj0+Zu
+	Fj/oDrpOnZdMv2kx685+wAt34MbV0ppckspMj7ehNP2YRSm/mAzZ/OFBdBA8OESKACXGQrEJMN8
+	4XY/5cWhDxrtmuQEiMdmmIzfgOAYuM7JoBo6ZzcE4FMQiO3qbbGyVNXMaO8A2JUVJ0XLEsb36vP
+	1oak7WnNjjG+2LioAcIOnuuk113XawS859t+YtMeUT6qBZy3M/CMlPvbZQgftwaLFnWXEhJEB6r
+	f1TlqpMBGw1062M9VJhgNEq6n9tL/Dwf5B0cBui/1vM2lp5i0LCW6NswUCjHlWZ4pJdMkBFCMnO
+	XZwfqunlip6ps5ckDshU6O3ck5YkUPl0zZcHEFFcDJF+spBvTzAR/dopA11bq6Z8IxYK8H4kFx5
+	EJd61bhs2OifaUTxHp62VwiANpJTm/Ul5nCmDwrA28QaaPDqi7qGgMlBIj3/Qj8TtZa40tOjB6D
+	JACkO3h+EylVOJI1t7k5oc9OsCLLwje39IxU3FKVn4Kf3ces5efYYQGDLngVn9lniDQRzaKd2tL
+	kaKEBcOcd7uav98epCOutblqldxe7XeknKjYvoaRbDvI9CaOjLqCyV9pHMJ4flW+lp6zwhvStXA
+	PkUHg4+RgKmr4WaC+
+X-Received: by 2002:a05:6000:2012:b0:4b3:e605:1654 with SMTP id ffacd0b85a97d-4ec1da7efdbmr4457543f8f.52.1797527498211;
+        Thu, 17 Dec 2026 09:11:38 -0800 (PST)
+Received: from sagge.tailf1e5a2.ts.net ([2a01:4f8:1c19:6102::1])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ecb42d4653sm2896567f8f.50.2026.12.17.09.11.36
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 09:11:37 -0800 (PST)
+From: Christian Sagstetter <christian.sagstetter@gmail.com>
+To: netdev@vger.kernel.org
+Cc: "David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	David Heidelberg <david@ixit.cz>,
+	oe-linux-nfc@lists.linux.dev,
+	Kees Cook <kees@kernel.org>,
+	linux-hardening@vger.kernel.org
+Subject: [RFC net-next 0/3] net: Typed access to linear skb data
+Date: Thu, 17 Dec 2026 17:11:11 +0000
+Message-ID: <20261217171114.1457818-1-christian.sagstetter@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-hardening@vger.kernel.org
 List-Id: <linux-hardening.vger.kernel.org>
 List-Post: <mailto:linux-hardening@vger.kernel.org>
@@ -73,71 +103,56 @@ List-Unsubscribe: <mailto:linux-hardening+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hardening+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <ayP_88KSPe21y09f@kernel.org>
+Content-Transfer-Encoding: 8bit
 
-On Thu, Dec 17, 2026 at 05:30:00PM +0200, Jarkko Sakkinen wrote:
-> On Thu, Dec 17, 2026 at 10:48:20AM +0200, Jarkko Sakkinen wrote:
-> > On Thu, Dec 17, 2026 at 09:44:34AM +0200, Jarkko Sakkinen wrote:
-> > > On Thu, Dec 17, 2026 at 09:43:42AM +0200, Jarkko Sakkinen wrote:
-> > > > From: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
-> > > > 
-> > > > The TPM2 selftests do not exercise TPMKey policies through trusted keys.
-> > > > Test hierarchy parents, PolicyAuthValue, PolicyAuthorize and PolicyOR.
-> > > > Verify that recovered keys unlock dm-crypt volumes and restore EVM keys.
-> > > > 
-> > > > Use tpm2sh from Bash to build the policies and load the keys. Skip the
-> > > > tests if tpm2sh 1.4.6 or newer is unavailable.
-> > > > 
-> > > > For modular trusted keys, also test recovery after reloading trusted.ko
-> > > > and rebinding the TPM driver. Run these tests before dm-crypt pins
-> > > > trusted.ko and look up the default TPM again after a rebind.
-> > > > 
-> > > > Link: https://lore.kernel.org/r/20261214021420.1799762-1-jarkko@kernel.org/
-> > > > Link: https://lore.kernel.org/r/f93c6958f38149d82a46a205e94842cd69209dac.camel@HansenPartnership.com/
-> > > > Signed-off-by: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
-> > > 
-> > > This makes so much more sense.
-> > 
-> > Additional test [1].
-> > 
-> > serial_lookup()
-> > {
-> >        local key blob result
-> > 
-> >        key=$(add sealed "$seal")
-> >        blob=$(keyctl pipe "$key")
-> >        unlink "$key"
-> >        blob=$(with_policy "$blob" "$policy")
-> >        key=$(load_policy "serial-$$-$RANDOM" "$blob")
-> >        ring_contains "$key"
-> > 
-> >        keyctl setperm "$key" 0x0a000000
-> >        result=$(keyctl pipe "$key")
-> >        [[ $result == *"$policy"* ]]
-> >        if result=$(keyctl session - keyctl pipe "$key" 2>&1) ||
-> >           [[ $result != *'keyctl_read_alloc: Permission denied' ]]; then
-> >                echo 'Expected the other session to be denied access'
-> >                return 1
-> >        fi
-> >        unlink "$key"
-> > }
-> 
-> I'll post a new version because supporting signed policies via policy
-> subcommand was not a great idea.
-> 
-> Thus signed_policy() bash function was still a mess, and my first trial
-> for tpm2sh signed policies does not work in use.
-> 
-> I'll upgrade tpm2sh and then the patch set.
+A packet can have enough bytes for a header while only part of that
+header is directly accessible through skb->data. Kees Cook suggested
+tying that check to the type of the header in KSPP #140 [1].
 
-I'll do a new patch set version once I'll release tpm2h v1.5.
+This series proposes one accessor for callers that can reject a split
+header. It uses skb_pointer_if_linear() without pulling data, allocating
+storage or invalidating existing pointers. The call follows the same
+convention as kmalloc_obj(*ptr).
 
-tpm2sh v1.5 has better signed policy definition and also Windows support
-as someone contributed that to the project but it only lacks cli wiring,
-which I'm adding.
+	const struct nci_core_reset_ntf *ntf;
 
-Release pages will also contain prebuilt x64/arm64 Win32 executables.
+	ntf = skb_peek_data(skb, *ntf);
+	if (!ntf)
+		return -EINVAL;
 
-Br, Jarkko
+The four NFC conversions keep their existing error paths. Callers that
+need to handle split headers can continue to use skb_header_pointer()
+or pskb_may_pull(). No change to skb_pull_data() is needed here.
+
+Is the typed wrapper useful to netdev and NFC maintainers, or would
+you prefer to see skb_pointer_if_linear(skb, 0, sizeof(*ntf)) at each
+call site?
+
+On x86-64 User-Mode Linux with GCC 16.2, the .text section of ntf.o
+was 5031 bytes before the conversion, 5063 bytes with open-coded
+skb_headlen() checks and 5111 bytes with skb_peek_data(). The latter
+also checks the returned pointer for NULL. These are code sizes only.
+
+All 32 net_core KUnit tests and all eight virtual NCI selftests passed
+under User-Mode Linux. The affected objects built with W=1 under
+x86-64 allyesconfig and allmodconfig. No physical NFC device was used.
+
+I asked OpenAI Codex to implement the KSPP proposal using
+skb_pointer_if_linear(), convert one subsystem and cover the
+boundaries with KUnit. It drafted the code, tests, changelogs and
+cover letter, and ran the checks above.
+
+[1] https://github.com/KSPP/linux/issues/140
+
+Christian Sagstetter (3):
+  net: skbuff: Add skb_peek_data() for typed access to linear data
+  net: test: Check skb_peek_data() at the linear data boundary
+  NFC: nci: Use skb_peek_data() for notification headers
+
+ include/linux/skbuff.h | 15 +++++++++++++++
+ net/core/net_test.c    | 32 ++++++++++++++++++++++++++++++++
+ net/nfc/nci/ntf.c      | 20 ++++++++------------
+ 3 files changed, 55 insertions(+), 12 deletions(-)
+
+
+base-commit: 06497eda6e95608178ea0fa6a64214e4936ebee2
