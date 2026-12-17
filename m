@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797490420;
-	b=TQUC2SoQ10TJB2RsxFmgPfgqQw0up70FTE9WjxUJsEhtqvA4m6zfHhdhciVnCMBd8AUT
-	 pi7BwxRz3WKZNqObKTYvkfpEEfewYOFgs+VXNfCwmH0cydArv1qTjFruFGgOPEJxA37ec
-	 QJJq5VZ6uxD8afcWpbb+mzezdp54E6cnMM6kC60rulMAnQJpSjQ4HEKHBcH3yeOtgYuIQ
-	 UI824iy4K0Z5cP0FFIGum16E91Ur0fSZXXXc5p2IHQGlmJzXkAqrM9N473/i/DF+XY3ph
-	 z56rntHTSb/GZ6uZYavyj+67e6+m+6xOvb8EZHHLyMLrXt7HWu4Ei1UHT2a/LxKEzZw==
+	b=dBYCNZWcxJQz7dtql7GTdFzMwLDy5Rz2xA/i60DkPdY2CWErNuNtC1VK0jtN+AJKtbVQ
+	 vkKHQ8M6t+tC88nflDbBYlH1yPx3XvKGaJ+JWEwlmaSpIAJLSjDEzLcsWlAiLYBcL8Fl/
+	 1+jR/gGxNa1LEN1qxal6dRPn0EdLEWMatebBoMBK13fF874hpxmZ6VZxzZZCaPXhqY7sT
+	 GzbKXjwTglctASEDuy14sZapwVE8u+v3hzNTuoGGuqnwfjUT1tpV6afL3MoouzfI2qQE5
+	 AfiVMGgqs3z4MGhhNoox3sBb+he4BclIbsv9QIPzBfpDR5xKDqLOHimBTPkIfwQZ6WA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797490420;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:X-Developer-Signature:X-Developer-Key:
-	 Content-Transfer-Encoding;
-	bh=pCiawEVKIO2daBtudN7PlvOGcaZ9XMT19eE/7P1ObNs=;
-	b=sa6I6rbbXytLtTjX1CTHS8EwoQN7wtPGxrwM4wPh4BCLkGUgDsyDOuu4JsPx4BZZh0Yp
-	 B/IV1nv3NnipVbEC9YqugZqX0FpUr9J4o3cdGKry3Q1rID0fP3ufkzpIa3tKZ9Jt1kHvX
-	 2bz/7DQraGnwiPAzereKeFZ0PwgXyeHvhwLG8RL7fCwnt6sxnOA1eP/IpdY7obVZNtIdZ
-	 nhl71JJ5P2tRTuraDHoCiS9wwaYME7W7fGnz3C19ybACtI+Hh7LFyTV68wAHXAlJR2wMc
-	 B+i35lMYr+ZJ9RhN43+6aOafqD35Mc/7uAoNqw8SgsRpyuAtGrHXsBBZRf4HpH36SDA==
+	 In-Reply-To:References:MIME-Version:X-Developer-Signature:
+	 X-Developer-Key:Content-Transfer-Encoding;
+	bh=JZTOhnP0TSpsFCA8tC0PGChCVQGB6Zhr9vWERpPtAqY=;
+	b=DOLlbbDO5XIaXYuhyezBeO2DKbI7b8ycbjUMelGIip8QODtdxNV8zKdMXmX0XWNlhddR
+	 DCtzwjx4ZIke6KXbKfo8RX65zPBKdqQ6icWXcLe5hKR5dAfv79WTpYlfFrCAhaonP9s+J
+	 uz49rTVFmG4AorHKauCM6nYSikG/dyy4qd3nGxWM8uUr+qo7G2xccDucq8wt3QkCmZkRV
+	 niMooqPMCpiO47iYhHQ6nn8a0vNPx4tuLFzIlH/pT6aC2HQ4pZizMeGhHIXCYP2g53SEb
+	 AZTeTeUt12ZmSuxe5OsaczZw0tAx4R3MdqOGCb+nuYDORd7G8DAtk5PJfoo0hak7Eaw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aP8kLpar;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kUi30Oku;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BE16606A326
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BF60606A329
 	for <linux-hardening@vger.kernel.org>; Thu, 17 Dec 2026 06:53:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aP8kLpar
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B38F81F00936;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kUi30Oku
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C35711F01565;
 	Thu, 17 Dec 2026 06:53:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797490419;
-	bh=pCiawEVKIO2daBtudN7PlvOGcaZ9XMT19eE/7P1ObNs=;
-	h=From:To:Cc:Subject:Date;
-	b=aP8kLpar6FOkKwPiCPBBrH3GA2kk8XUuLSaxKmY/6TgvZorN1PnYv4KbnhOWi8DjI
-	 2zOAHDJUz6IlWrdYmqVZBVeQgT6EhNO8sr/sAGecpjO6qUnsZ1viTtMEgzwkbKUwYr
-	 CBO+WBpE7in8ehqlqOD6bP9TmunkE8G+nnkpumj5adTJoSbU0Vf0oWxbpTqkkt8+ZL
-	 g8w0/eNwV38Poem/owk9AsCj9vzkUSjTh+dW17bMUujm+44mla9dxTfCvMZ7/2ZSth
-	 WuWC24yIb8XQFKd0lmLc3QhiExK27Kjch0y5vm9sYUuyhM2abLRQLeaGEU2777Q/j5
-	 86p/1Y3U96w9w==
+	bh=JZTOhnP0TSpsFCA8tC0PGChCVQGB6Zhr9vWERpPtAqY=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=kUi30OkuNsTV32rLx1oH6vVmRqchJsk/thmQo/880oLrx90XnWoxz3HDtQH1S9jNs
+	 sHeW8aWhe/NoGlPMBtZ1ReBboRDDJvY1wuGE9iaNBIfa2hyh62besJWlBkn6w1FUIG
+	 vL/DVT1H7POIYfQi79ZFSDfRj4M6h9mfkuCnjjgDeo9eGU2Zfq4bdXbm9Fi4oSBtuv
+	 7CfEEZssaHMCNDXR47dQhuglo/vP6t16Ijykl4yPmDQApY7pihbHUB8s7A6vhbjnI5
+	 Kl3Uxb9n5JcL8MKwqDauuPtxt7zSMLyb40MpLrc/HSMW4gs4v8qRaqpr2yVgXwvuRH
+	 ZkIjagJ/76W6g==
 From: Kees Cook <kees@kernel.org>
 To: Andrea Pinski <andrew.pinski@oss.qualcomm.com>
 Cc: Kees Cook <kees@kernel.org>,
@@ -73,10 +73,12 @@ Cc: Kees Cook <kees@kernel.org>,
 	Constable Scott D <scott.d.constable@intel.com>,
 	Siddhesh Poyarekar <siddhesh@gotplt.org>,
 	David Malcolm <dmalcolm@redhat.com>
-Subject: [PATCH v18 0/7] Introduce Kernel Control Flow Integrity ABI [PR107048]
-Date: Wed, 16 Dec 2026 22:53:30 -0800
-Message-ID: <20261217065331.too.717-kees@kernel.org>
+Subject: [PATCH v18 2/7] kcfi: Add core Kernel Control Flow Integrity infrastructure
+Date: Wed, 16 Dec 2026 22:53:32 -0800
+Message-ID: <20261217065339.314033-2-kees@kernel.org>
 X-Mailer: git-send-email 2.55.0
+In-Reply-To: <20261217065331.too.717-kees@kernel.org>
+References: <20261217065331.too.717-kees@kernel.org>
 X-Mailing-List: linux-hardening@vger.kernel.org
 List-Id: <linux-hardening.vger.kernel.org>
 List-Post: <mailto:linux-hardening@vger.kernel.org>
@@ -86,249 +88,1573 @@ List-Unsubscribe: <mailto:linux-hardening+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hardening+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=13793; i=kees@kernel.org; h=from:subject:message-id; bh=Wu89a7FkLyvsoIXJZHUko6qewUHeoDKPNscC1Ey2Oys=; b=owGbwMvMwCVmps19z/KJym7G02pJDNnKbe/2i588Xjjr0ZulZ6Z9mqWzNUS9SyAvuW6VXpX7M m2RSc7+HaUsDGJcDLJiiixBdu5xLh5v28Pd5yrCzGFlAhnCwMUpABP5LcLIsEQuQqLP6tq+zrrp 58+HHvq2nvv6Z9OOqREfVWQ0WuKN9zP8zz5j/uiCrrvIHm7TzgveOjve7WS8eDbHzyLmkOG+ngW e/AA=
+X-Developer-Signature: v=1; a=openpgp-sha256; l=62868; i=kees@kernel.org; h=from:subject; bh=gHhMKnkn8sS8fZrqqZpDNYJMZRblGbYvnLGSsp+A7Us=; b=owGbwMvMwCVmps19z/KJym7G02pJDNnKbe8vnEyNTz5//v7704pnFmt+6psxq1+nffVvm7pEJ b438Yq1HaUsDGJcDLJiiixBdu5xLh5v28Pd5yrCzGFlAhnCwMUpABMRF2X473GGr+6TnO/kZybz d3NqTv881ZhpgfLMC/6CG2Zekpt56z3DHy7JvcpZpVzbOOPe2693t97ztvHP5eSXXZ0Xtt68bxb eywQA
 X-Developer-Key: i=kees@kernel.org; a=openpgp; fpr=A5C3F68F229DD60F723E6E138972F4DFDC6DC026
 Content-Transfer-Encoding: 8bit
 
-Hi,
+Implements the Linux Kernel Control Flow Integrity ABI, which provides a
+function prototype based forward edge control flow integrity protection
+by instrumenting every indirect call to check for a hash value before
+the target function address. If the hash at the call site and the hash
+at the target do not match, execution will trap.
 
-This series implements[1][2] the Linux Kernel Control Flow Integrity
-ABI, which provides a function prototype based forward edge control flow
-integrity protection by instrumenting every indirect call to check for
-a hash value before the target function address. If the hash at the call
-site and the hash at the target do not match, execution will trap.
+See the start of kcfi.cc for design details.
 
-Regarding the recent AI policy[3], I appear to be compliant, though the
-use of the Assisted-by tag doesn't distinguish between the human code and
-the AI-assisted work in a single patch. I used LLMs to help me research
-the GCC codebase, debug crashes, minimize PoCs, generate test cases,
-construct and run my multiple architecture build and test orchestration,
-and perform code reviews. Based on the feedback from Cauldron[4], I've
-included the tag on every patch that carries tests.
+gcc/ChangeLog:
 
-As before, I'd really like to be in a position where more people can
-test with GCC snapshots, etc, and there can be some follow-up patches
-if(when) people find issues.
+	* kcfi.h: New file with KCFI public interface declarations.
+	* kcfi.cc: New file implementing Kernel Control Flow Integrity
+	infrastructure.
+	* Makefile.in (OBJS): Add kcfi.o.
+	* flag-types.h (enum sanitize_code): Add SANITIZE_KCFI.
+	* gimple.h (enum gf_mask): Add GF_CALL_INLINED_FROM_KCFI_NOSANTIZE.
+	(gimple_call_set_inlined_from_kcfi_nosantize): New function.
+	(gimple_call_inlined_from_kcfi_nosantize_p): New function.
+	* df-scan.cc (df_uses_record): Add KCFI case to handle KCFI RTL
+	patterns and process wrapped RTL.
+	* doc/extend.texi: Update nocf_check for kcfi.
+	* doc/invoke.texi (fsanitize=kcfi): Add documentation for KCFI
+	sanitizer option.
+	* doc/tm.texi.in: Add Kernel Control Flow Integrity section with
+	TARGET_KCFI_SUPPORTED, TARGET_KCFI_MASK_TYPE_ID,
+	TARGET_KCFI_EMIT_TYPE_ID, TARGET_KCFI_NOP_SIZE hooks.
+	* doc/tm.texi: Regenerate.
+	* final.cc (call_from_call_insn): Add KCFI case to handle
+	KCFI-wrapped calls. Add kcfi_next_labelno().
+	* opts.cc (sanitizer_opts): Add kcfi entry.
+	(parse_sanitizer_options): Exclude SANITIZE_KCFI from
+	-fsanitize-recover=all.
+	* rtl.def (KCFI): Add new RTL code for KCFI instrumentation.
+	* rtlanal.cc (reg_referenced_p): Add KCFI case.
+	* target.def: Add KCFI target hooks.
+	* toplev.cc (process_options): Add KCFI option processing.
+	* tree-inline.cc (copy_bb): Handle KCFI no_sanitize attribute
+	propagation during inlining.
+	* tree-ssa-tail-merge.cc: Include kcfi.h.
+	(gimple_equal_p): Don't treat calls that get different KCFI
+	checks as equal.
+	* varasm.cc (assemble_start_function): Emit KCFI preambles,
+	aligned to at least 4 bytes.
+	(assemble_external_real): Emit KCFI typeid symbols.
+	(default_elf_asm_named_section): Handle .kcfi_traps using
+	SECTION_LINK_ORDER flag.
 
-Thanks!
+gcc/c-family/ChangeLog:
 
--Kees
+	* c-attribs.cc: Include asan.h.
+	(handle_nocf_check_attribute): Enable nocf_check under kcfi.
+	(handle_patchable_function_entry_attribute): Add error for using
+	patchable_function_entry attribute with -fsanitize=kcfi.
 
-Changes since v17[5]:
-
- - Rebase to latest master.
- - 1/7: use qualifier_set (.has, .without) for type qualifiers, which
-   trunk no longer represents as int.
- - 2/7: kcfi.h no longer includes other headers, and its prototypes
-   drop parameter names (Jeff)
- - 2/7: explain in kcfi.cc why the check and call are emitted as one unit
-   by each target (Jeff)
- - 4/7-7/7: hold the type ID as a HOST_WIDE_INT, not uint32_t (Jeff)
- - 3/7: test that a speculative direct call made by indirect call
-   profiling keeps the KCFI check on its indirect fallback (Jeff)
- - 2/7: under LTO, reject translation units that weren't compiled as C
-   (a C++ object linked with -fsanitize=kcfi crashed the compiler) (Jeff)
- - 2/7: align functions with a KCFI preamble to at least 4 bytes, as
-   Clang does; RISC-V with C and Thumb at -Os could misalign the type ID
-   load (Jeff)
- - 2/7, 7/7: new TARGET_KCFI_NOP_SIZE hook for the size the assembler
-   emits; with C, RISC-V prefix NOPs are 2-byte c.nop, so call sites
-   loaded the type ID from the wrong offset (Jeff)
- - 7/7: drop .option norelax/norvc around the check sequence: nothing in
-   it can be relaxed, and the kernel decodes the compressed forms;
-   matches Clang (Jeff)
- - 1/7: __builtin_linux_abi_kcfi_hash returns a 32-bit unsigned type
-   whatever the size of int, as documented (Jeff's host-type review)
- - 2/7, 4/7: name the 4-byte type ID size instead of sizeof (uint32_t),
-   and use int and unsigned int, not uint8_t and uint32_t, for the x86
-   arity and register number (Jeff's host-type review)
- - 3/7: kcfi-cold-partition.c also covers a cold function with an
-   explicit section (Jeff's cold-partition question)
-
-[1] https://gcc.gnu.org/bugzilla/show_bug.cgi?id=107048
-[2] https://github.com/KSPP/linux/issues/369
-[3] https://gcc.gnu.org/ai-policy.html
-[4] https://outflux.net/slides/2026/cauldron/gcc-kcfi.pdf
-[5] https://inbox.sourceware.org/gcc-patches/20261005154028.out.839-kees@kernel.org/
-
-Kees Cook (7):
-  kcfi: Introduce KCFI typeinfo mangling API
-  kcfi: Add core Kernel Control Flow Integrity infrastructure
-  kcfi: Add regression test suite
-  x86: Add x86_64 Kernel Control Flow Integrity implementation
-  aarch64: Add AArch64 Kernel Control Flow Integrity implementation
-  arm: Add ARM 32-bit Kernel Control Flow Integrity implementation
-  riscv: Add RISC-V Kernel Control Flow Integrity implementation
-
- gcc/kcfi.h                                    |   74 ++
- gcc/kcfi.cc                                   |  735 +++++++++++
- gcc/config/aarch64/aarch64-protos.h           |    3 +
- gcc/config/arm/arm-protos.h                   |    4 +
- gcc/config/i386/i386-protos.h                 |    2 +-
- gcc/config/i386/i386.h                        |    3 +-
- gcc/config/riscv/riscv-protos.h               |    3 +
- gcc/config/aarch64/aarch64.md                 |   66 +
- gcc/config/arm/arm.md                         |   62 +
- gcc/config/i386/i386.md                       |   63 +-
- gcc/config/riscv/riscv.md                     |   76 +-
- gcc/config/aarch64/aarch64.cc                 |  127 ++
- gcc/config/arm/arm.cc                         |  215 +++-
- gcc/config/i386/i386-expand.cc                |   28 +-
- gcc/config/i386/i386.cc                       |  208 +++-
- gcc/config/riscv/riscv.cc                     |  200 +++
- gcc/doc/extend.texi                           |  141 +++
- gcc/doc/invoke.texi                           |  143 +++
- gcc/doc/tm.texi                               |   44 +
- .../gcc.dg/kcfi-compat/kcfi-compat.exp        |   87 ++
- gcc/testsuite/gcc.dg/kcfi/kcfi.exp            |   51 +
- gcc/testsuite/lib/target-supports.exp         |   14 +
- .../gcc.dg/builtin-typeinfo-bitint.c          |   82 ++
- gcc/testsuite/gcc.dg/builtin-typeinfo-c23.c   |   72 ++
- .../gcc.dg/builtin-typeinfo-errors.c          |   28 +
- gcc/testsuite/gcc.dg/builtin-typeinfo-fixed.c |   58 +
- gcc/testsuite/gcc.dg/builtin-typeinfo.c       |  433 +++++++
- .../gcc.dg/kcfi-compat/kcfi-indirect-1.h      |   26 +
- .../gcc.dg/kcfi-compat/kcfi-indirect-1_main.c |   22 +
- .../gcc.dg/kcfi-compat/kcfi-indirect-1_x.c    |   43 +
- .../gcc.dg/kcfi-compat/kcfi-indirect-1_y.c    |   40 +
- .../gcc.dg/kcfi/kcfi-aarch64-branch-range.c   |   29 +
- .../gcc.dg/kcfi/kcfi-aarch64-ilp32.c          |    7 +
- .../kcfi/kcfi-aarch64-insn-length-sls.c       |   32 +
- .../gcc.dg/kcfi/kcfi-aarch64-insn-length.c    |   38 +
- gcc/testsuite/gcc.dg/kcfi/kcfi-adjacency.c    |  142 +++
- gcc/testsuite/gcc.dg/kcfi/kcfi-arm-fixed-ip.c |   15 +
- .../gcc.dg/kcfi/kcfi-arm-fixed-r12.c          |   15 +
- .../gcc.dg/kcfi/kcfi-arm-sibcall-r3.c         |   50 +
- .../kcfi/kcfi-arm-thumb-preamble-align.c      |   11 +
- gcc/testsuite/gcc.dg/kcfi/kcfi-asm-name.c     |   16 +
- gcc/testsuite/gcc.dg/kcfi/kcfi-basics.c       |  168 +++
- gcc/testsuite/gcc.dg/kcfi/kcfi-call-sharing.c |   95 ++
- .../gcc.dg/kcfi/kcfi-cold-partition.c         |  138 +++
- .../gcc.dg/kcfi/kcfi-complex-addressing.c     |  206 ++++
- .../gcc.dg/kcfi/kcfi-direct-call-shapes.c     |   36 +
- .../gcc.dg/kcfi/kcfi-ipa-robustness.c         |   54 +
- gcc/testsuite/gcc.dg/kcfi/kcfi-lto-offset.c   |   27 +
- .../gcc.dg/kcfi/kcfi-move-preservation.c      |  138 +++
- .../gcc.dg/kcfi/kcfi-no-sanitize-inline.c     |  100 ++
- gcc/testsuite/gcc.dg/kcfi/kcfi-no-sanitize.c  |   41 +
- .../gcc.dg/kcfi/kcfi-offset-validation.c      |   40 +
- .../gcc.dg/kcfi/kcfi-patchable-entry-only.c   |   64 +
- .../gcc.dg/kcfi/kcfi-patchable-incompatible.c |    7 +
- .../gcc.dg/kcfi/kcfi-patchable-large.c        |   60 +
- .../gcc.dg/kcfi/kcfi-patchable-medium.c       |   66 +
- .../gcc.dg/kcfi/kcfi-patchable-prefix-only.c  |   67 ++
- .../gcc.dg/kcfi/kcfi-qualified-params.c       |   58 +
- gcc/testsuite/gcc.dg/kcfi/kcfi-riscv-32bit.c  |    7 +
- .../gcc.dg/kcfi/kcfi-riscv-fixed-t1.c         |    7 +
- .../gcc.dg/kcfi/kcfi-riscv-fixed-t2.c         |    7 +
- .../gcc.dg/kcfi/kcfi-riscv-fixed-t3.c         |    7 +
- .../gcc.dg/kcfi/kcfi-riscv-patchable-norvc.c  |   23 +
- .../gcc.dg/kcfi/kcfi-riscv-preamble-align.c   |    8 +
- gcc/testsuite/gcc.dg/kcfi/kcfi-runtime.c      |  276 +++++
- gcc/testsuite/gcc.dg/kcfi/kcfi-tail-calls.c   |  144 +++
- .../gcc.dg/kcfi/kcfi-tail-merge-run.c         |   54 +
- gcc/testsuite/gcc.dg/kcfi/kcfi-tail-merge.c   |   36 +
- .../gcc.dg/kcfi/kcfi-trap-encoding.c          |   89 ++
- .../gcc.dg/kcfi/kcfi-trap-section-per-func.c  |   23 +
- gcc/testsuite/gcc.dg/kcfi/kcfi-trap-section.c |   29 +
- gcc/testsuite/gcc.dg/kcfi/kcfi-x86-32bit.c    |    7 +
- gcc/testsuite/gcc.dg/kcfi/kcfi-x86-arity.c    |   93 ++
- .../gcc.dg/kcfi/kcfi-x86-endbr-collision.c    |   55 +
- .../gcc.dg/kcfi/kcfi-x86-fixed-r10.c          |    7 +
- .../gcc.dg/kcfi/kcfi-x86-fixed-r11.c          |    7 +
- .../gcc.dg/kcfi/kcfi-x86-retpoline-r11.c      |   40 +
- gcc/testsuite/gcc.dg/pch/kcfi-1.c             |   50 +
- gcc/testsuite/gcc.dg/pch/kcfi-1.hs            |   20 +
- .../gcc.dg/tree-prof/kcfi-speculative-call.c  |   50 +
- gcc/Makefile.in                               |    3 +
- gcc/c-family/c-common.h                       |    1 +
- gcc/flag-types.h                              |    2 +
- gcc/gimple.h                                  |   22 +
- gcc/kcfi-typeinfo.h                           |   31 +
- gcc/selftest.h                                |    1 +
- gcc/c-family/c-attribs.cc                     |   17 +-
- gcc/c-family/c-common.cc                      |    2 +
- gcc/c/c-parser.cc                             |   73 ++
- gcc/common.opt                                |    8 +
- gcc/df-scan.cc                                |    7 +
- gcc/doc/tm.texi.in                            |   14 +
- gcc/final.cc                                  |   17 +
- gcc/kcfi-typeinfo.cc                          | 1072 +++++++++++++++++
- gcc/opts.cc                                   |    5 +-
- gcc/rtl.def                                   |    6 +
- gcc/rtlanal.cc                                |    5 +
- gcc/selftest-run-tests.cc                     |    1 +
- gcc/target.def                                |   53 +
- gcc/toplev.cc                                 |   12 +
- gcc/tree-inline.cc                            |   10 +
- gcc/tree-ssa-tail-merge.cc                    |    6 +
- gcc/varasm.cc                                 |   48 +-
- 103 files changed, 7273 insertions(+), 55 deletions(-)
+Signed-off-by: Kees Cook <kees@kernel.org>
+---
+ gcc/kcfi.h                 |  74 ++++
+ gcc/kcfi.cc                | 735 +++++++++++++++++++++++++++++++++++++
+ gcc/doc/extend.texi        |  42 +++
+ gcc/doc/invoke.texi        |  41 +++
+ gcc/doc/tm.texi            |  44 +++
+ gcc/Makefile.in            |   2 +
+ gcc/flag-types.h           |   2 +
+ gcc/gimple.h               |  22 ++
+ gcc/c-family/c-attribs.cc  |  17 +-
+ gcc/df-scan.cc             |   7 +
+ gcc/doc/tm.texi.in         |  14 +
+ gcc/final.cc               |  17 +
+ gcc/opts.cc                |   4 +-
+ gcc/rtl.def                |   6 +
+ gcc/rtlanal.cc             |   5 +
+ gcc/target.def             |  53 +++
+ gcc/toplev.cc              |  12 +
+ gcc/tree-inline.cc         |  10 +
+ gcc/tree-ssa-tail-merge.cc |   6 +
+ gcc/varasm.cc              |  48 ++-
+ 20 files changed, 1149 insertions(+), 12 deletions(-)
  create mode 100644 gcc/kcfi.h
  create mode 100644 gcc/kcfi.cc
- create mode 100644 gcc/testsuite/gcc.dg/kcfi-compat/kcfi-compat.exp
- create mode 100644 gcc/testsuite/gcc.dg/kcfi/kcfi.exp
- create mode 100644 gcc/testsuite/gcc.dg/builtin-typeinfo-bitint.c
- create mode 100644 gcc/testsuite/gcc.dg/builtin-typeinfo-c23.c
- create mode 100644 gcc/testsuite/gcc.dg/builtin-typeinfo-errors.c
- create mode 100644 gcc/testsuite/gcc.dg/builtin-typeinfo-fixed.c
- create mode 100644 gcc/testsuite/gcc.dg/builtin-typeinfo.c
- create mode 100644 gcc/testsuite/gcc.dg/kcfi-compat/kcfi-indirect-1.h
- create mode 100644 gcc/testsuite/gcc.dg/kcfi-compat/kcfi-indirect-1_main.c
- create mode 100644 gcc/testsuite/gcc.dg/kcfi-compat/kcfi-indirect-1_x.c
- create mode 100644 gcc/testsuite/gcc.dg/kcfi-compat/kcfi-indirect-1_y.c
- create mode 100644 gcc/testsuite/gcc.dg/kcfi/kcfi-aarch64-branch-range.c
- create mode 100644 gcc/testsuite/gcc.dg/kcfi/kcfi-aarch64-ilp32.c
- create mode 100644 gcc/testsuite/gcc.dg/kcfi/kcfi-aarch64-insn-length-sls.c
- create mode 100644 gcc/testsuite/gcc.dg/kcfi/kcfi-aarch64-insn-length.c
- create mode 100644 gcc/testsuite/gcc.dg/kcfi/kcfi-adjacency.c
- create mode 100644 gcc/testsuite/gcc.dg/kcfi/kcfi-arm-fixed-ip.c
- create mode 100644 gcc/testsuite/gcc.dg/kcfi/kcfi-arm-fixed-r12.c
- create mode 100644 gcc/testsuite/gcc.dg/kcfi/kcfi-arm-sibcall-r3.c
- create mode 100644 gcc/testsuite/gcc.dg/kcfi/kcfi-arm-thumb-preamble-align.c
- create mode 100644 gcc/testsuite/gcc.dg/kcfi/kcfi-asm-name.c
- create mode 100644 gcc/testsuite/gcc.dg/kcfi/kcfi-basics.c
- create mode 100644 gcc/testsuite/gcc.dg/kcfi/kcfi-call-sharing.c
- create mode 100644 gcc/testsuite/gcc.dg/kcfi/kcfi-cold-partition.c
- create mode 100644 gcc/testsuite/gcc.dg/kcfi/kcfi-complex-addressing.c
- create mode 100644 gcc/testsuite/gcc.dg/kcfi/kcfi-direct-call-shapes.c
- create mode 100644 gcc/testsuite/gcc.dg/kcfi/kcfi-ipa-robustness.c
- create mode 100644 gcc/testsuite/gcc.dg/kcfi/kcfi-lto-offset.c
- create mode 100644 gcc/testsuite/gcc.dg/kcfi/kcfi-move-preservation.c
- create mode 100644 gcc/testsuite/gcc.dg/kcfi/kcfi-no-sanitize-inline.c
- create mode 100644 gcc/testsuite/gcc.dg/kcfi/kcfi-no-sanitize.c
- create mode 100644 gcc/testsuite/gcc.dg/kcfi/kcfi-offset-validation.c
- create mode 100644 gcc/testsuite/gcc.dg/kcfi/kcfi-patchable-entry-only.c
- create mode 100644 gcc/testsuite/gcc.dg/kcfi/kcfi-patchable-incompatible.c
- create mode 100644 gcc/testsuite/gcc.dg/kcfi/kcfi-patchable-large.c
- create mode 100644 gcc/testsuite/gcc.dg/kcfi/kcfi-patchable-medium.c
- create mode 100644 gcc/testsuite/gcc.dg/kcfi/kcfi-patchable-prefix-only.c
- create mode 100644 gcc/testsuite/gcc.dg/kcfi/kcfi-qualified-params.c
- create mode 100644 gcc/testsuite/gcc.dg/kcfi/kcfi-riscv-32bit.c
- create mode 100644 gcc/testsuite/gcc.dg/kcfi/kcfi-riscv-fixed-t1.c
- create mode 100644 gcc/testsuite/gcc.dg/kcfi/kcfi-riscv-fixed-t2.c
- create mode 100644 gcc/testsuite/gcc.dg/kcfi/kcfi-riscv-fixed-t3.c
- create mode 100644 gcc/testsuite/gcc.dg/kcfi/kcfi-riscv-patchable-norvc.c
- create mode 100644 gcc/testsuite/gcc.dg/kcfi/kcfi-riscv-preamble-align.c
- create mode 100644 gcc/testsuite/gcc.dg/kcfi/kcfi-runtime.c
- create mode 100644 gcc/testsuite/gcc.dg/kcfi/kcfi-tail-calls.c
- create mode 100644 gcc/testsuite/gcc.dg/kcfi/kcfi-tail-merge-run.c
- create mode 100644 gcc/testsuite/gcc.dg/kcfi/kcfi-tail-merge.c
- create mode 100644 gcc/testsuite/gcc.dg/kcfi/kcfi-trap-encoding.c
- create mode 100644 gcc/testsuite/gcc.dg/kcfi/kcfi-trap-section-per-func.c
- create mode 100644 gcc/testsuite/gcc.dg/kcfi/kcfi-trap-section.c
- create mode 100644 gcc/testsuite/gcc.dg/kcfi/kcfi-x86-32bit.c
- create mode 100644 gcc/testsuite/gcc.dg/kcfi/kcfi-x86-arity.c
- create mode 100644 gcc/testsuite/gcc.dg/kcfi/kcfi-x86-endbr-collision.c
- create mode 100644 gcc/testsuite/gcc.dg/kcfi/kcfi-x86-fixed-r10.c
- create mode 100644 gcc/testsuite/gcc.dg/kcfi/kcfi-x86-fixed-r11.c
- create mode 100644 gcc/testsuite/gcc.dg/kcfi/kcfi-x86-retpoline-r11.c
- create mode 100644 gcc/testsuite/gcc.dg/pch/kcfi-1.c
- create mode 100644 gcc/testsuite/gcc.dg/pch/kcfi-1.hs
- create mode 100644 gcc/testsuite/gcc.dg/tree-prof/kcfi-speculative-call.c
- create mode 100644 gcc/kcfi-typeinfo.h
- create mode 100644 gcc/kcfi-typeinfo.cc
 
+diff --git a/gcc/kcfi.h b/gcc/kcfi.h
+new file mode 100644
+index 000000000000..4d072d4ee9c4
+--- /dev/null
++++ b/gcc/kcfi.h
+@@ -0,0 +1,74 @@
++/* Kernel Control Flow Integrity (KCFI) support for GCC.
++   Copyright (C) 2026 Free Software Foundation, Inc.
++
++This file is part of GCC.
++
++GCC is free software; you can redistribute it and/or modify it under
++the terms of the GNU General Public License as published by the Free
++Software Foundation; either version 3, or (at your option) any later
++version.
++
++GCC is distributed in the hope that it will be useful, but WITHOUT ANY
++WARRANTY; without even the implied warranty of MERCHANTABILITY or
++FITNESS FOR A PARTICULAR PURPOSE.  See the GNU General Public License
++for more details.
++
++You should have received a copy of the GNU General Public License
++along with GCC; see the file COPYING3.  If not see
++<http://www.gnu.org/licenses/>.  */
++
++#ifndef GCC_KCFI_H
++#define GCC_KCFI_H
++
++/* Size in bytes of a type ID: the KCFI ABI defines type IDs as 32-bit
++   values, in the preamble and at the call site alike.  */
++#define KCFI_TYPE_ID_SIZE 4
++
++/* Common helper for RTL patterns to emit .kcfi_traps section entry.
++   Call after emitting trap label and instruction with the trap symbol
++   reference.  */
++extern void kcfi_emit_traps_section (FILE *, rtx, int);
++
++/* Extract KCFI type ID from current GIMPLE statement.  */
++extern rtx internal_kcfi_get_type_id_for_expanding_gimple_call (void);
++
++/* Convenience wrapper to check for SANITIZE_KCFI.  */
++inline rtx
++kcfi_get_type_id_for_expanding_gimple_call (void)
++{
++  if (!(flag_sanitize & SANITIZE_KCFI))
++    return NULL;
++  return internal_kcfi_get_type_id_for_expanding_gimple_call ();
++}
++
++/* Compare the KCFI checks two call statements get.  */
++extern bool internal_kcfi_same_call_check_p (const gcall *, const gcall *);
++
++/* Return true if calls CALL1 and CALL2 get the same KCFI check (or none).  */
++inline bool
++kcfi_same_call_check_p (const gcall *call1, const gcall *call2)
++{
++  if (!(flag_sanitize & SANITIZE_KCFI))
++    return true;
++  return internal_kcfi_same_call_check_p (call1, call2);
++}
++
++/* Emit KCFI type ID symbol for external address-taken functions.  */
++extern void kcfi_emit_typeid_symbol (FILE *, tree);
++
++/* Return true if the function whose output is starting gets a KCFI
++   preamble.  */
++extern bool kcfi_function_has_preamble_p (tree);
++
++/* Emit KCFI preamble for potential indirect call targets.  */
++extern void kcfi_emit_preamble (FILE *, tree, const char *);
++
++/* Get next KCFI label number for trap/call/entry label numbering.  This
++   output-phase counter lives with the other unique-label counters in
++   final.cc.  */
++extern int kcfi_next_labelno (void);
++
++/* Get the KCFI typeid offset for calculating callsite typeid offset.  */
++extern HOST_WIDE_INT kcfi_get_typeid_offset (void);
++
++#endif /* GCC_KCFI_H */
+diff --git a/gcc/kcfi.cc b/gcc/kcfi.cc
+new file mode 100644
+index 000000000000..32dcad25adb7
+--- /dev/null
++++ b/gcc/kcfi.cc
+@@ -0,0 +1,735 @@
++/* Kernel Control Flow Integrity (KCFI) support for GCC.
++   Copyright (C) 2026 Free Software Foundation, Inc.
++
++This file is part of GCC.
++
++GCC is free software; you can redistribute it and/or modify it under
++the terms of the GNU General Public License as published by the Free
++Software Foundation; either version 3, or (at your option) any later
++version.
++
++GCC is distributed in the hope that it will be useful, but WITHOUT ANY
++WARRANTY; without even the implied warranty of MERCHANTABILITY or
++FITNESS FOR A PARTICULAR PURPOSE.  See the GNU General Public License
++for more details.
++
++You should have received a copy of the GNU General Public License
++along with GCC; see the file COPYING3.  If not see
++<http://www.gnu.org/licenses/>.  */
++
++/* KCFI ABI Design:
++
++The Linux Kernel Control Flow Integrity ABI provides a function prototype
++based forward edge control flow integrity protection by instrumenting
++every indirect call to check for a hash value before the target function
++address.  If the hash at the call site and the hash at the target do not
++match, execution will trap.
++
++The general CFI ideas are discussed here, but focuses more on a CFG
++analysis to construct valid call destinations, which tends to require LTO:
++https://users.soe.ucsc.edu/~abadi/Papers/cfi-tissec-revised.pdf
++
++Later refinement for using jump tables (constructed via CFG analysis
++during LTO) was proposed here:
++https://www.usenix.org/system/files/conference/usenixsecurity14/sec14-paper-tice.pdf
++
++Linux used the above implementation from 2018 to 2022:
++https://android-developers.googleblog.com/2018/10/control-flow-integrity-in-android-kernel.html
++but the corner cases for target addresses not being the actual functions
++(i.e. pointing into the jump table) was a continual source of problems,
++and generating the jump tables required full LTO, which had its own set
++of problems.
++
++Looking at function prototypes as the source of call validity was
++presented here, though still relied on LTO:
++https://www.blackhat.com/docs/asia-17/materials/asia-17-Moreira-Drop-The-Rop-Fine-Grained-Control-Flow-Integrity-For-The-Linux-Kernel-wp.pdf
++
++The KCFI approach built on the function-prototype idea, but avoided
++needing LTO, and could be further updated to deal with CPU errata
++(retpolines, etc):
++https://lpc.events/event/16/contributions/1315/
++
++KCFI has a number of specific constraints.  Some are tied to the
++backend architecture, which are covered in arch-specific code.
++The constraints are:
++
++- The KCFI scheme generates a unique 32-bit hash ("typeid") for each
++  unique function prototype, allowing for indirect call sites to verify
++  that they are calling into a matching _type_ of function pointer.
++  This changes the semantics of some optimization logic because now
++  indirect calls to different types cannot be merged.  For example:
++
++    if (p->func_type_1)
++	return p->func_type_1 ();
++    if (p->func_type_2)
++	return p->func_type_2 ();
++
++  In final asm, the optimizer may collapse the second indirect call
++  into a jump to the first indirect call once it has loaded the function
++  pointer.  KCFI must block cross-type merging otherwise there will be a
++  single KCFI check happening for only 1 type but being used by 2 target
++  types.  The distinguishing characteristic for call merging becomes the
++  type, not the address/register usage.
++
++- The check-call instruction sequence must be treated as a single unit: it
++  cannot be rearranged or split or optimized.  The pattern is that
++  indirect calls, "call *%target", get converted into:
++
++    mov $target_expression, %target ; only present if the expression was
++				    ; not already in %target register
++    load -$offset(%target), %tmp    ; load typeid hash from target preamble
++    cmp $typeid, %tmp		    ; compare expected typeid with loaded
++    je .Lkcfi_call$N		    ; success: jump to the indirect call
++  .Lkcfi_trap$N:		    ; label of trap insn
++    trap			    ; trap on failure, but arranged so
++				    ; "permissive mode" falls through
++  .Lkcfi_call$N:		    ; label of call insn
++    call *%target		    ; actual indirect call
++
++  This pattern of call immediately after trap provides for the
++  "permissive" checking mode automatically: the trap gets handled,
++  a warning emitted, and then execution continues after the trap to
++  the call.
++
++  The sequence is emitted by each target's output routine for its KCFI
++  call patterns, not built from separate RTL insns, because:
++
++  - The checked target must stay in the checked register until the
++    call.  If the register allocator spilled it after the check and
++    reloaded it (or rematerialized it) before the call, memory an
++    attacker can write would supply an unchecked target, effectively
++    restoring the "pop %target; call %target" gadget that KCFI seeks to
++    remove.  Separate insns would give reload and the post-reload passes
++    the freedom to create it again, which needs to be avoided.  The
++    scratch registers can't be left to the allocator either: LRA allows
++    no output reloads in a CALL_INSN, so under register pressure it
++    can't provide one, and each backend instead picks scratch registers
++    that are dead at the call.
++
++  - The trap isn't noreturn.  It is designed to be continuable: Linux
++    has a permissive (warn-only) mode where the trap handler reports the
++    mismatch and returns, and execution continues into the call right
++    after it.  So the trap can't be gen_trap () with a barrier after it,
++    and the trap block must not be moved out of line by bb-reorder or
++    hot/cold partitioning, even though it looks cold.
++
++  - The kernel depends on the exact layout.  Its trap handlers decode the
++    instructions around the trap to report the target and the expected
++    type ID (for example, RISC-V reads the beq before the ebreak and the
++    jalr after it), and x86 may rewrite the caller sequence in place into
++    FineIBT at boot, patching a fixed number of bytes before the call.
++
++  Clang's implementation is built the same way: a check pseudo
++  instruction that must immediately precede the call, expanded when the
++  assembly is printed.
++
++- KCFI check-call instrumentation must survive tail call optimization.
++  If an indirect call is turned into an indirect jump, KCFI checking
++  must still happen (but it will use a jmp rather than a call).
++
++- Functions that may be called indirectly have a preamble added,
++  __cfi_$original_func_name, which contains the $typeid value:
++
++    __cfi_target_func:
++      .word $typeid
++    target_func:
++       [regular function entry...]
++
++- The preamble needs to interact with patchable function entry so that
++  the typeid appears further away from the actual start of the function
++  (leaving the prefix NOPs of the patchable function entry unchanged).
++  This means only _globally defined_ patchable function entry is supported
++  with KCFI (indrect call sites must know in advance what the offset is,
++  which may not be possible with extern functions that use a function
++  attribute to change their patchable function entry characteristics).
++  For example, a "4,4" patchable function entry would end up like:
++
++    __cfi_target_func:
++      .data $typeid
++      nop nop nop nop
++    target_func:
++       [regular function entry...]
++
++  Architectures may need to add alignment nops prior to the typeid to keep
++  __cfi_target_func aligned for function call conventions.
++
++- An external function that is address-taken but does not have a definition has
++  a weak __kcfi_typeid_$func symbol added at the declaration site.  This weak
++  symbol has the typeid value available so that the typeid can be referenced
++  from assembly linkages, etc, where the typeid values cannot be calculated
++  (i.e where C type information is missing):
++
++    .weak   __kcfi_typeid_$func
++    .set    __kcfi_typeid_$func, $typeid
++
++- On architectures that do not have a good way to encode additional
++  details in their trap insn (e.g. x86_64 and riscv64), the trap location
++  is identified as a KCFI trap via a relative address offset entry
++  emitted into the .kcfi_traps section for each indirect call site's
++  trap instruction.  The previous check-call example's insn sequence would
++  then have section changes inserted between the trap and call:
++
++  ...
++  .Lkcfi_trap$N:
++    trap
++  .section	.kcfi_traps,"ao",@progbits,.text
++  .Lkcfi_entry$N:
++    .long	.Lkcfi_trap$N - .Lkcfi_entry$N
++  .section	.text
++  .Lkcfi_call$N:
++    call *%target
++
++  The .kcfi_traps section is SHF_LINK_ORDER, tied to the section the calling
++  function's code lives in (plain .text, or .text.$func under
++  -ffunction-sections, or a "section" attribute's section), so that under
++  --gc-sections the trap entries are retained or discarded together with the
++  function instead of the generic .text.
++
++  It is up to such architectures to decode instructions prior to the
++  trap to locate the typeid that the callsite was expecting.
++
++  For architectures that can encode immediates in their trap function
++  (e.g. aarch64 and arm32), this isn't needed: they just use immediate
++  codes that indicate a KCFI trap.
++
++- The no_sanitize("kcfi") function attribute means that the marked
++  function must not produce KCFI checking for indirect calls, and this
++  attribute must survive inlining.  This is used rarely by Linux, but
++  is required to make BPF JIT trampolines work on older Linux kernel
++  versions.
++
++- The "nocf_check" function attribute can be used to supress the
++  KCFI preamble for a function, making that function unavailable
++  for indirect calls.
++
++As a result of these constraints, there are some behavioral aspects
++that need to be preserved across the middle-end and back-end.
++
++For indirect call sites:
++
++- Make sure KCFI expansion is skipped for inline functions that
++  are marked with no_sanitize("kcfi") by marking these calls
++  during GIMPLE inlining with a new flag which is checked during
++  expansion.
++
++- A function type's typeid is computed on demand from the type and
++  memoized in a hash_map keyed by the function type (kcfi_get_type_id),
++  so repeated uses of the same type share one computation.
++
++- Keep typeid information available through to the RTL expansion
++  phase via a new KCFI insn RTL pattern that wraps the CALL
++  and the typeid as expressions.  Since per-arch RTL call logic
++  can be very complex, we don't want to replace the "define_expand"
++  patterns, but rather hook the tail end of expansion.  This is
++  where kcfi_get_type_id_for_expanding_gimple_call gets used, which
++  uses currently_expanding_gimple_stmt internally, as done in
++  other cases where GIMPLE needs to be examined during expansion.
++
++- Keep indirect calls from being merged (see earlier example)
++  naturally by having typeid be the second argument of the KCFI insn
++  RTL pattern, so jump2 pass's use of rtx_equal_p see differing
++  typeids in the RTL.
++
++- Update register liveness analysis to look inside the new KCFI
++  RTL to find the CALL RTL and examine the registers in use there
++  so the allocator can track register usage correctly.
++
++- KCFI insn emission interacts with patchable function entry to
++  load the typeid from the target preamble, offset by prefix NOPs.
++
++For indirect call targets:
++
++- kcfi_emit_preamble interacts with patchable function entry to add
++  any needed alignment padding prior to emitting the typeid.
++
++- assemble_external_real calls kcfi_emit_typeid_symbol to add the
++  __kcfi_typeid_$func symbols.
++
++*/
++
++#define INCLUDE_STRING
++#include "config.h"
++#include "system.h"
++#include "coretypes.h"
++#include "target.h"
++#include "function.h"
++#include "tree.h"
++#include "tree-pass.h"
++#include "dumpfile.h"
++#include "basic-block.h"
++#include "gimple.h"
++#include "gimple-iterator.h"
++#include "cgraph.h"
++#include "stringpool.h"
++#include "attribs.h"
++#include "rtl.h"
++#include "cfg.h"
++#include "cfgrtl.h"
++#include "asan.h"
++#include "diagnostic-core.h"
++#include "memmodel.h"
++#include "print-tree.h"
++#include "emit-rtl.h"
++#include "output.h"
++#include "builtins.h"
++#include "varasm.h"
++#include "opts.h"
++#include "flags.h"
++#include "kcfi-typeinfo.h"
++#include "insn-config.h"
++#include "recog.h"
++#include "kcfi.h"
++
++/* Callsite typeid loading offset.  */
++static HOST_WIDE_INT kcfi_typeid_offset = 0;
++/* Count of needed __cfi_... preamble alignment padding NOPs.  */
++static HOST_WIDE_INT kcfi_alignment_padding_nops = 0;
++/* NOP insn template.  */
++static const char *kcfi_nop = NULL;
++/* True once the globals above have been computed for this codegen process.  */
++static bool kcfi_prepared = false;
++
++static void kcfi_prepare_alignment_nops (void);
++
++/* Get the KCFI typeid offset.  Returns the offset in bytes from the
++   function entry point where the KCFI type ID is stored.  */
++
++HOST_WIDE_INT
++kcfi_get_typeid_offset (void)
++{
++  kcfi_prepare_alignment_nops ();
++  return kcfi_typeid_offset;
++}
++
++/* Common helper for RTL patterns to emit .kcfi_traps section entry.
++   FILE is the output assembly file stream.  TRAP_LABEL_SYM is the RTX
++   symbol reference for the trap instruction label.  LABELNO is the KCFI
++   label number to use for the entry label.  */
++
++void
++kcfi_emit_traps_section (FILE *file, rtx trap_label_sym, int labelno)
++{
++  /* Generate entry label name with custom prefix.  */
++  char entry_name[32];
++  ASM_GENERATE_INTERNAL_LABEL (entry_name, "Lkcfi_entry", labelno);
++
++  /* Save current section to restore later.  */
++  section *saved_section = in_section;
++
++  /* Use varasm infrastructure for section handling.
++     .section	.kcfi_traps,"ao",@progbits,<current function section>  */
++  section *kcfi_traps_section = get_section (".kcfi_traps",
++					     SECTION_LINK_ORDER, NULL);
++  switch_to_section (kcfi_traps_section);
++
++  /* Emit entry label for relative offset:
++     .Lkcfi_entry$N:  */
++  ASM_OUTPUT_LABEL (file, entry_name);
++
++  /* Generate address difference using RTL infrastructure.  */
++  rtx entry_label_sym = gen_rtx_SYMBOL_REF (Pmode, entry_name);
++  rtx addr_diff = gen_rtx_MINUS (Pmode, trap_label_sym, entry_label_sym);
++
++  /* Emit the address difference as a 4-byte value:
++    .long	.Lkcfi_trap$N - .Lkcfi_entry$N  */
++  assemble_integer (addr_diff, 4, BITS_PER_UNIT, 1);
++
++  /* Restore the previous section:
++     .text  */
++  switch_to_section (saved_section);
++}
++
++/* Compute KCFI type ID for a function type.  FNTYPE is the function
++   type tree node to compute the type ID for.  Returns the 32-bit KCFI
++   type identifier hash.  */
++
++static uint32_t
++compute_kcfi_type_id (tree fntype)
++{
++  gcc_assert (fntype);
++  gcc_assert (TREE_CODE (fntype) == FUNCTION_TYPE);
++
++  uint32_t type_id = kcfi_typeinfo_get_hash (fntype);
++
++  /* Apply target-specific masking if supported.  */
++  if (targetm.kcfi.mask_type_id)
++    type_id = targetm.kcfi.mask_type_id (type_id);
++
++  /* Output to dump file if enabled.  */
++  if (dump_file && (dump_flags & TDF_DETAILS))
++    {
++      std::string mangled_name = kcfi_typeinfo_get_name (fntype);
++      fprintf (dump_file, "KCFI type ID: mangled='%s' typeid=0x%08x\n",
++	       mangled_name.c_str (), type_id);
++    }
++
++  return type_id;
++}
++
++/* Memoization cache mapping a FUNCTION_TYPE to its computed KCFI type ID.
++   The type ID is a deterministic function of the type, so this is purely a
++   per-process compile-time cache: it is never streamed for LTO (the ids are
++   recomputed lazily in each process), and GTY keeps it consistent with garbage
++   collection and PCH.  Using a side map rather than a type attribute avoids
++   mutating (shared) TYPE_ATTRIBUTES lists and the per-query attribute walk.  */
++static GTY(()) hash_map<tree, uint32_t> *kcfi_type_id_cache;
++
++/* Get KCFI type ID for a function type.  Compute and cache it on first use.
++   FN_TYPE is the function type tree node.  Returns the cached or newly
++   computed 32-bit KCFI type identifier.  */
++
++static uint32_t
++kcfi_get_type_id (tree fn_type)
++{
++  gcc_assert (fn_type && TREE_CODE (fn_type) == FUNCTION_TYPE);
++
++  if (!kcfi_type_id_cache)
++    kcfi_type_id_cache = hash_map<tree, uint32_t>::create_ggc (32);
++
++  bool cache_hit;
++  uint32_t &type_id = kcfi_type_id_cache->get_or_insert (fn_type, &cache_hit);
++  if (!cache_hit)
++    type_id = compute_kcfi_type_id (fn_type);
++
++  return type_id;
++}
++
++/* Prepare the global KCFI alignment NOPs calculation, setting global variables
++   including kcfi_typeid_offset and kcfi_alignment_padding_nops based on
++   patchable function entry settings and function alignment requirements.
++   Called lazily from the consumers and guarded by kcfi_prepared so it runs at
++   most once, in the same codegen process that emits the code (which under LTO
++   is the ltrans process that consumes these values).  */
++
++static void
++kcfi_prepare_alignment_nops (void)
++{
++  if (kcfi_prepared)
++    return;
++  kcfi_prepared = true;
++
++  /* Calculate where callsites load the 32-bit typeid from, based
++     on the target function address.  Under default circumstances,
++     the typeid is located 4 bytes before the function entry, in
++     the __cfi_... preamble:
++
++     __cfi_func:
++       [typeid]		// -4 from func
++     func:
++       [function body]
++
++   */
++  kcfi_typeid_offset = KCFI_TYPE_ID_SIZE;
++
++  /* When Patchable Function Entry (PFE) is enabled, there may be NOP
++     instructions between the typeid and the function entry point.
++     Since KCFI callsites have no way to see PFE function attributes,
++     it can only base the calculations on the global
++     -fpatchable-function-entry=TOTAL[,PREFIX] flag.  */
++  HOST_WIDE_INT prefix_nops = 0;
++  if (flag_patchable_function_entry)
++    {
++      HOST_WIDE_INT total_nops;
++      parse_and_check_patch_area (flag_patchable_function_entry, false,
++				  &total_nops, &prefix_nops);
++    }
++
++  /* However, PFE is measured in NOP instruction counts, not bytes.  So
++     we need to find out how many bytes they are, and we may need to
++     emit NOPs for alignment padding later.  Prepare the NOP template.  */
++  rtx_insn *nop_insn = make_insn_raw (gen_nop ());
++  int code_num = recog_memoized (nop_insn);
++  /* Keep a private copy: get_insn_template can return a pointer into a target
++     output routine's static scratch buffer, and nop_insn is GC-allocated, so we
++     must not cache the raw pointer for the life of the compilation.  */
++  kcfi_nop = xstrdup (get_insn_template (code_num, nop_insn));
++  /* Insn lengths are upper bounds, and some targets don't track them at
++     all, so a target whose assembler can emit a shorter NOP must say how
++     long it is.  */
++  int nop_insn_bytes = (targetm.kcfi.nop_size
++			? targetm.kcfi.nop_size ()
++			: get_attr_length (nop_insn));
++  gcc_assert (nop_insn_bytes > 0);
++
++  /* Adjust the offset by how many NOP bytes may be between the typeid
++     and the function entry point.
++
++     __cfi_func:
++       [typeid]		// -(4 + (prefix nop count * nop size)) from func
++       [prefix nops]	// added when -fpatchable-function-entry is set
++     func:
++       [entry nops]	// added when -fpatchable-function-entry is set
++       [function body]
++
++     At this point, kcfi_typeid_offset is ready and callsites can now
++     correctly find the typeid.
++
++   */
++  int prefix_nop_bytes = prefix_nops * nop_insn_bytes;
++  kcfi_typeid_offset += prefix_nop_bytes;
++
++  /* In the case where the KCFI preamble (and potentially the prefix NOPs)
++     are being used for alternative CFI implementations via live-patching,
++     the __cfi_... label itself needs to be usable as a callable function
++     target, so alignment NOPs may need to be added between the preamble
++     label and the typeid during KCFI preamble emission:
++
++     __cfi_func:		// may need to be function entry aligned
++       [alignment padding nops] // may be needed when -falign-functions set
++       [typeid]
++       [prefix nops]
++     func:
++       [entry nops]
++       [function body]
++
++     But we only calculate alignment padding NOPs when -falign-functions
++     has been explicitly set.
++   */
++  if (align_functions.levels[0].log <= 0)
++    return;
++  int function_entry_alignment = align_functions.levels[0].get_value ();
++
++  /* Some architectures may be using an instruction for the typeid (though
++     this requires that the typeid is a trailing immediate value), but the
++     instruction will have a size greater than 4, which must be part of the
++     resulting alignment padding calculation.  */
++  int typeid_insn_bytes = targetm.kcfi.emit_type_id
++			  ? targetm.kcfi.emit_type_id (NULL, 0, NULL)
++			  : KCFI_TYPE_ID_SIZE;
++
++  /* Calculate needed architecture-specific alignment padding bytes.  */
++  int needed_alignment_bytes = (function_entry_alignment
++				- ((prefix_nop_bytes + typeid_insn_bytes)
++				   % function_entry_alignment))
++			       % function_entry_alignment;
++
++  /* Calculate number of NOP instructions needed for alignment padding.  */
++  if (needed_alignment_bytes % nop_insn_bytes != 0)
++    sorry ("KCFI function entry alignment padding bytes (%d) are not "
++	   "a multiple of architecture NOP instruction size (%d)",
++	   needed_alignment_bytes, nop_insn_bytes);
++  kcfi_alignment_padding_nops = needed_alignment_bytes / nop_insn_bytes;
++}
++
++/* Return true if all the code being compiled came from C.  KCFI type IDs
++   are defined only for C function types, and other languages make
++   functions that KCFI doesn't handle (C++ thunks, Fortran entry points).
++   process_options rejects other front ends, but with LTO the front end
++   is GNU GIMPLE, so check the language of each translation unit the IL
++   came from, once, and name the first one that isn't C.  */
++
++static bool
++kcfi_c_only_p (void)
++{
++  static int c_only = -1;
++  if (c_only >= 0)
++    return c_only;
++
++  c_only = 1;
++  unsigned i;
++  tree tu;
++  FOR_EACH_VEC_SAFE_ELT (all_translation_units, i, tu)
++    {
++      const char *lang = TRANSLATION_UNIT_LANGUAGE (tu);
++      /* Like lang_GNU_C: "GNU C" followed by nothing or a version.  */
++      if (lang
++	  && startswith (lang, "GNU C")
++	  && (lang[5] == '\0' || ISDIGIT (lang[5])))
++	continue;
++      sorry ("%<-fsanitize=kcfi%> is only supported for C, but %qs was "
++	     "compiled by the %s front end",
++	     DECL_NAME (tu) ? IDENTIFIER_POINTER (DECL_NAME (tu)) : "",
++	     lang ? lang : "unknown");
++      c_only = 0;
++      break;
++    }
++  return c_only;
++}
++
++/* Return true if call statement CALL_STMT in the current function gets a
++   KCFI check, storing the type ID it checks against in *TYPE_ID.  Return
++   false if it gets no check.  */
++
++static bool
++kcfi_call_type_id (const gcall *call_stmt, uint32_t *type_id)
++{
++  /* Internally checks for no_sanitize("kcfi") with current_function_decl.  */
++  if (!sanitize_flags_p (SANITIZE_KCFI) || !kcfi_c_only_p ())
++    return false;
++
++  /* Only indirect calls need KCFI instrumentation.  */
++  if (gimple_call_fndecl (call_stmt))
++    return false;
++
++  /* Skip calls originating from inlined no_sanitize("kcfi") functions.  */
++  if (gimple_call_inlined_from_kcfi_nosantize_p (call_stmt))
++    return false;
++
++  /* Get function type of call.  */
++  tree fn_type = gimple_call_fntype (call_stmt);
++  gcc_assert (fn_type);
++
++  *type_id = kcfi_get_type_id (fn_type);
++  return true;
++}
++
++/* Extract KCFI type ID from indirect call GIMPLE statement.  Uses the
++   currently expanding GIMPLE statement to determine if KCFI instrumentation
++   is needed.  Returns RTX constant with type ID, or NULL_RTX if no KCFI
++   instrumentation is required.  */
++
++rtx
++internal_kcfi_get_type_id_for_expanding_gimple_call (void)
++{
++  gcc_assert (currently_expanding_gimple_stmt);
++  gcall *call_stmt = dyn_cast<gcall *> (currently_expanding_gimple_stmt);
++  gcc_assert (call_stmt);
++
++  uint32_t type_id;
++  if (!kcfi_call_type_id (call_stmt, &type_id))
++    return NULL_RTX;
++
++  return GEN_INT (type_id);
++}
++
++/* Return true if call statements CALL1 and CALL2 get the same KCFI check:
++   either neither gets one, or both are checked against the same type ID.
++   Passes that merge calls must not merge calls for which this is false, or
++   a call would be checked against the other's type.  */
++
++bool
++internal_kcfi_same_call_check_p (const gcall *call1, const gcall *call2)
++{
++  uint32_t type_id1 = 0, type_id2 = 0;
++  bool checked1 = kcfi_call_type_id (call1, &type_id1);
++  bool checked2 = kcfi_call_type_id (call2, &type_id2);
++  return checked1 == checked2 && type_id1 == type_id2;
++}
++
++/* Emit KCFI type ID symbol for an address-taken external function.
++   ASM_FILE is the output assembly file stream.  FNDECL is the external
++   function declaration tree node.  Emits weak symbol definitions for
++   external functions that are address-taken.  */
++
++void
++kcfi_emit_typeid_symbol (FILE *asm_file, tree fndecl)
++{
++  /* Only emit for external function declarations.  */
++  if (TREE_CODE (fndecl) != FUNCTION_DECL || DECL_INITIAL (fndecl)
++      || !kcfi_c_only_p ())
++    return;
++
++  /* Only emit for functions that are address-taken.  */
++  struct cgraph_node *node = cgraph_node::get (fndecl);
++  if (!node || !node->address_taken)
++    return;
++
++  /* Get symbol name from RTL and strip encoding prefixes.  */
++  rtx rtl = DECL_RTL (fndecl);
++  const char *name = XSTR (XEXP (rtl, 0), 0);
++  name = targetm.strip_name_encoding (name);
++
++  /* .weak __kcfi_typeid_{name} */
++  std::string symbol_name = std::string ("__kcfi_typeid_") + name;
++  ASM_WEAKEN_LABEL (asm_file, symbol_name.c_str ());
++
++  /* .set __kcfi_typeid_{name}, 0x{type_id} */
++  char val[16];
++  snprintf (val, sizeof (val), "0x%08x",
++	    kcfi_get_type_id (TREE_TYPE (fndecl)));
++  ASM_OUTPUT_DEF (asm_file, symbol_name.c_str (), val);
++}
++
++/* Return true if function FNDECL, whose assembly output is starting, gets
++   a KCFI preamble.  */
++
++bool
++kcfi_function_has_preamble_p (tree fndecl)
++{
++  if (!kcfi_c_only_p ())
++    return false;
++
++  /* Skip functions with nocf_check attribute.  */
++  if (lookup_attribute ("nocf_check", TYPE_ATTRIBUTES (TREE_TYPE (fndecl))))
++    return false;
++
++  struct cgraph_node *node = cgraph_node::get (fndecl);
++
++  /* Ignore cold partition functions: not reached via indirect call.  */
++  if (node && node->split_part)
++    return false;
++
++  /* Ignore cold partition sections: cold partitions are never indirect call
++     targets.  Only skip preambles for cold partitions (has_bb_partition = true)
++     not for entire cold-attributed functions (has_bb_partition = false).  */
++  if (in_cold_section_p && crtl && crtl->has_bb_partition)
++    return false;
++
++  /* Check if function is truly address-taken using cgraph node analysis.  */
++  bool addr_taken = (node && node->address_taken);
++
++  /* Only instrument functions that can be targets of indirect calls:
++     - Public functions (can be called externally)
++     - External declarations (from other modules)
++     - Functions with true address-taken status from cgraph analysis.  */
++  return TREE_PUBLIC (fndecl) || DECL_EXTERNAL (fndecl) || addr_taken;
++}
++
++/* Emit KCFI preamble before the function label.  ASM_FILE is the output
++   assembly file stream.  FNDECL is the function declaration tree node.
++   ACTUAL_FNAME is the actual function name to use, or NULL to use the
++   function's assembler name.  Functions get preambles when -fsanitize=kcfi
++   is enabled, regardless of no_sanitize("kcfi") attribute.  */
++
++void
++kcfi_emit_preamble (FILE *asm_file, tree fndecl, const char *actual_fname)
++{
++  if (!kcfi_function_has_preamble_p (fndecl))
++    return;
++
++  /* Use actual function name if provided, otherwise fall back to
++     DECL_ASSEMBLER_NAME.  */
++  const char *fname = actual_fname
++			? actual_fname
++			: IDENTIFIER_POINTER (DECL_ASSEMBLER_NAME (fndecl));
++
++  /* Drop any assembler-name encoding (e.g. the leading '*' on custom
++     asm () names); otherwise the "__cfi_" label would be malformed.  */
++  fname = targetm.strip_name_encoding (fname);
++
++  /* Create symbol name for reuse.  */
++  std::string cfi_symbol_name = std::string ("__cfi_") + fname;
++
++  /* Emit __cfi_ symbol with proper visibility.  */
++  if (TREE_PUBLIC (fndecl))
++    {
++      if (DECL_WEAK (fndecl))
++	ASM_WEAKEN_LABEL (asm_file, cfi_symbol_name.c_str ());
++      else
++	targetm.asm_out.globalize_label (asm_file, cfi_symbol_name.c_str ());
++    }
++
++  /* Emit .type directive.  */
++  ASM_OUTPUT_TYPE_DIRECTIVE (asm_file, cfi_symbol_name.c_str (), "function");
++  ASM_OUTPUT_LABEL (asm_file, cfi_symbol_name.c_str ());
++
++  /* Emit any needed alignment padding NOPs using target's NOP template.  */
++  kcfi_prepare_alignment_nops ();
++  for (int i = 0; i < kcfi_alignment_padding_nops; i++)
++    output_asm_insn (kcfi_nop, NULL);
++
++  /* Emit type ID bytes.  */
++  uint32_t type_id = kcfi_get_type_id (TREE_TYPE (fndecl));
++  if (targetm.kcfi.emit_type_id)
++    targetm.kcfi.emit_type_id (asm_file, type_id, fndecl);
++  else
++    fprintf (asm_file, "\t.word\t0x%08x\n", type_id);
++
++  /* Mark end of __cfi_ symbol and emit size directive.  */
++  std::string cfi_end_label = std::string (".Lcfi_func_end_") + fname;
++  ASM_OUTPUT_LABEL (asm_file, cfi_end_label.c_str ());
++
++  ASM_OUTPUT_MEASURED_SIZE (asm_file, cfi_symbol_name.c_str ());
++}
++
++#include "gt-kcfi.h"
+diff --git a/gcc/doc/extend.texi b/gcc/doc/extend.texi
+index de10324a5393..9a03d0392468 100644
+--- a/gcc/doc/extend.texi
++++ b/gcc/doc/extend.texi
+@@ -3796,6 +3796,44 @@ void __attribute__ ((no_sanitize ("alignment,object-size")))
+ g () @{ /* @r{Do something.} */; @}
+ @end smallexample
+ 
++When @code{no_sanitize ("kcfi")} is applied to a function, it disables
++the generation of Kernel Control Flow Integrity (KCFI) instrumentation
++for indirect function calls within that function.  This means that
++indirect calls in the marked function will not be checked against the
++target function's type signature.
++
++However, the function itself will still receive a KCFI preamble (type
++identifier) when compiled with @option{-fsanitize=kcfi}, allowing it to
++be safely called indirectly from other functions that do perform KCFI
++checks.  In other words, @code{no_sanitize ("kcfi")} affects outgoing
++calls from the function, not incoming calls to the function.
++
++@smallexample
++void __attribute__ ((no_sanitize ("kcfi")))
++trusted_function(void (*callback)(int))
++@{
++  /* This indirect call will NOT be instrumented with KCFI checks.  */
++  callback (42);
++@}
++
++void regular_function(void (*callback)(int))
++@{
++  /* This indirect call WILL be instrumented with KCFI checks.  */
++  callback (42);
++@}
++@end smallexample
++
++This attribute is primarily used in kernel code for special contexts such
++as BPF JIT trampolines or other low-level code where KCFI instrumentation
++might interfere with the intended operation.  The attribute survives
++inlining to ensure that @code{no_sanitize("kcfi")} functions do not generate
++KCFI checks even when inlined into a function that otherwise performs KCFI
++checks.
++
++Note: To disable KCFI preamble generation for functions so that they may
++explicitly not be called indirectly, use the @code{nocf_check} function
++attribute instead.
++
+ @atindex @code{no_sanitize_address}
+ @cindex functions that should not be sanitized
+ @item no_sanitize_address
+@@ -4398,6 +4436,10 @@ script to place the sections with the @code{.persistent} prefix in the
+ right location.  Specifically, some type of non-volatile, writable
+ memory is required.
+ 
++This attribute cannot be used with @option{-fsanitize=kcfi} because KCFI
++callsites cannot know about function-specific patchable entry settings on
++a preamble in a different translation unit.
++
+ @atindex @code{pure}
+ @cindex functions that have no side effects
+ @item pure
+diff --git a/gcc/doc/invoke.texi b/gcc/doc/invoke.texi
+index c451d4b8e278..1c4224947523 100644
+--- a/gcc/doc/invoke.texi
++++ b/gcc/doc/invoke.texi
+@@ -17600,6 +17600,47 @@ the available options are shown at startup of the instrumented program.
+ The option cannot be combined with @option{-fsanitize=thread} or
+ @option{-fsanitize=address}, and is currently only available on AArch64.
+ 
++@opindex fsanitize=kcfi
++@item -fsanitize=kcfi
++Enable Kernel Control Flow Integrity (KCFI), a lightweight control
++flow integrity mechanism designed for operating system kernels.
++KCFI instruments indirect function calls to verify that the target
++function has the expected type signature at runtime.  Each function
++receives a unique type identifier computed from a hash of its function
++prototype (including parameter types and return type).  Before each
++indirect call, the implementation inserts a check to verify that the
++target function's type identifier matches the expected identifier
++for the call site, issuing a trap instruction if a mismatch is detected.
++This provides forward-edge control flow protection against attacks that
++attempt to redirect indirect calls to unintended targets.
++
++The implementation adds minimal runtime overhead and does not require
++runtime library support, making it suitable for kernel environments.
++The type identifier is placed before the function entry point,
++allowing runtime verification without additional metadata structures,
++and without changing the entry points of the target functions.  The
++type identifier is aligned to at least 4 bytes, so that it can be loaded
++without an unaligned access.
++
++KCFI is intended primarily for kernel code and may not be suitable
++for user-space applications that rely on techniques incompatible
++with strict type checking of indirect calls.
++
++Note that KCFI is incompatible with function-specific
++@code{patchable_function_entry} attributes because KCFI call sites
++cannot know about function-specific patchable entry settings in different
++translation units.  Only the global @option{-fpatchable-function-entry}
++command-line option is supported with KCFI.
++
++For the same reason, the location of the type identifier relative to a
++function entry point is part of a whole-program ABI: a call site computes
++that offset from its own translation unit's settings, so every translation
++unit that may be reached through an instrumented indirect call must agree on
++it.
++
++Use @option{-fdump-ipa-kcfi-details} to examine the computed type identifier
++hashes and their corresponding mangled type strings during compilation.
++
+ @opindex fsanitize=kernel-hwaddress
+ @item -fsanitize=kernel-hwaddress
+ Enable Hardware-assisted AddressSanitizer for compilation of the Linux kernel.
+diff --git a/gcc/doc/tm.texi b/gcc/doc/tm.texi
+index 6d7539c5c494..f7869ef638a4 100644
+--- a/gcc/doc/tm.texi
++++ b/gcc/doc/tm.texi
+@@ -3242,6 +3242,7 @@ This describes the stack layout and calling conventions.
+ * Tail Calls::
+ * Shrink-wrapping separate components::
+ * Stack Smashing Protection::
++* Kernel Control Flow Integrity::
+ * Miscellaneous Register Hooks::
+ @end menu
+ 
+@@ -5519,6 +5520,49 @@ should be allocated from heap memory and consumers should release them.
+ The result will be pruned to cases with PREFIX if not NULL.
+ @end deftypefn
+ 
++@node Kernel Control Flow Integrity
++@subsection Kernel Control Flow Integrity
++@cindex kernel control flow integrity
++@cindex KCFI
++
++@deftypefn {Target Hook} bool TARGET_KCFI_SUPPORTED (void)
++Return true if the target supports Kernel Control Flow Integrity (KCFI).
++This hook indicates whether the target has implemented the necessary RTL
++patterns and infrastructure to support KCFI instrumentation.  The default
++implementation returns false.
++@end deftypefn
++
++@deftypefn {Target Hook} uint32_t TARGET_KCFI_MASK_TYPE_ID (uint32_t @var{type_id})
++Apply architecture-specific masking to KCFI type ID.  This hook allows
++targets to apply bit masks or other transformations to the computed KCFI
++type identifier to match the target's specific requirements.  The default
++implementation returns the type ID unchanged.
++@end deftypefn
++
++@deftypefn {Target Hook} int TARGET_KCFI_EMIT_TYPE_ID (FILE *@var{file}, uint32_t @var{type_id}, tree @var{fndecl})
++Emit architecture-specific type ID instruction for KCFI preambles
++and return the size of the instruction in bytes.
++@var{file} is the assembly output stream and @var{type_id} is the KCFI
++type identifier to emit.  If @var{file} is NULL, skip emission and only
++return the size.  If not overridden, the default fallback emits a
++@code{.word} directive with the type ID and returns 4 bytes.  Targets can
++override this to emit different instruction sequences and return their
++corresponding sizes.  @var{fndecl} is the function declaration, which
++targets can use to compute architecture-specific arity or other properties.
++@end deftypefn
++
++@deftypefn {Target Hook} int TARGET_KCFI_NOP_SIZE (void)
++Return the size in bytes of the NOP instruction as the assembler emits
++it.  KCFI counts the bytes of the @option{-fpatchable-function-entry}
++prefix NOPs between a function's type ID and its entry, and of the
++alignment padding NOPs in its preamble, in units of this size.  Call
++sites load the type ID at an offset computed from it, so it must be
++exact, not the upper bound that insn lengths may be (for example, when
++the assembler emits a compressed form of the instruction).  If not
++overridden, KCFI uses the length attribute of the target's @code{nop}
++insn, which must then be exact and nonzero.
++@end deftypefn
++
+ @node Miscellaneous Register Hooks
+ @subsection Miscellaneous register hooks
+ @cindex miscellaneous register hooks
+diff --git a/gcc/Makefile.in b/gcc/Makefile.in
+index d8755633cd8f..6e8325c2c704 100644
+--- a/gcc/Makefile.in
++++ b/gcc/Makefile.in
+@@ -1639,6 +1639,7 @@ OBJS = \
+ 	ira-lives.o \
+ 	jump.o \
+ 	kcfi-typeinfo.o \
++	kcfi.o \
+ 	langhooks.o \
+ 	late-combine.o \
+ 	lcm.o \
+@@ -3199,6 +3200,7 @@ GTFILES = $(CPPLIB_H) $(srcdir)/input.h $(srcdir)/coretypes.h \
+   $(srcdir)/tsan.cc \
+   $(srcdir)/sanopt.cc \
+   $(srcdir)/sancov.cc \
++  $(srcdir)/kcfi.cc \
+   $(srcdir)/ipa-devirt.cc \
+   $(srcdir)/ipa-strub.cc \
+   $(srcdir)/internal-fn.h \
+diff --git a/gcc/flag-types.h b/gcc/flag-types.h
+index b81e6486f511..2c6f386e2c6e 100644
+--- a/gcc/flag-types.h
++++ b/gcc/flag-types.h
+@@ -342,6 +342,8 @@ enum sanitize_code {
+   SANITIZE_MEMTAG_STACK = 1ULL << 32,
+   /* Memory Tagging.  */
+   SANITIZE_MEMTAG = SANITIZE_MEMTAG_STACK,
++  /* KCFI (Kernel Control Flow Integrity) */
++  SANITIZE_KCFI = 1ULL << 33,
+   SANITIZE_SHIFT = SANITIZE_SHIFT_BASE | SANITIZE_SHIFT_EXPONENT,
+   SANITIZE_UNDEFINED = SANITIZE_SHIFT | SANITIZE_DIVIDE | SANITIZE_UNREACHABLE
+ 		       | SANITIZE_VLA | SANITIZE_NULL | SANITIZE_RETURN
+diff --git a/gcc/gimple.h b/gcc/gimple.h
+index 7e675360f046..4734b50c3730 100644
+--- a/gcc/gimple.h
++++ b/gcc/gimple.h
+@@ -146,6 +146,7 @@ enum gf_mask {
+     GF_CALL_ALLOCA_FOR_VAR	= 1 << 5,
+     GF_CALL_INTERNAL		= 1 << 6,
+     GF_CALL_CTRL_ALTERING       = 1 << 7,
++    GF_CALL_INLINED_FROM_KCFI_NOSANTIZE = 1 << 8,
+     GF_CALL_MUST_TAIL_CALL	= 1 << 9,
+     GF_CALL_BY_DESCRIPTOR	= 1 << 10,
+     GF_CALL_NOCF_CHECK		= 1 << 11,
+@@ -3537,6 +3538,27 @@ gimple_call_from_thunk_p (const gcall *s)
+   return (s->subcode & GF_CALL_FROM_THUNK) != 0;
+ }
+ 
++/* If INLINED_FROM_KCFI_NOSANTIZE_P is true, mark GIMPLE_CALL S as being
++   inlined from a function with no_sanitize("kcfi").  */
++
++inline void
++gimple_call_set_inlined_from_kcfi_nosantize (gcall *s,
++					     bool inlined_from_kcfi_nosantize_p)
++{
++  if (inlined_from_kcfi_nosantize_p)
++    s->subcode |= GF_CALL_INLINED_FROM_KCFI_NOSANTIZE;
++  else
++    s->subcode &= ~GF_CALL_INLINED_FROM_KCFI_NOSANTIZE;
++}
++
++/* Return true if GIMPLE_CALL S was inlined from a function with
++   no_sanitize("kcfi").  */
++
++inline bool
++gimple_call_inlined_from_kcfi_nosantize_p (const gcall *s)
++{
++  return (s->subcode & GF_CALL_INLINED_FROM_KCFI_NOSANTIZE) != 0;
++}
+ 
+ /* If FROM_NEW_OR_DELETE_P is true, mark GIMPLE_CALL S as being a call
+    to operator new or delete created from a new or delete expression.  */
+diff --git a/gcc/c-family/c-attribs.cc b/gcc/c-family/c-attribs.cc
+index 24ed24291e58..93f12814a983 100644
+--- a/gcc/c-family/c-attribs.cc
++++ b/gcc/c-family/c-attribs.cc
+@@ -49,6 +49,7 @@ along with GCC; see the file COPYING3.  If not see
+ #include "gimplify.h"
+ #include "tree-pretty-print.h"
+ #include "gcc-rich-location.h"
++#include "asan.h"
+ #include "gcc-urlifier.h"
+ #include "attr-callback.h"
+ 
+@@ -1547,8 +1548,11 @@ handle_nocf_check_attribute (tree *node, tree name,
+       warning (OPT_Wattributes, "%qE attribute ignored", name);
+       *no_add_attrs = true;
+     }
+-  else if (!(flag_cf_protection & CF_BRANCH))
++  else if (!(flag_cf_protection & CF_BRANCH)
++	   && !(flag_sanitize & SANITIZE_KCFI))
+     {
++      /* Allow it with -fsanitize=kcfi, but leave this warning alone
++	 to avoid confusion over this weird corner case.  */
+       warning (OPT_Wattributes, "%qE attribute ignored. Use "
+ 				"%<-fcf-protection%> option to enable it",
+ 				name);
+@@ -6101,6 +6105,17 @@ static tree
+ handle_patchable_function_entry_attribute (tree *, tree name, tree args,
+ 					   int, bool *no_add_attrs)
+ {
++  /* Function-specific patchable_function_entry attribute is incompatible
++     with KCFI because KCFI callsites cannot know about function-specific
++     patchable entry settings on a preamble in a different translation
++     unit.  */
++  if (sanitize_flags_p (SANITIZE_KCFI))
++    {
++      error ("%qE attribute cannot be used with %<-fsanitize=kcfi%>", name);
++      *no_add_attrs = true;
++      return NULL_TREE;
++    }
++
+   for (; args; args = TREE_CHAIN (args))
+     {
+       tree val = TREE_VALUE (args);
+diff --git a/gcc/df-scan.cc b/gcc/df-scan.cc
+index 831b4311cda9..a7f3b53ec734 100644
+--- a/gcc/df-scan.cc
++++ b/gcc/df-scan.cc
+@@ -2851,6 +2851,13 @@ df_uses_record (class df_collection_rec *collection_rec,
+       /* If we're clobbering a REG then we have a def so ignore.  */
+       return;
+ 
++    case KCFI:
++      /* KCFI wraps other RTL - process the wrapped RTL.  */
++      df_uses_record (collection_rec, &XEXP (x, 0), ref_type, bb, insn_info,
++		      flags);
++      /* The type ID operand (XEXP (x, 1)) doesn't contain register uses.  */
++      return;
++
+     case MEM:
+       df_uses_record (collection_rec,
+ 		      &XEXP (x, 0), DF_REF_REG_MEM_LOAD,
+diff --git a/gcc/doc/tm.texi.in b/gcc/doc/tm.texi.in
+index fafb2d9d7762..15a7ec728815 100644
+--- a/gcc/doc/tm.texi.in
++++ b/gcc/doc/tm.texi.in
+@@ -2456,6 +2456,7 @@ This describes the stack layout and calling conventions.
+ * Tail Calls::
+ * Shrink-wrapping separate components::
+ * Stack Smashing Protection::
++* Kernel Control Flow Integrity::
+ * Miscellaneous Register Hooks::
+ @end menu
+ 
+@@ -3835,6 +3836,19 @@ generic code.
+ 
+ @hook TARGET_GET_VALID_OPTION_VALUES
+ 
++@node Kernel Control Flow Integrity
++@subsection Kernel Control Flow Integrity
++@cindex kernel control flow integrity
++@cindex KCFI
++
++@hook TARGET_KCFI_SUPPORTED
++
++@hook TARGET_KCFI_MASK_TYPE_ID
++
++@hook TARGET_KCFI_EMIT_TYPE_ID
++
++@hook TARGET_KCFI_NOP_SIZE
++
+ @node Miscellaneous Register Hooks
+ @subsection Miscellaneous register hooks
+ @cindex miscellaneous register hooks
+diff --git a/gcc/final.cc b/gcc/final.cc
+index 60c54e58484a..db8adb125596 100644
+--- a/gcc/final.cc
++++ b/gcc/final.cc
+@@ -78,6 +78,7 @@ along with GCC; see the file COPYING3.  If not see
+ #include "stringpool.h"
+ #include "attribs.h"
+ #include "asan.h"
++#include "kcfi.h"
+ #include "rtl-iter.h"
+ #include "print-rtl.h"
+ #include "function-abi.h"
+@@ -156,6 +157,19 @@ static rtx last_ignored_compare = 0;
+ 
+ static int insn_counter = 0;
+ 
++/* KCFI label counter, incremented during KCFI insn output to give each
++   indirect call site's trap/call/entry labels a unique number.  Kept here
++   with the other output-phase label counters; declared in kcfi.h for its
++   architecture back-end callers.  */
++
++static int kcfi_labelno = 0;
++
++int
++kcfi_next_labelno (void)
++{
++  return kcfi_labelno++;
++}
++
+ /* Number of unmatched NOTE_INSN_BLOCK_BEG notes we have seen.  */
+ 
+ static int block_depth;
+@@ -2089,6 +2103,9 @@ call_from_call_insn (const rtx_call_insn *insn)
+ 	case SET:
+ 	  x = XEXP (x, 1);
+ 	  break;
++	case KCFI:
++	  x = XEXP (x, 0);
++	  break;
+ 	}
+     }
+   return x;
+diff --git a/gcc/opts.cc b/gcc/opts.cc
+index ec98edc9a515..624ad1d1cac4 100644
+--- a/gcc/opts.cc
++++ b/gcc/opts.cc
+@@ -2228,6 +2228,7 @@ const struct sanitizer_opts_s sanitizer_opts[] =
+   SANITIZER_OPT (builtin, SANITIZE_BUILTIN, true, true),
+   SANITIZER_OPT (shadow-call-stack, SANITIZE_SHADOW_CALL_STACK, false, false),
+   SANITIZER_OPT (memtag-stack, SANITIZE_MEMTAG_STACK, false, false),
++  SANITIZER_OPT (kcfi, SANITIZE_KCFI, false, true),
+   SANITIZER_OPT (all, ~sanitize_code_type (0), true, true),
+ #undef SANITIZER_OPT
+   { NULL, sanitize_code_type (0), 0UL, false, false }
+@@ -2367,7 +2368,8 @@ parse_sanitizer_options (const char *p, location_t loc, int scode,
+ 		  flags |= ~(SANITIZE_THREAD | SANITIZE_LEAK
+ 			     | SANITIZE_UNREACHABLE | SANITIZE_RETURN
+ 			     | SANITIZE_SHADOW_CALL_STACK
+-			     | SANITIZE_MEMTAG_STACK);
++			     | SANITIZE_MEMTAG_STACK
++			     | SANITIZE_KCFI);
+ 		else /* if (code == OPT_fsanitize_trap_) */
+ 		  flags |= (SANITIZE_UNDEFINED
+ 			    | SANITIZE_UNDEFINED_NONDEFAULT);
+diff --git a/gcc/rtl.def b/gcc/rtl.def
+index ae757929de2f..b71507131c78 100644
+--- a/gcc/rtl.def
++++ b/gcc/rtl.def
+@@ -318,6 +318,12 @@ DEF_RTL_EXPR(CLOBBER, "clobber", "e", RTX_EXTRA)
+ 
+ DEF_RTL_EXPR(CALL, "call", "ee", RTX_EXTRA)
+ 
++/* KCFI wrapper for call expressions.
++   Operand 0 is the call expression.
++   Operand 1 is the KCFI type ID (const_int).  */
++
++DEF_RTL_EXPR(KCFI, "kcfi", "ee", RTX_EXTRA)
++
+ /* Return from a subroutine.  */
+ 
+ DEF_RTL_EXPR(RETURN, "return", "", RTX_EXTRA)
+diff --git a/gcc/rtlanal.cc b/gcc/rtlanal.cc
+index a1ad69c2f4b2..02e543287ab5 100644
+--- a/gcc/rtlanal.cc
++++ b/gcc/rtlanal.cc
+@@ -1168,6 +1168,11 @@ reg_referenced_p (const_rtx x, const_rtx body)
+     case IF_THEN_ELSE:
+       return reg_overlap_mentioned_p (x, body);
+ 
++    case KCFI:
++      /* For KCFI wrapper, only check the wrapped call.  The type ID
++	 (XEXP (body, 1)) is always a const_int.  */
++      return reg_overlap_mentioned_p (x, XEXP (body, 0));
++
+     case TRAP_IF:
+       return reg_overlap_mentioned_p (x, TRAP_CONDITION (body));
+ 
+diff --git a/gcc/target.def b/gcc/target.def
+index 30b36b8a7192..1b0afef1dd33 100644
+--- a/gcc/target.def
++++ b/gcc/target.def
+@@ -7844,5 +7844,58 @@ DEFHOOKPOD
+ The default value is NULL.",
+  const char *, NULL)
+ 
++/* Kernel Control Flow Integrity (KCFI) hooks.  */
++#undef HOOK_PREFIX
++#define HOOK_PREFIX "TARGET_KCFI_"
++HOOK_VECTOR (TARGET_KCFI, kcfi)
++
++DEFHOOK
++(supported,
++ "Return true if the target supports Kernel Control Flow Integrity (KCFI).\n\
++This hook indicates whether the target has implemented the necessary RTL\n\
++patterns and infrastructure to support KCFI instrumentation.  The default\n\
++implementation returns false.",
++ bool, (void),
++ hook_bool_void_false)
++
++DEFHOOK
++(mask_type_id,
++ "Apply architecture-specific masking to KCFI type ID.  This hook allows\n\
++targets to apply bit masks or other transformations to the computed KCFI\n\
++type identifier to match the target's specific requirements.  The default\n\
++implementation returns the type ID unchanged.",
++ uint32_t, (uint32_t type_id),
++ NULL)
++
++DEFHOOK
++(emit_type_id,
++ "Emit architecture-specific type ID instruction for KCFI preambles\n\
++and return the size of the instruction in bytes.\n\
++@var{file} is the assembly output stream and @var{type_id} is the KCFI\n\
++type identifier to emit.  If @var{file} is NULL, skip emission and only\n\
++return the size.  If not overridden, the default fallback emits a\n\
++@code{.word} directive with the type ID and returns 4 bytes.  Targets can\n\
++override this to emit different instruction sequences and return their\n\
++corresponding sizes.  @var{fndecl} is the function declaration, which\n\
++targets can use to compute architecture-specific arity or other properties.",
++ int, (FILE *file, uint32_t type_id, tree fndecl),
++ NULL)
++
++DEFHOOK
++(nop_size,
++ "Return the size in bytes of the NOP instruction as the assembler emits\n\
++it.  KCFI counts the bytes of the @option{-fpatchable-function-entry}\n\
++prefix NOPs between a function's type ID and its entry, and of the\n\
++alignment padding NOPs in its preamble, in units of this size.  Call\n\
++sites load the type ID at an offset computed from it, so it must be\n\
++exact, not the upper bound that insn lengths may be (for example, when\n\
++the assembler emits a compressed form of the instruction).  If not\n\
++overridden, KCFI uses the length attribute of the target's @code{nop}\n\
++insn, which must then be exact and nonzero.",
++ int, (void),
++ NULL)
++
++HOOK_VECTOR_END (kcfi)
++
+ /* Close the 'struct gcc_target' definition.  */
+ HOOK_VECTOR_END (C90_EMPTY_HACK)
+diff --git a/gcc/toplev.cc b/gcc/toplev.cc
+index 30f5a3d00639..42e1ce2e973e 100644
+--- a/gcc/toplev.cc
++++ b/gcc/toplev.cc
+@@ -68,6 +68,7 @@ along with GCC; see the file COPYING3.  If not see
+ #include "attribs.h"
+ #include "asan.h"
+ #include "tsan.h"
++#include "kcfi.h"
+ #include "plugin.h"
+ #include "context.h"
+ #include "pass_manager.h"
+@@ -1745,6 +1746,17 @@ process_options ()
+ 		  "requires %<-fno-exceptions%>");
+     }
+ 
++  if (flag_sanitize & SANITIZE_KCFI)
++    {
++      if (!targetm.kcfi.supported ())
++	sorry ("%<-fsanitize=kcfi%> not supported by this target");
++
++      /* With LTO the front end is GNU GIMPLE, whatever the language of
++	 the IL; kcfi.cc checks each translation unit's language instead.  */
++      if (!lang_GNU_C () && !startswith (lang_hooks.name, "GNU GIMPLE"))
++	sorry ("%<-fsanitize=kcfi%> is only supported for C");
++    }
++
+   HOST_WIDE_INT patch_area_size, patch_area_start;
+   parse_and_check_patch_area (flag_patchable_function_entry, false,
+ 			      &patch_area_size, &patch_area_start);
+diff --git a/gcc/tree-inline.cc b/gcc/tree-inline.cc
+index e70d6d8f9f19..c4042b6e116c 100644
+--- a/gcc/tree-inline.cc
++++ b/gcc/tree-inline.cc
+@@ -2095,6 +2095,16 @@ copy_bb (copy_body_data *id, basic_block bb,
+ 	  /* Advance iterator now before stmt is moved to seq_gsi.  */
+ 	  gsi_next (&stmts_gsi);
+ 
++	  /* If inlining from a function with no_sanitize("kcfi"), mark any
++	     call statements in the inlined body with the flag so they skip
++	     KCFI instrumentation.  */
++	  if (is_gimple_call (stmt)
++	      && !sanitize_flags_p (SANITIZE_KCFI, id->src_fn))
++	    {
++	      gcall *call = as_a <gcall *> (stmt);
++	      gimple_call_set_inlined_from_kcfi_nosantize (call, true);
++	    }
++
+ 	  if (gimple_nop_p (stmt))
+ 	      continue;
+ 
+diff --git a/gcc/tree-ssa-tail-merge.cc b/gcc/tree-ssa-tail-merge.cc
+index 6d81a7118b32..453cca46befd 100644
+--- a/gcc/tree-ssa-tail-merge.cc
++++ b/gcc/tree-ssa-tail-merge.cc
+@@ -208,6 +208,7 @@ along with GCC; see the file COPYING3.  If not see
+ #include "tree-cfgcleanup.h"
+ #include "tree-ssa.h"
+ #include "gimple-match.h"
++#include "kcfi.h"
+ 
+ const int ignore_edge_flags = EDGE_DFS_BACK | EDGE_EXECUTABLE;
+ 
+@@ -1148,6 +1149,11 @@ gimple_equal_p (same_succ *same_succ, gimple *s1, gimple *s2)
+       if (!gimple_call_same_target_p (s1, s2))
+ 	return false;
+ 
++      /* Calls through the same pointer value (e.g. via union members) can
++	 still get different KCFI checks.  */
++      if (!kcfi_same_call_check_p (as_a <gcall *> (s1), as_a <gcall *> (s2)))
++	return false;
++
+       t1 = gimple_call_chain (s1);
+       t2 = gimple_call_chain (s2);
+       if (!gimple_operand_equal_value_p (t1, t2))
+diff --git a/gcc/varasm.cc b/gcc/varasm.cc
+index bbd7f7716a37..f127a099352f 100644
+--- a/gcc/varasm.cc
++++ b/gcc/varasm.cc
+@@ -56,6 +56,7 @@ along with GCC; see the file COPYING3.  If not see
+ #include "attribs.h"
+ #include "asan.h"
+ #include "rtl-iter.h"
++#include "kcfi.h"
+ #include "file-prefix-map.h" /* remap_debug_filename()  */
+ #include "alloc-pool.h"
+ #include "toplev.h"
+@@ -2145,6 +2146,10 @@ assemble_start_function (tree decl, const char *fnname)
+      since it is used by patchable entries.  */
+   if (flag_min_function_alignment)
+     align = MAX (align, floor_log2 (flag_min_function_alignment));
++  /* KCFI call sites load the type ID from the preamble emitted below, so
++     align it to avoid an unaligned load, as Clang does.  */
++  if ((flag_sanitize & SANITIZE_KCFI) && kcfi_function_has_preamble_p (decl))
++    align = MAX (align, floor_log2 (KCFI_TYPE_ID_SIZE));
+ 
+   if (align > 0)
+     {
+@@ -2201,6 +2206,10 @@ assemble_start_function (tree decl, const char *fnname)
+   unsigned short patch_area_size = crtl->patch_area_size;
+   unsigned short patch_area_entry = crtl->patch_area_entry;
+ 
++  /* Emit KCFI preamble before any patchable areas.  */
++  if (flag_sanitize & SANITIZE_KCFI)
++    kcfi_emit_preamble (asm_out_file, decl, fnname);
++
+   /* Emit the patching area before the entry label, if any.  */
+   if (patch_area_entry > 0)
+     targetm.asm_out.print_patchable_function_entry (asm_out_file,
+@@ -2769,6 +2778,9 @@ assemble_external_real (tree decl)
+       /* Some systems do require some output.  */
+       SYMBOL_REF_USED (XEXP (rtl, 0)) = 1;
+       ASM_OUTPUT_EXTERNAL (asm_out_file, decl, XSTR (XEXP (rtl, 0), 0));
++
++      if (flag_sanitize & SANITIZE_KCFI)
++	kcfi_emit_typeid_symbol (asm_out_file, decl);
+     }
+ }
+ #endif
+@@ -7285,16 +7297,32 @@ default_elf_asm_named_section (const char *name, unsigned int flags,
+ 	fprintf (asm_out_file, ",%d", flags & SECTION_ENTSIZE);
+       if (flags & SECTION_LINK_ORDER)
+ 	{
+-	  /* For now, only section "__patchable_function_entries"
+-	     adopts flag SECTION_LINK_ORDER, internal label LPFE*
+-	     was emitted in default_print_patchable_function_entry,
+-	     just place it here for linked_to section.  */
+-	  gcc_assert (!strcmp (name, "__patchable_function_entries"));
+-	  fprintf (asm_out_file, ",");
+-	  char buf[256];
+-	  ASM_GENERATE_INTERNAL_LABEL (buf, "LPFE",
+-				       current_function_funcdef_no);
+-	  assemble_name_raw (asm_out_file, buf);
++	  if (!strcmp (name, "__patchable_function_entries"))
++	    {
++	      /* For patchable function entries, internal label LPFE*
++		 was emitted in default_print_patchable_function_entry,
++		 just place it here for linked_to section.  */
++	      fprintf (asm_out_file, ",");
++	      char buf[256];
++	      ASM_GENERATE_INTERNAL_LABEL (buf, "LPFE",
++					   current_function_funcdef_no);
++	      assemble_name_raw (asm_out_file, buf);
++	    }
++	  else if (!strcmp (name, ".kcfi_traps"))
++	    {
++	      /* Link the KCFI traps section to the section the current
++		 function's code lives in, so it is kept with the function
++		 even under -ffunction-sections.  */
++	      section *fnsec
++		= current_function_decl ? current_function_section () : NULL;
++	      if (fnsec && SECTION_STYLE (fnsec) == SECTION_NAMED)
++		fprintf (asm_out_file, ",%s", fnsec->named.name);
++	      else
++		fprintf (asm_out_file, ",.text");
++	    }
++	  else
++	    internal_error ("unexpected use of %<SECTION_LINK_ORDER%> by "
++			    "section %qs", name);
+ 	}
+       if (HAVE_COMDAT_GROUP && (flags & SECTION_LINKONCE))
+ 	{
 -- 
 2.55.0
 
