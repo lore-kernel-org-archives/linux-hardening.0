@@ -1,59 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797539622;
-	b=X1LGrT9pAfe1pS7Yg09fARMAd+Pa554W5jf8pX458iAYVfdD00/inPlKynPqo+4bZq0I
-	 FEZuwo9AQHPBNkGPShWK/7aNJ8JuLApsu1TBQuGAs+uFlGodK0xSHg/5Z6UVdxqE6/aff
-	 GXfpG58hu5cxFOKQfO+lwDb8m7vey1M4MwVKH6HFUkdTKy/rYCoCbKujvmvDYVB8M69RW
-	 T3CGuMu0q7C4nueagaKy4yOGocUprZ4Lcbfw/uib1GgrOJvTzpKhBaZ6ipTmhRhGOa0eR
-	 aoBNzhv0C2+b4t+227qyqpNVWgjq5hzPBVPEm7fh3M60Klg1zyTXGdKwBUPYKXqVzmA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797539622;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=MNO5yTEYJhmKSoEUrmicXBxCvgxgwsN74K8lFbRIvqw=;
-	b=Es2eu62I3orS53h/56tK1jLAe0JSi2d45d5fsYJ/xO1lP/xyV07X2xbYgpfCtPx2Wrjk
-	 haThqPPVTTWG1RHkm3GzovBCPZ2h1WQyA6BMc0hLAS71vvcUNQMGI7Vl/0SlaOkn4iIue
-	 m8GOhSfTIdWOjUiI7ZA8sTf28cuCXB9kVAIBbYH6zPm3RAvg3tdXOORiQrBrZQDYc4h9Y
-	 yZ2DSDSUTwxPK11nUz94L9wmw2kVP0psbq5iO6xAft+86YuWPHpJ6VjdFVNGi0huibtip
-	 hTT3KauBuvBeup5gg+EL2gtrSxNeJjmH++gxE8XwCjeOTUfKHgnSUnaSEw3KnsJr71A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="C/ZymzML";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.214.175
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797545921;
+	b=oc2ysfebZQiSIT5mtx/Pxh3U9ImW2nUWH3CbbXr7FM8x39C3b8SEF3P18T8qFzi6u/Kh
+	 xgOdfZXNjWxv3wGgi3/Guxj1RH54AbByoLC9gOeI/CTwfWgJxEHrnE3fQ9aLKnLDl/GUh
+	 XbEi4m2dVfOrzDS4iH2AY4wsp9VFtwshiHUtxYRl2Me9lRjX162P4bwF+oVsa3MLS7zX8
+	 7VgAno6frra2ujG7DwEpDFhXLJTYIMkmVsDFFvl5IrDoH9ACw0iPjpW/zDTXu/30LOSGt
+	 fcqaFTrg2t/KSz7CmZRHiZ65HqUGP/bv2Wo9VU4Xzh1ww8xi/obpFwMpkFnuoAuh+8w==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797545921;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=g+u0YerT0/vkQulx6JLNY98d6xxf4+20Gx+LWhvlQlY=;
+	b=CEpVzQmjBTo0dCk/cLW/mWQ4ZFcB0UujPW8dXEuZF0jEl/tIstn876sJiOoB/MrRRO4k
+	 vXpcr5uV7RsNmcgqzhhSXY9jT3ptQDZxyVdhwCoJ2K+/xbE3A9PPZmi/Fku534SD/O548
+	 xrvdbbaQzB3RorkwD25Gh5kBeYVdTd1pPUxWF/enPcHYMaciqImqXYk9q+ToJ41BE6w9g
+	 5SfJ97yeD44H8/YHtALva66ca9JfODVIvdR/C6mT3EFktFDrWXbGceie/+KFBLRLygrGi
+	 ncpKHLvUPSZHQmCpPSPq9ibKfcW2BIaKIEP6YovdweVWXw1ah256cm+mfvW3sPr096w==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=paul-moore.com;
+	spf=pass smtp.mailfrom=paul-moore.com;
+	dkim=pass header.d=paul-moore.com header.i=@paul-moore.com header.a=rsa-sha256 header.s=google header.b="gn/OQSrg";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.214.175
+Received: from mail-pl1-f175.google.com (mail-pl1-f175.google.com [209.85.214.175])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BE23606A31D;
-	Thu, 17 Dec 2026 20:33:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33507606A31D
+	for <linux-hardening@vger.kernel.org>; Thu, 17 Dec 2026 22:18:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 33507606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=paul-moore.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=paul-moore.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C/ZymzML
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 755901F000DA;
-	Thu, 17 Dec 2026 20:33:39 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797539621;
-	bh=MNO5yTEYJhmKSoEUrmicXBxCvgxgwsN74K8lFbRIvqw=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=C/ZymzML5DIzdTyn3rQNx1l9TrTaDQhS50On1VqwDJwCn8NRN0r6+qIPRb46x6wDo
-	 +stc0v5v/bm57m0TxFWVZKnHgLMqh9SAUAunp0j8OFPhWpL/POdjOEodN6WwH9hHZU
-	 o7OK5RTyJ/LTH7Huc2Ev7wtVqFkaC2tcNvuI/NespXnKT2LI/iYAXJ9anqCC3uaDjj
-	 l97+C32Nkx/rHU76uZIgNeNjaOGUkI6dzKR76ynZQEQkZwxu1kRJFr+y5it6r7rZpH
-	 QyH8zaJmRIZIv2671vgUkPWxIs8jhtfInWyyv1FhtXwxugDUWaNaKWdS57JFUz7j/f
-	 h5/iipFdzAXow==
-Date: Thu, 17 Dec 2026 13:33:36 -0700
-From: Nathan Chancellor <nathan@kernel.org>
-To: Kees Cook <kees@kernel.org>
-Cc: Nicolas Schier <nsc@kernel.org>,
-	Nick Desaulniers <ndesaulniers@google.com>,
-	Bill Wendling <morbo@google.com>,
-	Justin Stitt <justinstitt@google.com>,
-	Ben Cressey <ben@cressey.dev>, llvm@lists.linux.dev,
-	linux-hardening@vger.kernel.org,
-	Julian Braha <julianbraha@gmail.com>,
-	"Gustavo A. R. Silva" <gustavoars@kernel.org>,
-	linux-kernel@vger.kernel.org, linux-kbuild@vger.kernel.org
-Subject: Re: [PATCH] compiler_types: Require Clang 22.1.0 for __counted_by
-Message-ID: <20261217203336.GA4178260@ax162>
-References: <20261217071545.2135165-1-kees@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=paul-moore.com header.i=@paul-moore.com header.a=rsa-sha256 header.s=google header.b=gn/OQSrg
+Received: by mail-pl1-f175.google.com with SMTP id d9443c01a7336-2f4f5bf835dso10093445ad.1
+        for <linux-hardening@vger.kernel.org>; Thu, 17 Dec 2026 14:18:41 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797545920; cv=none;
+        d=google.com; s=arc-20260327;
+        b=LILVl+6xvQIcI0ZgVn90LM/k1GfVlqJZvuO+OYU0XIgpd2H/EBP6p53CRY4GudI1Xb
+         q88dMG6IpOgZEXMzO966dg+IClCRVl8vdzTFewtCCgddm8AKfQlsbBqT5yNQLHeWobqO
+         ZX6Jb4/BQubRWHxktQDl1T38aXTLUpT6jfVIkFwPz2d3+FWBEjYZMKF5UBfNFqzYNMCv
+         t6oWWWFlAidJqRDvQFLIJzPrl3zJbEp3stmkq3E37TCgzICaVzVAZGLD1UyMOb/nhS7O
+         jrQxdsnjD51YVVvObjb0a+rOcTzW+6uJcBebdlkyjCFmejg4deBEh7B1G5oZKnlzJby5
+         5O0Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=g+u0YerT0/vkQulx6JLNY98d6xxf4+20Gx+LWhvlQlY=;
+        fh=bKFrdLU5EH90wqqKlY1VCwSGkNUTHWOG6rZB3jyNWxk=;
+        b=HnYq5bVhmLfESk1o4juu1hGXfxhwVan0OF39d59iDN58FXf3cQQikSfGOJcShrb2PE
+         yNQCiH9xqndzk390vSzNQmZjx9XIatJKghjgevi5gixKCrDmOzem8WdEP5DHvGxNYPhE
+         25gUpceiD/BfkeQaZDnoD3VnNm8pqCCbvph0BZ7KjFqlqoHEVjZCKX/eKp3c54ckx4on
+         VE+D5l4vRJwDPKMfjgtWK7fmcAI50qH3TNfaLmIehFEEacRcavs9uRRL7AMqSlOmSDbY
+         ArUDxZfc0nSD4J9fdt3P4iY78iLQcyWDw3/RkCEUetSe/0yZVHr7wuzkmQSvxvGXKeTR
+         PeoQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=paul-moore.com; s=google; t=1797545920; x=1798150720; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=g+u0YerT0/vkQulx6JLNY98d6xxf4+20Gx+LWhvlQlY=;
+        b=gn/OQSrg1lHKOb5KgoIPsH/aEP2qwcv134cGmxtv/9oU7/SEX0tHCERID521GUy7i9
+         jL88H+2RTbmiGxgzYgLvMk4XVUmKOFcKhJAZc2mAtHJmpoe385zaPbebfYRT2hwTjh4/
+         03CTswfDlC2Y6djLTQnthO/fyeHoL4bROpoK9thLrTovm+1hsOe/l2GD0hmggN1LAgrl
+         Ju0SiVIi1mHlnRFlnDHfKvb1TThr4ti+W/JnVw/ud0hBgG2rbBL/f5DENXXlEBiLnXJP
+         eVzzajJ6lIJSPeJaJr38BEL2XF5Ch2Yj788VPBzm5yfPWpabyIpxnH5ogeDKuhK99ANg
+         GO+A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797545920; x=1798150720;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=g+u0YerT0/vkQulx6JLNY98d6xxf4+20Gx+LWhvlQlY=;
+        b=r/xvvLI55wXfKfQpPz+wB1H9yBrdKC8qYb3iyBLH7fDORhS22kO2gLT5W8OJs9r57E
+         0x1a2376DDdn0JV4VNNF8OO0jokFoX7EqC21sAdREV63sYJrIb4L1Sjb7XJQASY6oYBh
+         lhNbmMhJpIjyu7yRnZnPutXtipjYbnS65Z3Ncfj8EmbLczLib168KzKO3DttJM9pokTw
+         HIaHRZL2a7UFd8TYYagSh9UqPjT0e7Pt7GxxoVhZnn+x99iooG3IGQXfx5xpMOaoFhwW
+         TVnXW9kFMq8O3CfU/NQS+aicSQUbvnFEeQrNrUSTSBcZIAnDyREtlFdB6VN3fUqgO/mf
+         y49A==
+X-Forwarded-Encrypted: i=1; AL+hErFBao0imjsTK+SGgoMzSKYUSPW5eIqMH2N8s7dG6GqUP3P/YUFHoQ1O6r6igy3iKAKbYi/QI74FxEUJranYRL4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFXTQ4vC4Yf13dFjok+yeVjq93R9F0qXLxfhUQpj/nI/UyXepti
+	ms/xh8OIS93h9O9y/3ow60O/jduPnviybGNn1KJqi40Ia+uGsLGrXZpqHpYuq1HsKRyn8GWbSuB
+	YJUTUoMoN9FnTpxSvWBXlhj318bTm4Lys8xd86fwi
+X-Gm-Gg: AZFdTZc7jlwvaTrqzSTN2GtLiCUOi6cv1F5K7Iz7LlDtuwZBBEgVfKPjPIRH60NZg6e
+	H4FdaYiXt1q5YgV+yDzjryItBAmC33Gs/VncdUPSaF0Py2TbephNrCnZwlNvSjA5HnGAQa8v+FZ
+	M0DqJmk/u3tk8dTt8bniaepqcsdAWbNV6z4niRbefytSiLsesprmg8PDuvSyzsS+xvxjnzi9UL0
+	MDsW35EsWX+0qYzUL/LfpH78FuEguDdXMGBUHvxYbYIdMPRd+S5Vp2S//f/SNnHdCGDWjJPbF+0
+	DaDQ8Akzk46Mp4tKR0CRQ8q84IjuNK7ux7Y+PdyD23ErKeUa4R8vyvhrsMioCAgbTA0PA/WNCku
+	OOTgsjh4IJB+cqR3ZgIgAQWr+/uto6q1R+fqQRE9RQXv4Q+RxRj7LmD/QeHAtYPI9p58NC/J5V8
+	gUIoGkjjnivXzaNzAzeH30AdAhMLHP/ffsLH2ynxn2vWk491WdXAg4qmy6F+57n4bDb+cl0UY=
+X-Received: by 2002:a17:903:228f:b0:2dd:ad73:c98b with SMTP id
+ d9443c01a7336-2f56b65fb3bmr1698005ad.35.1797545920526; Thu, 17 Dec 2026
+ 14:18:40 -0800 (PST)
 X-Mailing-List: linux-hardening@vger.kernel.org
 List-Id: <linux-hardening.vger.kernel.org>
 List-Post: <mailto:linux-hardening@vger.kernel.org>
@@ -63,114 +105,40 @@ List-Unsubscribe: <mailto:linux-hardening+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hardening+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261217071545.2135165-1-kees@kernel.org>
+References: <20261208-cred-group-info-counted-by-v1-1-11163d3c0bde@cressey.dev>
+ <20261217041306.1569eb-kees@kernel.org>
+In-Reply-To: <20261217041306.1569eb-kees@kernel.org>
+From: Paul Moore <paul@paul-moore.com>
+Date: Thu, 17 Dec 2026 17:18:25 -0500
+X-Gm-Features: Aa3M54qJmP7JDWnAfxpHHiS1xvDJ_Rp0PQi-RCyAUE_eSd5Y2kGCh0WUtXRW0j4
+Message-ID: <CAHC9VhRzRzA4XoJoRN4mDNS6a46tu43H1YR4pn+yLSKxzsZMyg@mail.gmail.com>
+Subject: Re: [PATCH] cred: annotate struct group_info with __counted_by
+To: Kees Cook <kees@kernel.org>
+Cc: Ben Cressey <ben@cressey.dev>, Serge Hallyn <sergeh@kernel.org>, 
+	"Gustavo A. R. Silva" <gustavoars@kernel.org>, linux-security-module@vger.kernel.org, 
+	linux-hardening@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Wed, Dec 16, 2026 at 11:23:16PM -0800, Kees Cook wrote:
-> The flex allocators, such as kzalloc_flex(), set the __counted_by()
-> counter with __builtin_counted_by_ref(). That can crash Clang before
-> version 22.1.0[1], so commit d39a1d7486d98 ("compiler_types: Disable
-> __builtin_counted_by_ref for Clang") turned it off there, but
-> __counted_by() itself is enabled from Clang 20.1.0 on. With Clang 20 and
-> 21, the counter is still zero after the allocation, and a driver that
-> fills its array before it sets the counter hits CONFIG_UBSAN_BOUNDS, or
-> traps with CONFIG_UBSAN_TRAP=y. Ten clk drivers did that in v7.4-rc5[2].
-> GCC and newer Clang versions do not report them, as the allocation has
-> already set the counter there, so new instances are easy to miss.
-> 
-> Require Clang 22.1.0 for __counted_by() too, so that it is only enabled
-> where the allocators can set the counter too. This means builds with
-> Clang 20 and 21 lose __counted_by() coverage of CONFIG_UBSAN_BOUNDS
-> and CONFIG_FORTIFY_SOURCE.
-> 
-> With that, __flex_counter() can depend on CC_HAS_COUNTED_BY, so drop
-> CC_HAS_BROKEN_COUNTED_BY_REF. It cannot just use the builtin wherever
-> there is one, because with -fstrict-flex-arrays=3, Clang 20 and 21
-> reject it for zero-length arrays, such as the one that
-> sound/soc/qcom/qdsp6/topology.c allocates.
-> 
-> Tested under QEMU: on ARCH=arm64 with Clang 20 and 21, 11 clk, PHY, and
-> DMA drivers hit CONFIG_UBSAN_BOUNDS without this change, and none of
-> them do with it. The overflow, fortify, memcpy, string, and fdtable
-> KUnit tests pass with Clang 20, 21, and 22 on ARCH=arm64 and
-> ARCH=x86_64, and with GCC 15 on ARCH=arm64.
-> 
-> Written with an LLM's help.
-> 
-> Fixes: d39a1d7486d98 ("compiler_types: Disable __builtin_counted_by_ref for Clang")
-> Link: https://github.com/llvm/llvm-project/issues/182575 [1]
-> Link: https://lore.kernel.org/all/20261203-clk-onecell-count-order-v1-0-2b0e4e8d9ea6@cressey.dev/ [2]
-> Signed-off-by: Kees Cook <kees@kernel.org>
+On Wed, Dec 16, 2026 at 11:13=E2=80=AFPM Kees Cook <kees@kernel.org> wrote:
+> On Tue, Dec 08, 2026 at 11:56:39AM -0800, Ben Cressey wrote:
+> > groups_alloc() allocates gid[] with gidsetsize elements and stores the
+> > same number in ngroups. The static instance, init_groups, has no
+> > elements and a count of zero. Annotate gid[] with __counted_by(ngroups)
+> > so that CONFIG_UBSAN_BOUNDS can check indexes into the array at run
+> > time.
+>
+> Yup, groups_alloc() is still the only place that writes ngroups, and it
+> does so before anything fills gid[].
+>
+> Reviewed-by: Kees Cook <kees@kernel.org>
+>
+> Paul, do you want to take this, or shall I carry it in the hardening
+> tree?
 
-Yeah, I think this is the right call from a long term maintenance
-perspective.
+Either is fine with me, but considering we are only a couple of days
+away from the v7.5 merge window opening I suggest we hold this until
+after the merge window closes.
 
-Reviewed-by: Nathan Chancellor <nathan@kernel.org>
-
-I do think it is unfortunate that this means that only 2026 versions of
-clang are supported now but it is what it is :)
-
-> ---
-> In linux-next, perf's copy of compiler_types.h names
-> CC_HAS_BROKEN_COUNTED_BY_REF as well. It's never set there, so that can
-> go with the next sync.
-> 
-> LKDTM's FAM_BOUNDS selftest now fails with Clang 20 and 21, as it already
-> does with earlier versions.
-> 
->  include/linux/compiler_types.h |  2 +-
->  scripts/Kconfig.toolchain      | 14 ++++----------
->  2 files changed, 5 insertions(+), 11 deletions(-)
-> 
-> diff --git a/include/linux/compiler_types.h b/include/linux/compiler_types.h
-> index c5921f1390079..8b6bbbe712f29 100644
-> --- a/include/linux/compiler_types.h
-> +++ b/include/linux/compiler_types.h
-> @@ -546,7 +546,7 @@ struct ftrace_likely_data {
->   * clang: https://clang.llvm.org/docs/LanguageExtensions.html#builtin-counted-by-ref
->   */
->  #if __has_builtin(__builtin_counted_by_ref) && \
-> -    !defined(CONFIG_CC_HAS_BROKEN_COUNTED_BY_REF)
-> +    defined(CONFIG_CC_HAS_COUNTED_BY)
->  /**
->   * __flex_counter() - Get pointer to counter member for the given
->   *                    flexible array, if it was annotated with __counted_by()
-> diff --git a/scripts/Kconfig.toolchain b/scripts/Kconfig.toolchain
-> index 1d68075f04691..791c95b9824ed 100644
-> --- a/scripts/Kconfig.toolchain
-> +++ b/scripts/Kconfig.toolchain
-> @@ -238,11 +238,10 @@ config CC_OPT_WNO_CONSTANT_LOGICAL_OPERAND
->  
->  config CC_HAS_COUNTED_BY
->  	bool
-> -	# clang needs to be at least 20.1.0 to avoid potential crashes
-> -	# when building structures that contain __counted_by
-> -	# https://github.com/ClangBuiltLinux/linux/issues/2114
-> -	# https://github.com/llvm/llvm-project/commit/160fb1121cdf703c3ef5e61fb26c5659eb581489
-> -	default y if CC_IS_CLANG && CLANG_VERSION >= 200100
-> +	# clang needs to be at least 22.1.0 to avoid crashes when
-> +	# __builtin_counted_by_ref() is used on an annotated array
-> +	# https://github.com/llvm/llvm-project/issues/182575
-> +	default y if CC_IS_CLANG && CLANG_VERSION >= 220100
->  	# supported since gcc 15.1.0
->  	# https://gcc.gnu.org/bugzilla/show_bug.cgi?id=108896
->  	default y if CC_IS_GCC && GCC_VERSION >= 150100
-> @@ -254,11 +253,6 @@ config CC_HAS_COUNTED_BY_PTR
->  	# supported since gcc 16.0.0
->  	default y if CC_IS_GCC && GCC_VERSION >= 160000
->  
-> -config CC_HAS_BROKEN_COUNTED_BY_REF
-> -	bool
-> -	# https://github.com/llvm/llvm-project/issues/182575
-> -	default y if CC_IS_CLANG && CLANG_VERSION < 220100
-> -
->  config CC_HAS_ALLOC_TOKEN
->  	def_bool $(cc-option,-falloc-token-max=123)
->  
-> 
-> base-commit: db76e4b3b62c3466ba829ce49da26324be6ae1f2
-
--- 
-Cheers,
-Nathan
+--=20
+paul-moore.com
