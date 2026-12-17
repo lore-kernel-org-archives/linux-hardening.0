@@ -1,103 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.42
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797484286;
-	b=udvrTz8WU1+DkRc7KZ3wGcX4LWIRA2vdaAOCcOcBZs+fgJuzoP5bw9TwEk8bpjPkwVPM
-	 72XeWQ+Yw7OusMUXI0IqH9I1zOh3LrqKV4k/6J3+etQLydnlg5JSUgycy+AsjjpxhKjPC
-	 Ncdfj5PaQy34eOuhrD9iGswiBon5XAbsQWb5eWiEQyDphzqVyQ841BfPvJsXFblXvjMb2
-	 kcSOg2iIgF4hIw7OOE+nP9Y6Yyw+/cJOLtqPAl10Rn4aG06xPJIhRaEEe1r2sJj39Z5HQ
-	 FhYW9LUWRwpEQ3Opkm7HFoe31v2qV4Z47weOq4pqjHuiXUo+ChYp72n+C1WMTtOsN0A==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797484286;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=znDLX+wR4uAmST5/zCRacjCa1yHBDdLzZ/1O1H0eXeg=;
-	b=I5SBRk8hXPvXHOV+xyMoWlMuDlrxWyXspasJjWodfY8zbQP8eyseAA+PIAVv1mk/er3e
-	 9qFX3AuAY/IU+BH9YbAfk+3ReeyWKhPCCpkD/C0AnIW+m5acM6brMOAcof1ifSkoOW5Fg
-	 7c8ZPtTAzUf5lLBuVYkew++jJdsXYbU8L51bLPYb024R9pbRqzfpbgkUC3mSwILZ2loUS
-	 VhDsPLiYzAV48oZUvrMl6kHkWlwG8SolrS3+3NyyyD+zaWvf+IVGN16+7GEXFKVlUtjS2
-	 9MtutCSbfk0d1+9NlsDxTsGt+VskDvzJckr70j48yWO27a3IT0i/XFQW4GbWrbi1RbA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iKHlHLUL;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.42
-Received: from mail-ed1-f42.google.com (mail-ed1-f42.google.com [209.85.208.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.207.212.86
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797485358;
+	b=yVP1nHhd3xN/l4gFsHvvVlehJZ3vav/7l+rebC0Smyh/3fe2AtoUx8oM5w7doox4fyTj
+	 aXiJyx6i2AHXR8ydK4fQ8/X6MIRMV35LkRG25OK5jHkCjVxkLIKEALVLZk5q/nK7splXf
+	 Z/KRHoJ3oRVXtkKLAeOmxeu36qo+be0D5BjBQbgRagzhKnP2/3xGdv60ej5KAJrZd10Ax
+	 P5p4wh5/L73jNsa7ju+hHn55YJzJDs5gecLInvXQycCQimn+voaNfSXRiCF8po3hMAS0b
+	 qtO4WG8QA0BgQx4iCSjlcolfLhrw2NcmLHgB0poz+oxDvRbDtU57SnlN3b7jQz384Gg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797485358;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:From:Subject:
+	 Date:Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-B4-Tracking:X-Change-ID:To:CC:X-Mailer:X-Developer-Signature:
+	 X-Developer-Key:X-Originating-IP:X-Authority-Analysis:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info;
+	bh=Af9dd6p8BZSwX4j8BosIJrp0OxDgzLZ/Dq+sDixq/jU=;
+	b=0BAIKgoyHl+693xHwJA1gzkV79wafB7kd+oDu1c4vDoZYKMsiZ8/YRB+Oc57KvZuRiIl
+	 zyNQaT0YCwFE1A0Z413Xy6WfL/Fx5IOUVoBMtulWCT0qJqpunrQUulYYayQdv/YIyg8R+
+	 l5i8cUAwj9P0HcCycOz7bW4N6YHGIP+J7Z0hwPYYTKJb/u6A/KI427rOFtaLATz3g1NFL
+	 ZIoFqg0VYQJKwSoOizemncJOzxyqmYvlCOuZayqm3uFjsF/L8vZNeZON4ir/yVuhuTu2T
+	 LQVRE3ymsH41af4RGej+WIv+GAOAInv82Yc5uFKfyX0tWGV5Ill1Gk6VKlblauhnkOA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=imgtec.com;
+	spf=pass smtp.mailfrom=imgtec.com;
+	dkim=pass header.d=imgtec.com header.i=@imgtec.com header.a=rsa-sha256 header.s=dk201812 header.b=Q1Gb5Ovx;
+	arc=none smtp.remote-ip=91.207.212.86
+Received: from mx08-00376f01.pphosted.com (mx08-00376f01.pphosted.com [91.207.212.86])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 832EC606A322
-	for <linux-hardening@vger.kernel.org>; Thu, 17 Dec 2026 05:11:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 832EC606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53914606A327;
+	Thu, 17 Dec 2026 05:29:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 53914606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=imgtec.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=imgtec.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iKHlHLUL
-Received: by mail-ed1-f42.google.com with SMTP id 4fb4d7f45d1cf-6c94d1ef71fso289468a12.2
-        for <linux-hardening@vger.kernel.org>; Wed, 16 Dec 2026 21:11:26 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797484285; cv=none;
-        d=google.com; s=arc-20260327;
-        b=ilwnxyyy4ihnXnSfk5cA/wbR8ZKRW6tBWvlcjmNlYGL6HwdUhIgBGOEKmOhG80Uwj/
-         t3ZgXzyPOXrJWn0euRiOFhDO0gN7YSu3E89fhPq2AyCKvsQLNcW0CFfltr6w7Dg9KSRq
-         mvVQdoKgY44LzUrIWgSRp70mSVulXqHiM8o96Bqg+okippI7zqRVB10nbSexFuSz3Yll
-         WLezhUKlcGpbbLjpv7g+cAGl0i9jtIJRwy3NUPrj7xw2cohVdJT2ZKEa4llhXwsfAQUo
-         oku0ntJ1e6fVazduoQzPN4I8YcFlO40khNW8zflcjj4iGtmCYHoysmqbzPOg9CY6KIis
-         0H5Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=znDLX+wR4uAmST5/zCRacjCa1yHBDdLzZ/1O1H0eXeg=;
-        fh=Zbsknof7hpWCJTkUzXLZI1YDzVrCegq00IDEZNlf/Z0=;
-        b=gKwrJXMxEPQBUlAGZ8qUiXwXk276/RlzFoF8nXc2JyOiWFHa9tvJBr1GMNmU+Y5Zne
-         6nV6chhianIgW/sbnwjgl2w9j6sixODUh6Yfh+S5E8bayDWdKw1BqqvxrA3gnanl1/0K
-         yEYrgztKLIol2qF3n7IVABxwuHhGffCYhMRznJhG3vZdBDDO58DmCbQGOndH0+BfyJHq
-         t38IMc00x8cU4ChT2Oscko1oSwwgT7Js0d1VkPCHDMkJ8ztW8PV+Fv783b/HUog/xaaB
-         w7Qm7FTKyhF6Fze/Qv8AuPJ2upHyWtZvQbg4+3NiK5rVPsZ5nMNjFB9uxOUvrrA5denF
-         /4aA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797484285; x=1798089085; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=znDLX+wR4uAmST5/zCRacjCa1yHBDdLzZ/1O1H0eXeg=;
-        b=iKHlHLUL/W5NDkFJR+V0nFbBPGgLB9P59EMiso3/yOi5sX1WNQokFkK2dcg/FcC9iY
-         gp5j9FUZLVo/IA5tlZZxjsKIEW28028weJ+tLNn2uJEz3dOmeNRNAyr3wbcS3YSdHTcd
-         77htoFg/US7UfG7hCDIJJAKGdtVycPPzMNu6Zhk5AExmf7aMWI9eNplbKR5SBJHg1zGk
-         kU9owaRn8vdEWRNoHP7eNQOt1qk1GrcQ4ZzLKJPznldWlq6d/mzCslaLjpaqu2lWlR30
-         O3JLv61NlKIlK2kg4RVcvr2h+go6AG7Poj9GfKKMQeMyRBNn9RPgO3OxjddSTeTQOKIP
-         rcHQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797484285; x=1798089085;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=znDLX+wR4uAmST5/zCRacjCa1yHBDdLzZ/1O1H0eXeg=;
-        b=o1GIuMa5+HmlmEx2RBbnsL6zi8ErOnVtydFAIIhmyLljA3JZpInPSUWfKaLKllTMKG
-         SHxi0S0vSedf4VKphHU0oxvzzWnstZa5cdTe6Wo3EjLbTwQjMfjLiN5q9deU4ZdF/4qE
-         LD9lv8ZTwvY1vIpt/JPI9lFj3JUN5GAxU5Vr5D0KFu2Tt7yi1VMnADGHZjQiW+RLWYPP
-         9GE/dleN2IXBhsVfLa4OC3Qsel2TAxkWIrSOKmaX98hR3KY7sXdpZ4kUUEGAaOHvJfO4
-         FF3DWbW2gQ8LPUFvMHnw+lfNgi3FKqcDL2t6zIQiSjEkIxgxS8cVwXOzu818n4HBWbD0
-         9zuQ==
-X-Forwarded-Encrypted: i=1; AL+hErF0tL/yCi/hixRAbxyC4O3PY/4SotwIZCVODRYvQzeZNSY0TTvOjWJ57sjGmUNVaiNG9/ht93TBea/22TCSuXs=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFpETgyZhr7SHeomWOYUFUg71a78rkwY5qs20djvzmDWOY51pFt
-	Zm1lofVaXk0qy5trvYNiThNYQOXbzuO3+9eA+6NH1hZEls08TNHf5Z9sQlvKLEn0N1JPGnXTJKd
-	D1w7vycWOyMrWYrri9b36JbOix8aiY00KSA==
-X-Gm-Gg: AZFdTZfqv0F4XQZEVIJjXLdoAwDpg0DKDuL5n7UmfaASVZFSY1SyABoF9BxieO6Wgm9
-	VD1hXK/5hWnJmZL9MopjqJO113X0yVM7AMChN54Vmaz39zUaAX0fuMp8WgC5/q+fSEm7tSA2GgL
-	AI+0QbYVS7PFK5QH2RbKz5CYJybFFqMzIJiIfuc4iyU7yNFuXoFZJ8N/XOKLSZC/MowfsIfC66f
-	szzWdxQWTUUDpAkC5bylpK9xNdkzag5YjEguGo2tOw+0Xd3f4UW6HpT+fduZZvamU2qdZhMm9uj
-	4435dntqxJvjVLabPESBXJRG9PtUmfig+wWu/yvnn+4phSsoDvvPxU5kVZkKtKDtZiU3cbI9n2M
-	0mwI+wQf1QUziHKq6RObP1wa2FIRjhzubTixa+v5MY/a32UmRMpH19vmB9jTK/Gxga+tPlKjm6Z
-	MtI+4XdXb1wv7YcQmhFHuLecMxffbsm9FSGxLdoHVL34g5VD8kpbtutu2CnpoVLSyIwe5dj+uEf
-	RHRAyGgc/0zVAV9QsimEXboNBwBV5ePUTmnSu6cPm6TlBrRlgkOVdTX3E70fCgVmrqKDq/cGViV
-	01C5KL7kq7sM/dyos3i0+Dq0y+Bz5iw=
-X-Received: by 2002:a05:6402:450b:b0:6c4:4384:49f0 with SMTP id
- 4fb4d7f45d1cf-6cb349b2505mr378095a12.13.1797484284815; Wed, 16 Dec 2026
- 21:11:24 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=imgtec.com header.i=@imgtec.com header.a=rsa-sha256 header.s=dk201812 header.b=Q1Gb5Ovx
+Received: from pps.filterd (m0168888.ppops.net [127.0.0.1])
+	by mx08-00376f01.pphosted.com (8.18.1.12/8.18.1.12) with ESMTP id 6BH5ECdP962246;
+	Thu, 17 Dec 2026 05:28:50 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=imgtec.com; h=cc
+	:content-transfer-encoding:content-type:date:from:message-id
+	:mime-version:subject:to; s=dk201812; bh=Af9dd6p8BZSwX4j8BosIJrp
+	0OxDgzLZ/Dq+sDixq/jU=; b=Q1Gb5OvxkrVKYm0ileFyIg9sbyluoXSCBHP/bP0
+	4eGMs1xEP/PJc/OKsGcS1iHMg7a/YHXwbrlIwufS7opzx1aSG40hmGUXGD6/dpNS
+	ZqGBPVwUIEa3UOC63D7cyD6unuh3lNoC3QpN+DbbUvZSBU4jCEXQy//gnMnfc55u
+	8zWwGZyQ6xpCE8DAv+KRpWOmjoCspZ5Zm84cFjeb6yYmIfoWuiHWxnZYLzWhiMqA
+	sCtFITJ5c6HfB4pU5dpjD+QiDyUPKQ7VpxbCJymMhIaf4n1ZZ2AS6D0QnvspmOb1
+	Qifu3ZWxp3McSNne2cBdw/EyEQIovpk9UJ6GCL7hqI0w98w==
+Received: from hhmail01.hh.imgtec.org (83-244-153-141.cust-83.exponential-e.net [83.244.153.141])
+	by mx08-00376f01.pphosted.com (PPS) with ESMTPS id 4jgwdwkx48-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT key_exchange=secp384r1);
+	Thu, 17 Dec 2026 05:28:50 +0000 (GMT)
+Received: from [127.0.1.1] (172.25.10.203) by HHMAIL01.hh.imgtec.org
+ (10.100.10.19) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Thu, 17 Dec
+ 2026 05:28:48 +0000
+From: Alexandru Dadu <alexandru.dadu@imgtec.com>
+Subject: [PATCH v7 0/6] drm/imagination: Commonize firmware segment loading
+Date: Thu, 17 Dec 2026 07:28:31 +0200
+Message-ID: <20261217-b4-commonize-fw-segment-loading-v7-0-c114f4b61724@imgtec.com>
 X-Mailing-List: linux-hardening@vger.kernel.org
 List-Id: <linux-hardening.vger.kernel.org>
 List-Post: <mailto:linux-hardening@vger.kernel.org>
@@ -107,38 +69,132 @@ List-Unsubscribe: <mailto:linux-hardening+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hardening+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20260312193717.12221-1-rosenp@gmail.com> <7jwgbrijeldghk44tdg2be5q7o7vuj5np3nlbl2pxuln6c7ll7@ntuquxxdnfmm>
- <CAD++jLnTJGt2YXo6ASXEjPPsMbrr+Mz3RKcCVeUpaWEMPm6DOQ@mail.gmail.com>
-In-Reply-To: <CAD++jLnTJGt2YXo6ASXEjPPsMbrr+Mz3RKcCVeUpaWEMPm6DOQ@mail.gmail.com>
-From: Rosen Penev <rosenp@gmail.com>
-Date: Wed, 16 Dec 2026 21:11:13 -0800
-X-Gm-Features: Aa3M54og8V2MOI7wnOTfK4a4tCVxVilSVGgdmGodprgqTdqXnivP7TJ0Lbf5RaE
-Message-ID: <CAKxU2N8ysWykVBcrwJ3s3vkKgv3M3b4THg1ihrfsA3pr1E8zdQ@mail.gmail.com>
-Subject: Re: [PATCHv3] gpio: virtio: remove one kcalloc
-To: Linus Walleij <linusw@kernel.org>
-Cc: Viresh Kumar <viresh.kumar@linaro.org>, linux-gpio@vger.kernel.org, 
-	"Enrico Weigelt, metux IT consult" <info@metux.net>, Viresh Kumar <vireshk@kernel.org>, 
-	Bartosz Golaszewski <brgl@kernel.org>, Kees Cook <kees@kernel.org>, 
-	"Gustavo A. R. Silva" <gustavoars@kernel.org>, 
-	"open list:VIRTIO GPIO DRIVER" <virtualization@lists.linux.dev>, open list <linux-kernel@vger.kernel.org>, 
-	"open list:KERNEL HARDENING (not covered by other areas):Keyword:b__counted_by(_le|_be)?b" <linux-hardening@vger.kernel.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAP9yI2sC/43Pz26EIBAG8FfZcC4N4AzqnvoeTQ+Ag0tTtRFr/
+ 2x8947bQ2082AvkS4bfx1xFpjFRFufTVYw0p5yGnkN5dxLh4vqWZGo4C6OM1dqg9CDD0HVDn75
+ IxneZqe2on+TL4JrUt1JXVVOVMSKFUrDyOlJMH7eGx6efnN/8M4VpZdeJS8rTMH7evjDrde7/b
+ bOWStraYhkdGheKh9S1E4V7fiXWutn8gnwcg4ZBwNigxiIoUDuw2IJwDBYMVuABCozeFrADYQu
+ WxyAwiBCNB9Ka7x2IW7A+BpFB75w2XgE1Zr+y3YBaHYOWQRWdqZH39TH8AZdl+QaSvAw/dgIAA
+ A==
+X-Change-ID: 20261125-b4-commonize-fw-segment-loading-188d87ff5ec7
+To: Alessio Belle <alessio.belle@imgtec.com>,
+        Luigi Santivetti
+	<luigi.santivetti@imgtec.com>,
+        Maarten Lankhorst
+	<maarten.lankhorst@linux.intel.com>,
+        Maxime Ripard <mripard@kernel.org>,
+        Thomas Zimmermann <tzimmermann@suse.de>,
+        David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+        Paul Walmsley <pjw@kernel.org>, "Palmer
+ Dabbelt" <palmer@dabbelt.com>,
+        Albert Ou <aou@eecs.berkeley.edu>, "Alexandre
+ Ghiti" <alex@ghiti.fr>,
+        Kees Cook <kees@kernel.org>,
+        "Gustavo A. R. Silva"
+	<gustavoars@kernel.org>
+CC: <imagination@lists.freedesktop.org>, <dri-devel@lists.freedesktop.org>,
+        <linux-kernel@vger.kernel.org>, <linux-riscv@lists.infradead.org>,
+        <linux-hardening@vger.kernel.org>,
+        Alexandru Dadu
+	<alexandru.dadu@imgtec.com>,
+        Matt Coster <opensource@mtcoster.net>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797485328; l=3165;
+ i=alexandru.dadu@imgtec.com; s=20260304; h=from:subject:message-id;
+ bh=hl/6ZDC20fFvUw2TybdjR5kXRAaKsRnqpsg8D8Oo3ME=;
+ b=iB8jYL/xn3rYOSu9kowZ9Dk+SycTP+Rye+sfEo7mGULhmSgK1lbY2GbtE+M9PWePOmrTPq6Me
+ DTSn7tu1KrCBpaoQvWIdcADPkMLFym3ctiychpdemUFjv6nubqScT5J
+X-Developer-Key: i=alexandru.dadu@imgtec.com; a=ed25519;
+ pk=FU07SyNrYGwhahqSxbWEuzyXlUh47xBXvLvOR7UA6+U=
+X-Authority-Analysis: v=2.4 cv=W6+txhWk c=1 sm=1 tr=0 ts=6b237312 cx=c_pps
+ a=AKOq//PuzOIrVTIF9yBwbA==:117 a=AKOq//PuzOIrVTIF9yBwbA==:17
+ a=4EFqt8Tv61wA:10 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=kQ-hrUj2-E3RCbRHssb7:22 a=qZQ2PDNLMSdLoqI-hfl9:22
+ a=bC-a23v3AAAA:8 a=r_1tXGB3AAAA:8 a=dbpyXHk-C4kwGCoxY4oA:9 a=QEXdDO2ut3YA:10
+ a=FO4_E8m0qiDe52t0p3_H:22 a=t8nPyN_e6usw4ciXM-Pk:22
+X-Proofpoint-ORIG-GUID: fJ8jcf7JSgaSgCaoZsI-vsT9TQhTu_pu
+X-Proofpoint-GUID: fJ8jcf7JSgaSgCaoZsI-vsT9TQhTu_pu
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE3MDAyMSBTYWx0ZWRfX+/38RyoYVqDv
+ xxkTYS7ANiCSI6JGWqD7wM3aWZqILx7Y6QTdlc5hqlb18YWGdUjz6WlYyG0yo/HD7cUqJoGfLi/
+ 7eko9Aa5SxT9g+hniIcjewuv8Ks50NXlAlBwg2WphlIlTagXLKtoVMSii96W7DuLdpyIgEtNj59
+ ZTMVh8e7RkmrQN9f2iV26njbxdKXLw5CcLFDSq6YwxM2uD7yVeLhhgnHG5U+saGbNsEdHlIqbRZ
+ ENjwVq42b3RI8cQ451Ngk8vdfK6IzESNLSPtVEHNUgDGfWFbGPYyegeQp6eSl6nU43/PvbAH34K
+ BzRth9K3fTSCfFATpzz+Guv6hjBri42iauH/VBDHqL8UCFKmvlAJNGCOIH7MDdI+PNbvw5JD0rh
+ IVPJ9/uf6FkizmHro87uPeLMXJdMUR19XUWMxNyzCpdQ//6utMkYrmzczXtqZUihMqyKTohUSDP
+ xTgKNWB2Vs/BWfAu5Rg==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE3MDAyMSBTYWx0ZWRfX/T0dcFcswaFO
+ KH5NBePJRNVF/qTp4JN0gwGWUQtABYW8LYaHzPn3cDZA3vsYLKPPOW8ObzfjpyesNeaFZa0xgT+
+ oulZ/DG+rAD/g7HvFla0Bjyttl0tRlE=
 
-On Mon, Mar 16, 2026 at 7:01=E2=80=AFAM Linus Walleij <linusw@kernel.org> w=
-rote:
->
-> On Fri, Mar 13, 2026 at 7:09=E2=80=AFAM Viresh Kumar <viresh.kumar@linaro=
-.org> wrote:
->
-> > I wonder if it is worth it anymore. Why combining allocations is better=
- when we
-> > are ending up using more memory ?
->
-> For the same reason we are starting to use Rust in the kernel, despite
-> it sometimes will take more memory essentially. __counted_by() enforce
-> the same type of runtime size checks as Rust do on arrays.
-There's no runtime checking of this. The variable is unused.
->
-> Yours,
-> Linus Walleij
+- Clean up and refactor the PowerVR firmware-loading path.
+- Remove duplications in segment-loading logic and removes the firmware 
+  blob after processing.
+- Save firmware metadata at runtime in a kernel-internal format.
+- Fix the sizes of firmware header fields.
+- Remove duplicate GPU-address helper function.
+- Implement a direct lookup when configureing the segment MMU.
+
+Signed-off-by: Alexandru Dadu <alexandru.dadu@imgtec.com>
+---
+Changes in v7:
+- Remove the partial implementation around pvr_exp_fw_support.
+- Link to v6: https://patch.msgid.link/20261210-b4-commonize-fw-segment-loading-v6-0-0fa295634bfc@imgtec.com
+
+Changes in v6:
+- Rebase on a more recent drm-misc-next.
+- Link to v5: https://patch.msgid.link/20261209-b4-commonize-fw-segment-loading-v5-0-baa12b04ed20@imgtec.com
+
+Changes in v5:
+- Use an already existing function to decode firmware bvnc instead of PVR_GPU_ID_ macros.
+- Fix stray closing parenthesis in some pvr_fw_info.c drm_err() messages.
+- Make pvr_fw_segment_descs static and move the struct pvr_fw_segment_desc definition in the .c file.
+
+- Link to v4: https://patch.msgid.link/20261207-b4-commonize-fw-segment-loading-v4-0-54f2b4e114f2@imgtec.com
+
+Changes in v4:
+- Remove ID field from pvr_fw_segment until it's actually needed.
+- Restore the original order of the function calls in pvr_remove().
+- Link to v3: https://patch.msgid.link/20261204-b4-commonize-fw-segment-loading-v3-0-84b4435fb634@imgtec.com
+
+Changes in v3:
+- Unplug the DRM device before freeing firmware metadata (issue pointed by Sashiko).
+- Link to v2: https://patch.msgid.link/20261202-b4-commonize-fw-segment-loading-v2-0-45fd5153c040@imgtec.com
+
+Changes in v2:
+- Added small updates to target some Sashiko remarks.
+- Link to v1: https://patch.msgid.link/20261125-b4-commonize-fw-segment-loading-v1-0-69657fa52ac3@imgtec.com
+
+---
+Alessio Belle (1):
+      drm/imagination: Avoid loop in configure_seg_mmu()
+
+Alexandru Dadu (2):
+      drm/imagination: Fix size of FW header members
+      drm/imagination: Save metadata from firmware
+
+Matt Coster (3):
+      drm/imagination: Remove get_fw_obj_gpu_addr()
+      drm/imagination: Release firmware after init
+      drm/imagination: Generalize FW segment loading
+
+ drivers/gpu/drm/imagination/Makefile       |   1 +
+ drivers/gpu/drm/imagination/pvr_device.c   |  64 ++--
+ drivers/gpu/drm/imagination/pvr_device.h   |  15 -
+ drivers/gpu/drm/imagination/pvr_fw.c       | 542 +++++++++--------------------
+ drivers/gpu/drm/imagination/pvr_fw.h       | 182 ++++++----
+ drivers/gpu/drm/imagination/pvr_fw_info.c  | 347 ++++++++++++++++++
+ drivers/gpu/drm/imagination/pvr_fw_info.h  |  16 +-
+ drivers/gpu/drm/imagination/pvr_fw_meta.c  | 117 +++----
+ drivers/gpu/drm/imagination/pvr_fw_mips.c  |  50 +--
+ drivers/gpu/drm/imagination/pvr_fw_riscv.c |  44 ++-
+ drivers/gpu/drm/imagination/pvr_fw_util.c  |  17 +-
+ 11 files changed, 763 insertions(+), 632 deletions(-)
+---
+base-commit: 92722c4470ba3407aceacbe7ef1a489ae72477d7
+change-id: 20261125-b4-commonize-fw-segment-loading-188d87ff5ec7
+
+Best regards,
+--  
+Alexandru Dadu <alexandru.dadu@imgtec.com>
+
