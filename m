@@ -1,53 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797490836;
-	b=wKsKLX+f+2LfpXJS42UH/E81WKXRFlHan0pMiWINNY+lurCZKvlwNhOtUjiRTem0UI5D
-	 SxzLmKbZj93BdvzPZCIDfMpnLwOyrpSnTUXcfaDW6xeBlDqLPndxzm5CgFVLkl4Zz3dIa
-	 zPtm9hqfwv1WZcc9W9psah4tVF+PbOzkag33eALIyzB5735DBckX3o/wWqGzQcf9AlDb6
-	 rGjwV83+1kVUvAHYwJapsAHfGRnK8/zL4gp33jJ4dn8vv6pht2UAP58kdKj1f0WKfGHuG
-	 vOh4V37PyJfxj5UMmQXBzOfOSO7flX2+bDRo4y2855ncO+sfweeeuWm+zHE+X8nl/+w==
+	t=1797491031;
+	b=oQuMeC2SdNt73IS0ffC5Y75zbMTPwOYWqrpg81afGljFHd7AVJaQuwy2I3dJ1fo3UUXA
+	 Rh7D3GkJduv5UAMvOlZs/KvB3dyCxzB1pEtgdJnxAUbtBGp+3vxWUm1NLQ3Nlra/4PVRS
+	 w03g9QmLH6vN/UVee1V6tlZOJSC/4H2faRbSdPbPDxvOp4WtugIPKW1C82RgxYthkvy9D
+	 0vMWC+hZEmqM10cYKLLu0ky5T2ZgM0b38qXMmzWtfzyIRSgo03DjAcHsiBxfnMvWcrb/D
+	 GrdMhtoEkgQB+CdxoG3QXvTCgCtuNxvbsrU05syyZR+oWN6MevQ9Kd6ReIHIwL2ZzTA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797490836;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797491031;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=mtCNMNe8sBOIW5Lor1cDm+fQgPrfLKySguP8dgkJo24=;
-	b=ReYR+mGjeWWtvirqyle0dPf18pw3n+snX6mn3A3ezg0wTeSm6TJkJ0BjAjmr+e74EAmf
-	 +tZchuvJyL3gErASIoTXyYyy5mXhtGtpyCKjef9BsifPMeMCWLh1LeY2ycVEqzoAqQ8NE
-	 35nvaLrucasOx0b301Fqk7cmrF3+YBlfCUvu23Pwpekz/qcJZ2YQU4qB+ujEgB8PNOKPq
-	 53qpN3EcWz7MqlsjIkGLB+qQ7e2k4zmpXrlSJ7EQIBvTw2GzaT1IUDWCjJtZOnzhIpYT9
-	 o9AQNphqSuq4V+UkyQGWMcTCrhprJ19/9xt8aVcvuGl79cZbaQrof30ygyXACfSHg/w==
+	bh=MHApRfQ1HGYoAAMNQ0nDbRt0Uy7HoxNWZGGkdb+XJp0=;
+	b=NuDjY2jTFQHgh8FISEjOAbP3VbqnbnF04qqi6SdSjXDPXx7yeVtwJkhqDepe/acFdC8Q
+	 JQ7Ekx1lwghs3pMotaoAUp9eZqOx+bwzrzXH26EprV1E7DSuzB1Q1n8akcLPK/tIT6Seh
+	 om1CrDYAE7At8siaYrZJUg8Agjr5ZB8700o0V3Dt9h9tqu3BQBGkp8N7uFi7qz+Xfx3EK
+	 pZrndTEWiEHX69eiLR3tDITXXXdfkcXePpngQpVSNGtdLQO92XlmcZRDPn0srpnXoGdpL
+	 gjvn9b5stF3pRDQtK2+fXqTJOZSCemuwkkrzuiMGdi6qdTrsvseytowGrvj06HCPj6w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="LS/zZRZt";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Gxkvr/of";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7237C606A31D
-	for <linux-hardening@vger.kernel.org>; Thu, 17 Dec 2026 07:00:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A2FD606A31D;
+	Thu, 17 Dec 2026 07:03:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LS/zZRZt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B69591F00936;
-	Thu, 17 Dec 2026 07:00:35 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Gxkvr/of
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 34F931F00936;
+	Thu, 17 Dec 2026 07:03:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797490835;
-	bh=mtCNMNe8sBOIW5Lor1cDm+fQgPrfLKySguP8dgkJo24=;
+	s=k20260515; t=1797491031;
+	bh=MHApRfQ1HGYoAAMNQ0nDbRt0Uy7HoxNWZGGkdb+XJp0=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=LS/zZRZtoRP5waXbCHtyfJN8GAR3jdRBR1bl31bHdXr0FrF2sA7PpCml11sEwYp8D
-	 2+hmN1no0KEcCDRMHwNE7sVvmZI4N9k0D4dbsesXElkjVesUeyjWBpzWAkEHtlk4m5
-	 CKJ/HzACVUU2UPkIWFjhtSOylCpWmq5Mo7SijY/1lCysAP0vmcKpdjBghqLOjLTx1f
-	 uLvbraPK7MS3Kk8CY4cZvWWIXTE+XH/JiHvX6U8SWhCqzn3vVTEJEcpydFpEAjw7+G
-	 +QWUng3nwmXELlJ5r1fZvtiUDwqWTqw/cX1jdEX19HqzA8JaWjeDcdPO8NwT6I9vM4
-	 TAdlparG0GwMA==
-Date: Wed, 16 Dec 2026 23:00:35 -0800
+	b=Gxkvr/ofUv9j2vVD4z5YQsPXewDXmUSp/3qFVhhbKT7d5NDQw5t1Qq8XbRXARrKG6
+	 5iSspF7WgwDNRvKngO+xayHLHD0vdSxcE39EewEsbwrl9KM5o0hJCS0c7mVzYhGO2j
+	 GUS+mSXnivwedPuo5GSwPgi6YzqECrmBy8iELKDeTwcAzvKSvtYWGdqo6jzCIuEsB8
+	 hwoM2tmV/uHcWPZO4FqPA0Ou0P2JALuarkNh25PZ0JXWybILaaCOJ1ybMYSXKB3Q53
+	 hdZCqlvcwI82TzQFo7xRj6/GZgOITkeoM+ef1FgeHGp0AFUwAlLEJG+sRaIEcjTCJ+
+	 /WqO59Hma6IYQ==
+Date: Wed, 16 Dec 2026 23:03:50 -0800
 From: Kees Cook <kees@kernel.org>
-To: David Malcolm <dmalcolm@redhat.com>
-Cc: gcc-patches@gcc.gnu.org, linux-hardening@vger.kernel.org
-Subject: Re: [PATCH v17 0/7] Introduce Kernel Control Flow Integrity ABI
- [PR107048]
-Message-ID: <1797490566.b504503c22d6fa6e@kernel.org>
-References: <20261005154028.out.839-kees@kernel.org>
- <3aaea3ab84c707c236b5012aebd4941dcfb96a20.camel@redhat.com>
+To: Benjamin Dornel <benjamindornel@gmail.com>
+Cc: Miri Korenblit <miriam.rachel.korenblit@intel.com>,
+	Johannes Berg <johannes@sipsolutions.net>,
+	linux-wireless@vger.kernel.org, linux-hardening@vger.kernel.org,
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH wireless] wifi: iwlwifi: mld: fix net-detect wakeup
+ report after kzalloc_flex()
+Message-ID: <1797490196.2d38a64109aef4bf@kernel.org>
+References: <20261125110347.884775-1-benjamindornel@gmail.com>
 X-Mailing-List: linux-hardening@vger.kernel.org
 List-Id: <linux-hardening.vger.kernel.org>
 List-Post: <mailto:linux-hardening@vger.kernel.org>
@@ -59,27 +61,26 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <3aaea3ab84c707c236b5012aebd4941dcfb96a20.camel@redhat.com>
+In-Reply-To: <20261125110347.884775-1-benjamindornel@gmail.com>
 
-On Tue, Dec 15, 2026 at 06:16:11PM -0500, David Malcolm wrote:
-> I've had an AI agent build GCC RPMs with your kCFI v17 series as a
-> COPR to make it easier for kernel people using Fedora to test it:
+On Wed, Nov 25, 2026 at 07:03:47PM +0800, Benjamin Dornel wrote:
+> Fill both arrays using local indices and store the number of entries
+> actually filled in, as iwlmvm already does.
 
-Oh, very cool! Thank you for doing this. :)
+Yeah, this is the better way to do it: with the counters left at the
+allocated size, an overrun while filling the arrays still gets caught.
+Please drop my earlier patch[1] in favor of this one.
 
-> It didn't quite apply cleanly to the latest gcc trunk FWIW, so I based
-> it off of the October baseline.
-> [...]
-> Let me know if I messed anything up, and if/when you have a v18 you'd
-> like me to build (though I'm about to disappear for the holidays).
+Reviewed-by: Kees Cook <kees@kernel.org>
 
-v18 is out now[1], and applies cleanly to trunk again.
+Miri, Johannes, can you pick this up, please? This is a regression from
+my treewide change, and it crashes on resume.
 
-Enjoy the holidays!
+Thanks for finding and testing this!
 
 -Kees
 
-[1] https://lore.kernel.org/all/20261217065331.too.717-kees@kernel.org/
+[1] https://lore.kernel.org/all/20261113065608.i.785-kees@kernel.org/
 
 -- 
 Kees Cook
