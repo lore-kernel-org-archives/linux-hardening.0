@@ -1,61 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=51.159.59.229
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797500003;
-	b=3ZuPdZoGs8u2z0XuLPmSdJoIRqTSSssFqEA9UprtucUGtYyYM3UoH90CAvdZP5mZEzLM
-	 bgl0qprwiyDK8pGt/XR+hdAz4iqkX6ftWzDzkGV6tS0Q6nVb7osqOnU+Yr56vHLgPQnPb
-	 JN9R1g86A08nxKRJJrJPyW4vpc9x3y4b3GiZ/6V5KYzsVz2Y26giw4YS1Gb47LqF2edLA
-	 FwCwwYiFaCLSQ3qcvzjujk6fEUBWjW06m1Xq+loQE4af6cnMZvsDFHtJYZAGR74T+Cpu0
-	 VZHmeCL86wlmbNNBbo/1+62IGkhYAPp7OmlK3NmoLowVZIFxypO4/Z29r4DrXTb5TwQ==
+	t=1797503667;
+	b=ie1IgVpYidzfbSFAmiR3NQg5OaUYV5F85Oc4CY6YWd87n8FCLxo0RIDYAAbCY1z6wVNz
+	 X4k3Wd99ebUPaDDeSiznUXrePN8xR0jB5n3z/85ptFD/rz5iHqbHnYCBgbQYLgDXibPcn
+	 obqvygtm5mPhaRJjKnX+Ib6FDSgOnwYoImIAHBHG0Z8XA5rkIiibPZtQiy+wLBqwLA9vX
+	 FlBmejh1p/OSs8s+L5u6Olie8aXPCKDC6H2FDE6/xc9BZBcBMfb9GhKCY46EMK+aZzhbo
+	 7xV2FzLB5WZYmFeAcgiFGial538zyoIHM4d7sTFd8TkzLvGTNg03TfPTOJxoNOjg7rQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797500003;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=LiPu2RUBEOit/O07+52PcBVUCiz0fdA5csu0efLmxC4=;
-	b=jS+XLp5Ip5qajclsMqw256luMkUW2TgZL5LFIGGNfGSmjRoQB5BXvCIX+cckCSg91VZZ
-	 YeY7k8g/Ks5UbJN2BaoBBtksjsn9OlrgzVnwpJzylj49TygtRAM934KLuo33iERlUx5fy
-	 5WoupUX54CKIL4oafvbsGy4XPNa2KNiXr+W3LWdMpRO2H12az6j5Iu2cpMcvqDfjV4udS
-	 wIuL5zmeKs9azj3tiiqhyyI+qMpa1n5A9oa7PL3NmPc8UJfObPmWlyQ3+3QPldNP7tXun
-	 RGg0yi+11EtOnRzbG6Dqdnkh6BwsRCRIDQcV7CDbykChGRkZa10OJc5SxfIVoIg/aYw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797503667;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=UaI07kDCOE56kWD4lZqE54KALYNXfs0CIpU48fC8sGY=;
+	b=tN8ZybrqTnL8tDCZ7cAjEtBnalNOB1yUudpPdnQmCtAkkvmXwmfR1Sk0wUYQ5vrCtAPN
+	 E1cvHCR0ZFPySXEvuUg8FPdQF9TAYyVa7ffGIg7M2RAnCvIR3INc9CgHBr4gkJ1Fa6srv
+	 g8oZQ0r4iiAUmg4+ko1DKDN9FVCX6bxESxUhbTHZRrhC44F4xDP0dD8E7ud4q82VJRyfS
+	 2BtRQGg9/5xvktAlmohLHyk2F0T6dpeFp3oOGZwhzngpUNglVBZqm1MKtmvORuQ+jwk9g
+	 bICNNF2A1YdDU09/GV5A3c2SAtQbgFc7E2ndha645wK3tcZEMBr0M0FSX4RT4MZr+aw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=1wt.eu;
-	spf=pass smtp.mailfrom=1wt.eu;
-	dkim=pass header.d=1wt.eu header.i=@1wt.eu header.a=rsa-sha256 header.s=mail header.b=ixNNYBxA;
-	arc=none smtp.remote-ip=51.159.59.229
-Received: from mta1.formilux.org (mta1.formilux.org [51.159.59.229])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N8uEYQ3M;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85D03606A333;
-	Thu, 17 Dec 2026 09:33:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 85D03606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=1wt.eu
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=1wt.eu
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58A59606A334
+	for <linux-hardening@vger.kernel.org>; Thu, 17 Dec 2026 10:34:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=1wt.eu header.i=@1wt.eu header.a=rsa-sha256 header.s=mail header.b=ixNNYBxA
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=1wt.eu; s=mail;
-	t=1797499995; bh=LiPu2RUBEOit/O07+52PcBVUCiz0fdA5csu0efLmxC4=;
-	h=From:Message-ID:From;
-	b=ixNNYBxAfwJ4L2v8/v29+8lMRbfHhT0DeIpPOWdzvLM/iqlKvW0XVjAI0N5Zrmw5a
-	 K2ez0xXrhH9o2FS3ZiV/MmPIlTKqzdHoSx1Kp4lpgDyvTgdy3hImytHKMtaS6yrr4Z
-	 PHjk7V/0Qqe+PilHeXKCFfod2anWjVIIFCx6BVTA=
-Received: from 1wt.eu (ded1.1wt.eu [163.172.96.212])
-	by mta1.formilux.org (Postfix) with ESMTP id 067A4C08E1;
-	Thu, 17 Dec 2026 10:33:15 +0100 (CET)
-Date: Thu, 17 Dec 2026 10:33:14 +0100
-From: Willy Tarreau <w@1wt.eu>
-To: Kees Cook <kees@kernel.org>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-        Jonathan Corbet <corbet@lwn.net>,
-        Shuah Khan <skhan@linuxfoundation.org>,
-        Randy Dunlap <rdunlap@infradead.org>,
-        Security Officers <security@kernel.org>, workflows@vger.kernel.org,
-        linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org,
-        linux-hardening@vger.kernel.org
-Subject: Re: [PATCH] docs: security-bugs: ask for a fix up front for AI-found
- bugs
-Message-ID: <ayOsWm693QIKgWYz@1wt.eu>
-References: <20261217050604.i.756-kees@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N8uEYQ3M
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0161C1F01568
+	for <linux-hardening@vger.kernel.org>; Thu, 17 Dec 2026 10:34:26 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797503667;
+	bh=UaI07kDCOE56kWD4lZqE54KALYNXfs0CIpU48fC8sGY=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=N8uEYQ3Mq0y8yVcpqUl/SUrHE70Mtdsh/VJyqaEdROiPvpx4CKEF7ajy7NKiGKEpM
+	 qsnsmdSrNTA9mEjmuGpc8MN0KAe4pp9AqvzkzL1Wlt5xGNrS2mHf65lW4J1O2vW+nQ
+	 JnKyicYsOIBPl3O8SEXXELm2Hk364AK/T446jnXQoEAlyP4Xq0d+qKoV5ANv40sTzu
+	 BzVsjQrr5atTWA4VBVkeUAlvDLnL7Q1fBndS6dsJ/MFlcWR6zA5Z57cnEZJyorjxML
+	 aCiLHM6v53wxT68VPt6dk0bMDsBNW1x6S5fdsIM08BlnX2wd7Kh89BIUhd9pRNjJSj
+	 8EOVeYc29SftA==
+Received: by mail-lf1-f50.google.com with SMTP id 2adb3069b0e04-5c3a4128725so371330e87.3
+        for <linux-hardening@vger.kernel.org>; Thu, 17 Dec 2026 02:34:26 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErGtSNxPhbhuQZ4ZDQ9Dub52AfNkOPPjI1FNZri9BSGuXhSd7EkC3oy1g1+Gbs5tTkViV7cgT+ckYayG4Bs1dDU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFXqXOytWpkK4xyChGYHeNMD6Wakl/ZYO2TgKqXAHGEF58vGSYX
+	Y/BzeNkd9ksIePgw2Hr7mRAnQXgQZE4Qz/tl10I9Z+H2ZAFYuCH+82+Ef2Cy5PQQGiTkBNKj/f4
+	/hcT5ztTvdH2HkFUpHWokaZY8n+L7SSA=
+X-Received: by 2002:ac2:4f0a:0:b0:5c3:3b2f:dc6c with SMTP id
+ 2adb3069b0e04-5c55ad89d1dmr432065e87.16.1797503665423; Thu, 17 Dec 2026
+ 02:34:25 -0800 (PST)
 X-Mailing-List: linux-hardening@vger.kernel.org
 List-Id: <linux-hardening.vger.kernel.org>
 List-Post: <mailto:linux-hardening@vger.kernel.org>
@@ -65,49 +59,114 @@ List-Unsubscribe: <mailto:linux-hardening+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hardening+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261217050604.i.756-kees@kernel.org>
+References: <20260724122054.36162-1-kaihengf@nvidia.com> <20260804122318.88193-1-kaihengf@nvidia.com>
+ <DLTA3UZV3REO.38GIFKJFC8B58@nvidia.com> <DNMJ6O0MFON4.325I7Q723VELZ@nvidia.com>
+In-Reply-To: <DNMJ6O0MFON4.325I7Q723VELZ@nvidia.com>
+From: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
+Date: Thu, 17 Dec 2026 11:34:12 +0100
+X-Gmail-Original-Message-ID: <CAJZ5v0jYirp7AoEkdPWJNGs2bGmsuBbTUeacL7mKbu0Hj97AUQ@mail.gmail.com>
+X-Gm-Features: Aa3M54rjicqQ5l4BJwdbjFKaxN4CJ52IX0KA-vTcZsxXJmhtY5FgwzdqyhqULZk
+Message-ID: <CAJZ5v0jYirp7AoEkdPWJNGs2bGmsuBbTUeacL7mKbu0Hj97AUQ@mail.gmail.com>
+Subject: Re: [PATCH v3 0/3] ACPI: APEI: GHES: Add NVIDIA Vera CPER decoding
+To: Kai-Heng Feng <kaihengf@nvidia.com>
+Cc: rafael@kernel.org, linux-acpi@vger.kernel.org, tony.luck@intel.com, 
+	bp@alien8.de, guohanjun@huawei.com, mchehab@kernel.org, 
+	xueshuai@linux.alibaba.com, lenb@kernel.org, kees@kernel.org, 
+	gustavoars@kernel.org, linux-hardening@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, ashok.raj@oss.qualcomm.com
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Wed, Dec 16, 2026 at 09:06:12PM -0800, Kees Cook wrote:
-> The paragraph on AI-found bugs, which is the first thing an AI reporter
-> reads, says to treat the bug as public but doesn't ask for a fix. That
-> only comes much later, under "Propose a Fix", which also reads as
-> optional ("if a fix is proposed"), while coding-assistants.rst says that
-> writing the fix is not optional.
-> 
-> Ask for a tested fix in that first paragraph, rename the later point to
-> "Send a Fix" and say there that a fix is required, and rename its
-> section to include "and fix". And "resorted to" is weird; just say
-> "used".
-> 
-> I found the line-wrapping hard to read the diff, so here's a trimmed
-> version of "git diff --word-diff":
-> 
->   If you [-resorted to-]{+used+} AI assistance to identify a bug, you
->   must treat it as public{+, and send a tested fix for it+}. While you
->   may have valid reasons to believe it is not{+ public+}, [...]
->   needless embargo. {+A tool able to find a bug is almost always able
->   to fix it (see "Send a Fix" below), and the fix is posted publicly
->   like any other fix (see "Sending a fix").+} This applies [...]
-> 
->   Responsible use of AI to find {+and fix+} bugs
-> 
->   [-Propose-]{+Send+} a Fix: [...] [-Please ask-]{+Ask+} your tool to
->   [-propose-]{+write+} a fix and test it before reporting the
->   problem{+: a fix is required, as the procedure in
->   Documentation/process/coding-assistants.rst describes+}. [...] the
->   issue is likely not a security bug{+, but still worth fixing+}.
->   [-In any case, if a fix is proposed, it-]{+The fix+} must adhere to
->   [...]
-> 
-> Built with "make SPHINXDIRS=process htmldocs" (Sphinx 9.2.0); the
-> changed text adds no warnings.
-> 
-> Signed-off-by: Kees Cook <kees@kernel.org>
+On Thu, Dec 17, 2026 at 12:04=E2=80=AFAM Kai-Heng Feng <kaihengf@nvidia.com=
+> wrote:
+>
+> On Thu Oct 1, 2026 at 2:13 PM CST, Kai-Heng Feng wrote:
+> > On Tue Aug 4, 2026 at 8:23 PM CST, Kai-Heng Feng wrote:
+> >> The NVIDIA GHES driver currently decodes the vendor CPER section used =
+by
+> >> Grace systems. Vera uses a different section GUID and event layout.
+> >>
+> >> Refactor the Grace path into testable decode and print helpers, add th=
+e Vera
+> >> event decoder, and cover both formats with KUnit. The Vera parser foll=
+ows
+> >> the extensible CPU information and event-context wire contracts: it ac=
+cepts
+> >> new minor versions and extended information headers, validates every o=
+ne of
+> >> the wire format's 0 to 255 contexts without allocation, and retains a =
+valid
+> >> prefix when a later context is malformed.
+> >>
+> >> Printing walks the validated raw context span a second time. It limits
+> >> verbose output to 16 contexts and 32 key/value entries per section whi=
+le
+> >> still validating the complete record. Existing one-context output rema=
+ins
+> >> unchanged.
+> >>
+> >> The companion ras-tools series adds a fail-closed NVIDIA EINJ validato=
+r for
+> >> the non-fatal Grace CMET-INFO and Vera CMET-NULL samples.
+> >>
+> >> Changes since v2:
+> >>  - Move EINJ tooling out of the kernel series and into ras-tools.
+> >>  - Follow the Vera CtxSize padding and alignment contract while retain=
+ing
+> >>    the legacy opaque-context encoding.
+> >>  - Accept compatible CPU information extensions and validate the compl=
+ete
+> >>    8-bit context count with an allocation-free cursor.
+> >>  - Bound verbose context and entry output independently, while reporti=
+ng
+> >>    omitted contexts and entries.
+> >>  - Add wire-layout assertions, partial-context handling, severity-awar=
+e
+> >>    diagnostics, and 52 Grace/Vera KUnit cases.
+> >>
+> >> Verification:
+> >>  - x86_64 KUnit: 52/52 passed.
+> >>  - ARM64 KASAN+UBSAN KUnit under QEMU/HVF: 52/52 passed.
+> >>  - ARM64 GCC and Clang, built-in and module configurations, W=3D1: pas=
+sed.
+> >>  - ARM64 GCC full Image link: passed.
+> >>  - ARM64 sparse C=3D2 with __CHECK_ENDIAN__: passed (one unrelated exi=
+sting
+> >>    arm64 vDSO declaration warning).
+> >>  - Strict source checkpatch and git diff --check: passed.
+> >>  - The raw live sections were decoded independently by libcper at comm=
+it
+> >>    b83878a4aca9: Vera as an 80-byte CPU CMET-NULL event with one empty
+> >>    type-1 context, and Grace as a 544-byte CMET-INFO section with 32
+> >>    registers.
+> >>  - Vera live EINJ: a real 80-byte CMET-NULL CPER from GHES source 8193=
+,
+> >>    event type/subtype 0, one 16-byte context, and zero entries (not th=
+e
+> >>    firmware-rejection record seen with the old selector).
+> >>  - Grace live EINJ: a real 544-byte CMET-INFO CPER from GHES source 89=
+6,
+> >>    severity 3, with all 32 register addresses decoded in order.
+> >>  - Both live runs reached the runner's PASS gate with empty tool stder=
+r,
+> >>    captured the raw tracepoint record, and restored every EINJ control
+> >>    byte-for-byte.
+> >>
+> >> Kai-Heng Feng (3):
+> >>   ACPI: APEI: GHES: Refactor Grace decoder helpers
+> >>   ACPI: APEI: GHES: Add NVIDIA Vera decoder
+> >>   ACPI: APEI: GHES: Add Grace and Vera KUnit coverage
+> >
+> > A gentle ping on this series...
+>
+> Another gentle ping. I hope this can get into v7.5...
 
-These are welcome improvements. I also appreciate the stronger wording
-which aims at trying to preserve our nerves on the receiving end ;-)
+Nope.
 
-Reviewed-by: Willy Tarreau <w@1wt.eu>
-Willy
+For ACPI APEI there is this rule that you need to have a tag from one
+of the designated reviewers (listed in MAINTAINERS) for the patches to
+go anywhere and you have none.
+
+There are no tags from anyone at all on this series if I'm not mistaken.
+
+Thanks!
