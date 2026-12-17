@@ -1,99 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797486775;
-	b=ta6/MdqQtBEM8WeDmjDfsV1myWw3S8mjwEPhyoY8aEUh0KSr2f8oE11/++kF2u18hm9l
-	 iig0PqMDhb+/G4AvT7I/r0rhxr0PZ9YuEbT7iTNXfa2Dlwd/f5AOdE57Zsih7GrKb+p/g
-	 EFeia2s3q/hpyCuQ9RnDG67J8mCpoS6fq6Crf3Axco2r4d3mwC7J0Ts/THUjfLXuZuV0p
-	 6lNE6d5kynm/gc/wo/Pr8bg6njqhzyVemiX/UA/5A32OtLxud3AqD02JpGVpToyCJKBi1
-	 fETr2TydBmZaghI0LbL93I2wS57p3e/J/t0YlPoCGgY07qLbgJhM5iIYvj4Hj55z8eg==
+	t=1797487052;
+	b=y6qEpbGuDv+WsGxik6GQM9qZ/740NZOuES7Ux0VAr4evRJtl7Xl87PtldOYUPKDw2ird
+	 UMHXbbzRKItpA26ZidIwcDdFeorugvGx+gq7OJYhHMOduPXYS+RZth/BNLAN8jPDLNIdQ
+	 K4oKTaKLpzHDuLZhJPDyJDlwGNIt8OU3HhApX6qDZ4WztyCOXNtj238dh7aD6XKsbdRk5
+	 PGVTaEjgVzZmK6LENDWg/IqiIn1uTOSPV7nlQtGNQIhd57i4KjHwy1noOVyKNMYxamGxV
+	 BQTaVGD4ykjXB26F1eCObpsV+SOuMKYMNOdj3c/BDPwXfP1uvLtQQ2Jr6jjRdyJ2Peg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797486775;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=mnMvsjMWlzrIjMmMF6UHSCHaH9OaFp9eG5iEK57p+8Y=;
-	b=rUfU8QRgGdkM2+MklrH4xTwCjQhblEB5ERUKYJacajIX6fCZdouWYHdZTANK7Y+68vPZ
-	 ZACTKGsemUMNy7Hs3rBwKiSY2+FG3W3ObxD8i9VxNwvLWf5wZkYuDG9IEkmS0JUz3raHe
-	 G04279SuzOPnONVUfb/zNfwTTHftJ2pjDPLvhgm0CH/bmDl9qXXUVx6Mvrr+gk6fZpeHd
-	 HLHYNMuPPUyCiUyRNAES/sLTsXL44lTjMzeXr6BKLWAnPHLCCJkz5pzrJBHrL6hNs8/AY
-	 EURdfrIERBFtNdk1PIaE3JHmGlP0SqQaiuHR/xJNd4yC93iIHl5Z+py+FmZhfz8wMxg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797487052;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=7Q5MSVkffw4yxSF00z8pAnCZ0FEuLUywwVPNZk6TGI0=;
+	b=uFDZEcJFHi0sfsf+vix6DCem0YG4tGQsGtgCw8qfm1vsx1tqSk0OYq6nRbRmsaMtdHh9
+	 GjTYOFA6IAmOMSIm4ck536fY2+TkadS2iO/2h++S0YJnIzhAlW2Tty+yFcXAumwYAXn1a
+	 mE1ipwd4K6rOpaU7D3oSgr8xjUNw+g47ItedjxjCAiQ+BZ7VyvFfgWN9Uo3HM9aHU3z3W
+	 qj9JbCRzozrkaRAH1xZH3QWBAH4BaVqquByrpCtugv3oG4drKKtoWKezG9fBMcOUR0ebJ
+	 yu+LAu4B+TmcpXJ8G5ZvVmKaMC0kKTHtTbgmjsyZVsLhtZsQtfekT5bhVg74ko3HSfA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=OECS6O9N;
-	arc=none smtp.remote-ip=209.85.210.174
-Received: from mail-pf1-f174.google.com (mail-pf1-f174.google.com [209.85.210.174])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YUPwacMe;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0A46606A31D
-	for <linux-hardening@vger.kernel.org>; Thu, 17 Dec 2026 05:52:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E0A46606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 524F2606A31D;
+	Thu, 17 Dec 2026 05:57:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=OECS6O9N
-Received: by mail-pf1-f174.google.com with SMTP id d2e1a72fcca58-8f156ce1844so196560b3a.1
-        for <linux-hardening@vger.kernel.org>; Wed, 16 Dec 2026 21:52:54 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1797486774; x=1798091574; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=mnMvsjMWlzrIjMmMF6UHSCHaH9OaFp9eG5iEK57p+8Y=;
-        b=OECS6O9NEqPfnZlCnDII7DArqKrhyt4MFr/JaYlY/aiGJ2sVfzNTv0Rm93xSTZ6S/6
-         Za3YdPHbLUubOgb4AQWj08BUAvD8Rv+maMjh6/tyTHMmrWnI8R8cPUqNpzsIzTlVmwfn
-         chyu12I+cjyi6+dDTqU83zKNvcfvEBejGjO/2kkCHKz7Th+pDt58XW6hAiQL9bV5IsAK
-         1kcJOKyept3DCawrvYEWamqH4oKH6mfIrHENrnjwTyyhVXv3jW6oEzU7/cu5KOYiIOAW
-         G81NJvcW20rdH2YhQLZp1eT0t5mKYL/zhvfYW+DexXjEpD9f0Auah08sNXwfkKfhLwqn
-         f8tw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797486774; x=1798091574;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=mnMvsjMWlzrIjMmMF6UHSCHaH9OaFp9eG5iEK57p+8Y=;
-        b=dFx1z40Bn7RsfmlyT7RTBhqc3EmQ71EZaVVawmOceMDzM8BolLO08BSxyJTsbHpDRc
-         mrALMWEnSXWc4M166tHi3uhtXJ1S7njdcu/3xUsH1bUmVRxqldAAdpdNKNXZIE6o2APF
-         acKZle9fStHjqa+a9jCWiX30yW1nn87eNAkvDzxjdJwGFxFeSj2RT3/iqKm3ytJ1Eml9
-         JVvtIT0uxHGN2mQubI5CEHMGM/VjZ6KsJBVMD3vOg6VmSuXBIqTWm/lmFciYDTye06JK
-         EwdyIzE6y9I2gCrBS5L+CjZSJXZ7cdKu5NMii1vZf4c3ACT+KLAraYPjBWTgKiftK+FI
-         ZKJg==
-X-Forwarded-Encrypted: i=1; AL+hErH/Z6Cv4mhpevh2VnSDOqVzmxlvwFwUxY87ja4QfrFX7M3kwTaUqMgqyIKgXHZqTVsFwqIYuhxJkMumCMX7gYA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEQoobJhEbbN0Gq1ASBivEop3X1vzNwZ+/zgGgkqbFzT3Y6Rw+M
-	EcYBS/aAE/5U0VWw13WeJ32BORqIMP/H3uuQ8KNB6Mvn1oFUfkLYE9pV9S0cjy5s+4x41iwhbup
-	7RT7L
-X-Gm-Gg: AZFdTZcglzpWEeWhFixhpdlF+3R+cH3x4HaBvmuVU6f5rGGeXxYCJTyu6Ly4UQFgnIM
-	N/3DTJaTsCzCEDG5Cig0xEuXTKE0EBTgsmNvfuCM8JrH6C/dLAc8jm7IZ8rvVjqUPTNWjPHSdli
-	e9K06InnQIUuZZA7sb54WkuaUDhrXRFrOhctZJx17xI9pS7zKF8W37bZBOZTRP1qirKZUjPyktY
-	HKxQUyNyhEKIA8eD3q6gF6wAfGPUzMqmSHDZTBSBu3qQcJheHM4L5LQSIGZTdx3RNIgbr+RUUD4
-	mDad3CQVY/cah4MH7vw0LtK8UYQCCfshZD3ChsFNBqGoTjn0HO2NAkJY0O1WOWya1R2E7dv26Ms
-	s5O6U0Ac32EcXaAFiwYx85ptLYxcWeVx/s+GL/rpYDagfjegbAWExW+Zoq5ZO2g0Z1BQmK9WfE2
-	faAfUN/c3JuiOab3aNYCoc6tUPYpgBtzcTw5CmMmglUI0eOLbfqDPFBsjzz2olzQv1HFItnW9ry
-	euRrcXC5hAiBgJ0h+BgZqzzJmwXHl//3cwd3kSZHdTnM/IL17gF7ueR2L6BNHlKwBofF8XfOKdY
-	cPDTsXQE5+LyEXWPaf+rczLCwSkLFw3NxLot7dbmNuUMQ/iRUn0=
-X-Received: by 2002:a17:90b:5284:b0:3b8:b73b:7338 with SMTP id 98e67ed59e1d1-3b9702562acmr587517a91.32.1797486774093;
-        Wed, 16 Dec 2026 21:52:54 -0800 (PST)
-Received: from localhost ([122.172.83.31])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b96ac2119fsm1924865a91.7.2026.12.16.21.52.52
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 21:52:53 -0800 (PST)
-Date: Thu, 17 Dec 2026 11:22:50 +0530
-From: Viresh Kumar <viresh.kumar@linaro.org>
-To: Rosen Penev <rosenp@gmail.com>
-Cc: linux-gpio@vger.kernel.org,
-	"Enrico Weigelt, metux IT consult" <info@metux.net>,
-	Viresh Kumar <vireshk@kernel.org>,
-	Linus Walleij <linusw@kernel.org>,
-	Bartosz Golaszewski <brgl@kernel.org>, Kees Cook <kees@kernel.org>,
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YUPwacMe
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 816CA1F00936;
+	Thu, 17 Dec 2026 05:57:31 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797487052;
+	bh=7Q5MSVkffw4yxSF00z8pAnCZ0FEuLUywwVPNZk6TGI0=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=YUPwacMe9v1E0WTqxUrI03lhY6DslOyemCJ0Y9e1N57xCoVuaXu4cwB5NIJaFVuB5
+	 fDgqVB7Rz+/IeWldn7CltuYTFIi/5nIkoiD4TUcNakFi+ja4Rdd4e4AvOmYE5o+nV/
+	 FzAuAO9+pvoBMJYyijfk5YKsjoIV5V/7amZR+SRnGZeZ8CNzAEMgRjC17h+tPzewSw
+	 ihqKTaRc3/3V6hOXkgIoDmG59ZUCXh3YzOSq5IjPritVjQFo3tNMiVSxv1JslTlF4z
+	 Mwnx83WwerUUbt49BWdY799pdszeYvkG9fA+W0vaPLcN7RBPYsN9orgWYcoKtFjswY
+	 NOoCElRM/MLrw==
+Date: Thu, 17 Dec 2026 07:57:28 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: keyrings@vger.kernel.org
+Cc: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>,
+	linux-crypto@vger.kernel.org, linux-doc@vger.kernel.org,
+	linux-hardening@vger.kernel.org, linux-integrity@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
+	linux-security-module@vger.kernel.org,
+	Ahmad Fatoum <a.fatoum@pengutronix.de>,
+	Ard Biesheuvel <ardb@kernel.org>, David Gstir <david@sigma-star.at>,
+	David Howells <dhowells@redhat.com>,
+	Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
+	Eric Biggers <ebiggers@kernel.org>,
+	Eric Snowberg <eric.snowberg@oracle.com>,
 	"Gustavo A. R. Silva" <gustavoars@kernel.org>,
-	"open list:VIRTIO GPIO DRIVER" <virtualization@lists.linux.dev>,
-	"open list:KERNEL HARDENING (not covered by other areas):Keyword:b__counted_by(_le|_be|_ptr)?b" <linux-hardening@vger.kernel.org>
-Subject: Re: [PATCH v4] gpio: virtio: remove one devm_kzalloc_objs() call
-Message-ID: <ayN4srhPr6bl7o_3@vireshk-B250M-D3H>
-References: <20261217051017.841424-1-rosenp@gmail.com>
+	Hannes Reinecke <hare@kernel.org>,
+	James Bottomley <James.Bottomley@hansenpartnership.com>,
+	James Morris <jmorris@namei.org>,
+	"Jason A. Donenfeld" <Jason@zx2c4.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>, Jonathan Corbet <corbet@lwn.net>,
+	Kees Cook <kees@kernel.org>, Mimi Zohar <zohar@linux.ibm.com>,
+	Paul Moore <paul@paul-moore.com>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Peter Huewe <peterhuewe@gmx.de>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Roberto Sassu <roberto.sassu@huawei.com>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	sigma star Kernel Team <upstream+dcp@sigma-star.at>,
+	Sumit Garg <sumit.garg@kernel.org>
+Subject: Re: [PATCH v4 37/37] selftests: trusted-keys: Exercise TPMKey
+ policies and key recovery
+Message-ID: <ayN5yBOdiMQcgh_x@kernel.org>
+References: <20261217000802.3450604-1-jarkko@kernel.org>
+ <20261217000802.3450604-38-jarkko@kernel.org>
 X-Mailing-List: linux-hardening@vger.kernel.org
 List-Id: <linux-hardening.vger.kernel.org>
 List-Post: <mailto:linux-hardening@vger.kernel.org>
@@ -105,68 +85,41 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261217051017.841424-1-rosenp@gmail.com>
+In-Reply-To: <20261217000802.3450604-38-jarkko@kernel.org>
 
-On 16-12-26, 21:10, Rosen Penev wrote:
-> A flexible array member can be used to combine allocations.
+On Thu, Dec 17, 2026 at 02:08:02AM +0200, Jarkko Sakkinen wrote:
+> From: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
 > 
-> Signed-off-by: Rosen Penev <rosenp@gmail.com>
-> Acked-by: Viresh Kumar <viresh.kumar@linaro.org>
-> ---
->  v4: use devm_kzalloc_flex()
->  v3: add counting field for __counted_by.
->  v2: add space in struct
->  drivers/gpio/gpio-virtio.c | 11 ++++-------
->  1 file changed, 4 insertions(+), 7 deletions(-)
+> The TPM2 selftests do not exercise TPMKey policies through trusted keys.
+> Test hierarchy parents, PolicyAuthValue, PolicyAuthorize and PolicyOR.
+> Verify that recovered keys unlock dm-crypt volumes and restore EVM keys.
 > 
-> diff --git a/drivers/gpio/gpio-virtio.c b/drivers/gpio/gpio-virtio.c
-> index ff4b694db9da..436a2049a727 100644
-> --- a/drivers/gpio/gpio-virtio.c
-> +++ b/drivers/gpio/gpio-virtio.c
-> @@ -54,7 +54,6 @@ struct virtio_gpio {
->  	struct virtio_device *vdev;
->  	struct mutex lock; /* Protects virtqueue operation */
->  	struct gpio_chip gc;
-> -	struct virtio_gpio_line *lines;
->  	struct virtqueue *request_vq;
->  
->  	/* irq support */
-> @@ -62,6 +61,8 @@ struct virtio_gpio {
->  	struct mutex irq_lock; /* Protects irq operation */
->  	raw_spinlock_t eventq_lock; /* Protects queuing of the buffer */
->  	struct vgpio_irq_line *irq_lines;
-> +
+> For modular trusted keys, also test recovery after reloading trusted.ko
+> and rebinding the TPM driver.
+> 
+> Link: https://lore.kernel.org/r/20261214021420.1799762-1-jarkko@kernel.org/
+> Link: https://lore.kernel.org/r/f93c6958f38149d82a46a205e94842cd69209dac.camel@HansenPartnership.com/
+> Signed-off-by: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
 
-Maybe a comment here mentioning this should be the last entry ?
+OK, so this could be whole a lot simpler if written in bash. I was just
+in mindset that I could not use tpm2sh command in it, and this is why
+the somewhat large C based kselftest.
 
-> +	struct virtio_gpio_line lines[];
->  };
->  
->  static int _virtio_gpio_req(struct virtio_gpio *vgpio, u16 type, u16 gpio,
-> @@ -550,10 +551,6 @@ static int virtio_gpio_probe(struct virtio_device *vdev)
->  	u16 ngpio;
->  	int ret, i;
->  
-> -	vgpio = devm_kzalloc_obj(dev, *vgpio);
-> -	if (!vgpio)
-> -		return -ENOMEM;
-> -
->  	/* Read configuration */
->  	gpio_names_size =
->  		virtio_cread32(vdev, offsetof(struct virtio_gpio_config,
-> @@ -565,8 +562,8 @@ static int virtio_gpio_probe(struct virtio_device *vdev)
->  		return -EINVAL;
->  	}
->  
-> -	vgpio->lines = devm_kzalloc_objs(dev, *vgpio->lines, ngpio);
-> -	if (!vgpio->lines)
-> +	vgpio = devm_kzalloc_flex(dev, *vgpio, lines, ngpio);
-> +	if (!vgpio)
->  		return -ENOMEM;
->  
->  	for (i = 0; i < ngpio; i++) {
+If that is fine, I could do that, and this would become much more useful
+for review purposes. It would of course have `command -v tpm2sh` as the
+skip-gate.
 
-Acked-by: Viresh Kumar <viresh.kumar@linaro.org>
+This is something I wanted to do but somehow ended up into this odd
+conclusion that I now regret.
 
--- 
-viresh
+I mean this is whole a lot more digestable and easier to cross-check:
+
+	id=$(tpm2sh load 40000001 --kernel volume -I volume.pem)
+	trap 'keyctl unlink "$id" @u' EXIT
+	sectors=$(blockdev --getsz /dev/vdc)
+	dmsetup create data --table \
+	        "0 $sectors crypt aes-xts-plain64 :64:trusted:volume 0 /dev/vdc"
+
+	# ...
+
+Br, Jarkko
