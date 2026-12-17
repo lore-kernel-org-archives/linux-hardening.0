@@ -1,102 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797527510;
-	b=X61bKav4T5MoZrwN9e/Zs1QSpgJ8zUyCVc89nrKyaehhszSWJCKZRk2/FVPWiMS2J5yK
-	 AN9Wngiv6YdWsyp7ogpZzDS+fB/hWwesybrHizN7z/fJmMbrYjiFrtiaKNxiVhDaupT82
-	 gJ2WabN3QpkKpHqFI8a6oSj3+qAqW4bmJ1bSt0qOUqMlvplB2ITZiw1PAQstj2zlcBJHU
-	 Hq1AleYr1EUH/2CNGnNqc8dCy02HKBaAEgI+RQMuzqWxLDyThI3tJFRhQnpqNMU+ovB4Y
-	 RC4Z174t+EsfcU2LZzuuSZWsakiio7RXsRUKsXwDNVe3YnKF4piHNfMfaMJpZTbgLhw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797527510;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.41
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797529400;
+	b=yk2iouu9CcAVfIVJCmDZdC5Y9O1BpRdKkfgqxUjjHuJItu8EBhyK+WOiFgjeLwV4S4WF
+	 /6ZHuLMX8GnVufPD95TGGxbAJBeTIsXl8HJL50HcDv3LT3JIDw/c8w1uCqNxR8ggQ1Mlx
+	 6rYpJQiv3bL5DKsb8sneq0lKXFFZzEfkwrVb96JCJQwZQW4QTU2Sq20lg03ZizSztlxMy
+	 766k8gBH0kj5IZOUk11HAcTGlXOdoxzD5BDyozKVZl8jw7hGdyL6zP3Q2VcBlhO5EmhtJ
+	 0H1HgBKd8k3bR7WqUgEhrEb6JA3eGs44gjmDgxp3qP9kDBiHnP52qErkZfgr7Ks1MMw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797529400;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=9oqqwXFasI3lGFxKcEut/fkWqecL1KGfX5lKvJ+Rky8=;
-	b=ZNamQkKuCfhpeKIakKw+KpjTecNQQcZpgM+ZIYBxrI1gCM+FvFqAZNMoItfxFYEL/cWP
-	 bDi5D0Onc4GcMM13jqq4jZjF5SnR0Q13yniLZwrkQLWv5d9D8YLevW82WjhYgquJ4a8Ak
-	 XWPTfV+7o+e/UrFUZIxvGQ55gUtmT1BxLQH/o0H6Px8AHzm22SWPlWSkTwyti42qWqzt9
-	 e0YUg/oTIyODd2iEOHv91XyDZLIfbVfhnPEvkTSh33xidOf4x3lYWQNGwNgF/k0O4FqnP
-	 yRAcTwEIcS61Lom8a6eyTRELe5LMC/g3hGTCQCEGO4uk/J2eP7kxtej3OMw9IyY+lyA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uoJj+xDg;
-	arc=none smtp.remote-ip=209.85.128.48
-Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=/RJrAPG8kMwldujzJEckNqf/YKrJl9VVK6j6SQ12C7E=;
+	b=A6NhwZhtNtAdsUNufQe6QV86GhJm5aI7sM6zSFrcHjm78iqx22fYcE/4/6808O0LhDoY
+	 ATVEsLW2guBrJdrR4FXF2V49+3qjCc6TUb9NRj+YgsWBSJvjxEhJSG4Mc+E5Suc6fwwGK
+	 B5NlsDpZBeTIsoedRnTDeA9/lT/c/3ciMXHtMAuQ35INt2oqPgIRqf4BKGlxqHVQANuY5
+	 OzNwdzzKp7lMJxNavPpQvDd/kt7PC9euktMMUiE+TOtQDlARI4sZMF6W5bXlf+n7+Mg55
+	 40qHUQjRowBz6Q50W7HbMhlIico7cGsno62c1zPkWPizXXC6nq5ZpTvuUVjn5m7mKBQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="AoNWq/Ff";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.41
+Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C815A60A6F4B
-	for <linux-hardening@vger.kernel.org>; Thu, 17 Dec 2026 17:11:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C815A60A6F4B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D94FA606A323
+	for <linux-hardening@vger.kernel.org>; Thu, 17 Dec 2026 17:43:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D94FA606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uoJj+xDg
-Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bd8d604435so8775185e9.3
-        for <linux-hardening@vger.kernel.org>; Thu, 17 Dec 2026 09:11:49 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=AoNWq/Ff
+Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4a2000d5fb1so6404575e9.1
+        for <linux-hardening@vger.kernel.org>; Thu, 17 Dec 2026 09:43:19 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797529398; cv=none;
+        d=google.com; s=arc-20260327;
+        b=nbWH7IQ5Gv8mS6KpOR2gzK9Dxcz3FkFNoIuT8XEWaf+4+rbCeOO2mFIIUdtcBN458q
+         ZVIHnsB3/Fw59HX45/LJfkqtvQijotS1pijbnbkSKdBWBRZ4Y1MxwKJw/GcWbuXJQh25
+         zqPWxyCQ2yPkktXuJwrmg3Ixa0wrir5YarEf70j97hOHKP+GgaM0TKMQGK0TBs1zuJPp
+         f/DO3QCccLGcJPyABa8jnQnoMnajqkU+IYcqrEPyJNWwIKA5+9YhkOEsp090v9mISQeV
+         mHxqIy+n35nRxg57DpcQxYMB25T5CJ82uCJcp8WD3ch6Txov7Feo7yTucNbSKmttKe+L
+         QZPg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=/RJrAPG8kMwldujzJEckNqf/YKrJl9VVK6j6SQ12C7E=;
+        fh=2VtpmYGOSelbNo27rQrhYrEL/j4DZzeQEf8mZiA3Qp8=;
+        b=cB4BhrhvfJWdUACcuyURyM7plzV2Vt08+XPMJpjcaU4d2x1B/lslG811DpOLUBW6J3
+         WVEQNgAfjWr+Qym8gt1gd2cUoxwXXy02f+i/P3CsvlKNtl452jUM2DF/OGV9lQSX+Umk
+         cpRypOPmC0v15QL4XFwBkp+H7Uk9I3VjA8gNYF+nEGmDdVf+4Fess/kNfcQtJ5RUXdrE
+         ZtunW8ZE3nxJS98UUIeCXEg6qnFwYASncmDtCAcyDltwBrnS7BSp4nkLRTXHcYwA36Pr
+         LMY9BMUN/IZB5f9eFGdkqxDqAXPlv8qzzNRYClYWFNPnsric+ys7Hk0JiB3/9T2UEMuA
+         dcSA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797527508; x=1798132308; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=9oqqwXFasI3lGFxKcEut/fkWqecL1KGfX5lKvJ+Rky8=;
-        b=uoJj+xDg1SXhLJfp2HJ7X9JI1X7XR6pj9WimjS5mFVczP4pwodvIawgoEO/bUkpW3q
-         IpLEQh8yLqPkCfKdj5WUkVpSTXs6lDhglVnz1WwvX+P16WhIX4aLLpeBYQ1o8SffKTPG
-         Dk3A72PnLsFp15d7Pl7p/P2y7zAKNNq/4Me1oATyDdDMATRtjMQbEfaIypaaBztG1O69
-         0dWhy8KcqiKtsdGREH4RoeQfAvqleU+Cp5zYF6jn7FkV4ABLGov759jxCTbi/Vp9jdJH
-         rt3xMUqOJkyP0j7PQXo8CvGH/Q425b8ieI5SsQKllKPdhhCBuoHd1IasTzJ45EkIzb/1
-         mxSg==
+        d=google.com; s=20260707; t=1797529398; x=1798134198; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=/RJrAPG8kMwldujzJEckNqf/YKrJl9VVK6j6SQ12C7E=;
+        b=AoNWq/FfvsyH8Z1E8dvEShddohiDY9PFoFGBHsFFLo4GH3lKcfi3o3UAzvsAhT22+0
+         BBMqtNZE88nLI9MxSerqlW0t8dRPiiGRCANRDVx/J7rDsJs+4dDg91hzNY0VE8v9bJPg
+         c/HVl4mQh//0TImN0u7URYU9magE0//Tw9pk9MJ+qcB5mzQStTMtaZn0elahBEMB1dWn
+         Mq8wSzBQESA/0KsxiNh4GAnVi01W78AEayhsbAJ6q9reRoqlHOPAiZKvdvsCU8UokImx
+         GLAvVmdQOw03JQWDCLzliKrqrVMHUz7dlp2K29+tFtvdIZgFCRuISThpG4+JG++nliNB
+         v2YQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797527508; x=1798132308;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=9oqqwXFasI3lGFxKcEut/fkWqecL1KGfX5lKvJ+Rky8=;
-        b=DPNZg+7s9rBJKCYf9/FnE2nxAUyBCnw0fvSZdBVaK2egHNF9/L+PrYJb/m9OOloUKP
-         SQaDPRv4WvPdkxMQ/j3xUcd+1Jm3lX6Lx9DM/6EVGEmtjfw32UfJnwCovmYmBXT3gBJs
-         CuBopy3Og2B6KT4U9QVf3Yirkc8hM5r38S6VOa4GR+XRA0gDjRRqtUvEIu3Em+pcJLPm
-         PZQ/Xg2Xt6ItlBrbTSp9GLKZN8gOS4e4oI/2jRwy4WBe/W1LA9ftBm6ppFqCiEI7Rwwj
-         LScz+Jeejl4oQ85mz2fxe+YLAFq6UvbjzKZA2livitCR/2X+4jhueqBdumvy607w916q
-         cJfA==
-X-Forwarded-Encrypted: i=1; AL+hErESekK7VlF5vNUomsfSjTN2pQYZ2yRU7wmjoJitXH6p+pL/PU7a7bjfzsYYedegudNp021j6soXQDM7gzFHJqU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHO/aXbKz7WKxUEf2UKF0ncL6fzFATmNqZnf/dIWJCNeuJ3B3Ni
-	6EpgXBArvFIhED+h7FdB++BMISy6kbEH6pecFe0VvGXiEBI2vhJDsRfc
-X-Gm-Gg: AZFdTZecWC3LoCuk6uXzZ53MC6sv+dVb+3uEJged/bwTTRGsSsYR8jPUSNoDciHPDx+
-	ppvfARIO2/aP4/HW9TNjDg0gW8rsI9XnKiXrvLICFm32DkmF7dVTMLb+Hq09Z1SoBN3nCbTA8AT
-	JRuJe/pB7NAmew/sga69xKbsXnb49eanwSWd7rwVUSpzvWIfzLxFta7pfvXqX2IbVNcznS3rXM7
-	oX7gVsoQ2DRuevUE6IeI/1Acw1N6WE8U7j4V+yWSOg2pnmPJIkDR2X+so8Qb1F4cB0XjVoU6302
-	80TWgqmzFw/xTqHCtrO5DqNR63Qf4kOzz04VbQtJRnufr5/DOMMyo5h0c8erKQDWVK9F/YqwXob
-	Z6fmTpm7t7lJ0yTAKzCUJ8vAPXmXd7bTs+czlLM7apkBzjdQLzyk+DDqxaWkepNkCMSDXqEJCYD
-	zb6Rlu6iX9J5ItDlkEZjneH62ec6DVAwn0B5utAypfct+4hh565anzlD168lzNOf9xlVhddfgWN
-	nJLYchg8l13yJCSBAfSKg3hXcCzQhCcxKFSxmQzZHJPLDndwFc0fdh4nY2xB0nGHj3OXpoEecMM
-	MKwNPq+up3cw88Yz9v51Tx90IY9CKAtuwC3l3IwSNVWTb28f1o1cpQyRbCCNGHrloVbnavK/n5h
-	96fz3TzanXbXGzUoU
-X-Received: by 2002:a05:600c:4ecb:b0:4bd:813f:558a with SMTP id 5b1f17b1804b1-4bd9e0bf36amr47913965e9.13.1797527508173;
-        Thu, 17 Dec 2026 09:11:48 -0800 (PST)
-Received: from sagge.tailf1e5a2.ts.net ([2a01:4f8:1c19:6102::1])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ecb42d4653sm2896567f8f.50.2026.12.17.09.11.47
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 09:11:47 -0800 (PST)
-From: Christian Sagstetter <christian.sagstetter@gmail.com>
-To: netdev@vger.kernel.org
-Cc: "David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
-	David Heidelberg <david@ixit.cz>,
-	oe-linux-nfc@lists.linux.dev,
-	Kees Cook <kees@kernel.org>,
-	linux-hardening@vger.kernel.org
-Subject: [RFC net-next 3/3] NFC: nci: Use skb_peek_data() for notification headers
-Date: Thu, 17 Dec 2026 17:11:14 +0000
-Message-ID: <20261217171114.1457818-4-christian.sagstetter@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261217171114.1457818-1-christian.sagstetter@gmail.com>
-References: <20261217171114.1457818-1-christian.sagstetter@gmail.com>
+        d=1e100.net; s=20260707; t=1797529398; x=1798134198;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=/RJrAPG8kMwldujzJEckNqf/YKrJl9VVK6j6SQ12C7E=;
+        b=zw8jKQVD87r5H4iMh4bUmf7UjhvvbeuI2R30nJLykmJ1kGbJwIiVqcQIJDPIbX0x4V
+         LOzlYsRAbyF5GrC2Gv2nlsiGB6yCpad6SXlI+yJAcRyss3vsXUpd7SCYCfaVnX3gsrRM
+         /4JDx/yW439xs3EoitJ0x0zBHlTfhmsUPK1GwSvfkBWQ2lOt3DGSGSuJCEdkoaMP8baf
+         8ceglKOD80Svg/0w1U+UejjSpqKSeam4r93xRGhdk0MKgtm5GxmskGZSj+/Zy7wlDWhb
+         ClV3RRRNfmiFIBf7Cq7qjtGNmaG0mF2fY8pX8Q/cvbkp9Br0QfjKXJwe9Z2ZxZeDHbbp
+         P9pA==
+X-Forwarded-Encrypted: i=1; AL+hErGfXYlsKuBl/joeY59GEOzTGj8QDKDLL3qkJYmkT0dW/4CaVvzKK0uqFwD1BLRS9y4jM3odO398LQS/b63LEfs=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH1tXzw61MZtUx4EH7wpt5SE5TtaNVajnj1YD2rUdv6nAhrTKNr
+	MyKj5CybDkHkthu6QTbIzAIe0XFLLGcSQabK816mmYbRrbQVXcMmAi+cc8t8TTLPFYN6pHUjTiK
+	LXG8Rwx2fh+k7QRnR6n4PFZo3+rpWjx+xVsze7oMs
+X-Gm-Gg: AZFdTZcXiEPCU/k2hm696bKDxv0pDovIPwFAbEM4Sop13UugyDSFCxxG9p3syD6Cse5
+	aIp7iw/IaY6b+c9XrFPu+QC07pjYOVd22qYXAwJlB2mZwBUhpKyKnyZOj9tvNOwXVD9sz4lGaXY
+	+W39aocZqsRE/HYJEdXzO08Lq42TFmnLvrt738/GS88Wmr13z4mBMlUgXPIomvsCuH+VTasa8bh
+	3UWT3scXnttuWWhnduhmrq8i+/EEqs4n/fItH7H+GvzxDKwjY6PBUjhdmrmyXHmCC11CIcgZQ4i
+	ekopm066hUAPod0KRbVqjUi/b0z0FcxdUU6NlCvzub/kVRIRhjaOvISIrDFd2ZYU/Xljg1pyG1I
+	ADDh0xZ8A2G43pMf/mCiJTQ9Ume5our1fHKnJg11inmrAThmeDYVSomYNOg3mT6XK1r2RuAvwb+
+	yQW6YCJVEt5jxg8t6SimYdxr7pFKoL5IB0ICHAQj7W34lsvlfTm4m5UpuRta92TpGIyCI2dOqiI
+	A3bM1xhcYKQfrdmi/+jYUnKKjiB86SQ2ls7r1qDp4Kzm8dhaBAtloHtlA==
+X-Received: by 2002:a05:600c:6285:b0:4a1:992f:d0e7 with SMTP id
+ 5b1f17b1804b1-4bd9e0bf789mr43380685e9.16.1797529397769; Thu, 17 Dec 2026
+ 09:43:17 -0800 (PST)
 X-Mailing-List: linux-hardening@vger.kernel.org
 List-Id: <linux-hardening.vger.kernel.org>
 List-Post: <mailto:linux-hardening@vger.kernel.org>
@@ -106,84 +106,145 @@ List-Unsubscribe: <mailto:linux-hardening+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hardening+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261217071707.2135364-1-kees@kernel.org>
+In-Reply-To: <20261217071707.2135364-1-kees@kernel.org>
+From: Nick Desaulniers <ndesaulniers@google.com>
+Date: Thu, 17 Dec 2026 09:43:06 -0800
+X-Gm-Features: Aa3M54rDIQkIFbvDOzkYXXVwD926e9QPyWiqAX_PUS-1hHO4XwSZAy-a8z0YXeE
+Message-ID: <CAKwvOd=_KJDXpyMhO2HAXh0zjSbXcZYVOvr38m9p1BMzsCPmAA@mail.gmail.com>
+Subject: Re: [PATCH] Documentation: embargoed-hardware-issues.rst: Remove myself
+To: Kees Cook <kees@kernel.org>
+Cc: Jonathan Corbet <corbet@lwn.net>, Daniel Pereira <danielmaraboo@gmail.com>, 
+	Carlos Bilbao <carlos.bilbao@kernel.org>, Alex Shi <alexs@kernel.org>, 
+	Yanteng Si <si.yanteng@linux.dev>, Chen-Yu Yeh <chenyou910331@gmail.com>, 
+	Weijie Yuan <wy@wyuan.org>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+	linux-hardening@vger.kernel.org, Shuah Khan <skhan@linuxfoundation.org>, 
+	Randy Dunlap <rdunlap@infradead.org>, Dongliang Mu <dzm91@hust.edu.cn>, workflows@vger.kernel.org, 
+	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-After stripping the NCI control header, four notification handlers
-check skb->len and cast skb->data to the same type named in the size
-check. Use skb_peek_data() to derive the size from the destination
-and require the entire structure to be in the linear head.
+On Wed, Dec 16, 2026 at 11:24=E2=80=AFPM Kees Cook <kees@kernel.org> wrote:
+>
+> Remove myself as Google's ambassador for embargoed hardware issues, also
+> from the translations. Leave Google's entry empty until somebody else is
+> named, as was just done for Oracle.
+>
+> Signed-off-by: Kees Cook <kees@kernel.org>
 
-Keep the existing -EINVAL path for short payloads. Leave the credit
-notification alone because its size depends on the number of entries.
+Reviewed-by: Nick Desaulniers <ndesaulniers@google.com>
 
-All eight NCI selftests passed with the virtual NCI driver under
-User-Mode Linux, covering NCI 1.0 and 2.0.
+> ---
+>  Documentation/process/embargoed-hardware-issues.rst             | 2 +-
+>  .../translations/pt_BR/process/embargoed-hardware-issues.rst    | 2 +-
+>  .../translations/sp_SP/process/embargoed-hardware-issues.rst    | 2 +-
+>  .../translations/zh_CN/process/embargoed-hardware-issues.rst    | 2 +-
+>  .../translations/zh_TW/process/embargoed-hardware-issues.rst    | 2 +-
+>  5 files changed, 5 insertions(+), 5 deletions(-)
+>
+> diff --git a/Documentation/process/embargoed-hardware-issues.rst b/Docume=
+ntation/process/embargoed-hardware-issues.rst
+> index c588a71402930..284b21005be38 100644
+> --- a/Documentation/process/embargoed-hardware-issues.rst
+> +++ b/Documentation/process/embargoed-hardware-issues.rst
+> @@ -306,7 +306,7 @@ an involved disclosed party. The current ambassadors =
+list:
+>    Red Hat      Josh Poimboeuf <jpoimboe@redhat.com>
+>    SUSE         Jiri Kosina <jkosina@suse.cz>
+>
+> -  Google       Kees Cook <keescook@google.com>
+> +  Google
+>
+>    LLVM         Nick Desaulniers <ndesaulniers@google.com>
+>    =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+> diff --git a/Documentation/translations/pt_BR/process/embargoed-hardware-=
+issues.rst b/Documentation/translations/pt_BR/process/embargoed-hardware-is=
+sues.rst
+> index 4fdae43d99215..7b8fbf948131f 100644
+> --- a/Documentation/translations/pt_BR/process/embargoed-hardware-issues.=
+rst
+> +++ b/Documentation/translations/pt_BR/process/embargoed-hardware-issues.=
+rst
+> @@ -310,7 +310,7 @@ A lista atual de embaixadores:
+>    Red Hat       Josh Poimboeuf <jpoimboe@redhat.com>
+>    SUSE          Jiri Kosina <jkosina@suse.cz>
+>
+> -  Google        Kees Cook <keescook@google.com>
+> +  Google
+>
+>    LLVM          Nick Desaulniers <ndesaulniers@google.com>
+>    =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+> diff --git a/Documentation/translations/sp_SP/process/embargoed-hardware-=
+issues.rst b/Documentation/translations/sp_SP/process/embargoed-hardware-is=
+sues.rst
+> index 15084a29e51e9..fc9e590a74243 100644
+> --- a/Documentation/translations/sp_SP/process/embargoed-hardware-issues.=
+rst
+> +++ b/Documentation/translations/sp_SP/process/embargoed-hardware-issues.=
+rst
+> @@ -285,7 +285,7 @@ revelada involucrada. La lista de embajadores actuale=
+s:
+>    Red Hat      Josh Poimboeuf <jpoimboe@redhat.com>
+>    SUSE         Jiri Kosina <jkosina@suse.cz>
+>
+> -  Google       Kees Cook <keescook@google.com>
+> +  Google
+>
+>    LLVM         Nick Desaulniers <ndesaulniers@google.com>
+>    =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+> diff --git a/Documentation/translations/zh_CN/process/embargoed-hardware-=
+issues.rst b/Documentation/translations/zh_CN/process/embargoed-hardware-is=
+sues.rst
+> index c87d2ecda7d82..8fa47572e7b70 100644
+> --- a/Documentation/translations/zh_CN/process/embargoed-hardware-issues.=
+rst
+> +++ b/Documentation/translations/zh_CN/process/embargoed-hardware-issues.=
+rst
+> @@ -190,7 +190,7 @@ CVE=E5=88=86=E9=85=8D
+>    SUSE         Jiri Kosina <jkosina@suse.cz>
+>
+>    Amazon
+> -  Google       Kees Cook <keescook@google.com>
+> +  Google
+>    =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+>
+>  =E5=A6=82=E6=9E=9C=E8=A6=81=E5=B0=86=E6=82=A8=E7=9A=84=E7=BB=84=E7=BB=87=
+=E6=B7=BB=E5=8A=A0=E5=88=B0=E4=B8=93=E4=BD=BF=E5=90=8D=E5=8D=95=E4=B8=AD=EF=
+=BC=8C=E8=AF=B7=E4=B8=8E=E7=A1=AC=E4=BB=B6=E5=AE=89=E5=85=A8=E5=B0=8F=E7=BB=
+=84=E8=81=94=E7=B3=BB=E3=80=82=E8=A2=AB=E6=8F=90=E5=90=8D=E7=9A=84=E4=B8=93=
+=E4=BD=BF=E5=BF=85=E9=A1=BB=E5=AE=8C=E5=85=A8
+> diff --git a/Documentation/translations/zh_TW/process/embargoed-hardware-=
+issues.rst b/Documentation/translations/zh_TW/process/embargoed-hardware-is=
+sues.rst
+> index e8248217e5b04..306e3f354f231 100644
+> --- a/Documentation/translations/zh_TW/process/embargoed-hardware-issues.=
+rst
+> +++ b/Documentation/translations/zh_TW/process/embargoed-hardware-issues.=
+rst
+> @@ -223,7 +223,7 @@ CVE=E5=88=86=E9=85=8D
+>    Red Hat      Josh Poimboeuf <jpoimboe@redhat.com>
+>    SUSE         Jiri Kosina <jkosina@suse.cz>
+>
+> -  Google       Kees Cook <keescook@google.com>
+> +  Google
+>
+>    LLVM         Nick Desaulniers <ndesaulniers@google.com>
+>    =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+>
+> base-commit: a0ead7121d71c55e27bf89e312f26903315c3864
 
-OpenAI Codex identified these callers and drafted the changes and
-commit message. No device failure was observed.
 
-Signed-off-by: Christian Sagstetter <christian.sagstetter@gmail.com>
----
- net/nfc/nci/ntf.c | 20 ++++++++------------
- 1 file changed, 8 insertions(+), 12 deletions(-)
 
-diff --git a/net/nfc/nci/ntf.c b/net/nfc/nci/ntf.c
-index f5c9a8ab7..70b1d00a9 100644
---- a/net/nfc/nci/ntf.c
-+++ b/net/nfc/nci/ntf.c
-@@ -33,11 +33,10 @@ static int nci_core_reset_ntf_packet(struct nci_dev *ndev,
- 	/* Handle NCI 2.x core reset notification */
- 	const struct nci_core_reset_ntf *ntf;
- 
--	if (skb->len < sizeof(struct nci_core_reset_ntf))
-+	ntf = skb_peek_data(skb, *ntf);
-+	if (!ntf)
- 		return -EINVAL;
- 
--	ntf = (struct nci_core_reset_ntf *)skb->data;
--
- 	ndev->nci_ver = ntf->nci_ver;
- 	pr_debug("nci_ver 0x%x, config_status 0x%x\n",
- 		 ntf->nci_ver, ntf->config_status);
-@@ -123,11 +122,10 @@ static int nci_core_conn_intf_error_ntf_packet(struct nci_dev *ndev,
- {
- 	struct nci_core_intf_error_ntf *ntf;
- 
--	if (skb->len < sizeof(struct nci_core_intf_error_ntf))
-+	ntf = skb_peek_data(skb, *ntf);
-+	if (!ntf)
- 		return -EINVAL;
- 
--	ntf = (struct nci_core_intf_error_ntf *)skb->data;
--
- 	ntf->conn_id = nci_conn_id(&ntf->conn_id);
- 
- 	pr_debug("status 0x%x, conn_id %d\n", ntf->status, ntf->conn_id);
-@@ -918,11 +916,10 @@ static int nci_rf_deactivate_ntf_packet(struct nci_dev *ndev,
- 	const struct nci_conn_info *conn_info;
- 	const struct nci_rf_deactivate_ntf *ntf;
- 
--	if (skb->len < sizeof(struct nci_rf_deactivate_ntf))
-+	ntf = skb_peek_data(skb, *ntf);
-+	if (!ntf)
- 		return -EINVAL;
- 
--	ntf = (struct nci_rf_deactivate_ntf *)skb->data;
--
- 	pr_debug("entry, type 0x%x, reason 0x%x\n", ntf->type, ntf->reason);
- 
- 	conn_info = ndev->rf_conn_info;
-@@ -969,11 +966,10 @@ static int nci_nfcee_discover_ntf_packet(struct nci_dev *ndev,
- 	u8 status = NCI_STATUS_OK;
- 	const struct nci_nfcee_discover_ntf *nfcee_ntf;
- 
--	if (skb->len < sizeof(struct nci_nfcee_discover_ntf))
-+	nfcee_ntf = skb_peek_data(skb, *nfcee_ntf);
-+	if (!nfcee_ntf)
- 		return -EINVAL;
- 
--	nfcee_ntf = (struct nci_nfcee_discover_ntf *)skb->data;
--
- 	/* NFCForum NCI 9.2.1 HCI Network Specific Handling
- 	 * If the NFCC supports the HCI Network, it SHALL return one,
- 	 * and only one, NFCEE_DISCOVER_NTF with a Protocol type of
+--=20
+Thanks,
+~Nick Desaulniers
