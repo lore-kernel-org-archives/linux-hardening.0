@@ -1,94 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.37.111.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797513163;
-	b=C0QPcB2xrqXJqXuN8k2XPSeGjPxv0h+C8jZxgySUpHeGuUgYxg8M0rTQTQY0Wd75fDLR
-	 BIU1hCnBF51HC/E9zpskSxE70U3X7lel/5/VH/gUB02cXkjB53JAc/GVX1L49lmx6KzWY
-	 +mSpyencNdabUB/j7QBV4HcSq6j/S1Ys3b2BZAPwiVh4NJLMHbyxBQOub2LMDacFYYgbf
-	 52tGX+pIuu2uXDLwTLS2kpsZcO4BRPjpXYLvdUuZ8AwUyDjBtyWuhDkZm0WaJG8snCSbp
-	 lo1I89oXrnggyimW4h+RGUS/cDfPF4qoTT1K4iIsHgp6PHHMlZ78VQZhpFWzAfiPopg==
+	t=1797521400;
+	b=oLAjwhTZM9EXRszWXyEj3XQJnbxQN8c/SxaK3Fdjb3ulnlD3Vvbs5wvYsQgOcclO47o5
+	 DzZ1sc+kbjGjeK2WFUK+COzEY1XEB6BI1rkedn0ELmj+h2h+Aoi0ZIDaKgseUzawVDG3F
+	 Bf/KiLJXkBoWIwbqWJE/lNBLqF2/d6O5bZqqeDLJg1z2SivTWVx+CHok5h+xLhTJeBwxw
+	 OtIwqrytO9p0SVAHd2AR69ufRvJYEUZDKQrdJYd+YdDvsmJTEamAp6rVvbzkcBrVmDOaQ
+	 n8YXzSRj03dS8IYsCpvdxvcstqW+6wQ3aAHapcWuEGTU/4wiGBa5BvC6Cp0v/dMkWNA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797513163;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
-	 Date:In-Reply-To:References:Autocrypt:Content-Type:
-	 Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=WMYubz1LX+/goMdFG+LPg+1ayevwu6OMdkx0CYuvsGs=;
-	b=Fun3OgGXiD81HlDB1cg9XQkPJZ3ZV5nsWO/xzJ5x13cjhen7Wwb6z74bxRitZ1NYLz0/
-	 m/RB9n7zWmfNjU0OjPmsYZF+Y29RiVrUshLyjkpd68RCOSJ8MhK6p6U+3F5qC5Oglm43b
-	 xSNkRsbLB55IG6CzpGb8KeBYK/D+EthgJBhaTFG/2/D6yIxuiLOBi4xA6mIszpnfCKHYA
-	 6OwrULJnX++sb9cXG2OkhDManO31zxE9SfH6/zpT2dDY6bPlYz4nR34x3ow8GGYtuDBzy
-	 X1bC71/Z7PWsmkZuC/4N2XgKzudREaYgQ7LuMtomGbIUnyr/QEI/QF0t3onwnIPc4EA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797521400;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=Nwf0HEYp1q2yaOqPkAAzeHgI0qCPJDtI/GDlU8X1w88=;
+	b=RVBmMHT+3ovm+50uBbxDwGV/4VJ3O5VNyFvhHmqFebt2EJQVXPxR+abNEp3mfiHiusII
+	 OYPYWI2FHk1eL7lg5X+Z/ZsDkLhW3588i+hMTGpB/xK9GvwRBf7US/12UvLt7WMM/6P2L
+	 PPPyQSKSoFHUY+dPHfWHDXf/AdrS3+PIjZ7dhOXe+hOGOQJfYURszE7jDC+DYxlVizK7H
+	 Ia+4CrHo5yxjvwb+6YIAQG+iOX80hGluY0Y/HL2/B6TEZVGXgl/ejh3Ot6z4vKaLIlRWH
+	 So2PsUe5sSmr7diFxnY26K/Wq52awlXHo//jyBwWPxmFqrxBPS3ej49rdxqVkfSqOdQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=HansenPartnership.com;
-	spf=pass smtp.mailfrom=HansenPartnership.com;
-	dkim=pass header.d=hansenpartnership.com header.i=@hansenpartnership.com header.a=rsa-sha256 header.s=20151216 header.b=hGPuaHtg;
-	arc=none smtp.remote-ip=198.37.111.173
-Received: from lamorak.hansenpartnership.com (lamorak.hansenpartnership.com [198.37.111.173])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jzFvdBqT;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16FDD606A31D;
-	Thu, 17 Dec 2026 13:12:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 16FDD606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=HansenPartnership.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=HansenPartnership.com
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id EAD8C606A31D;
+	Thu, 17 Dec 2026 15:29:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=hansenpartnership.com header.i=@hansenpartnership.com header.a=rsa-sha256 header.s=20151216 header.b=hGPuaHtg
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-	d=hansenpartnership.com; s=20151216; t=1797513161;
-	bh=XKdZGkJHfbjZ6rU2RBQ5GsUQGDnGASsVke08c5NBQVo=;
-	h=Message-ID:Subject:From:To:Date:In-Reply-To:References:From;
-	b=hGPuaHtg2BZw+RTjrOgKacWyqbyR22jsKyhwxzQbYxH9wk/fJX7f6PJri8qzKYsHq
-	 6xRQENpl1mvwAUwmWQb55zU2b1kLczYtz46+9sRiVwIlp0RyR4ZhYFr8ipZy0Q/K9t
-	 4rNB+VnBtCohWjvLnGgEfrkE6QcUIRQHW7fgtYik=
-Received: from lingrow.int.hansenpartnership.com (unknown [IPv6:2601:5c4:4300:8521::8309])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by lamorak.hansenpartnership.com (Postfix) with ESMTPSA id 73C031C0069;
-	Thu, 17 Dec 2026 08:12:41 -0500 (EST)
-Message-ID: <5d73642da7663c7c91c99cab84b6e2876126b10a.camel@HansenPartnership.com>
-Subject: Re: [PATCH] docs: security-bugs: ask for a fix up front for
- AI-found bugs
-From: James Bottomley <James.Bottomley@HansenPartnership.com>
-To: Kees Cook <kees@kernel.org>, Willy Tarreau <w@1wt.eu>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Jonathan Corbet
-	 <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
-	 <rdunlap@infradead.org>, Security Officers <security@kernel.org>, 
-	workflows@vger.kernel.org, linux-doc@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-hardening@vger.kernel.org
-Date: Thu, 17 Dec 2026 08:12:40 -0500
-In-Reply-To: <20261217050604.i.756-kees@kernel.org>
-References: <20261217050604.i.756-kees@kernel.org>
-Autocrypt: addr=James.Bottomley@HansenPartnership.com;
- keydata=mQENBE58FlABCADPM714lRLxGmba4JFjkocqpj1/6/Cx+IXezcS22azZetzCXDpm2MfNE
- lecY3qkFjfnoffQiw5rrOO0/oRSATOh8+2fmJ6el7naRbDuh+i8lVESfdlkoqX57H5R8h/UTIp6gn
- 1mpNlxjQv6QSZbl551zQ1nmkSVRbA5TbEp4br5GZeJ58esmYDCBwxuFTsSsdzbOBNthLcudWpJZHU
- RfMc0ew24By1nldL9F37AktNcCipKpC2U0NtGlJjYPNSVXrCd1izxKmO7te7BLP+7B4DNj1VRnaf8
- X9+VIApCi/l4Kdx+ZR3aLTqSuNsIMmXUJ3T8JRl+ag7kby/KBp+0OpotABEBAAG0N0phbWVzIEJvd
- HRvbWxleSA8SmFtZXMuQm90dG9tbGV5QEhhbnNlblBhcnRuZXJzaGlwLmNvbT6JAVgEEwEIAEICGw
- MGCwkIBwMCBhUIAgkKCwQWAgMBAh4BAheAAhkBFiEE1WBuc8i0YnG+rZrfgUrkfCFIVNYFAml2ZBI
- FCS3GUMIACgkQgUrkfCFIVNZKjQf/deRzlXZClKxTC/Ee2yEPqqS7mm/INUA49KdQQ5oIhSxkUBy0
- 9J4qjMIo5F8ZFkFTqikBqeL35LKu7O7rn8WETfX8Bxvos3HUsl3jHo34DES4MUFIpoQPgtiLRGwLb
- K0cVCAArR2u2qj4ABmTRrs1I1kvdjEw6gatOuXtEe/j5O2fvfzTq9GBr0Q3n2IAsFXi4hLlx6VPE8
- tyWUZ8BWJKtih3JAeUiXFvASL3McV0rV9RnU0VbjEQEhSE7PMYhWpnDC9AyBb0lXJllQRvC3NSkUB
- 8KVQgNNxRPss0WE/nBoZ4dFA42jTyzTz8lNylxZoAWV7WJb3QxVg4oCodRVrxxrQhSmFtZXMgQm90
- dG9tbGV5IDxqZWpiQGtlcm5lbC5vcmc+iQFVBBMBCAA/AhsDBgsJCAcDAgYVCAIJCgsEFgIDAQIeA
- QIXgBYhBNVgbnPItGJxvq2a34FK5HwhSFTWBQJgS5mYBQkbNYS9AAoJEIFK5HwhSFTWBpwIAL5Bk3
- 5FB34U6iHmDzzgdCbxLTs43T/YQyJpcGIvopBvnI/fDY8oSG6Df64/O6B+1R+A8TDp6ZG5ysUWnCC
- 6GuIaEHemBYkitMPglR6+sGCMQY7O0mlsPvdssvKK1KI9Bno4VU6ogaF2qVzefSqg1Djmf/DcsxWP
- rI/jdJ8FB5AYR2rjIdDFc+zRdAJuavo1/anyY2wgpFh/3R8IOYAEfWV9nGgYkf9+tA4EIn1sxE0I3
- L5oW2N3mbyRrkzuBwO8ztMCwqEPk7moWzhokcZqMXiAIahaZdkashJC+s2X2RZSGCy+g+pvY5NN4B
- BVG5XwLgVBqbHMTcxE0fbmPqz+q6O0LEphbWVzIEJvdHRvbWxleSA8amVqYkBoYW5zZW5wYXJ0bmV
- yc2hpcC5jb20+iQFXBBMBCABBFiEE1WBuc8i0YnG+rZrfgUrkfCFIVNYFAmODZ5ACGwMFCRs1hL0F
- CwkIBwICIgIGFQoJCAsCBBYCAwECHgcCF4AACgkQgUrkfCFIVNZu0Af/TzvL2/NdgAcw9uN3x60H8
- jc4QUq14VpxcFEFEMpcj1morkX/G93V+56HBBaXZj+yK8PhxIA/SIz+sU7C/0YvKuvzakP8ZX/7WJ
- e32SOUtjfr/VTaqjIBzNj6OxLvZpmNbBw7s6DwhhNpHOWqJ/1ml+PtDRDV71IB58yVqQjp1xlNKVl
- ZppcJ5908EJzsFnRIVjiQiDSKoppqB2BCibBbrWcln7CiWMyOC/cco6SIn6twH+f7+aivJ3xGcOE2
- a9gBKF5rNi9TBoX9oyPmshv/TDmnohsVrH7AYXlGYfZTk15SWEiROh1QX8/uD9wl/gcIv5EDUpT/F
- L2jzOsA5663bw==
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2 
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jzFvdBqT
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 1AF151F000DD;
+	Thu, 17 Dec 2026 15:29:59 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797521399;
+	bh=Nwf0HEYp1q2yaOqPkAAzeHgI0qCPJDtI/GDlU8X1w88=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=jzFvdBqT7ioZUxeeO4Czi5SMJtHJ8pDpG/HrbKk7IoT+P5KFgnopjFv8VbAbYA9D1
+	 KqeVNjgMG+uzYizrdxbrhIFYLMNrbG+3XlKeshG/fBZCgf/iVsx+iHZP+TsxOPY3Ya
+	 RxG7GNYpkGiZz9Nku0mqdL/ALaF7gUiwkbR87niN1WaqssjyaHAkhTWLZA1XOmAr0y
+	 MaRn1GZXn4qWqOQh4aUDBsnT84I1+BhxOY1KtHKsKuQ+s+2PYFff5GTjNSu2QBnRRu
+	 fFAPGoWKIdAOtDDYUfcEQcf3mhUlr7CsiioLAYz+41q2vB0epZyizuf1FfS6YqNEAR
+	 oeNVEMS7KkaxA==
+Date: Thu, 17 Dec 2026 17:29:55 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: keyrings@vger.kernel.org
+Cc: jarkko.sakkinen@opinsys.fi, linux-crypto@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-hardening@vger.kernel.org,
+	linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
+	linux-security-module@vger.kernel.org, a.fatoum@pengutronix.de,
+	ardb@kernel.org, david@sigma-star.at, dhowells@redhat.com,
+	dmitry.kasatkin@gmail.com, ebiggers@kernel.org,
+	eric.snowberg@oracle.com, gustavoars@kernel.org, hare@kernel.org,
+	James.Bottomley@hansenpartnership.com, jmorris@namei.org,
+	Jason@zx2c4.com, jgg@ziepe.ca, corbet@lwn.net, kees@kernel.org,
+	zohar@linux.ibm.com, paul@paul-moore.com, kernel@pengutronix.de,
+	peterhuewe@gmx.de, rdunlap@infradead.org, roberto.sassu@huawei.com,
+	serge@hallyn.com, skhan@linuxfoundation.org,
+	upstream+dcp@sigma-star.at, sumit.garg@kernel.org
+Subject: Re: [PATCH v5 37/37] selftests: trusted-keys: Exercise TPMKey
+ policies and key recovery
+Message-ID: <ayP_88KSPe21y09f@kernel.org>
+References: <20261217000802.3450604-38-jarkko@kernel.org>
+ <20261217074342.237968-1-jarkko@kernel.org>
+ <ayOS3wBg816YgUDh@kernel.org>
+ <ayOh0N0rA4LCcEUx@kernel.org>
 X-Mailing-List: linux-hardening@vger.kernel.org
 List-Id: <linux-hardening.vger.kernel.org>
 List-Post: <mailto:linux-hardening@vger.kernel.org>
@@ -98,31 +72,62 @@ List-Unsubscribe: <mailto:linux-hardening+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hardening+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <ayOh0N0rA4LCcEUx@kernel.org>
 
-On Wed, 2026-12-16 at 21:06 -0800, Kees Cook wrote:
-> The paragraph on AI-found bugs, which is the first thing an AI
-> reporter reads, says to treat the bug as public but doesn't ask for a
-> fix. That only comes much later, under "Propose a Fix", which also
-> reads as optional ("if a fix is proposed"), while coding-
-> assistants.rst says that writing the fix is not optional.
+On Thu, Dec 17, 2026 at 10:48:20AM +0200, Jarkko Sakkinen wrote:
+> On Thu, Dec 17, 2026 at 09:44:34AM +0200, Jarkko Sakkinen wrote:
+> > On Thu, Dec 17, 2026 at 09:43:42AM +0200, Jarkko Sakkinen wrote:
+> > > From: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
+> > > 
+> > > The TPM2 selftests do not exercise TPMKey policies through trusted keys.
+> > > Test hierarchy parents, PolicyAuthValue, PolicyAuthorize and PolicyOR.
+> > > Verify that recovered keys unlock dm-crypt volumes and restore EVM keys.
+> > > 
+> > > Use tpm2sh from Bash to build the policies and load the keys. Skip the
+> > > tests if tpm2sh 1.4.6 or newer is unavailable.
+> > > 
+> > > For modular trusted keys, also test recovery after reloading trusted.ko
+> > > and rebinding the TPM driver. Run these tests before dm-crypt pins
+> > > trusted.ko and look up the default TPM again after a rebind.
+> > > 
+> > > Link: https://lore.kernel.org/r/20261214021420.1799762-1-jarkko@kernel.org/
+> > > Link: https://lore.kernel.org/r/f93c6958f38149d82a46a205e94842cd69209dac.camel@HansenPartnership.com/
+> > > Signed-off-by: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
+> > 
+> > This makes so much more sense.
+> 
+> Additional test [1].
+> 
+> serial_lookup()
+> {
+>        local key blob result
+> 
+>        key=$(add sealed "$seal")
+>        blob=$(keyctl pipe "$key")
+>        unlink "$key"
+>        blob=$(with_policy "$blob" "$policy")
+>        key=$(load_policy "serial-$$-$RANDOM" "$blob")
+>        ring_contains "$key"
+> 
+>        keyctl setperm "$key" 0x0a000000
+>        result=$(keyctl pipe "$key")
+>        [[ $result == *"$policy"* ]]
+>        if result=$(keyctl session - keyctl pipe "$key" 2>&1) ||
+>           [[ $result != *'keyctl_read_alloc: Permission denied' ]]; then
+>                echo 'Expected the other session to be denied access'
+>                return 1
+>        fi
+>        unlink "$key"
+> }
 
-The changes as far as they go look good.  However this bit also looks
-like it needs changing
+I'll post a new version because supporting signed policies via policy
+subcommand was not a great idea.
 
-> If you are unsure whether an issue qualifies, err on the side of
-> reporting privately: the security team would rather triage a
-> borderline report than miss a real vulnerability.  Reporting ordinary
-> bugs to the security list, however, does not make them move faster
-> and consumes triage capacity that other reports need.
+Thus signed_policy() bash function was still a mess, and my first trial
+for tpm2sh signed policies does not work in use.
 
-I'd suggest it be updated to
+I'll upgrade tpm2sh and then the patch set.
 
-If you did not use AI to find the issue and are unsure whether it
-qualifies, err on the side of reporting privately.  The security team
-would rather triage a borderline report than miss a real vulnerability.
-Reporting ordinary or AI discovered bugs to the security list however
-....
-
-Regards,
-
-James
+Br, Jarkko
