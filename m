@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797490420;
-	b=dBYCNZWcxJQz7dtql7GTdFzMwLDy5Rz2xA/i60DkPdY2CWErNuNtC1VK0jtN+AJKtbVQ
-	 vkKHQ8M6t+tC88nflDbBYlH1yPx3XvKGaJ+JWEwlmaSpIAJLSjDEzLcsWlAiLYBcL8Fl/
-	 1+jR/gGxNa1LEN1qxal6dRPn0EdLEWMatebBoMBK13fF874hpxmZ6VZxzZZCaPXhqY7sT
-	 GzbKXjwTglctASEDuy14sZapwVE8u+v3hzNTuoGGuqnwfjUT1tpV6afL3MoouzfI2qQE5
-	 AfiVMGgqs3z4MGhhNoox3sBb+he4BclIbsv9QIPzBfpDR5xKDqLOHimBTPkIfwQZ6WA==
+	b=mBIFpBop0c2UnyxqIQmAy4Ogh3BZ7Scyice/hzeyrGIF01xfJsChNO2/I3qWLOV5vHvo
+	 yKv7B1v1aWRWNj0n59LSInJJFATx7qF9PeWmWCm8tubSOCocIlQhXa05ippM2lnVQdeSe
+	 +tKi4GHD2YvPM7ztvNCHzUBBSv7/IR+j3YKgn0NMs6fZcFYzfqb1lrnop6wmITepajk7c
+	 GHMVyQ46hTbAwWKic8jfYiqtBsadRDH4QYDHw+YGwjKz7a4ujhn69UEgjORdkNZ2qWZx+
+	 o7gPZUL/DXEm9+VRp0+msz7pOlbfZl9QbXZd9j0BffL+f+HTBUG3ejKxZnE94+zzXXA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797490420;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-Developer-Signature:
 	 X-Developer-Key:Content-Transfer-Encoding;
-	bh=JZTOhnP0TSpsFCA8tC0PGChCVQGB6Zhr9vWERpPtAqY=;
-	b=DOLlbbDO5XIaXYuhyezBeO2DKbI7b8ycbjUMelGIip8QODtdxNV8zKdMXmX0XWNlhddR
-	 DCtzwjx4ZIke6KXbKfo8RX65zPBKdqQ6icWXcLe5hKR5dAfv79WTpYlfFrCAhaonP9s+J
-	 uz49rTVFmG4AorHKauCM6nYSikG/dyy4qd3nGxWM8uUr+qo7G2xccDucq8wt3QkCmZkRV
-	 niMooqPMCpiO47iYhHQ6nn8a0vNPx4tuLFzIlH/pT6aC2HQ4pZizMeGhHIXCYP2g53SEb
-	 AZTeTeUt12ZmSuxe5OsaczZw0tAx4R3MdqOGCb+nuYDORd7G8DAtk5PJfoo0hak7Eaw==
+	bh=BOkxdJGBuj1fPVYFS9Zytb/5GySuKb0tHNPKoauysMU=;
+	b=MvV+JblKnZJL2H+k+3Txx/RG/Gvlkd1kJakWo8yHkr8Xf7WukYjN8czlvXGF6UIMJKD5
+	 it9fIo9ryf0w6MC3sAOdJb1pIIab5hBEPXVt2FSwHPM2lqQRWoaT6Xb6Fc4mQbtUXaMs4
+	 I8fC1L+cmGA4TmPyghovJVO/BhJLL7ujtpvuB7oib+21EM6BlXoBWUgn+zxB7zIxZHQh+
+	 Y7MR9Ajxj57v7uWsbJHlyuPMgxdjf6BexckJcSwoeRJ3L7V+cvk4kbbMudiW3HMMbyTG+
+	 gxeLXdOKaxTAlSnT3An8tKitzGPGdr9TEYfEIRooW2PioDzTOEkiA/iaAkNufTY4e7w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kUi30Oku;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cez+gyat;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BF60606A329
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BED3606A327
 	for <linux-hardening@vger.kernel.org>; Thu, 17 Dec 2026 06:53:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kUi30Oku
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C35711F01565;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cez+gyat
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BA9951F01564;
 	Thu, 17 Dec 2026 06:53:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797490419;
-	bh=JZTOhnP0TSpsFCA8tC0PGChCVQGB6Zhr9vWERpPtAqY=;
+	bh=BOkxdJGBuj1fPVYFS9Zytb/5GySuKb0tHNPKoauysMU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=kUi30OkuNsTV32rLx1oH6vVmRqchJsk/thmQo/880oLrx90XnWoxz3HDtQH1S9jNs
-	 sHeW8aWhe/NoGlPMBtZ1ReBboRDDJvY1wuGE9iaNBIfa2hyh62besJWlBkn6w1FUIG
-	 vL/DVT1H7POIYfQi79ZFSDfRj4M6h9mfkuCnjjgDeo9eGU2Zfq4bdXbm9Fi4oSBtuv
-	 7CfEEZssaHMCNDXR47dQhuglo/vP6t16Ijykl4yPmDQApY7pihbHUB8s7A6vhbjnI5
-	 Kl3Uxb9n5JcL8MKwqDauuPtxt7zSMLyb40MpLrc/HSMW4gs4v8qRaqpr2yVgXwvuRH
-	 ZkIjagJ/76W6g==
+	b=cez+gyat0zCal6A4sF6s8teypn/8x2F+1lK94H9jCeHp7KZzpJkr2CslwNY3opTFS
+	 Lb5bb4QvljIHcsK3fXYPGw4egsvFHfeTDOPMHQcRlwERtmjQuP6AbGEVxtkTfdb8fY
+	 YYr0PAIJRhgMoNpKQByQeTt66m8DADgcmH6PaQBs1oa7qSzhYx3fnVfEvT09Uozo7P
+	 97iZGla3BFCZ6rccCvJ1yzSXHk8VyoxXxUCq0ns2CNUSFHy27QZ2V6s63j1xWTQ+rt
+	 Dlrbz1MJrI2f+61ai9Vo7nM6oVMPPmCE/9PCE6EYJmZH2uWhUh5wLwzNt8MqGG+tHL
+	 WQ46Pidzdnejw==
 From: Kees Cook <kees@kernel.org>
 To: Andrea Pinski <andrew.pinski@oss.qualcomm.com>
 Cc: Kees Cook <kees@kernel.org>,
@@ -73,9 +73,9 @@ Cc: Kees Cook <kees@kernel.org>,
 	Constable Scott D <scott.d.constable@intel.com>,
 	Siddhesh Poyarekar <siddhesh@gotplt.org>,
 	David Malcolm <dmalcolm@redhat.com>
-Subject: [PATCH v18 2/7] kcfi: Add core Kernel Control Flow Integrity infrastructure
-Date: Wed, 16 Dec 2026 22:53:32 -0800
-Message-ID: <20261217065339.314033-2-kees@kernel.org>
+Subject: [PATCH v18 1/7] kcfi: Introduce KCFI typeinfo mangling API
+Date: Wed, 16 Dec 2026 22:53:31 -0800
+Message-ID: <20261217065339.314033-1-kees@kernel.org>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261217065331.too.717-kees@kernel.org>
 References: <20261217065331.too.717-kees@kernel.org>
@@ -88,97 +88,931 @@ List-Unsubscribe: <mailto:linux-hardening+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hardening+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=62868; i=kees@kernel.org; h=from:subject; bh=gHhMKnkn8sS8fZrqqZpDNYJMZRblGbYvnLGSsp+A7Us=; b=owGbwMvMwCVmps19z/KJym7G02pJDNnKbe8vnEyNTz5//v7704pnFmt+6psxq1+nffVvm7pEJ b438Yq1HaUsDGJcDLJiiixBdu5xLh5v28Pd5yrCzGFlAhnCwMUpABMRF2X473GGr+6TnO/kZybz d3NqTv881ZhpgfLMC/6CG2Zekpt56z3DHy7JvcpZpVzbOOPe2693t97ztvHP5eSXXZ0Xtt68bxb eywQA
+X-Developer-Signature: v=1; a=openpgp-sha256; l=87072; i=kees@kernel.org; h=from:subject; bh=D6Ib/M5VPp6x95JeAEcBI2fp/2VuZP1imqfKvK+LM7Y=; b=owGbwMvMwCVmps19z/KJym7G02pJDNnKbe8vb9K+bqmh//5mRjXHx8qTbIEsFofaO6/dmZDHt IFd7PiHjlIWBjEuBlkxRZYgO/c4F4+37eHucxVh5rAygQxh4OIUgIm4fWf4K+Zzrt9o6+oL52Z6 FFc+v5BuvlSPp8jl//aqx80Ovzc9VmX4pxhR77u/NLOvfUe7XNT9rc7W36+esGaI/r5XIW7r9ph APgA=
 X-Developer-Key: i=kees@kernel.org; a=openpgp; fpr=A5C3F68F229DD60F723E6E138972F4DFDC6DC026
 Content-Transfer-Encoding: 8bit
 
-Implements the Linux Kernel Control Flow Integrity ABI, which provides a
-function prototype based forward edge control flow integrity protection
-by instrumenting every indirect call to check for a hash value before
-the target function address. If the hash at the call site and the hash
-at the target do not match, execution will trap.
+To support the KCFI typeid and future Linux type-based allocators,
+which need to convert unique types into unique 32-bit values, add a
+mangling system based on the Itanium C++ mangling ABI, adapted for
+C types. Introduce __builtin_linux_abi_kcfi_hash for the hash, and
+__builtin_linux_abi_kcfi_name for testing and debugging (to see the
+human-readable mangling form). Add tests for typeinfo validation and
+error handling.
 
-See the start of kcfi.cc for design details.
+This ABI needs to match what is used by LLVM Rust (which matches the Clang
+ABI) so that KCFI can work on mixed GCC with LLVM-Rust kernel builds.
+Instead of inventing a new ABI, all use the existing Itanium C++ mangling
+which matches KCFI's needs.
+
+An important aspect of the C++ typeinfo behavior that is retained here
+is that typedefs are treated as pass-through except when the underlying
+type lacks a tag (i.e. anonymous struct, union, or enum). This provides a
+distinction between those typedefs and typedefs used to provide _aliases_
+(u8, uint16_t). But regardless, this is distinct from strict ISO C type
+equivalency, so it remains a Linux KCFI ABI.
+
+Assisted-by: LLM [tests]
 
 gcc/ChangeLog:
 
-	* kcfi.h: New file with KCFI public interface declarations.
-	* kcfi.cc: New file implementing Kernel Control Flow Integrity
-	infrastructure.
-	* Makefile.in (OBJS): Add kcfi.o.
-	* flag-types.h (enum sanitize_code): Add SANITIZE_KCFI.
-	* gimple.h (enum gf_mask): Add GF_CALL_INLINED_FROM_KCFI_NOSANTIZE.
-	(gimple_call_set_inlined_from_kcfi_nosantize): New function.
-	(gimple_call_inlined_from_kcfi_nosantize_p): New function.
-	* df-scan.cc (df_uses_record): Add KCFI case to handle KCFI RTL
-	patterns and process wrapped RTL.
-	* doc/extend.texi: Update nocf_check for kcfi.
-	* doc/invoke.texi (fsanitize=kcfi): Add documentation for KCFI
-	sanitizer option.
-	* doc/tm.texi.in: Add Kernel Control Flow Integrity section with
-	TARGET_KCFI_SUPPORTED, TARGET_KCFI_MASK_TYPE_ID,
-	TARGET_KCFI_EMIT_TYPE_ID, TARGET_KCFI_NOP_SIZE hooks.
-	* doc/tm.texi: Regenerate.
-	* final.cc (call_from_call_insn): Add KCFI case to handle
-	KCFI-wrapped calls. Add kcfi_next_labelno().
-	* opts.cc (sanitizer_opts): Add kcfi entry.
-	(parse_sanitizer_options): Exclude SANITIZE_KCFI from
-	-fsanitize-recover=all.
-	* rtl.def (KCFI): Add new RTL code for KCFI instrumentation.
-	* rtlanal.cc (reg_referenced_p): Add KCFI case.
-	* target.def: Add KCFI target hooks.
-	* toplev.cc (process_options): Add KCFI option processing.
-	* tree-inline.cc (copy_bb): Handle KCFI no_sanitize attribute
-	propagation during inlining.
-	* tree-ssa-tail-merge.cc: Include kcfi.h.
-	(gimple_equal_p): Don't treat calls that get different KCFI
-	checks as equal.
-	* varasm.cc (assemble_start_function): Emit KCFI preambles,
-	aligned to at least 4 bytes.
-	(assemble_external_real): Emit KCFI typeid symbols.
-	(default_elf_asm_named_section): Handle .kcfi_traps using
-	SECTION_LINK_ORDER flag.
+	* Makefile.in: Add kcfi-typeinfo.o.
+	* doc/extend.texi: Document typeinfo builtins.
+	* kcfi-typeinfo.h: New file, typeinfo mangling API.
+	* kcfi-typeinfo.cc: New file, implement typeinfo mangling.
+	* selftest.h (kcfi_typeinfo_cc_tests): Declare.
+	* selftest-run-tests.cc (selftest::run_tests): Call
+	kcfi_typeinfo_cc_tests.
 
 gcc/c-family/ChangeLog:
 
-	* c-attribs.cc: Include asan.h.
-	(handle_nocf_check_attribute): Enable nocf_check under kcfi.
-	(handle_patchable_function_entry_attribute): Add error for using
-	patchable_function_entry attribute with -fsanitize=kcfi.
+	* c-common.h (enum rid): Add typeinfo builtins.
+	* c-common.cc: Add typeinfo builtins.
+
+gcc/c/ChangeLog:
+
+	* c-parser.cc (c_parser_get_builtin_type_arg): New function,
+	parse type.
+	(c_parser_postfix_expression): Add typeinfo builtins.
+
+gcc/testsuite/ChangeLog:
+
+	* gcc.dg/builtin-typeinfo.c: New test, typeinfo mangling.
+	* gcc.dg/builtin-typeinfo-bitint.c: New test, BitInt.
+	* gcc.dg/builtin-typeinfo-c23.c: New test, C23 types.
+	* gcc.dg/builtin-typeinfo-errors.c: New test, validate bad
+	arguments are rejected.
+	* gcc.dg/builtin-typeinfo-fixed.c: New test, fixed point.
 
 Signed-off-by: Kees Cook <kees@kernel.org>
 ---
- gcc/kcfi.h                 |  74 ++++
- gcc/kcfi.cc                | 735 +++++++++++++++++++++++++++++++++++++
- gcc/doc/extend.texi        |  42 +++
- gcc/doc/invoke.texi        |  41 +++
- gcc/doc/tm.texi            |  44 +++
- gcc/Makefile.in            |   2 +
- gcc/flag-types.h           |   2 +
- gcc/gimple.h               |  22 ++
- gcc/c-family/c-attribs.cc  |  17 +-
- gcc/df-scan.cc             |   7 +
- gcc/doc/tm.texi.in         |  14 +
- gcc/final.cc               |  17 +
- gcc/opts.cc                |   4 +-
- gcc/rtl.def                |   6 +
- gcc/rtlanal.cc             |   5 +
- gcc/target.def             |  53 +++
- gcc/toplev.cc              |  12 +
- gcc/tree-inline.cc         |  10 +
- gcc/tree-ssa-tail-merge.cc |   6 +
- gcc/varasm.cc              |  48 ++-
- 20 files changed, 1149 insertions(+), 12 deletions(-)
- create mode 100644 gcc/kcfi.h
- create mode 100644 gcc/kcfi.cc
+ gcc/doc/extend.texi                           |   99 ++
+ .../gcc.dg/builtin-typeinfo-bitint.c          |   82 ++
+ gcc/testsuite/gcc.dg/builtin-typeinfo-c23.c   |   72 ++
+ .../gcc.dg/builtin-typeinfo-errors.c          |   28 +
+ gcc/testsuite/gcc.dg/builtin-typeinfo-fixed.c |   58 +
+ gcc/testsuite/gcc.dg/builtin-typeinfo.c       |  433 +++++++
+ gcc/Makefile.in                               |    1 +
+ gcc/c-family/c-common.h                       |    1 +
+ gcc/kcfi-typeinfo.h                           |   31 +
+ gcc/selftest.h                                |    1 +
+ gcc/c-family/c-common.cc                      |    2 +
+ gcc/c/c-parser.cc                             |   73 ++
+ gcc/kcfi-typeinfo.cc                          | 1072 +++++++++++++++++
+ gcc/selftest-run-tests.cc                     |    1 +
+ 14 files changed, 1954 insertions(+)
+ create mode 100644 gcc/testsuite/gcc.dg/builtin-typeinfo-bitint.c
+ create mode 100644 gcc/testsuite/gcc.dg/builtin-typeinfo-c23.c
+ create mode 100644 gcc/testsuite/gcc.dg/builtin-typeinfo-errors.c
+ create mode 100644 gcc/testsuite/gcc.dg/builtin-typeinfo-fixed.c
+ create mode 100644 gcc/testsuite/gcc.dg/builtin-typeinfo.c
+ create mode 100644 gcc/kcfi-typeinfo.h
+ create mode 100644 gcc/kcfi-typeinfo.cc
 
-diff --git a/gcc/kcfi.h b/gcc/kcfi.h
+diff --git a/gcc/doc/extend.texi b/gcc/doc/extend.texi
+index c07c0f74c110..de10324a5393 100644
+--- a/gcc/doc/extend.texi
++++ b/gcc/doc/extend.texi
+@@ -18315,6 +18315,105 @@ which will cause a @code{NULL} pointer to be used for the unsafe case.
+ 
+ @enddefbuiltin
+ 
++@defbuiltin{uint32_t __builtin_linux_abi_kcfi_hash (@var{type})}
++
++The built-in function @code{__builtin_linux_abi_kcfi_hash} returns a hash value
++for the given type @var{type} (which is a type, not an expression).
++The hash is computed using the FNV-1a algorithm on the type's mangled
++name representation, which follows a subset of the
++@uref{https://itanium-cxx-abi.github.io/cxx-abi/abi.html#mangling,
++Itanium C++ ABI} conventions adapted for C types.  (See
++@code{__builtin_linux_abi_kcfi_name} for the string representation.)
++
++This built-in is primarily intended for kernel control flow integrity (KCFI)
++implementations and other type-aware runtime systems that need to generate
++consistent type identifiers.  The hash value is a 32-bit unsigned integer.
++
++Key characteristics of the hash:
++@itemize @bullet
++@item
++The hash is consistent for the same type across different translation units.
++@item
++Typedefs are recursively canonicalized down to integral type name or named
++struct, union, or enum tag name.
++@item
++Typedefs of anonymous structs, unions, and enums preserve the typedef name
++in the hash calculation (e.g., @code{typedef struct @{ int x; @} foo_t;}
++uses @code{foo_t} in the hash).
++@item
++Type qualifiers (@code{const}, @code{volatile}, @code{restrict}) affect
++the hash value.
++@item
++Function types include parameter types and variadic markers in the hash.
++@end itemize
++
++For example:
++@smallexample
++typedef struct @{ int x; @} mytype_t;
++uint32_t hash1 = __builtin_linux_abi_kcfi_hash (mytype_t);
++uint32_t hash2 = __builtin_linux_abi_kcfi_hash (struct @{ int x; @});
++/* hash1 != hash2 because the typedef name is preserved */
++
++void func(int x, char y);
++uint32_t hash3 = __builtin_linux_abi_kcfi_hash (typeof (func));
++/* Returns hash for function type "void(int, char)" */
++@end smallexample
++
++@emph{Note:} This construct is only available for C and Objective-C@.
++For C++, see @code{std::type_info::hash_code}.
++
++@enddefbuiltin
++
++@defbuiltin{{const char *} __builtin_linux_abi_kcfi_name (@var{type})}
++
++The built-in function @code{__builtin_linux_abi_kcfi_name} returns a string
++containing the mangled name representation of the given type @var{type}
++(which is a type, not an expression).  The string follows a subset of the
++@uref{https://itanium-cxx-abi.github.io/cxx-abi/abi.html#mangling,
++Itanium C++ ABI} mangling conventions adapted for C types.  (See
++@code{__builtin_linux_abi_kcfi_hash} for the unsigned 32-bit hash
++representation.)
++
++The returned string is a compile-time constant suitable for use in
++string comparisons, debugging output, or other type introspection needs.
++The string begins with @code{_ZTS} followed by the encoded type information.
++
++Mangling examples:
++@itemize @bullet
++@item
++@code{int} becomes @code{"_ZTSi"}
++@item
++@code{char *} becomes @code{"_ZTSPc"}
++@item
++@code{const int} becomes @code{"_ZTSKi"}
++@item
++@code{int[10]} becomes @code{"_ZTSA10_i"}
++@item
++@code{void (*)(int)} becomes @code{"_ZTSPFviE"}
++@item
++@code{struct foo} becomes @code{"_ZTS3foo"}
++@item
++@code{typedef struct @{ int x; @} bar_t;} becomes @code{"_ZTS5bar_t"}
++@end itemize
++
++The mangling preserves typedef names for anonymous compound types, which
++is particularly useful for distinguishing between different typedefs of
++structurally identical anonymous types:
++
++@smallexample
++typedef struct @{ int x; @} type_a;
++typedef struct @{ int x; @} type_b;
++/* name_a is "_ZTS6type_a", name_b is "_ZTS6type_b": different despite
++   identical structure.  */
++const char *name_a = __builtin_linux_abi_kcfi_name (type_a);
++const char *name_b = __builtin_linux_abi_kcfi_name (type_b);
++@end smallexample
++
++@emph{Note:} This construct is only available for C and Objective-C@.
++For C++, see @code{std::type_info::name}.
++
++@enddefbuiltin
++
+ @defbuiltin{int __builtin_types_compatible_p (@var{type1}, @var{type2})}
+ 
+ You can use the built-in function @code{__builtin_types_compatible_p} to
+diff --git a/gcc/testsuite/gcc.dg/builtin-typeinfo-bitint.c b/gcc/testsuite/gcc.dg/builtin-typeinfo-bitint.c
 new file mode 100644
-index 000000000000..4d072d4ee9c4
+index 000000000000..f0a8156ec130
 --- /dev/null
-+++ b/gcc/kcfi.h
-@@ -0,0 +1,74 @@
-+/* Kernel Control Flow Integrity (KCFI) support for GCC.
++++ b/gcc/testsuite/gcc.dg/builtin-typeinfo-bitint.c
+@@ -0,0 +1,82 @@
++/* Test KCFI type mangling of _BitInt types using
++   __builtin_linux_abi_kcfi_name.  Bit-precise integers require C23.  */
++/* { dg-do run } */
++/* { dg-require-effective-target bitint } */
++/* { dg-options "-std=c23" } */
++
++#include <stdio.h>
++#include <string.h>
++
++int pass, fail;
++
++#define TEST_STRING(expr, expected_string) \
++  do { \
++    const char *actual_string = __builtin_linux_abi_kcfi_name(typeof(expr)); \
++    printf("Testing %s: ", #expr); \
++    if (strcmp(actual_string, "_ZTS" expected_string) == 0) { \
++      printf("PASS (%s)\n", actual_string); \
++      pass ++; \
++    } else { \
++      printf("FAIL\n"); \
++      printf("  Expected: %s\n", "_ZTS" expected_string); \
++      printf("  Actual:   %s\n", actual_string); \
++      fail ++; \
++    } \
++  } while (0)
++
++int main(void)
++{
++    printf("Testing KCFI Typeinfo Mangling of _BitInt\n");
++    printf("======================================================\n");
++
++    /* Bit-precise integer types follow the Itanium C++ ABI: DB<N>_ for
++       signed _BitInt(N), DU<N>_ for unsigned _BitInt(N).  */
++    TEST_STRING(_BitInt(2),           "DB2_");
++    TEST_STRING(_BitInt(7),           "DB7_");
++    TEST_STRING(_BitInt(17),          "DB17_");
++    TEST_STRING(_BitInt(32),          "DB32_");
++    TEST_STRING(_BitInt(64),          "DB64_");
++    TEST_STRING(signed _BitInt(17),   "DB17_");
++
++    /* Unsigned bit-precise integers use DU.  The minimum unsigned width
++       is 1 (the minimum signed width is 2).  */
++    TEST_STRING(unsigned _BitInt(1),   "DU1_");
++    TEST_STRING(unsigned _BitInt(7),   "DU7_");
++    TEST_STRING(unsigned _BitInt(32),  "DU32_");
++    TEST_STRING(unsigned _BitInt(64),  "DU64_");
++
++    /* Qualifiers combine with the bit-precise encoding (Itanium order:
++       restrict, volatile, const).  */
++    TEST_STRING(const _BitInt(32),    "KDB32_");
++    TEST_STRING(volatile _BitInt(32), "VDB32_");
++
++    /* Pointers to _BitInt.  */
++    TEST_STRING(_BitInt(32) *,         "PDB32_");
++    TEST_STRING(unsigned _BitInt(7) *, "PDU7_");
++
++    /* _BitInt in function signatures (KCFI's actual use case).  */
++    extern void func_bitint(_BitInt(32) x);
++    extern void func_ubitint(unsigned _BitInt(64) x);
++    extern _BitInt(64) func_ret_bitint(void);
++    extern void func_bitint_mixed(int x, _BitInt(32) y, unsigned _BitInt(7) z);
++    TEST_STRING(func_bitint,       "FvDB32_E");
++    TEST_STRING(func_ubitint,      "FvDU64_E");
++    TEST_STRING(func_ret_bitint,   "FDB64_vE");
++    TEST_STRING(func_bitint_mixed, "FviDB32_DU7_E");
++
++    /* Distinct widths and signedness must produce distinct manglings.  */
++    if (strcmp(__builtin_linux_abi_kcfi_name(typeof(_BitInt(32))),
++	       __builtin_linux_abi_kcfi_name(typeof(_BitInt(64)))) == 0)
++      { printf("FAIL: _BitInt(32) and _BitInt(64) collide\n"); fail++; }
++    else
++      { printf("PASS: distinct widths are distinct\n"); pass++; }
++    if (strcmp(__builtin_linux_abi_kcfi_name(typeof(_BitInt(32))),
++	       __builtin_linux_abi_kcfi_name(typeof(unsigned _BitInt(32)))) == 0)
++      { printf("FAIL: signed/unsigned _BitInt(32) collide\n"); fail++; }
++    else
++      { printf("PASS: signed and unsigned are distinct\n"); pass++; }
++
++    printf("\n================================================================\n");
++    printf("Passed: %d Failed: %d (%d total tests)\n", pass, fail, pass + fail);
++    return fail;
++}
+diff --git a/gcc/testsuite/gcc.dg/builtin-typeinfo-c23.c b/gcc/testsuite/gcc.dg/builtin-typeinfo-c23.c
+new file mode 100644
+index 000000000000..bb7761643748
+--- /dev/null
++++ b/gcc/testsuite/gcc.dg/builtin-typeinfo-c23.c
+@@ -0,0 +1,72 @@
++/* Test KCFI type mangling of C23 nullptr_t and the extended floating-point
++   formats using __builtin_linux_abi_kcfi_name.  Optional-type blocks are
++   guarded by feature macros so the test runs on any target.  */
++/* { dg-do run } */
++/* { dg-options "-std=c23" } */
++
++#include <stdio.h>
++#include <string.h>
++
++int pass, fail;
++
++#define TEST_STRING(expr, expected_string) \
++  do { \
++    const char *actual_string = __builtin_linux_abi_kcfi_name(typeof(expr)); \
++    printf("Testing %s: ", #expr); \
++    if (strcmp(actual_string, "_ZTS" expected_string) == 0) { \
++      printf("PASS (%s)\n", actual_string); \
++      pass ++; \
++    } else { \
++      printf("FAIL\n"); \
++      printf("  Expected: %s\n", "_ZTS" expected_string); \
++      printf("  Actual:   %s\n", actual_string); \
++      fail ++; \
++    } \
++  } while (0)
++
++int main(void)
++{
++    printf("Testing KCFI Typeinfo Mangling of nullptr_t and extended floats\n");
++    printf("======================================================\n");
++
++    /* The type of C23 nullptr (std::nullptr_t): Dn.  */
++    TEST_STRING(typeof(nullptr),   "Dn");
++    TEST_STRING(typeof(nullptr) *, "PDn");
++    extern void func_nullptr(typeof(nullptr) x);
++    TEST_STRING(func_nullptr, "FvDnE");
++
++    /* Extended floating-point formats follow the Itanium C++ ABI.  Target FP
++       types (e.g. x86 __float128) are handled by the target mangle hook.
++       Each block is guarded by its feature macro so unsupported targets
++       skip it rather than failing to compile.  */
++#ifdef __FLT16_MANT_DIG__
++    TEST_STRING(_Float16, "DF16_");
++#endif
++#ifdef __FLT32_MANT_DIG__
++    TEST_STRING(_Float32, "DF32_");
++#endif
++#ifdef __FLT64_MANT_DIG__
++    TEST_STRING(_Float64, "DF64_");
++#endif
++#ifdef __FLT128_MANT_DIG__
++    TEST_STRING(_Float128, "DF128_");
++#endif
++#if defined(__SIZEOF_FLOAT128__) && defined(__FLT128_MANT_DIG__)
++    /* In C, __float128 is the same type as _Float128 where both exist, so it
++       must share the same mangling.  */
++    if (strcmp(__builtin_linux_abi_kcfi_name(typeof(__float128)),
++	       __builtin_linux_abi_kcfi_name(typeof(_Float128))) == 0)
++      { printf("PASS: __float128 matches _Float128\n"); pass++; }
++    else
++      { printf("FAIL: __float128 mangling differs from _Float128\n"); fail++; }
++#endif
++#ifdef __DEC32_MANT_DIG__
++    TEST_STRING(_Decimal32,  "Df");
++    TEST_STRING(_Decimal64,  "Dd");
++    TEST_STRING(_Decimal128, "De");
++#endif
++
++    printf("\n================================================================\n");
++    printf("Passed: %d Failed: %d (%d total tests)\n", pass, fail, pass + fail);
++    return fail;
++}
+diff --git a/gcc/testsuite/gcc.dg/builtin-typeinfo-errors.c b/gcc/testsuite/gcc.dg/builtin-typeinfo-errors.c
+new file mode 100644
+index 000000000000..5d68425c229c
+--- /dev/null
++++ b/gcc/testsuite/gcc.dg/builtin-typeinfo-errors.c
+@@ -0,0 +1,28 @@
++/* Test error handling for __builtin_linux_abi_kcfi_name and __builtin_linux_abi_kcfi_hash.  */
++/* { dg-do compile } */
++
++int main() {
++    /* Test missing arguments */
++    const char *result1 = __builtin_linux_abi_kcfi_name(); /* { dg-error "expected specifier-qualifier-list before '\\)'" } */
++    /* { dg-error "expected type name in '__builtin_linux_abi_kcfi_name'" "" { target *-*-* } .-1 } */
++    unsigned int result2 = __builtin_linux_abi_kcfi_hash(); /* { dg-error "expected specifier-qualifier-list before '\\)'" } */
++    /* { dg-error "expected type name in '__builtin_linux_abi_kcfi_hash'" "" { target *-*-* } .-1 } */
++
++    /* Test wrong argument types (expressions instead of type names) */
++    const char *result3 = __builtin_linux_abi_kcfi_name(42); /* { dg-error "expected specifier-qualifier-list before numeric constant" } */
++    /* { dg-error "expected type name in '__builtin_linux_abi_kcfi_name'" "" { target *-*-* } .-1 } */
++    unsigned int result4 = __builtin_linux_abi_kcfi_hash(42); /* { dg-error "expected specifier-qualifier-list before numeric constant" } */
++    /* { dg-error "expected type name in '__builtin_linux_abi_kcfi_hash'" "" { target *-*-* } .-1 } */
++
++    int x = 5;
++    const char *result5 = __builtin_linux_abi_kcfi_name(x); /* { dg-error "expected specifier-qualifier-list before" } */
++    /* { dg-error "expected type name in '__builtin_linux_abi_kcfi_name'" "" { target *-*-* } .-1 } */
++    unsigned int result6 = __builtin_linux_abi_kcfi_hash(x); /* { dg-error "expected specifier-qualifier-list before" } */
++    /* { dg-error "expected type name in '__builtin_linux_abi_kcfi_hash'" "" { target *-*-* } .-1 } */
++
++    /* Test too many arguments */
++    const char *result7 = __builtin_linux_abi_kcfi_name(int, int); /* { dg-error "expected '\\)' before ','" } */
++    unsigned int result8 = __builtin_linux_abi_kcfi_hash(int, int); /* { dg-error "expected '\\)' before ','" } */
++
++    return 0;
++}
+diff --git a/gcc/testsuite/gcc.dg/builtin-typeinfo-fixed.c b/gcc/testsuite/gcc.dg/builtin-typeinfo-fixed.c
+new file mode 100644
+index 000000000000..02ad44d76767
+--- /dev/null
++++ b/gcc/testsuite/gcc.dg/builtin-typeinfo-fixed.c
+@@ -0,0 +1,58 @@
++/* Test KCFI type mangling of fixed-point types (ISO/IEC TR 18037) using
++   __builtin_linux_abi_kcfi_name.  Fixed-point types have no Itanium C++ ABI
++   mangling, so KCFI emits a deterministic vendor-extended name.  Rather than
++   hard-code the target-dependent encoding, verify the two properties KCFI
++   actually relies on: every fixed-point type mangles (no ICE) to a vendor
++   name, and distinct fixed-point types get distinct manglings.  */
++/* { dg-do run } */
++/* { dg-require-effective-target fixed_point } */
++
++#include <stdio.h>
++#include <string.h>
++
++int pass, fail;
++
++/* Each mangling is the typeinfo name "_ZTS" followed by a non-empty
++   vendor-extended builtin type ("u"...).  */
++#define CHECK_VENDOR(name, s) \
++  do { \
++    printf("%s = %s: ", name, s); \
++    if (strncmp(s, "_ZTSu", 5) == 0 && s[5] != '\0') { printf("PASS\n"); pass++; } \
++    else { printf("FAIL (not a vendor name)\n"); fail++; } \
++  } while (0)
++
++int main(void)
++{
++    const char *fr   = __builtin_linux_abi_kcfi_name(typeof((_Fract) 0));
++    const char *ufr  = __builtin_linux_abi_kcfi_name(typeof((unsigned _Fract) 0));
++    const char *sfr  = __builtin_linux_abi_kcfi_name(typeof((_Sat _Fract) 0));
++    const char *lfr  = __builtin_linux_abi_kcfi_name(typeof((long _Fract) 0));
++    const char *ac   = __builtin_linux_abi_kcfi_name(typeof((_Accum) 0));
++    const char *sac  = __builtin_linux_abi_kcfi_name(typeof((_Sat _Accum) 0));
++
++    CHECK_VENDOR("_Fract", fr);
++    CHECK_VENDOR("unsigned _Fract", ufr);
++    CHECK_VENDOR("_Sat _Fract", sfr);
++    CHECK_VENDOR("long _Fract", lfr);
++    CHECK_VENDOR("_Accum", ac);
++    CHECK_VENDOR("_Sat _Accum", sac);
++
++    /* Distinctness: signedness, saturation, size and the fract/accum
++       distinction must each change the mangling.  */
++    const char *all[] = { fr, ufr, sfr, lfr, ac, sac };
++    int n = sizeof(all) / sizeof(all[0]);
++    for (int i = 0; i < n; i++)
++      for (int j = i + 1; j < n; j++)
++	{
++	  if (strcmp(all[i], all[j]) == 0)
++	    {
++	      printf("FAIL: manglings %d and %d collide (%s)\n", i, j, all[i]);
++	      fail++;
++	    }
++	  else
++	    pass++;
++	}
++
++    printf("\nPassed: %d Failed: %d (%d total tests)\n", pass, fail, pass + fail);
++    return fail;
++}
+diff --git a/gcc/testsuite/gcc.dg/builtin-typeinfo.c b/gcc/testsuite/gcc.dg/builtin-typeinfo.c
+new file mode 100644
+index 000000000000..8ccd092eb77c
+--- /dev/null
++++ b/gcc/testsuite/gcc.dg/builtin-typeinfo.c
+@@ -0,0 +1,433 @@
++/* Test KCFI type mangling using __builtin_linux_abi_kcfi_name.  */
++/* { dg-do run } */
++/* { dg-options "-std=gnu99" } */
++
++#include <stdio.h>
++#include <string.h>
++#include <stdarg.h>
++
++int pass, fail;
++
++#define TEST_STRING_FULL(expr, expected_full) \
++  do { \
++    const char *actual_string = __builtin_linux_abi_kcfi_name(typeof(expr)); \
++    const char *expected_str = (expected_full); \
++    printf("Testing %s: ", #expr); \
++    if (strcmp(actual_string, expected_str) == 0) { \
++      printf("PASS (%s)\n", actual_string); \
++      pass ++; \
++    } else { \
++      printf("FAIL\n"); \
++      printf("  Expected: %s\n", expected_str); \
++      printf("  Actual:   %s\n", actual_string); \
++      fail ++; \
++    } \
++  } while (0)
++
++#define TEST_STRING(expr, expected_string) \
++  TEST_STRING_FULL(expr, "_ZTS" expected_string)
++
++/* The hash is a 32-bit value, whatever the size of int.  */
++_Static_assert (sizeof (__builtin_linux_abi_kcfi_hash (int)) == 4,
++		"__builtin_linux_abi_kcfi_hash is not 32 bits");
++
++int main(void)
++{
++    printf("Testing KCFI Typeinfo Mangling\n");
++    printf("======================================================\n");
++
++    /* Test basic types */
++    TEST_STRING(void, "v");
++    TEST_STRING(char, "c");
++    TEST_STRING(int, "i");
++    TEST_STRING(short, "s");
++    TEST_STRING(long, "l");
++    TEST_STRING(float, "f");
++    TEST_STRING(double, "d");
++
++    /* Test qualified types */
++    TEST_STRING(const int, "Ki");
++    TEST_STRING(volatile int, "Vi");
++
++    /* Test pointer types */
++    TEST_STRING(char*, "Pc");
++    TEST_STRING(int*, "Pi");
++    TEST_STRING(void*, "Pv");
++    TEST_STRING(const char*, "PKc");
++
++    /* Test array types */
++    TEST_STRING(int[10],  "A10_i");
++    TEST_STRING(char[20], "A20_c");
++    TEST_STRING(short[],  "A_s");
++
++    /* Test basic function types */
++    extern void func_void(void);
++    extern void func_char(char x);
++    extern void func_short(short x);
++    extern void func_int(int x);
++    extern void func_long(long x);
++    TEST_STRING(func_void,  "FvvE");
++    TEST_STRING(func_char,  "FvcE");
++    TEST_STRING(func_short, "FvsE");
++    TEST_STRING(func_int,   "FviE");
++    TEST_STRING(func_long,  "FvlE");
++
++    /* Test functions with unsigned types */
++    extern void func_unsigned_char(unsigned char x);
++    extern void func_unsigned_short(unsigned short x);
++    extern void func_unsigned_int(unsigned int x);
++    TEST_STRING(func_unsigned_char,  "FvhE");
++    TEST_STRING(func_unsigned_short, "FvtE");
++    TEST_STRING(func_unsigned_int,   "FvjE");
++
++    /* Test functions with signed types */
++    extern void func_signed_char(signed char x);
++    extern void func_signed_short(signed short x);
++    extern void func_signed_int(signed int x);
++    TEST_STRING(func_signed_char,  "FvaE");
++    TEST_STRING(func_signed_short, "FvsE");
++    TEST_STRING(func_signed_int,   "FviE");
++
++    /* Test functions with pointer types */
++    extern void func_void_ptr(void *x);
++    extern void func_char_ptr(char *x);
++    extern void func_short_ptr(short *x);
++    extern void func_int_ptr(int *x);
++    extern void func_int_array(int arr[]); /* Decays to "int *".  */
++    extern void func_long_ptr(long *x);
++    TEST_STRING(func_void_ptr,  "FvPvE");
++    TEST_STRING(func_char_ptr,  "FvPcE");
++    TEST_STRING(func_short_ptr, "FvPsE");
++    TEST_STRING(func_int_ptr,   "FvPiE");
++    TEST_STRING(func_int_array, "FvPiE");
++    TEST_STRING(func_long_ptr,  "FvPlE");
++
++    /* Test functions with const qualifiers */
++    extern void func_const_void_ptr(const void *x);
++    extern void func_const_char_ptr(const char *x);
++    extern void func_const_short_ptr(const short *x);
++    extern void func_const_int_ptr(const int *x);
++    extern void func_const_long_ptr(const long *x);
++    TEST_STRING(func_const_void_ptr,  "FvPKvE");
++    TEST_STRING(func_const_char_ptr,  "FvPKcE");
++    TEST_STRING(func_const_short_ptr, "FvPKsE");
++    TEST_STRING(func_const_int_ptr,   "FvPKiE");
++    TEST_STRING(func_const_long_ptr,  "FvPKlE");
++
++    /* Test nested pointers */
++    extern void func_int_ptr_ptr(int **x);
++    extern void func_char_ptr_ptr(char **x);
++    TEST_STRING(func_int_ptr_ptr,  "FvPPiE");
++    TEST_STRING(func_char_ptr_ptr, "FvPPcE");
++
++    /* Test top-level qualifiers on pointer parameters: as for other
++       parameters, they are not part of the function type, so they are
++       not mangled.  The pointee's qualifiers are.  */
++    struct qual_s;
++    extern void func_int_ptr_const(int *const x);
++    extern void func_int_ptr_restrict(int *restrict x);
++    extern void func_int_ptr_volatile(int *volatile x);
++    extern void func_const_int_ptr_const(const int *const x);
++    extern void func_struct_ptr_const(struct qual_s *const x);
++    extern void func_int_array_const(int x[const]);
++    TEST_STRING(func_int_ptr_const,       "FvPiE");
++    TEST_STRING(func_int_ptr_restrict,    "FvPiE");
++    TEST_STRING(func_int_ptr_volatile,    "FvPiE");
++    TEST_STRING(func_const_int_ptr_const, "FvPKiE");
++    TEST_STRING(func_struct_ptr_const,    "FvP6qual_sE");
++    TEST_STRING(func_int_array_const,     "FvPiE");
++
++    /* Test _Bool (C23 bool).  Expected strings match Clang.  */
++    TEST_STRING(_Bool, "b");
++    extern void func_bool(_Bool x);
++    extern _Bool func_ret_bool(void);
++    extern void func_bool_ptr(_Bool *x);
++    extern void func_const_bool_ptr(const _Bool *x);
++    TEST_STRING(func_bool,           "FvbE");
++    TEST_STRING(func_ret_bool,       "FbvE");
++    TEST_STRING(func_bool_ptr,       "FvPbE");
++    TEST_STRING(func_const_bool_ptr, "FvPKbE");
++
++    /* Test restrict below the top level, and the Itanium qualifier order
++       (restrict, volatile, const).  Expected strings match Clang.  */
++    extern void func_restrict_ptr_ptr(int *restrict *x);
++    extern void func_rvk_ptr_ptr(int *const volatile restrict *x);
++    extern void func_cv_int_ptr(const volatile int *x);
++    extern void func_cb_restrict(void (*cb)(int *restrict));
++    extern void func_cb_ret_restrict(int *restrict *(*cb)(void));
++    TEST_STRING(func_restrict_ptr_ptr, "FvPrPiE");
++    TEST_STRING(func_rvk_ptr_ptr,      "FvPrVKPiE");
++    TEST_STRING(func_cv_int_ptr,       "FvPVKiE");
++    TEST_STRING(func_cb_restrict,      "FvPFvPiEE");
++    TEST_STRING(func_cb_ret_restrict,  "FvPFPrPivEE");
++
++    /* Test multiple parameters */
++    extern void func_int_char(int x, char y);
++    extern void func_char_int(char x, int y);
++    extern void func_two_int(int x, int y);
++    TEST_STRING(func_int_char, "FvicE");
++    TEST_STRING(func_char_int, "FvciE");
++    TEST_STRING(func_two_int,  "FviiE");
++
++    /* Test return types */
++    extern int func_return_int(void);
++    extern char func_return_char(void);
++    extern void* func_return_ptr(void);
++    TEST_STRING(func_return_int,  "FivE");
++    TEST_STRING(func_return_char, "FcvE");
++    TEST_STRING(func_return_ptr,  "FPvvE");
++
++    /* Test function pointer parameters */
++    extern void func_fptr_void(void (*fp)(void));
++    extern void func_fptr_int(void (*fp)(int));
++    extern void func_fptr_ret_int(int (*fp)(void));
++    TEST_STRING(func_fptr_void,    "FvPFvvEE");
++    TEST_STRING(func_fptr_int,     "FvPFviEE");
++    TEST_STRING(func_fptr_ret_int, "FvPFivEE");
++
++    /* Test variadic functions */
++    struct audit_context { int dummy; };
++    extern void func_variadic_simple(const char *fmt, ...);
++    extern void func_variadic_mixed(int x, const char *fmt, ...);
++    extern void func_variadic_multi(int x, char y, const char *fmt, ...);
++    extern void audit_log_pattern(struct audit_context *ctx, unsigned int gfp_mask,
++				  int type, const char *fmt, ...);
++    TEST_STRING(func_variadic_simple, "FvPKczE");
++    TEST_STRING(func_variadic_mixed,  "FviPKczE");
++    TEST_STRING(func_variadic_multi,  "FvicPKczE");
++    TEST_STRING(audit_log_pattern,    "FvP13audit_contextjiPKczE");
++
++    /* Test mixed const/non-const */
++    extern void func_const_mixed(int x, const char *fmt);
++    TEST_STRING(func_const_mixed,  "FviPKcE");
++
++    /* Test named struct types */
++    struct test_struct_a { int x; };
++    struct test_struct_b { char y; };
++    struct test_struct_c { void *ptr; };
++    TEST_STRING(struct test_struct_a, "13test_struct_a");
++    extern void func_struct_a_ptr(struct test_struct_a *x);
++    extern void func_struct_b_ptr(struct test_struct_b *x);
++    extern void func_struct_c_ptr(struct test_struct_c *x);
++    TEST_STRING(func_struct_a_ptr, "FvP13test_struct_aE");
++    TEST_STRING(func_struct_b_ptr, "FvP13test_struct_bE");
++    TEST_STRING(func_struct_c_ptr, "FvP13test_struct_cE");
++
++    /* Test const named struct types */
++    extern void func_const_struct_a_ptr(const struct test_struct_a *x);
++    extern void func_const_struct_b_ptr(const struct test_struct_b *x);
++    extern void func_const_struct_c_ptr(const struct test_struct_c *x);
++    TEST_STRING(func_const_struct_a_ptr, "FvPK13test_struct_aE");
++    TEST_STRING(func_const_struct_b_ptr, "FvPK13test_struct_bE");
++    TEST_STRING(func_const_struct_c_ptr, "FvPK13test_struct_cE");
++
++    /* Test named union types */
++    union test_union_a { int x; float y; };
++    union test_union_b { char a; void *b; };
++    TEST_STRING(union test_union_a,  "12test_union_a");
++    extern void func_union_a_ptr(union test_union_a *x);
++    extern void func_union_b_ptr(union test_union_b *x);
++    TEST_STRING(func_union_a_ptr, "FvP12test_union_aE");
++    TEST_STRING(func_union_b_ptr, "FvP12test_union_bE");
++
++    /* Test enum types: distinct from int */
++    enum test_enum_a { ENUM_A_VAL };
++    enum test_enum_b { ENUM_B_VAL };
++    TEST_STRING(enum test_enum_a, "11test_enum_a");
++    extern void func_enum_a_ptr(enum test_enum_a *x);
++    extern void func_enum_b_ptr(enum test_enum_b *x);
++    TEST_STRING(func_enum_a_ptr, "FvP11test_enum_aE");
++    TEST_STRING(func_enum_b_ptr, "FvP11test_enum_bE");
++
++    /* Test union member discrimination */
++    struct tasklet {
++        int state;
++        union {
++            void (*func)(unsigned long data);
++            void (*callback)(struct tasklet *t);
++        };
++        unsigned long data;
++    } tasklet_instance;
++    TEST_STRING(tasklet_instance, "7tasklet");
++    struct tasklet *p = &tasklet_instance;
++    extern void tasklet_callback_function(struct tasklet *t);
++    extern void tasklet_func_function(unsigned long data);
++    TEST_STRING(tasklet_func_function,     "FvmE");
++    TEST_STRING(*p->func,                  "FvmE");
++    TEST_STRING(tasklet_callback_function, "FvP7taskletE");
++    TEST_STRING(*p->callback,              "FvP7taskletE");
++
++    /* Test struct return pointers */
++    extern struct test_struct_a* func_ret_struct_a_ptr(void);
++    extern struct test_struct_b* func_ret_struct_b_ptr(void);
++    extern struct test_struct_c* func_ret_struct_c_ptr(void);
++    TEST_STRING(func_ret_struct_a_ptr, "FP13test_struct_avE");
++    TEST_STRING(func_ret_struct_b_ptr, "FP13test_struct_bvE");
++    TEST_STRING(func_ret_struct_c_ptr, "FP13test_struct_cvE");
++
++    /* Test struct by-value parameters */
++    extern void func_struct_a_val(struct test_struct_a x);
++    extern void func_struct_b_val(struct test_struct_b x);
++    extern void func_struct_c_val(struct test_struct_c x);
++    TEST_STRING(func_struct_a_val, "Fv13test_struct_aE");
++    TEST_STRING(func_struct_b_val, "Fv13test_struct_bE");
++    TEST_STRING(func_struct_c_val, "Fv13test_struct_cE");
++
++    /* Test struct return by-value */
++    extern struct test_struct_a func_ret_struct_a_val(void);
++    extern struct test_struct_b func_ret_struct_b_val(void);
++    extern struct test_struct_c func_ret_struct_c_val(void);
++    TEST_STRING(func_ret_struct_a_val, "F13test_struct_avE");
++    TEST_STRING(func_ret_struct_b_val, "F13test_struct_bvE");
++    TEST_STRING(func_ret_struct_c_val, "F13test_struct_cvE");
++
++    /* Test mixed struct parameters */
++    extern void func_struct_a_b(struct test_struct_a *a, struct test_struct_b *b);
++    extern void func_struct_b_a(struct test_struct_b *b, struct test_struct_a *a);
++    TEST_STRING(func_struct_a_b, "FvP13test_struct_aP13test_struct_bE");
++    TEST_STRING(func_struct_b_a, "FvP13test_struct_bP13test_struct_aE");
++
++    /* Test anonymous struct typedefs */
++    typedef struct { int x; } typedef_struct_x;
++    typedef struct { int y; } typedef_struct_y;
++    TEST_STRING(typedef_struct_x, "16typedef_struct_x");
++    extern void func_typedef_x_ptr(typedef_struct_x *x);
++    extern void func_typedef_y_ptr(typedef_struct_y *y);
++    TEST_STRING(func_typedef_x_ptr, "FvP16typedef_struct_xE");
++    TEST_STRING(func_typedef_y_ptr, "FvP16typedef_struct_yE");
++    extern void func_typedef_x(typedef_struct_x x);
++    TEST_STRING(func_typedef_x, "Fv16typedef_struct_xE");
++    extern void func_typedef_x_const(const typedef_struct_x x);
++    extern void func_typedef_x_ptr_const(typedef_struct_x *const x);
++    TEST_STRING(func_typedef_x_const,     "Fv16typedef_struct_xE");
++    TEST_STRING(func_typedef_x_ptr_const, "FvP16typedef_struct_xE");
++
++    /* Test anonymous union typedefs */
++    typedef union { int x; short a; } typedef_union_x;
++    typedef union { int y; short b; } typedef_union_y;
++    TEST_STRING(typedef_union_x, "15typedef_union_x");
++    extern void func_typedef_union_x_ptr(typedef_union_x *x);
++    extern void func_typedef_union_y_ptr(typedef_union_y *y);
++    TEST_STRING(func_typedef_union_x_ptr, "FvP15typedef_union_xE");
++    TEST_STRING(func_typedef_union_y_ptr, "FvP15typedef_union_yE");
++    extern void func_typedef_union_x(typedef_union_x x);
++    TEST_STRING(func_typedef_union_x, "Fv15typedef_union_xE");
++
++    /* Test anonymous enum typedefs */
++    typedef enum { STEP_1, STEP_2 } typedef_enum_x;
++    typedef enum { STEP_A, STEP_B } typedef_enum_y;
++    TEST_STRING(typedef_enum_x, "14typedef_enum_x");
++    extern void func_typedef_enum_x_ptr(typedef_enum_x *x);
++    extern void func_typedef_enum_y_ptr(typedef_enum_y *y);
++    TEST_STRING(func_typedef_enum_x_ptr, "FvP14typedef_enum_xE");
++    TEST_STRING(func_typedef_enum_y_ptr, "FvP14typedef_enum_yE");
++    extern void func_typedef_enum_x(typedef_enum_x x);
++    TEST_STRING(func_typedef_enum_x, "Fv14typedef_enum_xE");
++
++    /* Test basic typedef vs open-coded function types: should be the same.  */
++    typedef void (*func_type_typedef)(int, char);
++    TEST_STRING(func_type_typedef,           "PFvicE");
++    extern void func_with_typedef_param(func_type_typedef fp);
++    extern void func_with_opencoded_param(void (*fp)(int, char));
++    TEST_STRING(func_with_typedef_param,   "FvPFvicEE");
++    TEST_STRING(func_with_opencoded_param, "FvPFvicEE");
++
++    /* Test return function pointer types */
++    typedef int (*ret_func_type_typedef)(void);
++    TEST_STRING(ret_func_type_typedef,     "PFivE");
++    extern ret_func_type_typedef func_ret_typedef_param(void);
++    extern int (*func_ret_opencoded_param(void))(void);
++    TEST_STRING(func_ret_typedef_param,   "FPFivEvE");
++    TEST_STRING(func_ret_opencoded_param, "FPFivEvE");
++
++    /* Test additional type combos */
++    extern void func_float(float x);
++    extern void func_double_ptr(double *x);
++    extern void func_float_ptr(float *x);
++    extern void func_void_ptr_ptr(void **x);
++    extern void func_ptr_val(int *x, int y);
++    extern void func_val_ptr(int x, int *y);
++    extern float func_return_float(void);
++    extern double func_return_double(void);
++    TEST_STRING(func_float,         "FvfE");
++    TEST_STRING(func_double_ptr,    "FvPdE");
++    TEST_STRING(func_float_ptr,     "FvPfE");
++    TEST_STRING(func_void_ptr_ptr,  "FvPPvE");
++    TEST_STRING(func_ptr_val,       "FvPiiE");
++    TEST_STRING(func_val_ptr,       "FviPiE");
++    TEST_STRING(func_return_float,  "FfvE");
++    TEST_STRING(func_return_double, "FdvE");
++
++    /* Test complex types (C99 _Complex): 'C' + element type.  */
++    TEST_STRING(_Complex float,       "Cf");
++    TEST_STRING(_Complex double,      "Cd");
++    /* long double's own mangling is target-specific (e.g. "g" for 128-bit
++       IEEE long double), so build the expectation from it.  */
++    char complex_ld[64];
++    snprintf(complex_ld, sizeof(complex_ld), "_ZTSC%s",
++	     __builtin_linux_abi_kcfi_name(long double) + strlen("_ZTS"));
++    TEST_STRING_FULL(_Complex long double, complex_ld);
++    TEST_STRING(_Complex int,         "Ci"); /* GNU extension.  */
++    TEST_STRING(_Complex float *,     "PCf");
++    extern void func_complex(_Complex double x);
++    extern _Complex float func_ret_complex(void);
++    TEST_STRING(func_complex,     "FvCdE");
++    TEST_STRING(func_ret_complex, "FCfvE");
++
++    /* Test VLA types: should be all the same.  */
++    extern void func_vla_1d(int n, int arr[n]);
++    extern void func_vla_empty(int n, int arr[]);
++    extern void func_vla_ptr(int n, int *arr);
++    TEST_STRING(func_vla_1d,    "FviPiE");
++    TEST_STRING(func_vla_empty, "FviPiE");
++    TEST_STRING(func_vla_ptr,   "FviPiE");
++
++    /* Test 2D VLA with fixed dimension: should be all the same.  */
++    extern void func_vla_2d_first(int n, int arr[n][10]);
++    extern void func_vla_2d_empty(int n, int arr[][10]);
++    extern void func_vla_2d_ptr(int n, int (*arr)[10]);
++    TEST_STRING(func_vla_2d_first, "FviPA10_iE");
++    TEST_STRING(func_vla_2d_empty, "FviPA10_iE");
++    TEST_STRING(func_vla_2d_ptr,   "FviPA10_iE");
++
++    /* Test 2D VLA with both dimensions variable: should be all the same.  */
++    extern void func_vla_2d_both(int rows, int cols, int arr[rows][cols]);
++    extern void func_vla_2d_second(int rows, int cols, int arr[][cols]);
++    extern void func_vla_2d_star(int rows, int cols, int arr[*][cols]);
++    TEST_STRING(func_vla_2d_both,   "FviiPA_iE");
++    TEST_STRING(func_vla_2d_second, "FviiPA_iE");
++    TEST_STRING(func_vla_2d_star,   "FviiPA_iE");
++
++    /* Test a struct with a VLA member (a GCC extension).  Mangling keys on
++       the struct tag, not its layout, so the VLA member never leaks into the
++       encoding: a named struct mangles as its tag name regardless.  */
++    int vla_len = 8;
++    struct vla_member { int len; int data[vla_len]; };
++    struct vla_member vla_member_instance;
++    TEST_STRING(vla_member_instance, "10vla_member");
++    struct vla_member *vla_member_p = &vla_member_instance;
++    TEST_STRING(*vla_member_p, "10vla_member");
++    extern void func_vla_member_ptr(struct vla_member *x);
++    extern void func_vla_member_val(struct vla_member x);
++    TEST_STRING(func_vla_member_ptr, "FvP10vla_memberE");
++    TEST_STRING(func_vla_member_val, "Fv10vla_memberE");
++
++    /* Test recursive typedef canonicalization */
++    struct recursive_struct_test { int field; };
++    typedef struct recursive_struct_test recursive_struct_typedef_1;
++    typedef recursive_struct_typedef_1 recursive_struct_typedef_2;
++    extern void func_recursive_struct_test(struct recursive_struct_test *x);
++    TEST_STRING(func_recursive_struct_test, "FvP21recursive_struct_testE");
++
++    /* Test anonymous struct, union, enum types */
++    struct { int a; short b; } anon_struct;
++    union { int x; float y; } anon_union;
++    enum { ANON_VAL1, ANON_VAL2 } anon_enum;
++    TEST_STRING(anon_struct, "3$_0"); // <length>$_<counter>
++    TEST_STRING(anon_union, "3$_1");  // <length>$_<counter>
++    TEST_STRING(anon_enum, "3$_2");   // <length>$_<counter>
++
++    printf("\n================================================================\n");
++    printf("Passed: %d Failed: %d (%d total tests)\n", pass, fail, pass + fail);
++    return fail;
++}
+diff --git a/gcc/Makefile.in b/gcc/Makefile.in
+index 0e49270cda29..d8755633cd8f 100644
+--- a/gcc/Makefile.in
++++ b/gcc/Makefile.in
+@@ -1638,6 +1638,7 @@ OBJS = \
+ 	ira-emit.o \
+ 	ira-lives.o \
+ 	jump.o \
++	kcfi-typeinfo.o \
+ 	langhooks.o \
+ 	late-combine.o \
+ 	lcm.o \
+diff --git a/gcc/c-family/c-common.h b/gcc/c-family/c-common.h
+index 1adfe3954474..2af01a9818ce 100644
+--- a/gcc/c-family/c-common.h
++++ b/gcc/c-family/c-common.h
+@@ -114,6 +114,7 @@ enum rid
+   RID_BUILTIN_COUNTED_BY_REF,  RID_BUILTIN_BSWAPG,
+   RID_BUILTIN_BITREVERSEG,     RID_BUILTIN_CLMULG,
+   RID_BUILTIN_BITCOMPRESSG,    RID_BUILTIN_BITEXPANDG,
++  RID_BUILTIN_LINUX_ABI_KCFI_NAME,  RID_BUILTIN_LINUX_ABI_KCFI_HASH,
+   RID_DFLOAT32, RID_DFLOAT64, RID_DFLOAT128, RID_DFLOAT64X,
+ 
+   /* TS 18661-3 keywords, in the same sequence as the TI_* values.  */
+diff --git a/gcc/kcfi-typeinfo.h b/gcc/kcfi-typeinfo.h
+new file mode 100644
+index 000000000000..092a682276af
+--- /dev/null
++++ b/gcc/kcfi-typeinfo.h
+@@ -0,0 +1,31 @@
++/* KCFI-compatible type mangling, based on Itanium C++ ABI.
 +   Copyright (C) 2026 Free Software Foundation, Inc.
 +
 +This file is part of GCC.
@@ -197,68 +1031,148 @@ index 000000000000..4d072d4ee9c4
 +along with GCC; see the file COPYING3.  If not see
 +<http://www.gnu.org/licenses/>.  */
 +
-+#ifndef GCC_KCFI_H
-+#define GCC_KCFI_H
++#ifndef GCC_KCFI_TYPEINFO_H
++#define GCC_KCFI_TYPEINFO_H
 +
-+/* Size in bytes of a type ID: the KCFI ABI defines type IDs as 32-bit
-+   values, in the preamble and at the call site alike.  */
-+#define KCFI_TYPE_ID_SIZE 4
++#include "tree.h"
 +
-+/* Common helper for RTL patterns to emit .kcfi_traps section entry.
-+   Call after emitting trap label and instruction with the trap symbol
-+   reference.  */
-+extern void kcfi_emit_traps_section (FILE *, rtx, int);
++/* Get the typeinfo mangled name string for any C type.  */
++extern std::string kcfi_typeinfo_get_name (tree type);
 +
-+/* Extract KCFI type ID from current GIMPLE statement.  */
-+extern rtx internal_kcfi_get_type_id_for_expanding_gimple_call (void);
++/* Get the typeinfo hash for any C type.  */
++extern uint32_t kcfi_typeinfo_get_hash (tree type);
 +
-+/* Convenience wrapper to check for SANITIZE_KCFI.  */
-+inline rtx
-+kcfi_get_type_id_for_expanding_gimple_call (void)
++#endif /* GCC_KCFI_TYPEINFO_H */
+diff --git a/gcc/selftest.h b/gcc/selftest.h
+index ff1dd5e31f7c..78a661986155 100644
+--- a/gcc/selftest.h
++++ b/gcc/selftest.h
+@@ -242,6 +242,7 @@ extern void ipa_modref_tree_cc_tests ();
+ extern void json_cc_tests ();
+ extern void json_parser_cc_tests ();
+ extern void json_pointer_parsing_cc_tests ();
++extern void kcfi_typeinfo_cc_tests ();
+ extern void opt_suggestions_cc_tests ();
+ extern void optinfo_emit_json_cc_tests ();
+ extern void opts_cc_tests ();
+diff --git a/gcc/c-family/c-common.cc b/gcc/c-family/c-common.cc
+index 01462a319c2b..7a322287f0c5 100644
+--- a/gcc/c-family/c-common.cc
++++ b/gcc/c-family/c-common.cc
+@@ -469,6 +469,8 @@ const struct c_common_resword c_common_reswords[] =
+   { "__builtin_stdc_trailing_zeros", RID_BUILTIN_STDC, D_CONLY },
+   { "__builtin_tgmath", RID_BUILTIN_TGMATH, D_CONLY },
+   { "__builtin_offsetof", RID_OFFSETOF, 0 },
++  { "__builtin_linux_abi_kcfi_hash", RID_BUILTIN_LINUX_ABI_KCFI_HASH, D_CONLY },
++  { "__builtin_linux_abi_kcfi_name", RID_BUILTIN_LINUX_ABI_KCFI_NAME, D_CONLY },
+   { "__builtin_types_compatible_p", RID_TYPES_COMPATIBLE_P, D_CONLY },
+   { "__builtin_c23_va_start", RID_C23_VA_START,	D_C23 | D_CXX26 },
+   { "__builtin_va_arg",	RID_VA_ARG,	0 },
+diff --git a/gcc/c/c-parser.cc b/gcc/c/c-parser.cc
+index 207a5f79a37f..6900ea843255 100644
+--- a/gcc/c/c-parser.cc
++++ b/gcc/c/c-parser.cc
+@@ -77,6 +77,7 @@ along with GCC; see the file COPYING3.  If not see
+ #include "asan.h"
+ #include "c-family/c-ubsan.h"
+ #include "gcc-urlifier.h"
++#include "kcfi-typeinfo.h"
+ 
+ /* We need to walk over decls with incomplete struct/union/enum types
+    after parsing the whole translation unit.
+@@ -11260,6 +11261,38 @@ c_parser_has_attribute_expression (c_parser *parser)
+   return result;
+ }
+ 
++/* Parse the single type name argument of a builtin that takes a type name.
++   Returns true on success and stores the parsed type in *OUT_TYPE.
++   If successful, *OUT_CLOSE_PAREN_LOC is written with the location of
++   the closing parenthesis.  */
++
++static bool
++c_parser_get_builtin_type_arg (c_parser *parser, const char *bname,
++			       tree *out_type, location_t *out_close_paren_loc)
 +{
-+  if (!(flag_sanitize & SANITIZE_KCFI))
-+    return NULL;
-+  return internal_kcfi_get_type_id_for_expanding_gimple_call ();
++  matching_parens parens;
++  if (!parens.require_open (parser))
++    return false;
++
++  struct c_type_name *type_name = c_parser_type_name (parser);
++  if (type_name == NULL)
++    {
++      error_at (c_parser_peek_token (parser)->location,
++		"expected type name in %qs", bname);
++      return false;
++    }
++
++  *out_close_paren_loc = c_parser_peek_token (parser)->location;
++  parens.skip_until_found_close (parser);
++
++  tree type = groktypename (type_name, NULL, NULL);
++  if (type == error_mark_node)
++    return false;
++
++  *out_type = type;
++  return true;
 +}
 +
-+/* Compare the KCFI checks two call statements get.  */
-+extern bool internal_kcfi_same_call_check_p (const gcall *, const gcall *);
+ /* Helper function to read arguments of builtins which are interfaces
+    for the middle-end nodes like COMPLEX_EXPR, VEC_PERM_EXPR and
+    others.  The name of the builtin is passed using BNAME parameter.
+@@ -12298,6 +12331,46 @@ c_parser_postfix_expression (c_parser *parser)
+ 	    set_c_expr_source_range (&expr, loc, close_paren_loc);
+ 	  }
+ 	  break;
++	case RID_BUILTIN_LINUX_ABI_KCFI_NAME:
++	  {
++	    c_parser_consume_token (parser);
++	    location_t close_paren_loc;
++	    tree type;
++	    if (!c_parser_get_builtin_type_arg (parser,
++						"__builtin_linux_abi_kcfi_name",
++						&type, &close_paren_loc))
++	      {
++		expr.set_error ();
++		break;
++	      }
 +
-+/* Return true if calls CALL1 and CALL2 get the same KCFI check (or none).  */
-+inline bool
-+kcfi_same_call_check_p (const gcall *call1, const gcall *call2)
-+{
-+  if (!(flag_sanitize & SANITIZE_KCFI))
-+    return true;
-+  return internal_kcfi_same_call_check_p (call1, call2);
-+}
++	    /* Call the typeinfo name function.  */
++	    std::string type_name = kcfi_typeinfo_get_name (type);
++	    expr.value = build_string_literal (type_name.length () + 1,
++					       type_name.c_str ());
++	    set_c_expr_source_range (&expr, loc, close_paren_loc);
++	  }
++	  break;
++	case RID_BUILTIN_LINUX_ABI_KCFI_HASH:
++	  {
++	    c_parser_consume_token (parser);
++	    location_t close_paren_loc;
++	    tree type;
++	    if (!c_parser_get_builtin_type_arg (parser,
++						"__builtin_linux_abi_kcfi_hash",
++						&type, &close_paren_loc))
++	      {
++		expr.set_error ();
++		break;
++	      }
 +
-+/* Emit KCFI type ID symbol for external address-taken functions.  */
-+extern void kcfi_emit_typeid_symbol (FILE *, tree);
-+
-+/* Return true if the function whose output is starting gets a KCFI
-+   preamble.  */
-+extern bool kcfi_function_has_preamble_p (tree);
-+
-+/* Emit KCFI preamble for potential indirect call targets.  */
-+extern void kcfi_emit_preamble (FILE *, tree, const char *);
-+
-+/* Get next KCFI label number for trap/call/entry label numbering.  This
-+   output-phase counter lives with the other unique-label counters in
-+   final.cc.  */
-+extern int kcfi_next_labelno (void);
-+
-+/* Get the KCFI typeid offset for calculating callsite typeid offset.  */
-+extern HOST_WIDE_INT kcfi_get_typeid_offset (void);
-+
-+#endif /* GCC_KCFI_H */
-diff --git a/gcc/kcfi.cc b/gcc/kcfi.cc
++	    /* Call the typeinfo hash function.  The hash is a 32-bit value,
++	       whatever the size of int.  */
++	    uint32_t type_hash = kcfi_typeinfo_get_hash (type);
++	    expr.value = build_int_cst (uint32_type_node, type_hash);
++	    set_c_expr_source_range (&expr, loc, close_paren_loc);
++	  }
++	  break;
+ 	case RID_BUILTIN_TGMATH:
+ 	  {
+ 	    vec<c_expr_t, va_gc> *cexpr_list;
+diff --git a/gcc/kcfi-typeinfo.cc b/gcc/kcfi-typeinfo.cc
 new file mode 100644
-index 000000000000..32dcad25adb7
+index 000000000000..61758aa7b216
 --- /dev/null
-+++ b/gcc/kcfi.cc
-@@ -0,0 +1,735 @@
-+/* Kernel Control Flow Integrity (KCFI) support for GCC.
++++ b/gcc/kcfi-typeinfo.cc
+@@ -0,0 +1,1072 @@
++/* KCFI-compatible type mangling, based on Itanium C++ ABI.
 +   Copyright (C) 2026 Free Software Foundation, Inc.
 +
 +This file is part of GCC.
@@ -277,1384 +1191,1071 @@ index 000000000000..32dcad25adb7
 +along with GCC; see the file COPYING3.  If not see
 +<http://www.gnu.org/licenses/>.  */
 +
-+/* KCFI ABI Design:
-+
-+The Linux Kernel Control Flow Integrity ABI provides a function prototype
-+based forward edge control flow integrity protection by instrumenting
-+every indirect call to check for a hash value before the target function
-+address.  If the hash at the call site and the hash at the target do not
-+match, execution will trap.
-+
-+The general CFI ideas are discussed here, but focuses more on a CFG
-+analysis to construct valid call destinations, which tends to require LTO:
-+https://users.soe.ucsc.edu/~abadi/Papers/cfi-tissec-revised.pdf
-+
-+Later refinement for using jump tables (constructed via CFG analysis
-+during LTO) was proposed here:
-+https://www.usenix.org/system/files/conference/usenixsecurity14/sec14-paper-tice.pdf
-+
-+Linux used the above implementation from 2018 to 2022:
-+https://android-developers.googleblog.com/2018/10/control-flow-integrity-in-android-kernel.html
-+but the corner cases for target addresses not being the actual functions
-+(i.e. pointing into the jump table) was a continual source of problems,
-+and generating the jump tables required full LTO, which had its own set
-+of problems.
-+
-+Looking at function prototypes as the source of call validity was
-+presented here, though still relied on LTO:
-+https://www.blackhat.com/docs/asia-17/materials/asia-17-Moreira-Drop-The-Rop-Fine-Grained-Control-Flow-Integrity-For-The-Linux-Kernel-wp.pdf
-+
-+The KCFI approach built on the function-prototype idea, but avoided
-+needing LTO, and could be further updated to deal with CPU errata
-+(retpolines, etc):
-+https://lpc.events/event/16/contributions/1315/
-+
-+KCFI has a number of specific constraints.  Some are tied to the
-+backend architecture, which are covered in arch-specific code.
-+The constraints are:
-+
-+- The KCFI scheme generates a unique 32-bit hash ("typeid") for each
-+  unique function prototype, allowing for indirect call sites to verify
-+  that they are calling into a matching _type_ of function pointer.
-+  This changes the semantics of some optimization logic because now
-+  indirect calls to different types cannot be merged.  For example:
-+
-+    if (p->func_type_1)
-+	return p->func_type_1 ();
-+    if (p->func_type_2)
-+	return p->func_type_2 ();
-+
-+  In final asm, the optimizer may collapse the second indirect call
-+  into a jump to the first indirect call once it has loaded the function
-+  pointer.  KCFI must block cross-type merging otherwise there will be a
-+  single KCFI check happening for only 1 type but being used by 2 target
-+  types.  The distinguishing characteristic for call merging becomes the
-+  type, not the address/register usage.
-+
-+- The check-call instruction sequence must be treated as a single unit: it
-+  cannot be rearranged or split or optimized.  The pattern is that
-+  indirect calls, "call *%target", get converted into:
-+
-+    mov $target_expression, %target ; only present if the expression was
-+				    ; not already in %target register
-+    load -$offset(%target), %tmp    ; load typeid hash from target preamble
-+    cmp $typeid, %tmp		    ; compare expected typeid with loaded
-+    je .Lkcfi_call$N		    ; success: jump to the indirect call
-+  .Lkcfi_trap$N:		    ; label of trap insn
-+    trap			    ; trap on failure, but arranged so
-+				    ; "permissive mode" falls through
-+  .Lkcfi_call$N:		    ; label of call insn
-+    call *%target		    ; actual indirect call
-+
-+  This pattern of call immediately after trap provides for the
-+  "permissive" checking mode automatically: the trap gets handled,
-+  a warning emitted, and then execution continues after the trap to
-+  the call.
-+
-+  The sequence is emitted by each target's output routine for its KCFI
-+  call patterns, not built from separate RTL insns, because:
-+
-+  - The checked target must stay in the checked register until the
-+    call.  If the register allocator spilled it after the check and
-+    reloaded it (or rematerialized it) before the call, memory an
-+    attacker can write would supply an unchecked target, effectively
-+    restoring the "pop %target; call %target" gadget that KCFI seeks to
-+    remove.  Separate insns would give reload and the post-reload passes
-+    the freedom to create it again, which needs to be avoided.  The
-+    scratch registers can't be left to the allocator either: LRA allows
-+    no output reloads in a CALL_INSN, so under register pressure it
-+    can't provide one, and each backend instead picks scratch registers
-+    that are dead at the call.
-+
-+  - The trap isn't noreturn.  It is designed to be continuable: Linux
-+    has a permissive (warn-only) mode where the trap handler reports the
-+    mismatch and returns, and execution continues into the call right
-+    after it.  So the trap can't be gen_trap () with a barrier after it,
-+    and the trap block must not be moved out of line by bb-reorder or
-+    hot/cold partitioning, even though it looks cold.
-+
-+  - The kernel depends on the exact layout.  Its trap handlers decode the
-+    instructions around the trap to report the target and the expected
-+    type ID (for example, RISC-V reads the beq before the ebreak and the
-+    jalr after it), and x86 may rewrite the caller sequence in place into
-+    FineIBT at boot, patching a fixed number of bytes before the call.
-+
-+  Clang's implementation is built the same way: a check pseudo
-+  instruction that must immediately precede the call, expanded when the
-+  assembly is printed.
-+
-+- KCFI check-call instrumentation must survive tail call optimization.
-+  If an indirect call is turned into an indirect jump, KCFI checking
-+  must still happen (but it will use a jmp rather than a call).
-+
-+- Functions that may be called indirectly have a preamble added,
-+  __cfi_$original_func_name, which contains the $typeid value:
-+
-+    __cfi_target_func:
-+      .word $typeid
-+    target_func:
-+       [regular function entry...]
-+
-+- The preamble needs to interact with patchable function entry so that
-+  the typeid appears further away from the actual start of the function
-+  (leaving the prefix NOPs of the patchable function entry unchanged).
-+  This means only _globally defined_ patchable function entry is supported
-+  with KCFI (indrect call sites must know in advance what the offset is,
-+  which may not be possible with extern functions that use a function
-+  attribute to change their patchable function entry characteristics).
-+  For example, a "4,4" patchable function entry would end up like:
-+
-+    __cfi_target_func:
-+      .data $typeid
-+      nop nop nop nop
-+    target_func:
-+       [regular function entry...]
-+
-+  Architectures may need to add alignment nops prior to the typeid to keep
-+  __cfi_target_func aligned for function call conventions.
-+
-+- An external function that is address-taken but does not have a definition has
-+  a weak __kcfi_typeid_$func symbol added at the declaration site.  This weak
-+  symbol has the typeid value available so that the typeid can be referenced
-+  from assembly linkages, etc, where the typeid values cannot be calculated
-+  (i.e where C type information is missing):
-+
-+    .weak   __kcfi_typeid_$func
-+    .set    __kcfi_typeid_$func, $typeid
-+
-+- On architectures that do not have a good way to encode additional
-+  details in their trap insn (e.g. x86_64 and riscv64), the trap location
-+  is identified as a KCFI trap via a relative address offset entry
-+  emitted into the .kcfi_traps section for each indirect call site's
-+  trap instruction.  The previous check-call example's insn sequence would
-+  then have section changes inserted between the trap and call:
-+
-+  ...
-+  .Lkcfi_trap$N:
-+    trap
-+  .section	.kcfi_traps,"ao",@progbits,.text
-+  .Lkcfi_entry$N:
-+    .long	.Lkcfi_trap$N - .Lkcfi_entry$N
-+  .section	.text
-+  .Lkcfi_call$N:
-+    call *%target
-+
-+  The .kcfi_traps section is SHF_LINK_ORDER, tied to the section the calling
-+  function's code lives in (plain .text, or .text.$func under
-+  -ffunction-sections, or a "section" attribute's section), so that under
-+  --gc-sections the trap entries are retained or discarded together with the
-+  function instead of the generic .text.
-+
-+  It is up to such architectures to decode instructions prior to the
-+  trap to locate the typeid that the callsite was expecting.
-+
-+  For architectures that can encode immediates in their trap function
-+  (e.g. aarch64 and arm32), this isn't needed: they just use immediate
-+  codes that indicate a KCFI trap.
-+
-+- The no_sanitize("kcfi") function attribute means that the marked
-+  function must not produce KCFI checking for indirect calls, and this
-+  attribute must survive inlining.  This is used rarely by Linux, but
-+  is required to make BPF JIT trampolines work on older Linux kernel
-+  versions.
-+
-+- The "nocf_check" function attribute can be used to supress the
-+  KCFI preamble for a function, making that function unavailable
-+  for indirect calls.
-+
-+As a result of these constraints, there are some behavioral aspects
-+that need to be preserved across the middle-end and back-end.
-+
-+For indirect call sites:
-+
-+- Make sure KCFI expansion is skipped for inline functions that
-+  are marked with no_sanitize("kcfi") by marking these calls
-+  during GIMPLE inlining with a new flag which is checked during
-+  expansion.
-+
-+- A function type's typeid is computed on demand from the type and
-+  memoized in a hash_map keyed by the function type (kcfi_get_type_id),
-+  so repeated uses of the same type share one computation.
-+
-+- Keep typeid information available through to the RTL expansion
-+  phase via a new KCFI insn RTL pattern that wraps the CALL
-+  and the typeid as expressions.  Since per-arch RTL call logic
-+  can be very complex, we don't want to replace the "define_expand"
-+  patterns, but rather hook the tail end of expansion.  This is
-+  where kcfi_get_type_id_for_expanding_gimple_call gets used, which
-+  uses currently_expanding_gimple_stmt internally, as done in
-+  other cases where GIMPLE needs to be examined during expansion.
-+
-+- Keep indirect calls from being merged (see earlier example)
-+  naturally by having typeid be the second argument of the KCFI insn
-+  RTL pattern, so jump2 pass's use of rtx_equal_p see differing
-+  typeids in the RTL.
-+
-+- Update register liveness analysis to look inside the new KCFI
-+  RTL to find the CALL RTL and examine the registers in use there
-+  so the allocator can track register usage correctly.
-+
-+- KCFI insn emission interacts with patchable function entry to
-+  load the typeid from the target preamble, offset by prefix NOPs.
-+
-+For indirect call targets:
-+
-+- kcfi_emit_preamble interacts with patchable function entry to add
-+  any needed alignment padding prior to emitting the typeid.
-+
-+- assemble_external_real calls kcfi_emit_typeid_symbol to add the
-+  __kcfi_typeid_$func symbols.
-+
-+*/
++/* Produces typeinfo mangling similar to Itanium C++ Mangling ABI, but
++   limited to types exposed within GCC for C language handling.  The
++   hashes are used by KCFI (and future type-aware allocator support).
++   The strings are used for testing and debugging.  */
 +
 +#define INCLUDE_STRING
 +#include "config.h"
 +#include "system.h"
 +#include "coretypes.h"
-+#include "target.h"
-+#include "function.h"
 +#include "tree.h"
-+#include "tree-pass.h"
-+#include "dumpfile.h"
-+#include "basic-block.h"
-+#include "gimple.h"
-+#include "gimple-iterator.h"
-+#include "cgraph.h"
-+#include "stringpool.h"
-+#include "attribs.h"
-+#include "rtl.h"
-+#include "cfg.h"
-+#include "cfgrtl.h"
-+#include "asan.h"
++#include "target.h"
 +#include "diagnostic-core.h"
-+#include "memmodel.h"
++#include "stringpool.h"
++#include "stor-layout.h"
 +#include "print-tree.h"
-+#include "emit-rtl.h"
-+#include "output.h"
-+#include "builtins.h"
-+#include "varasm.h"
-+#include "opts.h"
-+#include "flags.h"
 +#include "kcfi-typeinfo.h"
-+#include "insn-config.h"
-+#include "recog.h"
-+#include "kcfi.h"
 +
-+/* Callsite typeid loading offset.  */
-+static HOST_WIDE_INT kcfi_typeid_offset = 0;
-+/* Count of needed __cfi_... preamble alignment padding NOPs.  */
-+static HOST_WIDE_INT kcfi_alignment_padding_nops = 0;
-+/* NOP insn template.  */
-+static const char *kcfi_nop = NULL;
-+/* True once the globals above have been computed for this codegen process.  */
-+static bool kcfi_prepared = false;
++/* Forward declaration for recursive type mangling.  */
 +
-+static void kcfi_prepare_alignment_nops (void);
++static void mangle_type (tree type, std::string *out_str, uint32_t *hash_state);
 +
-+/* Get the KCFI typeid offset.  Returns the offset in bytes from the
-+   function entry point where the KCFI type ID is stored.  */
++/* Helper to update FNV-1a hash with a single character.  HASH_STATE is
++   the hash accumulator to update.  C is the character to hash.  */
 +
-+HOST_WIDE_INT
-+kcfi_get_typeid_offset (void)
++static inline void
++fnv1a_hash_char (uint32_t *hash_state, unsigned char c)
 +{
-+  kcfi_prepare_alignment_nops ();
-+  return kcfi_typeid_offset;
++  *hash_state ^= c;
++  *hash_state *= 16777619U; /* FNV-1a 32-bit prime.  */
 +}
 +
-+/* Common helper for RTL patterns to emit .kcfi_traps section entry.
-+   FILE is the output assembly file stream.  TRAP_LABEL_SYM is the RTX
-+   symbol reference for the trap instruction label.  LABELNO is the KCFI
-+   label number to use for the entry label.  */
-+
-+void
-+kcfi_emit_traps_section (FILE *file, rtx trap_label_sym, int labelno)
-+{
-+  /* Generate entry label name with custom prefix.  */
-+  char entry_name[32];
-+  ASM_GENERATE_INTERNAL_LABEL (entry_name, "Lkcfi_entry", labelno);
-+
-+  /* Save current section to restore later.  */
-+  section *saved_section = in_section;
-+
-+  /* Use varasm infrastructure for section handling.
-+     .section	.kcfi_traps,"ao",@progbits,<current function section>  */
-+  section *kcfi_traps_section = get_section (".kcfi_traps",
-+					     SECTION_LINK_ORDER, NULL);
-+  switch_to_section (kcfi_traps_section);
-+
-+  /* Emit entry label for relative offset:
-+     .Lkcfi_entry$N:  */
-+  ASM_OUTPUT_LABEL (file, entry_name);
-+
-+  /* Generate address difference using RTL infrastructure.  */
-+  rtx entry_label_sym = gen_rtx_SYMBOL_REF (Pmode, entry_name);
-+  rtx addr_diff = gen_rtx_MINUS (Pmode, trap_label_sym, entry_label_sym);
-+
-+  /* Emit the address difference as a 4-byte value:
-+    .long	.Lkcfi_trap$N - .Lkcfi_entry$N  */
-+  assemble_integer (addr_diff, 4, BITS_PER_UNIT, 1);
-+
-+  /* Restore the previous section:
-+     .text  */
-+  switch_to_section (saved_section);
-+}
-+
-+/* Compute KCFI type ID for a function type.  FNTYPE is the function
-+   type tree node to compute the type ID for.  Returns the 32-bit KCFI
-+   type identifier hash.  */
-+
-+static uint32_t
-+compute_kcfi_type_id (tree fntype)
-+{
-+  gcc_assert (fntype);
-+  gcc_assert (TREE_CODE (fntype) == FUNCTION_TYPE);
-+
-+  uint32_t type_id = kcfi_typeinfo_get_hash (fntype);
-+
-+  /* Apply target-specific masking if supported.  */
-+  if (targetm.kcfi.mask_type_id)
-+    type_id = targetm.kcfi.mask_type_id (type_id);
-+
-+  /* Output to dump file if enabled.  */
-+  if (dump_file && (dump_flags & TDF_DETAILS))
-+    {
-+      std::string mangled_name = kcfi_typeinfo_get_name (fntype);
-+      fprintf (dump_file, "KCFI type ID: mangled='%s' typeid=0x%08x\n",
-+	       mangled_name.c_str (), type_id);
-+    }
-+
-+  return type_id;
-+}
-+
-+/* Memoization cache mapping a FUNCTION_TYPE to its computed KCFI type ID.
-+   The type ID is a deterministic function of the type, so this is purely a
-+   per-process compile-time cache: it is never streamed for LTO (the ids are
-+   recomputed lazily in each process), and GTY keeps it consistent with garbage
-+   collection and PCH.  Using a side map rather than a type attribute avoids
-+   mutating (shared) TYPE_ATTRIBUTES lists and the per-query attribute walk.  */
-+static GTY(()) hash_map<tree, uint32_t> *kcfi_type_id_cache;
-+
-+/* Get KCFI type ID for a function type.  Compute and cache it on first use.
-+   FN_TYPE is the function type tree node.  Returns the cached or newly
-+   computed 32-bit KCFI type identifier.  */
-+
-+static uint32_t
-+kcfi_get_type_id (tree fn_type)
-+{
-+  gcc_assert (fn_type && TREE_CODE (fn_type) == FUNCTION_TYPE);
-+
-+  if (!kcfi_type_id_cache)
-+    kcfi_type_id_cache = hash_map<tree, uint32_t>::create_ggc (32);
-+
-+  bool cache_hit;
-+  uint32_t &type_id = kcfi_type_id_cache->get_or_insert (fn_type, &cache_hit);
-+  if (!cache_hit)
-+    type_id = compute_kcfi_type_id (fn_type);
-+
-+  return type_id;
-+}
-+
-+/* Prepare the global KCFI alignment NOPs calculation, setting global variables
-+   including kcfi_typeid_offset and kcfi_alignment_padding_nops based on
-+   patchable function entry settings and function alignment requirements.
-+   Called lazily from the consumers and guarded by kcfi_prepared so it runs at
-+   most once, in the same codegen process that emits the code (which under LTO
-+   is the ltrans process that consumes these values).  */
++/* Helper to append character to optional string and update hash using
++   FNV-1a.  C is the character to append.  OUT_STR is the optional string
++   to append to (NULL if not needed).  HASH_STATE is the optional hash
++   accumulator to update (NULL if not needed).  */
 +
 +static void
-+kcfi_prepare_alignment_nops (void)
++append_char (char c, std::string *out_str, uint32_t *hash_state)
 +{
-+  if (kcfi_prepared)
++  if (out_str)
++    *out_str += c;
++  if (!hash_state)
 +    return;
-+  kcfi_prepared = true;
++  fnv1a_hash_char (hash_state, (unsigned char) c);
++}
 +
-+  /* Calculate where callsites load the 32-bit typeid from, based
-+     on the target function address.  Under default circumstances,
-+     the typeid is located 4 bytes before the function entry, in
-+     the __cfi_... preamble:
++/* Helper to append string to optional string and update hash using
++   FNV-1a.  STR is the string to append.  OUT_STR is the optional string
++   to append to (NULL if not needed).  HASH_STATE is the optional hash
++   accumulator to update (NULL if not needed).  */
 +
-+     __cfi_func:
-+       [typeid]		// -4 from func
-+     func:
-+       [function body]
++static void
++append_string (const char *str, std::string *out_str, uint32_t *hash_state)
++{
++  if (out_str)
++    *out_str += str;
++  if (!hash_state)
++    return;
++  for (const char *p = str; *p; p++)
++    fnv1a_hash_char (hash_state, (unsigned char) *p);
++}
 +
-+   */
-+  kcfi_typeid_offset = KCFI_TYPE_ID_SIZE;
++/* Mangle a builtin type following Itanium C++ ABI for C types.  TYPE is
++   the builtin type to mangle.  OUT_STR is the optional string to append
++   mangling to (NULL if not needed).  HASH_STATE is the optional hash
++   accumulator to update (NULL if not needed).  */
 +
-+  /* When Patchable Function Entry (PFE) is enabled, there may be NOP
-+     instructions between the typeid and the function entry point.
-+     Since KCFI callsites have no way to see PFE function attributes,
-+     it can only base the calculations on the global
-+     -fpatchable-function-entry=TOTAL[,PREFIX] flag.  */
-+  HOST_WIDE_INT prefix_nops = 0;
-+  if (flag_patchable_function_entry)
++static void
++mangle_builtin_type (tree type, std::string *out_str, uint32_t *hash_state)
++{
++  gcc_assert (type != NULL_TREE);
++
++  /* Handle any target-specific fundamental types first, matching the
++     Itanium C++ ABI mangler (e.g. x86 __float128 -> "g", _Float16 -> "DF16_",
++     __bf16 -> "DF16b", and PowerPC MMA opaque types).  */
++  if (const char *target_mangling = targetm.mangle_type (type))
 +    {
-+      HOST_WIDE_INT total_nops;
-+      parse_and_check_patch_area (flag_patchable_function_entry, false,
-+				  &total_nops, &prefix_nops);
++      append_string (target_mangling, out_str, hash_state);
++      return;
 +    }
 +
-+  /* However, PFE is measured in NOP instruction counts, not bytes.  So
-+     we need to find out how many bytes they are, and we may need to
-+     emit NOPs for alignment padding later.  Prepare the NOP template.  */
-+  rtx_insn *nop_insn = make_insn_raw (gen_nop ());
-+  int code_num = recog_memoized (nop_insn);
-+  /* Keep a private copy: get_insn_template can return a pointer into a target
-+     output routine's static scratch buffer, and nop_insn is GC-allocated, so we
-+     must not cache the raw pointer for the life of the compilation.  */
-+  kcfi_nop = xstrdup (get_insn_template (code_num, nop_insn));
-+  /* Insn lengths are upper bounds, and some targets don't track them at
-+     all, so a target whose assembler can emit a shorter NOP must say how
-+     long it is.  */
-+  int nop_insn_bytes = (targetm.kcfi.nop_size
-+			? targetm.kcfi.nop_size ()
-+			: get_attr_length (nop_insn));
-+  gcc_assert (nop_insn_bytes > 0);
-+
-+  /* Adjust the offset by how many NOP bytes may be between the typeid
-+     and the function entry point.
-+
-+     __cfi_func:
-+       [typeid]		// -(4 + (prefix nop count * nop size)) from func
-+       [prefix nops]	// added when -fpatchable-function-entry is set
-+     func:
-+       [entry nops]	// added when -fpatchable-function-entry is set
-+       [function body]
-+
-+     At this point, kcfi_typeid_offset is ready and callsites can now
-+     correctly find the typeid.
-+
-+   */
-+  int prefix_nop_bytes = prefix_nops * nop_insn_bytes;
-+  kcfi_typeid_offset += prefix_nop_bytes;
-+
-+  /* In the case where the KCFI preamble (and potentially the prefix NOPs)
-+     are being used for alternative CFI implementations via live-patching,
-+     the __cfi_... label itself needs to be usable as a callable function
-+     target, so alignment NOPs may need to be added between the preamble
-+     label and the typeid during KCFI preamble emission:
-+
-+     __cfi_func:		// may need to be function entry aligned
-+       [alignment padding nops] // may be needed when -falign-functions set
-+       [typeid]
-+       [prefix nops]
-+     func:
-+       [entry nops]
-+       [function body]
-+
-+     But we only calculate alignment padding NOPs when -falign-functions
-+     has been explicitly set.
-+   */
-+  if (align_functions.levels[0].log <= 0)
-+    return;
-+  int function_entry_alignment = align_functions.levels[0].get_value ();
-+
-+  /* Some architectures may be using an instruction for the typeid (though
-+     this requires that the typeid is a trailing immediate value), but the
-+     instruction will have a size greater than 4, which must be part of the
-+     resulting alignment padding calculation.  */
-+  int typeid_insn_bytes = targetm.kcfi.emit_type_id
-+			  ? targetm.kcfi.emit_type_id (NULL, 0, NULL)
-+			  : KCFI_TYPE_ID_SIZE;
-+
-+  /* Calculate needed architecture-specific alignment padding bytes.  */
-+  int needed_alignment_bytes = (function_entry_alignment
-+				- ((prefix_nop_bytes + typeid_insn_bytes)
-+				   % function_entry_alignment))
-+			       % function_entry_alignment;
-+
-+  /* Calculate number of NOP instructions needed for alignment padding.  */
-+  if (needed_alignment_bytes % nop_insn_bytes != 0)
-+    sorry ("KCFI function entry alignment padding bytes (%d) are not "
-+	   "a multiple of architecture NOP instruction size (%d)",
-+	   needed_alignment_bytes, nop_insn_bytes);
-+  kcfi_alignment_padding_nops = needed_alignment_bytes / nop_insn_bytes;
-+}
-+
-+/* Return true if all the code being compiled came from C.  KCFI type IDs
-+   are defined only for C function types, and other languages make
-+   functions that KCFI doesn't handle (C++ thunks, Fortran entry points).
-+   process_options rejects other front ends, but with LTO the front end
-+   is GNU GIMPLE, so check the language of each translation unit the IL
-+   came from, once, and name the first one that isn't C.  */
-+
-+static bool
-+kcfi_c_only_p (void)
-+{
-+  static int c_only = -1;
-+  if (c_only >= 0)
-+    return c_only;
-+
-+  c_only = 1;
-+  unsigned i;
-+  tree tu;
-+  FOR_EACH_VEC_SAFE_ELT (all_translation_units, i, tu)
++  switch (TREE_CODE (type))
 +    {
-+      const char *lang = TRANSLATION_UNIT_LANGUAGE (tu);
-+      /* Like lang_GNU_C: "GNU C" followed by nothing or a version.  */
-+      if (lang
-+	  && startswith (lang, "GNU C")
-+	  && (lang[5] == '\0' || ISDIGIT (lang[5])))
-+	continue;
-+      sorry ("%<-fsanitize=kcfi%> is only supported for C, but %qs was "
-+	     "compiled by the %s front end",
-+	     DECL_NAME (tu) ? IDENTIFIER_POINTER (DECL_NAME (tu)) : "",
-+	     lang ? lang : "unknown");
-+      c_only = 0;
-+      break;
-+    }
-+  return c_only;
-+}
-+
-+/* Return true if call statement CALL_STMT in the current function gets a
-+   KCFI check, storing the type ID it checks against in *TYPE_ID.  Return
-+   false if it gets no check.  */
-+
-+static bool
-+kcfi_call_type_id (const gcall *call_stmt, uint32_t *type_id)
-+{
-+  /* Internally checks for no_sanitize("kcfi") with current_function_decl.  */
-+  if (!sanitize_flags_p (SANITIZE_KCFI) || !kcfi_c_only_p ())
-+    return false;
-+
-+  /* Only indirect calls need KCFI instrumentation.  */
-+  if (gimple_call_fndecl (call_stmt))
-+    return false;
-+
-+  /* Skip calls originating from inlined no_sanitize("kcfi") functions.  */
-+  if (gimple_call_inlined_from_kcfi_nosantize_p (call_stmt))
-+    return false;
-+
-+  /* Get function type of call.  */
-+  tree fn_type = gimple_call_fntype (call_stmt);
-+  gcc_assert (fn_type);
-+
-+  *type_id = kcfi_get_type_id (fn_type);
-+  return true;
-+}
-+
-+/* Extract KCFI type ID from indirect call GIMPLE statement.  Uses the
-+   currently expanding GIMPLE statement to determine if KCFI instrumentation
-+   is needed.  Returns RTX constant with type ID, or NULL_RTX if no KCFI
-+   instrumentation is required.  */
-+
-+rtx
-+internal_kcfi_get_type_id_for_expanding_gimple_call (void)
-+{
-+  gcc_assert (currently_expanding_gimple_stmt);
-+  gcall *call_stmt = dyn_cast<gcall *> (currently_expanding_gimple_stmt);
-+  gcc_assert (call_stmt);
-+
-+  uint32_t type_id;
-+  if (!kcfi_call_type_id (call_stmt, &type_id))
-+    return NULL_RTX;
-+
-+  return GEN_INT (type_id);
-+}
-+
-+/* Return true if call statements CALL1 and CALL2 get the same KCFI check:
-+   either neither gets one, or both are checked against the same type ID.
-+   Passes that merge calls must not merge calls for which this is false, or
-+   a call would be checked against the other's type.  */
-+
-+bool
-+internal_kcfi_same_call_check_p (const gcall *call1, const gcall *call2)
-+{
-+  uint32_t type_id1 = 0, type_id2 = 0;
-+  bool checked1 = kcfi_call_type_id (call1, &type_id1);
-+  bool checked2 = kcfi_call_type_id (call2, &type_id2);
-+  return checked1 == checked2 && type_id1 == type_id2;
-+}
-+
-+/* Emit KCFI type ID symbol for an address-taken external function.
-+   ASM_FILE is the output assembly file stream.  FNDECL is the external
-+   function declaration tree node.  Emits weak symbol definitions for
-+   external functions that are address-taken.  */
-+
-+void
-+kcfi_emit_typeid_symbol (FILE *asm_file, tree fndecl)
-+{
-+  /* Only emit for external function declarations.  */
-+  if (TREE_CODE (fndecl) != FUNCTION_DECL || DECL_INITIAL (fndecl)
-+      || !kcfi_c_only_p ())
-+    return;
-+
-+  /* Only emit for functions that are address-taken.  */
-+  struct cgraph_node *node = cgraph_node::get (fndecl);
-+  if (!node || !node->address_taken)
-+    return;
-+
-+  /* Get symbol name from RTL and strip encoding prefixes.  */
-+  rtx rtl = DECL_RTL (fndecl);
-+  const char *name = XSTR (XEXP (rtl, 0), 0);
-+  name = targetm.strip_name_encoding (name);
-+
-+  /* .weak __kcfi_typeid_{name} */
-+  std::string symbol_name = std::string ("__kcfi_typeid_") + name;
-+  ASM_WEAKEN_LABEL (asm_file, symbol_name.c_str ());
-+
-+  /* .set __kcfi_typeid_{name}, 0x{type_id} */
-+  char val[16];
-+  snprintf (val, sizeof (val), "0x%08x",
-+	    kcfi_get_type_id (TREE_TYPE (fndecl)));
-+  ASM_OUTPUT_DEF (asm_file, symbol_name.c_str (), val);
-+}
-+
-+/* Return true if function FNDECL, whose assembly output is starting, gets
-+   a KCFI preamble.  */
-+
-+bool
-+kcfi_function_has_preamble_p (tree fndecl)
-+{
-+  if (!kcfi_c_only_p ())
-+    return false;
-+
-+  /* Skip functions with nocf_check attribute.  */
-+  if (lookup_attribute ("nocf_check", TYPE_ATTRIBUTES (TREE_TYPE (fndecl))))
-+    return false;
-+
-+  struct cgraph_node *node = cgraph_node::get (fndecl);
-+
-+  /* Ignore cold partition functions: not reached via indirect call.  */
-+  if (node && node->split_part)
-+    return false;
-+
-+  /* Ignore cold partition sections: cold partitions are never indirect call
-+     targets.  Only skip preambles for cold partitions (has_bb_partition = true)
-+     not for entire cold-attributed functions (has_bb_partition = false).  */
-+  if (in_cold_section_p && crtl && crtl->has_bb_partition)
-+    return false;
-+
-+  /* Check if function is truly address-taken using cgraph node analysis.  */
-+  bool addr_taken = (node && node->address_taken);
-+
-+  /* Only instrument functions that can be targets of indirect calls:
-+     - Public functions (can be called externally)
-+     - External declarations (from other modules)
-+     - Functions with true address-taken status from cgraph analysis.  */
-+  return TREE_PUBLIC (fndecl) || DECL_EXTERNAL (fndecl) || addr_taken;
-+}
-+
-+/* Emit KCFI preamble before the function label.  ASM_FILE is the output
-+   assembly file stream.  FNDECL is the function declaration tree node.
-+   ACTUAL_FNAME is the actual function name to use, or NULL to use the
-+   function's assembler name.  Functions get preambles when -fsanitize=kcfi
-+   is enabled, regardless of no_sanitize("kcfi") attribute.  */
-+
-+void
-+kcfi_emit_preamble (FILE *asm_file, tree fndecl, const char *actual_fname)
-+{
-+  if (!kcfi_function_has_preamble_p (fndecl))
-+    return;
-+
-+  /* Use actual function name if provided, otherwise fall back to
-+     DECL_ASSEMBLER_NAME.  */
-+  const char *fname = actual_fname
-+			? actual_fname
-+			: IDENTIFIER_POINTER (DECL_ASSEMBLER_NAME (fndecl));
-+
-+  /* Drop any assembler-name encoding (e.g. the leading '*' on custom
-+     asm () names); otherwise the "__cfi_" label would be malformed.  */
-+  fname = targetm.strip_name_encoding (fname);
-+
-+  /* Create symbol name for reuse.  */
-+  std::string cfi_symbol_name = std::string ("__cfi_") + fname;
-+
-+  /* Emit __cfi_ symbol with proper visibility.  */
-+  if (TREE_PUBLIC (fndecl))
-+    {
-+      if (DECL_WEAK (fndecl))
-+	ASM_WEAKEN_LABEL (asm_file, cfi_symbol_name.c_str ());
-+      else
-+	targetm.asm_out.globalize_label (asm_file, cfi_symbol_name.c_str ());
-+    }
-+
-+  /* Emit .type directive.  */
-+  ASM_OUTPUT_TYPE_DIRECTIVE (asm_file, cfi_symbol_name.c_str (), "function");
-+  ASM_OUTPUT_LABEL (asm_file, cfi_symbol_name.c_str ());
-+
-+  /* Emit any needed alignment padding NOPs using target's NOP template.  */
-+  kcfi_prepare_alignment_nops ();
-+  for (int i = 0; i < kcfi_alignment_padding_nops; i++)
-+    output_asm_insn (kcfi_nop, NULL);
-+
-+  /* Emit type ID bytes.  */
-+  uint32_t type_id = kcfi_get_type_id (TREE_TYPE (fndecl));
-+  if (targetm.kcfi.emit_type_id)
-+    targetm.kcfi.emit_type_id (asm_file, type_id, fndecl);
-+  else
-+    fprintf (asm_file, "\t.word\t0x%08x\n", type_id);
-+
-+  /* Mark end of __cfi_ symbol and emit size directive.  */
-+  std::string cfi_end_label = std::string (".Lcfi_func_end_") + fname;
-+  ASM_OUTPUT_LABEL (asm_file, cfi_end_label.c_str ());
-+
-+  ASM_OUTPUT_MEASURED_SIZE (asm_file, cfi_symbol_name.c_str ());
-+}
-+
-+#include "gt-kcfi.h"
-diff --git a/gcc/doc/extend.texi b/gcc/doc/extend.texi
-index de10324a5393..9a03d0392468 100644
---- a/gcc/doc/extend.texi
-+++ b/gcc/doc/extend.texi
-@@ -3796,6 +3796,44 @@ void __attribute__ ((no_sanitize ("alignment,object-size")))
- g () @{ /* @r{Do something.} */; @}
- @end smallexample
- 
-+When @code{no_sanitize ("kcfi")} is applied to a function, it disables
-+the generation of Kernel Control Flow Integrity (KCFI) instrumentation
-+for indirect function calls within that function.  This means that
-+indirect calls in the marked function will not be checked against the
-+target function's type signature.
-+
-+However, the function itself will still receive a KCFI preamble (type
-+identifier) when compiled with @option{-fsanitize=kcfi}, allowing it to
-+be safely called indirectly from other functions that do perform KCFI
-+checks.  In other words, @code{no_sanitize ("kcfi")} affects outgoing
-+calls from the function, not incoming calls to the function.
-+
-+@smallexample
-+void __attribute__ ((no_sanitize ("kcfi")))
-+trusted_function(void (*callback)(int))
-+@{
-+  /* This indirect call will NOT be instrumented with KCFI checks.  */
-+  callback (42);
-+@}
-+
-+void regular_function(void (*callback)(int))
-+@{
-+  /* This indirect call WILL be instrumented with KCFI checks.  */
-+  callback (42);
-+@}
-+@end smallexample
-+
-+This attribute is primarily used in kernel code for special contexts such
-+as BPF JIT trampolines or other low-level code where KCFI instrumentation
-+might interfere with the intended operation.  The attribute survives
-+inlining to ensure that @code{no_sanitize("kcfi")} functions do not generate
-+KCFI checks even when inlined into a function that otherwise performs KCFI
-+checks.
-+
-+Note: To disable KCFI preamble generation for functions so that they may
-+explicitly not be called indirectly, use the @code{nocf_check} function
-+attribute instead.
-+
- @atindex @code{no_sanitize_address}
- @cindex functions that should not be sanitized
- @item no_sanitize_address
-@@ -4398,6 +4436,10 @@ script to place the sections with the @code{.persistent} prefix in the
- right location.  Specifically, some type of non-volatile, writable
- memory is required.
- 
-+This attribute cannot be used with @option{-fsanitize=kcfi} because KCFI
-+callsites cannot know about function-specific patchable entry settings on
-+a preamble in a different translation unit.
-+
- @atindex @code{pure}
- @cindex functions that have no side effects
- @item pure
-diff --git a/gcc/doc/invoke.texi b/gcc/doc/invoke.texi
-index c451d4b8e278..1c4224947523 100644
---- a/gcc/doc/invoke.texi
-+++ b/gcc/doc/invoke.texi
-@@ -17600,6 +17600,47 @@ the available options are shown at startup of the instrumented program.
- The option cannot be combined with @option{-fsanitize=thread} or
- @option{-fsanitize=address}, and is currently only available on AArch64.
- 
-+@opindex fsanitize=kcfi
-+@item -fsanitize=kcfi
-+Enable Kernel Control Flow Integrity (KCFI), a lightweight control
-+flow integrity mechanism designed for operating system kernels.
-+KCFI instruments indirect function calls to verify that the target
-+function has the expected type signature at runtime.  Each function
-+receives a unique type identifier computed from a hash of its function
-+prototype (including parameter types and return type).  Before each
-+indirect call, the implementation inserts a check to verify that the
-+target function's type identifier matches the expected identifier
-+for the call site, issuing a trap instruction if a mismatch is detected.
-+This provides forward-edge control flow protection against attacks that
-+attempt to redirect indirect calls to unintended targets.
-+
-+The implementation adds minimal runtime overhead and does not require
-+runtime library support, making it suitable for kernel environments.
-+The type identifier is placed before the function entry point,
-+allowing runtime verification without additional metadata structures,
-+and without changing the entry points of the target functions.  The
-+type identifier is aligned to at least 4 bytes, so that it can be loaded
-+without an unaligned access.
-+
-+KCFI is intended primarily for kernel code and may not be suitable
-+for user-space applications that rely on techniques incompatible
-+with strict type checking of indirect calls.
-+
-+Note that KCFI is incompatible with function-specific
-+@code{patchable_function_entry} attributes because KCFI call sites
-+cannot know about function-specific patchable entry settings in different
-+translation units.  Only the global @option{-fpatchable-function-entry}
-+command-line option is supported with KCFI.
-+
-+For the same reason, the location of the type identifier relative to a
-+function entry point is part of a whole-program ABI: a call site computes
-+that offset from its own translation unit's settings, so every translation
-+unit that may be reached through an instrumented indirect call must agree on
-+it.
-+
-+Use @option{-fdump-ipa-kcfi-details} to examine the computed type identifier
-+hashes and their corresponding mangled type strings during compilation.
-+
- @opindex fsanitize=kernel-hwaddress
- @item -fsanitize=kernel-hwaddress
- Enable Hardware-assisted AddressSanitizer for compilation of the Linux kernel.
-diff --git a/gcc/doc/tm.texi b/gcc/doc/tm.texi
-index 6d7539c5c494..f7869ef638a4 100644
---- a/gcc/doc/tm.texi
-+++ b/gcc/doc/tm.texi
-@@ -3242,6 +3242,7 @@ This describes the stack layout and calling conventions.
- * Tail Calls::
- * Shrink-wrapping separate components::
- * Stack Smashing Protection::
-+* Kernel Control Flow Integrity::
- * Miscellaneous Register Hooks::
- @end menu
- 
-@@ -5519,6 +5520,49 @@ should be allocated from heap memory and consumers should release them.
- The result will be pruned to cases with PREFIX if not NULL.
- @end deftypefn
- 
-+@node Kernel Control Flow Integrity
-+@subsection Kernel Control Flow Integrity
-+@cindex kernel control flow integrity
-+@cindex KCFI
-+
-+@deftypefn {Target Hook} bool TARGET_KCFI_SUPPORTED (void)
-+Return true if the target supports Kernel Control Flow Integrity (KCFI).
-+This hook indicates whether the target has implemented the necessary RTL
-+patterns and infrastructure to support KCFI instrumentation.  The default
-+implementation returns false.
-+@end deftypefn
-+
-+@deftypefn {Target Hook} uint32_t TARGET_KCFI_MASK_TYPE_ID (uint32_t @var{type_id})
-+Apply architecture-specific masking to KCFI type ID.  This hook allows
-+targets to apply bit masks or other transformations to the computed KCFI
-+type identifier to match the target's specific requirements.  The default
-+implementation returns the type ID unchanged.
-+@end deftypefn
-+
-+@deftypefn {Target Hook} int TARGET_KCFI_EMIT_TYPE_ID (FILE *@var{file}, uint32_t @var{type_id}, tree @var{fndecl})
-+Emit architecture-specific type ID instruction for KCFI preambles
-+and return the size of the instruction in bytes.
-+@var{file} is the assembly output stream and @var{type_id} is the KCFI
-+type identifier to emit.  If @var{file} is NULL, skip emission and only
-+return the size.  If not overridden, the default fallback emits a
-+@code{.word} directive with the type ID and returns 4 bytes.  Targets can
-+override this to emit different instruction sequences and return their
-+corresponding sizes.  @var{fndecl} is the function declaration, which
-+targets can use to compute architecture-specific arity or other properties.
-+@end deftypefn
-+
-+@deftypefn {Target Hook} int TARGET_KCFI_NOP_SIZE (void)
-+Return the size in bytes of the NOP instruction as the assembler emits
-+it.  KCFI counts the bytes of the @option{-fpatchable-function-entry}
-+prefix NOPs between a function's type ID and its entry, and of the
-+alignment padding NOPs in its preamble, in units of this size.  Call
-+sites load the type ID at an offset computed from it, so it must be
-+exact, not the upper bound that insn lengths may be (for example, when
-+the assembler emits a compressed form of the instruction).  If not
-+overridden, KCFI uses the length attribute of the target's @code{nop}
-+insn, which must then be exact and nonzero.
-+@end deftypefn
-+
- @node Miscellaneous Register Hooks
- @subsection Miscellaneous register hooks
- @cindex miscellaneous register hooks
-diff --git a/gcc/Makefile.in b/gcc/Makefile.in
-index d8755633cd8f..6e8325c2c704 100644
---- a/gcc/Makefile.in
-+++ b/gcc/Makefile.in
-@@ -1639,6 +1639,7 @@ OBJS = \
- 	ira-lives.o \
- 	jump.o \
- 	kcfi-typeinfo.o \
-+	kcfi.o \
- 	langhooks.o \
- 	late-combine.o \
- 	lcm.o \
-@@ -3199,6 +3200,7 @@ GTFILES = $(CPPLIB_H) $(srcdir)/input.h $(srcdir)/coretypes.h \
-   $(srcdir)/tsan.cc \
-   $(srcdir)/sanopt.cc \
-   $(srcdir)/sancov.cc \
-+  $(srcdir)/kcfi.cc \
-   $(srcdir)/ipa-devirt.cc \
-   $(srcdir)/ipa-strub.cc \
-   $(srcdir)/internal-fn.h \
-diff --git a/gcc/flag-types.h b/gcc/flag-types.h
-index b81e6486f511..2c6f386e2c6e 100644
---- a/gcc/flag-types.h
-+++ b/gcc/flag-types.h
-@@ -342,6 +342,8 @@ enum sanitize_code {
-   SANITIZE_MEMTAG_STACK = 1ULL << 32,
-   /* Memory Tagging.  */
-   SANITIZE_MEMTAG = SANITIZE_MEMTAG_STACK,
-+  /* KCFI (Kernel Control Flow Integrity) */
-+  SANITIZE_KCFI = 1ULL << 33,
-   SANITIZE_SHIFT = SANITIZE_SHIFT_BASE | SANITIZE_SHIFT_EXPONENT,
-   SANITIZE_UNDEFINED = SANITIZE_SHIFT | SANITIZE_DIVIDE | SANITIZE_UNREACHABLE
- 		       | SANITIZE_VLA | SANITIZE_NULL | SANITIZE_RETURN
-diff --git a/gcc/gimple.h b/gcc/gimple.h
-index 7e675360f046..4734b50c3730 100644
---- a/gcc/gimple.h
-+++ b/gcc/gimple.h
-@@ -146,6 +146,7 @@ enum gf_mask {
-     GF_CALL_ALLOCA_FOR_VAR	= 1 << 5,
-     GF_CALL_INTERNAL		= 1 << 6,
-     GF_CALL_CTRL_ALTERING       = 1 << 7,
-+    GF_CALL_INLINED_FROM_KCFI_NOSANTIZE = 1 << 8,
-     GF_CALL_MUST_TAIL_CALL	= 1 << 9,
-     GF_CALL_BY_DESCRIPTOR	= 1 << 10,
-     GF_CALL_NOCF_CHECK		= 1 << 11,
-@@ -3537,6 +3538,27 @@ gimple_call_from_thunk_p (const gcall *s)
-   return (s->subcode & GF_CALL_FROM_THUNK) != 0;
- }
- 
-+/* If INLINED_FROM_KCFI_NOSANTIZE_P is true, mark GIMPLE_CALL S as being
-+   inlined from a function with no_sanitize("kcfi").  */
-+
-+inline void
-+gimple_call_set_inlined_from_kcfi_nosantize (gcall *s,
-+					     bool inlined_from_kcfi_nosantize_p)
-+{
-+  if (inlined_from_kcfi_nosantize_p)
-+    s->subcode |= GF_CALL_INLINED_FROM_KCFI_NOSANTIZE;
-+  else
-+    s->subcode &= ~GF_CALL_INLINED_FROM_KCFI_NOSANTIZE;
-+}
-+
-+/* Return true if GIMPLE_CALL S was inlined from a function with
-+   no_sanitize("kcfi").  */
-+
-+inline bool
-+gimple_call_inlined_from_kcfi_nosantize_p (const gcall *s)
-+{
-+  return (s->subcode & GF_CALL_INLINED_FROM_KCFI_NOSANTIZE) != 0;
-+}
- 
- /* If FROM_NEW_OR_DELETE_P is true, mark GIMPLE_CALL S as being a call
-    to operator new or delete created from a new or delete expression.  */
-diff --git a/gcc/c-family/c-attribs.cc b/gcc/c-family/c-attribs.cc
-index 24ed24291e58..93f12814a983 100644
---- a/gcc/c-family/c-attribs.cc
-+++ b/gcc/c-family/c-attribs.cc
-@@ -49,6 +49,7 @@ along with GCC; see the file COPYING3.  If not see
- #include "gimplify.h"
- #include "tree-pretty-print.h"
- #include "gcc-rich-location.h"
-+#include "asan.h"
- #include "gcc-urlifier.h"
- #include "attr-callback.h"
- 
-@@ -1547,8 +1548,11 @@ handle_nocf_check_attribute (tree *node, tree name,
-       warning (OPT_Wattributes, "%qE attribute ignored", name);
-       *no_add_attrs = true;
-     }
--  else if (!(flag_cf_protection & CF_BRANCH))
-+  else if (!(flag_cf_protection & CF_BRANCH)
-+	   && !(flag_sanitize & SANITIZE_KCFI))
-     {
-+      /* Allow it with -fsanitize=kcfi, but leave this warning alone
-+	 to avoid confusion over this weird corner case.  */
-       warning (OPT_Wattributes, "%qE attribute ignored. Use "
- 				"%<-fcf-protection%> option to enable it",
- 				name);
-@@ -6101,6 +6105,17 @@ static tree
- handle_patchable_function_entry_attribute (tree *, tree name, tree args,
- 					   int, bool *no_add_attrs)
- {
-+  /* Function-specific patchable_function_entry attribute is incompatible
-+     with KCFI because KCFI callsites cannot know about function-specific
-+     patchable entry settings on a preamble in a different translation
-+     unit.  */
-+  if (sanitize_flags_p (SANITIZE_KCFI))
-+    {
-+      error ("%qE attribute cannot be used with %<-fsanitize=kcfi%>", name);
-+      *no_add_attrs = true;
-+      return NULL_TREE;
-+    }
-+
-   for (; args; args = TREE_CHAIN (args))
-     {
-       tree val = TREE_VALUE (args);
-diff --git a/gcc/df-scan.cc b/gcc/df-scan.cc
-index 831b4311cda9..a7f3b53ec734 100644
---- a/gcc/df-scan.cc
-+++ b/gcc/df-scan.cc
-@@ -2851,6 +2851,13 @@ df_uses_record (class df_collection_rec *collection_rec,
-       /* If we're clobbering a REG then we have a def so ignore.  */
-       return;
- 
-+    case KCFI:
-+      /* KCFI wraps other RTL - process the wrapped RTL.  */
-+      df_uses_record (collection_rec, &XEXP (x, 0), ref_type, bb, insn_info,
-+		      flags);
-+      /* The type ID operand (XEXP (x, 1)) doesn't contain register uses.  */
++    case VOID_TYPE:
++      append_char ('v', out_str, hash_state);
 +      return;
 +
-     case MEM:
-       df_uses_record (collection_rec,
- 		      &XEXP (x, 0), DF_REF_REG_MEM_LOAD,
-diff --git a/gcc/doc/tm.texi.in b/gcc/doc/tm.texi.in
-index fafb2d9d7762..15a7ec728815 100644
---- a/gcc/doc/tm.texi.in
-+++ b/gcc/doc/tm.texi.in
-@@ -2456,6 +2456,7 @@ This describes the stack layout and calling conventions.
- * Tail Calls::
- * Shrink-wrapping separate components::
- * Stack Smashing Protection::
-+* Kernel Control Flow Integrity::
- * Miscellaneous Register Hooks::
- @end menu
- 
-@@ -3835,6 +3836,19 @@ generic code.
- 
- @hook TARGET_GET_VALID_OPTION_VALUES
- 
-+@node Kernel Control Flow Integrity
-+@subsection Kernel Control Flow Integrity
-+@cindex kernel control flow integrity
-+@cindex KCFI
++    case BOOLEAN_TYPE:
++      append_char ('b', out_str, hash_state);
++      return;
 +
-+@hook TARGET_KCFI_SUPPORTED
++    case INTEGER_TYPE:
++      if (type == char_type_node)
++	append_char ('c', out_str, hash_state);
++      else if (type == signed_char_type_node)
++	append_char ('a', out_str, hash_state);
++      else if (type == unsigned_char_type_node)
++	append_char ('h', out_str, hash_state);
++      else if (type == short_integer_type_node)
++	append_char ('s', out_str, hash_state);
++      else if (type == short_unsigned_type_node)
++	append_char ('t', out_str, hash_state);
++      else if (type == integer_type_node)
++	append_char ('i', out_str, hash_state);
++      else if (type == unsigned_type_node)
++	append_char ('j', out_str, hash_state);
++      else if (type == long_integer_type_node)
++	append_char ('l', out_str, hash_state);
++      else if (type == long_unsigned_type_node)
++	append_char ('m', out_str, hash_state);
++      else if (type == long_long_integer_type_node)
++	append_char ('x', out_str, hash_state);
++      else if (type == long_long_unsigned_type_node)
++	append_char ('y', out_str, hash_state);
++      else
++	{
++	  /* Fallback for other integer types - use precision-based
++	     encoding.  */
++	  append_char ('i', out_str, hash_state);
++	  append_string (std::to_string (TYPE_PRECISION (type)).c_str (),
++			 out_str, hash_state);
++	}
++      return;
 +
-+@hook TARGET_KCFI_MASK_TYPE_ID
++    case REAL_TYPE:
++      /* Encodings mirror the Itanium C++ ABI (see cp/mangle.cc).  Target FP
++	 types such as x86 __float128 ("g") are handled by the target hook
++	 above.  */
++      if (type == float_type_node)
++	append_char ('f', out_str, hash_state);
++      else if (type == double_type_node)
++	append_char ('d', out_str, hash_state);
++      else if (type == long_double_type_node)
++	append_char ('e', out_str, hash_state);
++      else if (type == dfloat32_type_node)
++	append_string ("Df", out_str, hash_state);
++      else if (type == dfloat64_type_node)
++	append_string ("Dd", out_str, hash_state);
++      else if (type == dfloat128_type_node)
++	append_string ("De", out_str, hash_state);
++      else if (type == float16_type_node)
++	append_string ("DF16_", out_str, hash_state);
++      else if (type == float32_type_node)
++	append_string ("DF32_", out_str, hash_state);
++      else if (type == float64_type_node)
++	append_string ("DF64_", out_str, hash_state);
++      else if (type == float128_type_node)
++	append_string ("DF128_", out_str, hash_state);
++      else if (type == float32x_type_node)
++	append_string ("DF32x", out_str, hash_state);
++      else if (type == float64x_type_node)
++	append_string ("DF64x", out_str, hash_state);
++      else if (type == float128x_type_node)
++	append_string ("DF128x", out_str, hash_state);
++      else if (type == bfloat16_type_node)
++	append_string ("DF16b", out_str, hash_state);
++      else
++	{
++	  /* Unknown real type: emit a deterministic vendor-extended name
++	     keyed on the machine mode, so distinct modes never collide.  */
++	  std::string name
++	    = std::string ("rf") + GET_MODE_NAME (TYPE_MODE (type));
++	  append_char ('u', out_str, hash_state);
++	  append_string (std::to_string (name.length ()).c_str (),
++			 out_str, hash_state);
++	  append_string (name.c_str (), out_str, hash_state);
++	}
++      return;
 +
-+@hook TARGET_KCFI_EMIT_TYPE_ID
++    case VECTOR_TYPE:
++      {
++	/* Handle vector types:
++	   Dv<num-elements>_<element-type-encoding>
++	   Example: uint8x16_t -> Dv16_h (vector of 16 unsigned char)  */
++	tree vector_size = TYPE_SIZE_UNIT (type);
++	tree element_type = TREE_TYPE (type);
++	tree element_size = TYPE_SIZE_UNIT (element_type);
 +
-+@hook TARGET_KCFI_NOP_SIZE
++	if (vector_size && element_size
++	    && TREE_CODE (vector_size) == INTEGER_CST
++	    && TREE_CODE (element_size) == INTEGER_CST)
++	  {
++	    append_char ('D', out_str, hash_state);
++	    append_char ('v', out_str, hash_state);
 +
- @node Miscellaneous Register Hooks
- @subsection Miscellaneous register hooks
- @cindex miscellaneous register hooks
-diff --git a/gcc/final.cc b/gcc/final.cc
-index 60c54e58484a..db8adb125596 100644
---- a/gcc/final.cc
-+++ b/gcc/final.cc
-@@ -78,6 +78,7 @@ along with GCC; see the file COPYING3.  If not see
- #include "stringpool.h"
- #include "attribs.h"
- #include "asan.h"
-+#include "kcfi.h"
- #include "rtl-iter.h"
- #include "print-rtl.h"
- #include "function-abi.h"
-@@ -156,6 +157,19 @@ static rtx last_ignored_compare = 0;
- 
- static int insn_counter = 0;
- 
-+/* KCFI label counter, incremented during KCFI insn output to give each
-+   indirect call site's trap/call/entry labels a unique number.  Kept here
-+   with the other output-phase label counters; declared in kcfi.h for its
-+   architecture back-end callers.  */
++	    unsigned HOST_WIDE_INT vec_bytes = tree_to_uhwi (vector_size);
++	    unsigned HOST_WIDE_INT elem_bytes = tree_to_uhwi (element_size);
++	    unsigned HOST_WIDE_INT num_elements = vec_bytes / elem_bytes;
 +
-+static int kcfi_labelno = 0;
++	    /* Append number of elements.  */
++	    append_string (std::to_string (num_elements).c_str (),
++			   out_str, hash_state);
++	    append_char ('_', out_str, hash_state);
 +
-+int
-+kcfi_next_labelno (void)
-+{
-+  return kcfi_labelno++;
-+}
++	    /* Recursively mangle the element type.  */
++	    mangle_type (element_type, out_str, hash_state);
++	    return;
++	  }
 +
- /* Number of unmatched NOTE_INSN_BLOCK_BEG notes we have seen.  */
- 
- static int block_depth;
-@@ -2089,6 +2103,9 @@ call_from_call_insn (const rtx_call_insn *insn)
- 	case SET:
- 	  x = XEXP (x, 1);
- 	  break;
-+	case KCFI:
-+	  x = XEXP (x, 0);
-+	  break;
- 	}
-     }
-   return x;
-diff --git a/gcc/opts.cc b/gcc/opts.cc
-index ec98edc9a515..624ad1d1cac4 100644
---- a/gcc/opts.cc
-+++ b/gcc/opts.cc
-@@ -2228,6 +2228,7 @@ const struct sanitizer_opts_s sanitizer_opts[] =
-   SANITIZER_OPT (builtin, SANITIZE_BUILTIN, true, true),
-   SANITIZER_OPT (shadow-call-stack, SANITIZE_SHADOW_CALL_STACK, false, false),
-   SANITIZER_OPT (memtag-stack, SANITIZE_MEMTAG_STACK, false, false),
-+  SANITIZER_OPT (kcfi, SANITIZE_KCFI, false, true),
-   SANITIZER_OPT (all, ~sanitize_code_type (0), true, true),
- #undef SANITIZER_OPT
-   { NULL, sanitize_code_type (0), 0UL, false, false }
-@@ -2367,7 +2368,8 @@ parse_sanitizer_options (const char *p, location_t loc, int scode,
- 		  flags |= ~(SANITIZE_THREAD | SANITIZE_LEAK
- 			     | SANITIZE_UNREACHABLE | SANITIZE_RETURN
- 			     | SANITIZE_SHADOW_CALL_STACK
--			     | SANITIZE_MEMTAG_STACK);
-+			     | SANITIZE_MEMTAG_STACK
-+			     | SANITIZE_KCFI);
- 		else /* if (code == OPT_fsanitize_trap_) */
- 		  flags |= (SANITIZE_UNDEFINED
- 			    | SANITIZE_UNDEFINED_NONDEFAULT);
-diff --git a/gcc/rtl.def b/gcc/rtl.def
-index ae757929de2f..b71507131c78 100644
---- a/gcc/rtl.def
-+++ b/gcc/rtl.def
-@@ -318,6 +318,12 @@ DEF_RTL_EXPR(CLOBBER, "clobber", "e", RTX_EXTRA)
- 
- DEF_RTL_EXPR(CALL, "call", "ee", RTX_EXTRA)
- 
-+/* KCFI wrapper for call expressions.
-+   Operand 0 is the call expression.
-+   Operand 1 is the KCFI type ID (const_int).  */
++	/* Scalable vectors (like RISC-V RVV types): use type name if
++	   available, otherwise use a generic scalable vector encoding.  */
++	if (TYPE_NAME (type))
++	  {
++	    const char *name = NULL;
++	    if (TREE_CODE (TYPE_NAME (type)) == TYPE_DECL)
++	      {
++		tree decl_name = DECL_NAME (TYPE_NAME (type));
++		if (decl_name && TREE_CODE (decl_name) == IDENTIFIER_NODE)
++		  name = IDENTIFIER_POINTER (decl_name);
++	      }
++	    else if (TREE_CODE (TYPE_NAME (type)) == IDENTIFIER_NODE)
++	      {
++		name = IDENTIFIER_POINTER (TYPE_NAME (type));
++	      }
 +
-+DEF_RTL_EXPR(KCFI, "kcfi", "ee", RTX_EXTRA)
++	    if (name)
++	      {
++		/* Use vendor-extended type name encoding: u<length><name>.  */
++		append_char ('u', out_str, hash_state);
++		append_string (std::to_string (strlen (name)).c_str (),
++			       out_str, hash_state);
++		append_string (name, out_str, hash_state);
++		return;
++	      }
++	  }
 +
- /* Return from a subroutine.  */
- 
- DEF_RTL_EXPR(RETURN, "return", "", RTX_EXTRA)
-diff --git a/gcc/rtlanal.cc b/gcc/rtlanal.cc
-index a1ad69c2f4b2..02e543287ab5 100644
---- a/gcc/rtlanal.cc
-+++ b/gcc/rtlanal.cc
-@@ -1168,6 +1168,11 @@ reg_referenced_p (const_rtx x, const_rtx body)
-     case IF_THEN_ELSE:
-       return reg_overlap_mentioned_p (x, body);
- 
-+    case KCFI:
-+      /* For KCFI wrapper, only check the wrapped call.  The type ID
-+	 (XEXP (body, 1)) is always a const_int.  */
-+      return reg_overlap_mentioned_p (x, XEXP (body, 0));
++	/* Fallback for unnamed scalable vectors: encode as Dv0_<element>.
++	   Using 0 elements indicates scalable/unknown size.  */
++	append_string ("Dv0_", out_str, hash_state);
++	mangle_type (element_type, out_str, hash_state);
++	return;
++      }
 +
-     case TRAP_IF:
-       return reg_overlap_mentioned_p (x, TRAP_CONDITION (body));
- 
-diff --git a/gcc/target.def b/gcc/target.def
-index 30b36b8a7192..1b0afef1dd33 100644
---- a/gcc/target.def
-+++ b/gcc/target.def
-@@ -7844,5 +7844,58 @@ DEFHOOKPOD
- The default value is NULL.",
-  const char *, NULL)
- 
-+/* Kernel Control Flow Integrity (KCFI) hooks.  */
-+#undef HOOK_PREFIX
-+#define HOOK_PREFIX "TARGET_KCFI_"
-+HOOK_VECTOR (TARGET_KCFI, kcfi)
++    case BITINT_TYPE:
++      /* Bit-precise integer types follow the Itanium C++ ABI:
++	 DB<N>_ for signed _BitInt(N), DU<N>_ for unsigned _BitInt(N).  */
++      append_char ('D', out_str, hash_state);
++      append_char (TYPE_UNSIGNED (type) ? 'U' : 'B', out_str, hash_state);
++      append_string (std::to_string (TYPE_PRECISION (type)).c_str (),
++		     out_str, hash_state);
++      append_char ('_', out_str, hash_state);
++      return;
 +
-+DEFHOOK
-+(supported,
-+ "Return true if the target supports Kernel Control Flow Integrity (KCFI).\n\
-+This hook indicates whether the target has implemented the necessary RTL\n\
-+patterns and infrastructure to support KCFI instrumentation.  The default\n\
-+implementation returns false.",
-+ bool, (void),
-+ hook_bool_void_false)
++    case NULLPTR_TYPE:
++      /* The type of C23 nullptr (std::nullptr_t): Dn.  */
++      append_string ("Dn", out_str, hash_state);
++      return;
 +
-+DEFHOOK
-+(mask_type_id,
-+ "Apply architecture-specific masking to KCFI type ID.  This hook allows\n\
-+targets to apply bit masks or other transformations to the computed KCFI\n\
-+type identifier to match the target's specific requirements.  The default\n\
-+implementation returns the type ID unchanged.",
-+ uint32_t, (uint32_t type_id),
-+ NULL)
++    case FIXED_POINT_TYPE:
++      {
++	/* Fixed-point types (_Fract/_Accum, ISO/IEC TR 18037) have no
++	   Itanium C++ ABI mangling.  Emit a deterministic vendor-extended
++	   name: the machine mode encodes size, signedness and the
++	   fract/accum distinction; the saturating flag is separate.  */
++	std::string name
++	  = std::string ("fx") + GET_MODE_NAME (TYPE_MODE (type));
++	if (TYPE_SATURATING (type))
++	  name += "s";
++	append_char ('u', out_str, hash_state);
++	append_string (std::to_string (name.length ()).c_str (),
++		       out_str, hash_state);
++	append_string (name.c_str (), out_str, hash_state);
++	return;
++      }
 +
-+DEFHOOK
-+(emit_type_id,
-+ "Emit architecture-specific type ID instruction for KCFI preambles\n\
-+and return the size of the instruction in bytes.\n\
-+@var{file} is the assembly output stream and @var{type_id} is the KCFI\n\
-+type identifier to emit.  If @var{file} is NULL, skip emission and only\n\
-+return the size.  If not overridden, the default fallback emits a\n\
-+@code{.word} directive with the type ID and returns 4 bytes.  Targets can\n\
-+override this to emit different instruction sequences and return their\n\
-+corresponding sizes.  @var{fndecl} is the function declaration, which\n\
-+targets can use to compute architecture-specific arity or other properties.",
-+ int, (FILE *file, uint32_t type_id, tree fndecl),
-+ NULL)
++    case OPAQUE_TYPE:
++      {
++	/* Target opaque types (e.g. PowerPC MMA __vector_pair) are normally
++	   mangled by the target hook above; if the target provides none, fall
++	   back to a deterministic vendor-extended name keyed on the type name
++	   or, lacking that, the machine mode.  */
++	const char *name = NULL;
++	if (TYPE_NAME (type))
++	  {
++	    if (TREE_CODE (TYPE_NAME (type)) == TYPE_DECL
++		&& DECL_NAME (TYPE_NAME (type)))
++	      name = IDENTIFIER_POINTER (DECL_NAME (TYPE_NAME (type)));
++	    else if (TREE_CODE (TYPE_NAME (type)) == IDENTIFIER_NODE)
++	      name = IDENTIFIER_POINTER (TYPE_NAME (type));
++	  }
++	std::string vname = std::string ("op")
++	  + (name ? name : GET_MODE_NAME (TYPE_MODE (type)));
++	append_char ('u', out_str, hash_state);
++	append_string (std::to_string (vname.length ()).c_str (),
++		       out_str, hash_state);
++	append_string (vname.c_str (), out_str, hash_state);
++	return;
++      }
 +
-+DEFHOOK
-+(nop_size,
-+ "Return the size in bytes of the NOP instruction as the assembler emits\n\
-+it.  KCFI counts the bytes of the @option{-fpatchable-function-entry}\n\
-+prefix NOPs between a function's type ID and its entry, and of the\n\
-+alignment padding NOPs in its preamble, in units of this size.  Call\n\
-+sites load the type ID at an offset computed from it, so it must be\n\
-+exact, not the upper bound that insn lengths may be (for example, when\n\
-+the assembler emits a compressed form of the instruction).  If not\n\
-+overridden, KCFI uses the length attribute of the target's @code{nop}\n\
-+insn, which must then be exact and nonzero.",
-+ int, (void),
-+ NULL)
-+
-+HOOK_VECTOR_END (kcfi)
-+
- /* Close the 'struct gcc_target' definition.  */
- HOOK_VECTOR_END (C90_EMPTY_HACK)
-diff --git a/gcc/toplev.cc b/gcc/toplev.cc
-index 30f5a3d00639..42e1ce2e973e 100644
---- a/gcc/toplev.cc
-+++ b/gcc/toplev.cc
-@@ -68,6 +68,7 @@ along with GCC; see the file COPYING3.  If not see
- #include "attribs.h"
- #include "asan.h"
- #include "tsan.h"
-+#include "kcfi.h"
- #include "plugin.h"
- #include "context.h"
- #include "pass_manager.h"
-@@ -1745,6 +1746,17 @@ process_options ()
- 		  "requires %<-fno-exceptions%>");
-     }
- 
-+  if (flag_sanitize & SANITIZE_KCFI)
-+    {
-+      if (!targetm.kcfi.supported ())
-+	sorry ("%<-fsanitize=kcfi%> not supported by this target");
-+
-+      /* With LTO the front end is GNU GIMPLE, whatever the language of
-+	 the IL; kcfi.cc checks each translation unit's language instead.  */
-+      if (!lang_GNU_C () && !startswith (lang_hooks.name, "GNU GIMPLE"))
-+	sorry ("%<-fsanitize=kcfi%> is only supported for C");
++    default:
++      break;
 +    }
 +
-   HOST_WIDE_INT patch_area_size, patch_area_start;
-   parse_and_check_patch_area (flag_patchable_function_entry, false,
- 			      &patch_area_size, &patch_area_start);
-diff --git a/gcc/tree-inline.cc b/gcc/tree-inline.cc
-index e70d6d8f9f19..c4042b6e116c 100644
---- a/gcc/tree-inline.cc
-+++ b/gcc/tree-inline.cc
-@@ -2095,6 +2095,16 @@ copy_bb (copy_body_data *id, basic_block bb,
- 	  /* Advance iterator now before stmt is moved to seq_gsi.  */
- 	  gsi_next (&stmts_gsi);
- 
-+	  /* If inlining from a function with no_sanitize("kcfi"), mark any
-+	     call statements in the inlined body with the flag so they skip
-+	     KCFI instrumentation.  */
-+	  if (is_gimple_call (stmt)
-+	      && !sanitize_flags_p (SANITIZE_KCFI, id->src_fn))
++  /* Unknown builtin type: this should never happen in a well-formed C.  */
++  debug_tree (type);
++  internal_error ("mangle: Unknown builtin type - please report this as a bug");
++}
++
++/* Canonicalize typedef types to their underlying named struct/union types.
++   TYPE is the type to canonicalize.  Returns the canonicalized type.  */
++
++static tree
++canonicalize_typedef_type (tree type)
++{
++  /* Handle typedef types: canonicalize to named structs when possible.  */
++  if (TYPE_NAME (type) && TREE_CODE (TYPE_NAME (type)) == TYPE_DECL)
++    {
++      tree type_decl = TYPE_NAME (type);
++
++      /* Check if this is a typedef (not the original struct declaration) */
++      if (DECL_ORIGINAL_TYPE (type_decl))
++	{
++	  tree original_type = DECL_ORIGINAL_TYPE (type_decl);
++
++	  /* Handle struct/union/enum types.  */
++	  if (TREE_CODE (original_type) == RECORD_TYPE
++	      || TREE_CODE (original_type) == UNION_TYPE
++	      || TREE_CODE (original_type) == ENUMERAL_TYPE)
 +	    {
-+	      gcall *call = as_a <gcall *> (stmt);
-+	      gimple_call_set_inlined_from_kcfi_nosantize (call, true);
++	      /* Preserve typedef of anonymous struct/union/enum types.  */
++	      if (!TYPE_NAME (original_type))
++		return type;
++
++	      /* Named compound type: canonicalize to it.  */
++	      return canonicalize_typedef_type (original_type);
 +	    }
 +
- 	  if (gimple_nop_p (stmt))
- 	      continue;
- 
-diff --git a/gcc/tree-ssa-tail-merge.cc b/gcc/tree-ssa-tail-merge.cc
-index 6d81a7118b32..453cca46befd 100644
---- a/gcc/tree-ssa-tail-merge.cc
-+++ b/gcc/tree-ssa-tail-merge.cc
-@@ -208,6 +208,7 @@ along with GCC; see the file COPYING3.  If not see
- #include "tree-cfgcleanup.h"
- #include "tree-ssa.h"
- #include "gimple-match.h"
-+#include "kcfi.h"
- 
- const int ignore_edge_flags = EDGE_DFS_BACK | EDGE_EXECUTABLE;
- 
-@@ -1148,6 +1149,11 @@ gimple_equal_p (same_succ *same_succ, gimple *s1, gimple *s2)
-       if (!gimple_call_same_target_p (s1, s2))
- 	return false;
- 
-+      /* Calls through the same pointer value (e.g. via union members) can
-+	 still get different KCFI checks.  */
-+      if (!kcfi_same_call_check_p (as_a <gcall *> (s1), as_a <gcall *> (s2)))
-+	return false;
-+
-       t1 = gimple_call_chain (s1);
-       t2 = gimple_call_chain (s2);
-       if (!gimple_operand_equal_value_p (t1, t2))
-diff --git a/gcc/varasm.cc b/gcc/varasm.cc
-index bbd7f7716a37..f127a099352f 100644
---- a/gcc/varasm.cc
-+++ b/gcc/varasm.cc
-@@ -56,6 +56,7 @@ along with GCC; see the file COPYING3.  If not see
- #include "attribs.h"
- #include "asan.h"
- #include "rtl-iter.h"
-+#include "kcfi.h"
- #include "file-prefix-map.h" /* remap_debug_filename()  */
- #include "alloc-pool.h"
- #include "toplev.h"
-@@ -2145,6 +2146,10 @@ assemble_start_function (tree decl, const char *fnname)
-      since it is used by patchable entries.  */
-   if (flag_min_function_alignment)
-     align = MAX (align, floor_log2 (flag_min_function_alignment));
-+  /* KCFI call sites load the type ID from the preamble emitted below, so
-+     align it to avoid an unaligned load, as Clang does.  */
-+  if ((flag_sanitize & SANITIZE_KCFI) && kcfi_function_has_preamble_p (decl))
-+    align = MAX (align, floor_log2 (KCFI_TYPE_ID_SIZE));
- 
-   if (align > 0)
-     {
-@@ -2201,6 +2206,10 @@ assemble_start_function (tree decl, const char *fnname)
-   unsigned short patch_area_size = crtl->patch_area_size;
-   unsigned short patch_area_entry = crtl->patch_area_entry;
- 
-+  /* Emit KCFI preamble before any patchable areas.  */
-+  if (flag_sanitize & SANITIZE_KCFI)
-+    kcfi_emit_preamble (asm_out_file, decl, fnname);
-+
-   /* Emit the patching area before the entry label, if any.  */
-   if (patch_area_entry > 0)
-     targetm.asm_out.print_patchable_function_entry (asm_out_file,
-@@ -2769,6 +2778,9 @@ assemble_external_real (tree decl)
-       /* Some systems do require some output.  */
-       SYMBOL_REF_USED (XEXP (rtl, 0)) = 1;
-       ASM_OUTPUT_EXTERNAL (asm_out_file, decl, XSTR (XEXP (rtl, 0), 0));
-+
-+      if (flag_sanitize & SANITIZE_KCFI)
-+	kcfi_emit_typeid_symbol (asm_out_file, decl);
-     }
- }
- #endif
-@@ -7285,16 +7297,32 @@ default_elf_asm_named_section (const char *name, unsigned int flags,
- 	fprintf (asm_out_file, ",%d", flags & SECTION_ENTSIZE);
-       if (flags & SECTION_LINK_ORDER)
- 	{
--	  /* For now, only section "__patchable_function_entries"
--	     adopts flag SECTION_LINK_ORDER, internal label LPFE*
--	     was emitted in default_print_patchable_function_entry,
--	     just place it here for linked_to section.  */
--	  gcc_assert (!strcmp (name, "__patchable_function_entries"));
--	  fprintf (asm_out_file, ",");
--	  char buf[256];
--	  ASM_GENERATE_INTERNAL_LABEL (buf, "LPFE",
--				       current_function_funcdef_no);
--	  assemble_name_raw (asm_out_file, buf);
-+	  if (!strcmp (name, "__patchable_function_entries"))
++	  /* For basic type typedefs (e.g., u8 -> unsigned char),
++	     canonicalize to original type.  */
++	  if (TREE_CODE (original_type) == INTEGER_TYPE
++	      || TREE_CODE (original_type) == REAL_TYPE
++	      || TREE_CODE (original_type) == POINTER_TYPE
++	      || TREE_CODE (original_type) == ARRAY_TYPE
++	      || TREE_CODE (original_type) == FUNCTION_TYPE
++	      || TREE_CODE (original_type) == METHOD_TYPE
++	      || TREE_CODE (original_type) == BOOLEAN_TYPE
++	      || TREE_CODE (original_type) == COMPLEX_TYPE
++	      || TREE_CODE (original_type) == VECTOR_TYPE)
 +	    {
-+	      /* For patchable function entries, internal label LPFE*
-+		 was emitted in default_print_patchable_function_entry,
-+		 just place it here for linked_to section.  */
-+	      fprintf (asm_out_file, ",");
-+	      char buf[256];
-+	      ASM_GENERATE_INTERNAL_LABEL (buf, "LPFE",
-+					   current_function_funcdef_no);
-+	      assemble_name_raw (asm_out_file, buf);
++	      /* Recursively canonicalize in case the original type is
++		 also a typedef.  */
++	      return canonicalize_typedef_type (original_type);
 +	    }
-+	  else if (!strcmp (name, ".kcfi_traps"))
++	}
++    }
++
++  return type;
++}
++
++/* Return parameter type TYPE without its top-level const, volatile and
++   restrict qualifiers, which are not part of the function type ("int *const"
++   and "int *" parameters give compatible function types).  Typedef names and
++   pointee qualifiers are kept.  */
++
++static tree
++strip_param_qualifiers (tree type)
++{
++  return build_qualified_type (type,
++			       TYPE_QUALS (type).without (TYPE_QUAL_CONST
++							  | TYPE_QUAL_VOLATILE
++							  | TYPE_QUAL_RESTRICT));
++}
++
++/* Recursively mangle a C type following Itanium C++ ABI.  TYPE is the
++   type to mangle.  OUT_STR is the optional string to append mangling to
++   (NULL if not needed).  HASH_STATE is the optional hash accumulator to
++   update (NULL if not needed).  */
++
++static void
++mangle_type (tree type, std::string *out_str, uint32_t *hash_state)
++{
++  gcc_assert (type != NULL_TREE);
++
++  /* Canonicalize typedef types to their underlying named struct types.  */
++  type = canonicalize_typedef_type (type);
++
++  /* Save original qualified type for cases where we need typedef
++     information.  */
++  tree qualified_type = type;
++
++  /* Centralized qualifier handling: emit qualifiers for this type,
++     then continue with unqualified version.  */
++  if (TYPE_QUALS (type) != TYPE_UNQUALIFIED)
++    {
++      /* Emit qualifiers in Itanium ABI order: restrict, volatile, const.  */
++      if (TYPE_QUALS (type).has (TYPE_QUAL_RESTRICT))
++	append_char ('r', out_str, hash_state);
++      if (TYPE_QUALS (type).has (TYPE_QUAL_VOLATILE))
++	append_char ('V', out_str, hash_state);
++      if (TYPE_QUALS (type).has (TYPE_QUAL_CONST))
++	append_char ('K', out_str, hash_state);
++
++      /* Get unqualified version for further processing.  */
++      type = TYPE_MAIN_VARIANT (type);
++    }
++
++  switch (TREE_CODE (type))
++    {
++    case POINTER_TYPE:
++      {
++	/* Pointer type: 'P' + pointed-to type.  */
++	append_char ('P', out_str, hash_state);
++
++	/* Recursively mangle the pointed-to type.  */
++	tree pointed_to_type = TREE_TYPE (type);
++	mangle_type (pointed_to_type, out_str, hash_state);
++	break;
++      }
++
++    case COMPLEX_TYPE:
++      /* Complex type (C99 _Complex): 'C' + element type.  */
++      append_char ('C', out_str, hash_state);
++      mangle_type (TREE_TYPE (type), out_str, hash_state);
++      break;
++
++    case ARRAY_TYPE:
++      /* Array type: 'A' + size + '_' + element type (simplified).  */
++      append_char ('A', out_str, hash_state);
++      if (TYPE_DOMAIN (type) && TYPE_MAX_VALUE (TYPE_DOMAIN (type)))
++	{
++	  tree max_val = TYPE_MAX_VALUE (TYPE_DOMAIN (type));
++	  /* Check if array size is compile-time constant to handle VLAs.  */
++	  if (TREE_CODE (max_val) == INTEGER_CST && tree_fits_shwi_p (max_val))
 +	    {
-+	      /* Link the KCFI traps section to the section the current
-+		 function's code lives in, so it is kept with the function
-+		 even under -ffunction-sections.  */
-+	      section *fnsec
-+		= current_function_decl ? current_function_section () : NULL;
-+	      if (fnsec && SECTION_STYLE (fnsec) == SECTION_NAMED)
-+		fprintf (asm_out_file, ",%s", fnsec->named.name);
-+	      else
-+		fprintf (asm_out_file, ",.text");
++	      HOST_WIDE_INT size = tree_to_shwi (max_val) + 1;
++	      append_string (std::to_string ((long) size).c_str (),
++			     out_str, hash_state);
 +	    }
-+	  else
-+	    internal_error ("unexpected use of %<SECTION_LINK_ORDER%> by "
-+			    "section %qs", name);
- 	}
-       if (HAVE_COMDAT_GROUP && (flags & SECTION_LINKONCE))
- 	{
++	  /* For VLAs or non-constant dimensions, emit empty size (A_).  */
++	  append_char ('_', out_str, hash_state);
++	}
++      else
++	{
++	  /* No domain or no max value: emit A_.  */
++	  append_char ('_', out_str, hash_state);
++	}
++      mangle_type (TREE_TYPE (type), out_str, hash_state);
++      break;
++
++    case REFERENCE_TYPE:
++      /* Reference type: 'R' + referenced type.
++	 Note: We must handle references to builtin types including compiler
++	 builtins like __builtin_va_list used in functions like va_start.  */
++      append_char ('R', out_str, hash_state);
++      mangle_type (TREE_TYPE (type), out_str, hash_state);
++      break;
++
++    case FUNCTION_TYPE:
++      {
++	/* Function type: 'F' + return type + parameter types + 'E' */
++	append_char ('F', out_str, hash_state);
++	mangle_type (TREE_TYPE (type), out_str, hash_state);
++
++	/* Add parameter types.  */
++	tree param_types = TYPE_ARG_TYPES (type);
++
++	if (param_types == NULL_TREE)
++	  {
++	    /* func () - no parameter list (could be variadic). */
++	  }
++	else
++	  {
++	    bool found_real_params = false;
++	    for (tree param = param_types; param; param = TREE_CHAIN (param))
++	      {
++		tree param_type = TREE_VALUE (param);
++		if (param_type == void_type_node)
++		  {
++		    /* Check if this is the first parameter (explicit void) or a
++		       sentinel.  */
++		    if (!found_real_params)
++		      {
++			/* func (void) - explicit empty parameter list.
++			   Mangle void to distinguish from variadic func (). */
++			mangle_type (void_type_node, out_str, hash_state);
++		      }
++		    /* If we found real params before this void, it's a sentinel
++		       so stop here.  */
++		    break;
++		  }
++
++		found_real_params = true;
++
++		/* Top-level qualifiers on a parameter ("const int",
++		   "int *const") are not part of the function type, so they
++		   are not mangled.  A pointer's pointee qualifiers ("const
++		   int *") are, and are kept.  */
++		tree canonical_param_type = strip_param_qualifiers (param_type);
++
++		if (TREE_CODE (param_type) != POINTER_TYPE
++		    && TREE_CODE (param_type) != REFERENCE_TYPE
++		    && TREE_CODE (param_type) != ARRAY_TYPE)
++		  {
++		    /* For non-pointer/reference value parameters, mangle the
++		       main variant, which also drops typedef names.  */
++		    canonical_param_type = TYPE_MAIN_VARIANT (param_type);
++
++		    /* Exception: preserve typedef information for anonymous
++		       compound types.  */
++		    if (TYPE_NAME (param_type)
++			&& TREE_CODE (TYPE_NAME (param_type)) == TYPE_DECL
++			&& DECL_ORIGINAL_TYPE (TYPE_NAME (param_type)))
++		      {
++			tree original_type
++			  = DECL_ORIGINAL_TYPE (TYPE_NAME (param_type));
++			if ((TREE_CODE (original_type) == RECORD_TYPE
++			     || TREE_CODE (original_type) == UNION_TYPE
++			     || TREE_CODE (original_type) == ENUMERAL_TYPE)
++			    && !TYPE_NAME (original_type))
++			  {
++			    /* Preserve typedef of an anonymous
++			       struct/union/enum.  */
++			    canonical_param_type
++			      = strip_param_qualifiers (param_type);
++			  }
++		      }
++		  }
++
++		mangle_type (canonical_param_type, out_str, hash_state);
++	      }
++	  }
++
++	/* Check if this is a variadic function and add 'z' marker.  */
++	if (stdarg_p (type))
++	  {
++	    append_char ('z', out_str, hash_state);
++	  }
++
++	append_char ('E', out_str, hash_state);
++	break;
++      }
++
++    case RECORD_TYPE:
++    case UNION_TYPE:
++    case ENUMERAL_TYPE:
++      {
++	/* Struct/union/enum: use simplified representation for C types.  */
++	const char *name = NULL;
++
++	/* For compound types, use the original qualified type to preserve
++	   typedef info.  */
++	if (TYPE_QUALS (qualified_type) != TYPE_UNQUALIFIED)
++	  {
++	    type = qualified_type;
++	  }
++
++	if (TYPE_NAME (type))
++	  {
++	    if (TREE_CODE (TYPE_NAME (type)) == TYPE_DECL)
++	      {
++		/* TYPE_DECL case: both named structs and typedef structs.  */
++		tree decl_name = DECL_NAME (TYPE_NAME (type));
++		if (decl_name && TREE_CODE (decl_name) == IDENTIFIER_NODE)
++		  {
++		    name = IDENTIFIER_POINTER (decl_name);
++		  }
++	      }
++	    else if (TREE_CODE (TYPE_NAME (type)) == IDENTIFIER_NODE)
++	      {
++		/* Direct identifier case.  */
++		name = IDENTIFIER_POINTER (TYPE_NAME (type));
++	      }
++	  }
++
++	if (name)
++	  {
++	    append_string (std::to_string (strlen (name)).c_str (),
++			   out_str, hash_state);
++	    append_string (name, out_str, hash_state);
++	    break;
++	  }
++
++	/* If no name found, use anonymous type format: <length>$_<counter>.  */
++	static unsigned anon_counter = 0;
++	std::string anon_name = "$_" + std::to_string (anon_counter++);
++
++	append_string (std::to_string (anon_name.length ()).c_str (),
++		       out_str, hash_state);
++	append_string (anon_name.c_str (), out_str, hash_state);
++	break;
++      }
++
++    default:
++      /* Handle builtin types.  */
++      mangle_builtin_type (type, out_str, hash_state);
++      break;
++    }
++}
++
++/* Get the typeinfo mangled name string for any C type.  TYPE is the type
++   to mangle.  Returns the mangled type string following Itanium C++ ABI
++   conventions.  */
++
++std::string
++kcfi_typeinfo_get_name (tree type)
++{
++  gcc_assert (type != NULL_TREE);
++  std::string result = "";
++
++  /* Add Itanium typeinfo-name mangling prefix.  */
++  append_string ("_ZTS", &result, nullptr);
++  mangle_type (type, &result, nullptr);
++  return result;
++}
++
++/* Get the typeinfo hash for any C type.  TYPE is the type to hash.
++   Returns the FNV-1a hash of the mangled type string.  */
++
++uint32_t
++kcfi_typeinfo_get_hash (tree type)
++{
++  gcc_assert (type != NULL_TREE);
++  uint32_t hash_state = 2166136261U; /* FNV-1a 32-bit offset basis.  */
++
++  /* Add Itanium typeinfo-name mangling prefix.  */
++  append_string ("_ZTS", nullptr, &hash_state);
++  mangle_type (type, nullptr, &hash_state);
++  return hash_state;
++}
++
++#if CHECKING_P
++
++#include "selftest.h"
++
++namespace selftest {
++
++/* Bare Itanium mangling of TYPE, i.e. without the "_ZTS" typeinfo-name prefix
++   that the public entry points prepend.  Used to unit-test the recursive
++   mangler independently of that prefix to make the type/string pairs easier
++   to read here.  */
++
++static std::string
++kcfi_test_mangle (tree type)
++{
++  std::string result = "";
++  mangle_type (type, &result, nullptr);
++  return result;
++}
++
++/* Test mangling of basic builtin types.  */
++
++static void
++test_typeinfo_basic_types ()
++{
++  ASSERT_STREQ ("v", kcfi_test_mangle (void_type_node).c_str ());
++  ASSERT_STREQ ("c", kcfi_test_mangle (char_type_node).c_str ());
++  ASSERT_STREQ ("a", kcfi_test_mangle (signed_char_type_node).c_str ());
++  ASSERT_STREQ ("h", kcfi_test_mangle (unsigned_char_type_node).c_str ());
++  ASSERT_STREQ ("s", kcfi_test_mangle (short_integer_type_node).c_str ());
++  ASSERT_STREQ ("t", kcfi_test_mangle (short_unsigned_type_node).c_str ());
++  ASSERT_STREQ ("i", kcfi_test_mangle (integer_type_node).c_str ());
++  ASSERT_STREQ ("j", kcfi_test_mangle (unsigned_type_node).c_str ());
++  ASSERT_STREQ ("l", kcfi_test_mangle (long_integer_type_node).c_str ());
++  ASSERT_STREQ ("m", kcfi_test_mangle (long_unsigned_type_node).c_str ());
++  ASSERT_STREQ ("x", kcfi_test_mangle (long_long_integer_type_node).c_str ());
++  ASSERT_STREQ ("y", kcfi_test_mangle (long_long_unsigned_type_node).c_str ());
++  ASSERT_STREQ ("f", kcfi_test_mangle (float_type_node).c_str ());
++  ASSERT_STREQ ("d", kcfi_test_mangle (double_type_node).c_str ());
++  ASSERT_STREQ ("b", kcfi_test_mangle (boolean_type_node).c_str ());
++
++  /* Several targets mangle long double specially depending on its format
++     (e.g. "g" for 128-bit IEEE long double), so expect the target's
++     mangling when it provides one, and the Itanium default otherwise.  */
++  const char *ld_mangling = targetm.mangle_type (long_double_type_node);
++  ASSERT_STREQ (ld_mangling ? ld_mangling : "e",
++		kcfi_test_mangle (long_double_type_node).c_str ());
++}
++
++/* Test mangling of pointer types.  */
++
++static void
++test_typeinfo_pointer_types ()
++{
++  tree char_ptr = build_pointer_type (char_type_node);
++  ASSERT_STREQ ("Pc", kcfi_test_mangle (char_ptr).c_str ());
++
++  tree int_ptr = build_pointer_type (integer_type_node);
++  ASSERT_STREQ ("Pi", kcfi_test_mangle (int_ptr).c_str ());
++
++  tree void_ptr = build_pointer_type (void_type_node);
++  ASSERT_STREQ ("Pv", kcfi_test_mangle (void_ptr).c_str ());
++
++  /* Pointer to pointer.  */
++  tree int_ptr_ptr = build_pointer_type (int_ptr);
++  ASSERT_STREQ ("PPi", kcfi_test_mangle (int_ptr_ptr).c_str ());
++
++  tree void_ptr_ptr = build_pointer_type (void_ptr);
++  ASSERT_STREQ ("PPv", kcfi_test_mangle (void_ptr_ptr).c_str ());
++}
++
++/* Test mangling of qualified types.  */
++
++static void
++test_typeinfo_qualified_types ()
++{
++  tree const_int = build_qualified_type (integer_type_node, TYPE_QUAL_CONST);
++  ASSERT_STREQ ("Ki", kcfi_test_mangle (const_int).c_str ());
++
++  tree volatile_int = build_qualified_type (integer_type_node,
++					    TYPE_QUAL_VOLATILE);
++  ASSERT_STREQ ("Vi", kcfi_test_mangle (volatile_int).c_str ());
++
++  /* const char *.  */
++  tree const_char = build_qualified_type (char_type_node, TYPE_QUAL_CONST);
++  tree const_char_ptr = build_pointer_type (const_char);
++  ASSERT_STREQ ("PKc", kcfi_test_mangle (const_char_ptr).c_str ());
++
++  /* const void *.  */
++  tree const_void = build_qualified_type (void_type_node, TYPE_QUAL_CONST);
++  tree const_void_ptr = build_pointer_type (const_void);
++  ASSERT_STREQ ("PKv", kcfi_test_mangle (const_void_ptr).c_str ());
++
++  /* const int *.  */
++  tree const_int_ptr = build_pointer_type (const_int);
++  ASSERT_STREQ ("PKi", kcfi_test_mangle (const_int_ptr).c_str ());
++}
++
++/* Test mangling of function types.  */
++
++static void
++test_typeinfo_function_types ()
++{
++  /* void func(void) -> "FvvE".  */
++  tree void_void = build_function_type_list (void_type_node,
++					     void_type_node, NULL_TREE);
++  ASSERT_STREQ ("FvvE", kcfi_test_mangle (void_void).c_str ());
++
++  /* void func(int) -> "FviE".  */
++  tree void_int = build_function_type_list (void_type_node,
++					    integer_type_node, NULL_TREE);
++  ASSERT_STREQ ("FviE", kcfi_test_mangle (void_int).c_str ());
++
++  /* void func(char) -> "FvcE".  */
++  tree void_char = build_function_type_list (void_type_node,
++					     char_type_node, NULL_TREE);
++  ASSERT_STREQ ("FvcE", kcfi_test_mangle (void_char).c_str ());
++
++  /* void func(short) -> "FvsE".  */
++  tree void_short = build_function_type_list (void_type_node,
++					      short_integer_type_node,
++					      NULL_TREE);
++  ASSERT_STREQ ("FvsE", kcfi_test_mangle (void_short).c_str ());
++
++  /* void func(long) -> "FvlE".  */
++  tree void_long = build_function_type_list (void_type_node,
++					     long_integer_type_node, NULL_TREE);
++  ASSERT_STREQ ("FvlE", kcfi_test_mangle (void_long).c_str ());
++
++  /* int func(void) -> "FivE".  */
++  tree int_void = build_function_type_list (integer_type_node,
++					    void_type_node, NULL_TREE);
++  ASSERT_STREQ ("FivE", kcfi_test_mangle (int_void).c_str ());
++
++  /* char func(void) -> "FcvE".  */
++  tree char_void = build_function_type_list (char_type_node,
++					     void_type_node, NULL_TREE);
++  ASSERT_STREQ ("FcvE", kcfi_test_mangle (char_void).c_str ());
++
++  /* void* func(void) -> "FPvvE".  */
++  tree void_ptr = build_pointer_type (void_type_node);
++  tree voidptr_void = build_function_type_list (void_ptr,
++						void_type_node, NULL_TREE);
++  ASSERT_STREQ ("FPvvE", kcfi_test_mangle (voidptr_void).c_str ());
++}
++
++/* Test mangling of function types with pointer parameters.  */
++
++static void
++test_typeinfo_function_pointer_params ()
++{
++  tree void_ptr = build_pointer_type (void_type_node);
++  tree char_ptr = build_pointer_type (char_type_node);
++  tree int_ptr = build_pointer_type (integer_type_node);
++  tree long_ptr = build_pointer_type (long_integer_type_node);
++
++  /* void func(void*) -> "FvPvE".  */
++  tree void_voidptr = build_function_type_list (void_type_node,
++						void_ptr, NULL_TREE);
++  ASSERT_STREQ ("FvPvE", kcfi_test_mangle (void_voidptr).c_str ());
++
++  /* void func(char*) -> "FvPcE".  */
++  tree void_charptr = build_function_type_list (void_type_node,
++						char_ptr, NULL_TREE);
++  ASSERT_STREQ ("FvPcE", kcfi_test_mangle (void_charptr).c_str ());
++
++  /* void func(int*) -> "FvPiE".  */
++  tree void_intptr = build_function_type_list (void_type_node,
++					       int_ptr, NULL_TREE);
++  ASSERT_STREQ ("FvPiE", kcfi_test_mangle (void_intptr).c_str ());
++
++  /* void func(long*) -> "FvPlE".  */
++  tree void_longptr = build_function_type_list (void_type_node,
++						long_ptr, NULL_TREE);
++  ASSERT_STREQ ("FvPlE", kcfi_test_mangle (void_longptr).c_str ());
++
++  /* void func(const char*) -> "FvPKcE".  */
++  tree const_char = build_qualified_type (char_type_node, TYPE_QUAL_CONST);
++  tree const_char_ptr = build_pointer_type (const_char);
++  tree void_constcharptr = build_function_type_list (void_type_node,
++						     const_char_ptr, NULL_TREE);
++  ASSERT_STREQ ("FvPKcE", kcfi_test_mangle (void_constcharptr).c_str ());
++
++  /* void func(const void*) -> "FvPKvE".  */
++  tree const_void = build_qualified_type (void_type_node, TYPE_QUAL_CONST);
++  tree const_void_ptr = build_pointer_type (const_void);
++  tree void_constvoidptr = build_function_type_list (void_type_node,
++						     const_void_ptr, NULL_TREE);
++  ASSERT_STREQ ("FvPKvE", kcfi_test_mangle (void_constvoidptr).c_str ());
++
++  /* void func(int**) -> "FvPPiE".  */
++  tree int_ptr_ptr = build_pointer_type (int_ptr);
++  tree void_intptrptr = build_function_type_list (void_type_node,
++						  int_ptr_ptr, NULL_TREE);
++  ASSERT_STREQ ("FvPPiE", kcfi_test_mangle (void_intptrptr).c_str ());
++
++  /* Top-level qualifiers on a pointer parameter are not part of the
++     function type, so they are not mangled; the pointee's are.  */
++  /* void func(int *const) -> "FvPiE".  */
++  tree int_ptr_const = build_qualified_type (int_ptr, TYPE_QUAL_CONST);
++  tree void_intptrconst = build_function_type_list (void_type_node,
++						    int_ptr_const, NULL_TREE);
++  ASSERT_STREQ ("FvPiE", kcfi_test_mangle (void_intptrconst).c_str ());
++
++  /* void func(int *restrict volatile) -> "FvPiE".  */
++  tree int_ptr_rv = build_qualified_type (int_ptr, (TYPE_QUAL_RESTRICT
++						   | TYPE_QUAL_VOLATILE));
++  tree void_intptrrv = build_function_type_list (void_type_node,
++						 int_ptr_rv, NULL_TREE);
++  ASSERT_STREQ ("FvPiE", kcfi_test_mangle (void_intptrrv).c_str ());
++
++  /* void func(const char *const) -> "FvPKcE".  */
++  tree const_char_ptr_const = build_qualified_type (const_char_ptr,
++						    TYPE_QUAL_CONST);
++  tree void_ccpc = build_function_type_list (void_type_node,
++					     const_char_ptr_const, NULL_TREE);
++  ASSERT_STREQ ("FvPKcE", kcfi_test_mangle (void_ccpc).c_str ());
++
++  /* Below the top level, restrict is mangled, in the Itanium order
++     restrict, volatile, const.  */
++  /* void func(int *restrict *) -> "FvPrPiE".  */
++  tree int_ptr_r = build_qualified_type (int_ptr, TYPE_QUAL_RESTRICT);
++  tree void_intptrrptr
++    = build_function_type_list (void_type_node, build_pointer_type (int_ptr_r),
++				NULL_TREE);
++  ASSERT_STREQ ("FvPrPiE", kcfi_test_mangle (void_intptrrptr).c_str ());
++
++  /* void func(int *const volatile restrict *) -> "FvPrVKPiE".  */
++  tree int_ptr_cvr = build_qualified_type (int_ptr, (TYPE_QUAL_CONST
++						    | TYPE_QUAL_VOLATILE
++						    | TYPE_QUAL_RESTRICT));
++  tree void_intptrcvrptr
++    = build_function_type_list (void_type_node,
++				build_pointer_type (int_ptr_cvr), NULL_TREE);
++  ASSERT_STREQ ("FvPrVKPiE", kcfi_test_mangle (void_intptrcvrptr).c_str ());
++}
++
++/* Test mangling of function types with multiple parameters.  */
++
++static void
++test_typeinfo_function_multi_params ()
++{
++  /* void func(int, char) -> "FvicE".  */
++  tree void_int_char = build_function_type_list (void_type_node,
++						 integer_type_node,
++						 char_type_node, NULL_TREE);
++  ASSERT_STREQ ("FvicE", kcfi_test_mangle (void_int_char).c_str ());
++
++  /* void func(char, int) -> "FvciE".  */
++  tree void_char_int = build_function_type_list (void_type_node,
++						 char_type_node,
++						 integer_type_node, NULL_TREE);
++  ASSERT_STREQ ("FvciE", kcfi_test_mangle (void_char_int).c_str ());
++
++  /* void func(int, int) -> "FviiE".  */
++  tree void_int_int = build_function_type_list (void_type_node,
++						integer_type_node,
++						integer_type_node, NULL_TREE);
++  ASSERT_STREQ ("FviiE", kcfi_test_mangle (void_int_int).c_str ());
++
++  /* void func(int*, int) -> "FvPiiE".  */
++  tree int_ptr = build_pointer_type (integer_type_node);
++  tree void_intptr_int = build_function_type_list (void_type_node,
++						   int_ptr,
++						   integer_type_node,
++						   NULL_TREE);
++  ASSERT_STREQ ("FvPiiE", kcfi_test_mangle (void_intptr_int).c_str ());
++
++  /* void func(int, int*) -> "FviPiE".  */
++  tree void_int_intptr = build_function_type_list (void_type_node,
++						   integer_type_node,
++						   int_ptr, NULL_TREE);
++  ASSERT_STREQ ("FviPiE", kcfi_test_mangle (void_int_intptr).c_str ());
++}
++
++/* Test mangling of function pointer types.  */
++
++static void
++test_typeinfo_function_pointer_types ()
++{
++  /* void (*)(void) -> "PFvvE".  */
++  tree void_void = build_function_type_list (void_type_node,
++					     void_type_node, NULL_TREE);
++  tree fptr_void_void = build_pointer_type (void_void);
++  ASSERT_STREQ ("PFvvE", kcfi_test_mangle (fptr_void_void).c_str ());
++
++  /* void (*)(int) -> "PFviE".  */
++  tree void_int = build_function_type_list (void_type_node,
++					    integer_type_node, NULL_TREE);
++  tree fptr_void_int = build_pointer_type (void_int);
++  ASSERT_STREQ ("PFviE", kcfi_test_mangle (fptr_void_int).c_str ());
++
++  /* int (*)(void) -> "PFivE".  */
++  tree int_void = build_function_type_list (integer_type_node,
++					    void_type_node, NULL_TREE);
++  tree fptr_int_void = build_pointer_type (int_void);
++  ASSERT_STREQ ("PFivE", kcfi_test_mangle (fptr_int_void).c_str ());
++}
++
++/* Test mangling of functions with function pointer parameters.  */
++
++static void
++test_typeinfo_function_fptr_params ()
++{
++  /* void func(void (*)(void)) -> "FvPFvvEE".  */
++  tree void_void = build_function_type_list (void_type_node,
++					     void_type_node, NULL_TREE);
++  tree fptr_void_void = build_pointer_type (void_void);
++  tree func_fptr_void = build_function_type_list (void_type_node,
++						  fptr_void_void, NULL_TREE);
++  ASSERT_STREQ ("FvPFvvEE", kcfi_test_mangle (func_fptr_void).c_str ());
++
++  /* void func(void (*)(int)) -> "FvPFviEE".  */
++  tree void_int = build_function_type_list (void_type_node,
++					    integer_type_node, NULL_TREE);
++  tree fptr_void_int = build_pointer_type (void_int);
++  tree func_fptr_int = build_function_type_list (void_type_node,
++						 fptr_void_int, NULL_TREE);
++  ASSERT_STREQ ("FvPFviEE", kcfi_test_mangle (func_fptr_int).c_str ());
++
++  /* void func(int (*)(void)) -> "FvPFivEE".  */
++  tree int_void = build_function_type_list (integer_type_node,
++					    void_type_node, NULL_TREE);
++  tree fptr_int_void = build_pointer_type (int_void);
++  tree func_fptr_ret_int = build_function_type_list (void_type_node,
++						     fptr_int_void, NULL_TREE);
++  ASSERT_STREQ ("FvPFivEE", kcfi_test_mangle (func_fptr_ret_int).c_str ());
++}
++
++/* Test mangling of functions returning function pointers.  */
++
++static void
++test_typeinfo_function_returning_fptr ()
++{
++  /* int (*func(void))(void) -> "FPFivEvE".  */
++  tree int_void = build_function_type_list (integer_type_node,
++					    void_type_node, NULL_TREE);
++  tree fptr_int_void = build_pointer_type (int_void);
++  tree func_ret_fptr = build_function_type_list (fptr_int_void,
++						 void_type_node, NULL_TREE);
++  ASSERT_STREQ ("FPFivEvE", kcfi_test_mangle (func_ret_fptr).c_str ());
++}
++
++/* Test mangling of array types.  */
++
++static void
++test_typeinfo_array_types ()
++{
++  /* int[10] -> "A10_i".  */
++  tree domain_10 = build_index_type (build_int_cst (sizetype, 9));
++  tree int_array_10 = build_array_type (integer_type_node, domain_10);
++  ASSERT_STREQ ("A10_i", kcfi_test_mangle (int_array_10).c_str ());
++
++  /* char[20] -> "A20_c".  */
++  tree domain_20 = build_index_type (build_int_cst (sizetype, 19));
++  tree char_array_20 = build_array_type (char_type_node, domain_20);
++  ASSERT_STREQ ("A20_c", kcfi_test_mangle (char_array_20).c_str ());
++
++  /* int[] (incomplete array) -> "A_i".  */
++  tree int_array_incomplete = build_array_type (integer_type_node, NULL_TREE);
++  ASSERT_STREQ ("A_i", kcfi_test_mangle (int_array_incomplete).c_str ());
++}
++
++/* Test that hash values are correct (FNV-1a of the mangled name).  */
++
++static void
++test_typeinfo_hash_values ()
++{
++  /* Verify hash for a basic type: "_ZTSi" -> 0x5fbda8e8.  */
++  ASSERT_EQ (0x5fbda8e8U, kcfi_typeinfo_get_hash (integer_type_node));
++
++  /* Verify hash for a function type: "_ZTSFviE" -> 0x70e35def.  */
++  tree void_int = build_function_type_list (void_type_node,
++					    integer_type_node, NULL_TREE);
++  ASSERT_EQ (0x70e35defU, kcfi_typeinfo_get_hash (void_int));
++
++  /* Verify hash for a pointer type: "_ZTSPKc" -> 0x05f5ee31.  */
++  tree const_char = build_qualified_type (char_type_node, TYPE_QUAL_CONST);
++  tree const_char_ptr = build_pointer_type (const_char);
++  ASSERT_EQ (0x05f5ee31U, kcfi_typeinfo_get_hash (const_char_ptr));
++
++  /* Verify hash for a complex function type: "_ZTSFvPFvvEE" -> 0xc88f6251.  */
++  tree void_void = build_function_type_list (void_type_node,
++					     void_type_node, NULL_TREE);
++  tree fptr = build_pointer_type (void_void);
++  tree func_fptr = build_function_type_list (void_type_node, fptr, NULL_TREE);
++  ASSERT_EQ (0xc88f6251U, kcfi_typeinfo_get_hash (func_fptr));
++}
++
++/* Test that the public entry points emit the Itanium typeinfo-name "_ZTS"
++   prefix, so the KCFI type-id matches expected FNV-1a of mangleTypeName
++   (i.e. "_ZTS" + the bare type mangling).  */
++
++static void
++test_typeinfo_zts_prefix ()
++{
++  tree int_int_int = build_function_type_list (integer_type_node,
++					       integer_type_node,
++					       integer_type_node, NULL_TREE);
++  tree int_int = build_function_type_list (integer_type_node,
++					   integer_type_node, NULL_TREE);
++
++  /* The name carries the "_ZTS" prefix ahead of the bare "F...E" mangling.  */
++  ASSERT_STREQ ("_ZTSFiiiE", kcfi_typeinfo_get_name (int_int_int).c_str ());
++  ASSERT_STREQ ("_ZTSFiiE", kcfi_typeinfo_get_name (int_int).c_str ());
++
++  /* The hashes match for the same prototypes: "_ZTSFiiiE" -> 0x70785afd,
++     "_ZTSFiiE" -> 0xb8360626.  */
++  ASSERT_EQ (0x70785afdU, kcfi_typeinfo_get_hash (int_int_int));
++  ASSERT_EQ (0xb8360626U, kcfi_typeinfo_get_hash (int_int));
++}
++
++/* Run all typeinfo selftests.  */
++
++void
++kcfi_typeinfo_cc_tests ()
++{
++  test_typeinfo_basic_types ();
++  test_typeinfo_pointer_types ();
++  test_typeinfo_qualified_types ();
++  test_typeinfo_function_types ();
++  test_typeinfo_function_pointer_params ();
++  test_typeinfo_function_multi_params ();
++  test_typeinfo_function_pointer_types ();
++  test_typeinfo_function_fptr_params ();
++  test_typeinfo_function_returning_fptr ();
++  test_typeinfo_array_types ();
++  test_typeinfo_hash_values ();
++  test_typeinfo_zts_prefix ();
++}
++
++} /* namespace selftest.  */
++
++#endif /* CHECKING_P */
+diff --git a/gcc/selftest-run-tests.cc b/gcc/selftest-run-tests.cc
+index ffe0f635cc4d..556e089d6dac 100644
+--- a/gcc/selftest-run-tests.cc
++++ b/gcc/selftest-run-tests.cc
+@@ -93,6 +93,7 @@ selftest::run_tests ()
+   input_cc_tests ();
+   vec_perm_indices_cc_tests ();
+   tree_cc_tests ();
++  kcfi_typeinfo_cc_tests ();
+   convert_cc_tests ();
+   gimple_cc_tests ();
+   rtl_tests_cc_tests ();
 -- 
 2.55.0
 
