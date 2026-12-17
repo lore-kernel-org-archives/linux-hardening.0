@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797527504;
-	b=MhwpEVrC7wTj4oYkYB8du8rUXdxiGUp90LLU/6q1fQUs09gsxZm7yCWmRK2RzVCXgwmm
-	 CsYI9mUm1ovqVaMYfGt3RD42l541zWAXFtMgk6MF0tWijZ18kB6eI4bsAItD7NtZcOb0y
-	 ZX/wvC1PATXrKo0XaUvHgfJBV7JTRSlAUIpgRHJPrGW54+S+2bafxiQHffaUpnfF/ymjA
-	 4BC4DKfdR97U9dQ92D1gr1Gx2vGrlyztm2OChOCSHwmFZx4Tx5Rdxa9uPzGNv63vfdCK/
-	 FYy+ZkkVB0AXNNFD8lP8Mt8cRK+UY4SzZT/sqnVTPnEqW1ZjV9Li3z5VXgHte+yzCqw==
+	t=1797527507;
+	b=5pNWXAxTBocRtFvBMDHXKNMjznbjw4k1Th342kJdKsCdMsYIsCuoj1WAl7VFC2ADQsR9
+	 t+Rh/tShGU1BSb2YQ29k4bO/TdT8xuUxYnfXppzckaNUcOsvDBMNvCbajvUvFfQJoqlbK
+	 d22R/9mb1hmga9pEjxKjwDryFO1ISA3LcIbIOTebP3zxECreFOd/0XnDaGfAS3rX2NVix
+	 KaiO+Larvd7fR0hdT/8BlQTH8vY+wL+c3ei3MXJp2F1OVsHFhaUQy8lORVADf6/U1h6Oc
+	 soHbW3wI/8qQ4OfxxHrSOC0uq4huFDbaTLZ+9/E0nieN6ppW7HRczDMjN8JOM51Ibxw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797527504;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797527507;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=VgeCWe6I+gyvfrPXaJKOzteo3sjtOgODMCRWdnTKc3o=;
-	b=aUnQ8uY5mTQAqU0LKiZ7lv2Lk5MiYtQptywdBCtv2KRAMhjjZYkRmxVDkbakApvr/0vk
-	 zE7iaVHESSwxoQHdbKn7w8xwq8mL2rySdq/Ek5v1wWwD+JuA1aULIanynyfY78st9TKub
-	 EXECr6Quomgh+xW6im8QvauYjJskqEFkLcVu5ctflmksRW8PI9FscopOzQz4SszsYI1nU
-	 BOhwVd1mIrtO4A4U2cg6BZCHKvCYd12BA41Q/2xf8LuDHCXHkAkxO+nOD2JsSq0lqwGQS
-	 8aiWjO6j6L7NuAwR2UIRUBErVv2xDjpt4fIKdpqYnvs4aLG/Ir8X1kRFIQUGliB6C0g==
+	bh=8iTVLsX0IyhZyGA0tlaWc8EPI0Po+N+Pc3LJ011FoJA=;
+	b=m+yf9y4s4PXiYVLSXXCW/6JhRX3wgWdL8rlECHletKWisvYh7uLny92viFWckgrbpP/S
+	 Fr6o0dPKn1vmfZjI45+UGPoUqemtwymXQDVMDRmGwQJ1MsPNcwIO68schUz+EfTPn/u/Z
+	 nc2c63/EJNKcJIx7/StgMwrBTBWoTim7EIEl/UQ5VHzHmm5MCOggy1wDgPhZJuSQVrp1w
+	 KaBY+qIvXcggk9Aln08PtHqUhLRx+/6MW6qcWF4RU6uUPBL5SVpJm9mF2//MzPmKowbRq
+	 TYbgQAUfDLWlmus5yCXRqBn+W5hlBmAwp1rodfYANe+BI6yNyshaZ36xmP36EqYd15w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JV3BAMEu;
-	arc=none smtp.remote-ip=209.85.128.47
-Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=y4xkRFEY;
+	arc=none smtp.remote-ip=209.85.221.51
+Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A47A60A3823
-	for <linux-hardening@vger.kernel.org>; Thu, 17 Dec 2026 17:11:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0A47A60A3823
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 872CB606A6B5
+	for <linux-hardening@vger.kernel.org>; Thu, 17 Dec 2026 17:11:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 872CB606A6B5
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JV3BAMEu
-Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bc37c1b6deso9735405e9.3
-        for <linux-hardening@vger.kernel.org>; Thu, 17 Dec 2026 09:11:43 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=y4xkRFEY
+Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-4b52fcb410dso923684f8f.1
+        for <linux-hardening@vger.kernel.org>; Thu, 17 Dec 2026 09:11:47 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797527502; x=1798132302; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797527506; x=1798132306; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=VgeCWe6I+gyvfrPXaJKOzteo3sjtOgODMCRWdnTKc3o=;
-        b=JV3BAMEuzxkSu4x2y7t466apGZd7yb7hHQh4+1TAfmIfhQ+MvPVzOyjlgtfNLfhrvj
-         DoUBdKwt25UIu1/BQOE/moN5sfVWRREckYBo30Q9xCJbsAFyOr3mIsFqi6bkVpVtfMdt
-         Ns9doqr1SV0i7UPmUd9+Rds9TQWu7TREpgz6fSz4O4nOj5PIVnr9ZEyFvH1C2PTfiGIv
-         6EcUx4ktMTsZhw1pkwkPH5+ghK5CNi3dmGd2B+OuG3Id0gKqNngbj6LDzOLIPYhUypPT
-         kBo7mt3u1VQgPvwzE6YycuKTfA3iI1yzBMx8AGyKrUcbozEy/mlSr+UwTOp02JmEfKdB
-         X+7w==
+        bh=8iTVLsX0IyhZyGA0tlaWc8EPI0Po+N+Pc3LJ011FoJA=;
+        b=y4xkRFEYB7O1txQWHCQvElAWtxcXAEImC45VEG7EKbNGwrzGsEsRAz5hFDpfCtLEAo
+         piYeSKpEcEKN/6ff2H7dApFikglOzNwkINwiJ4mOnCOHn1y1i4iL/sVvbHr8FEG2PGLV
+         fQZzTiPeWAw4WL3jI7GGvdBH1TR6StheRQ+VadoHTMlXoF1qp8KrqgE64Fj8ri8YgaD5
+         92PwqfR+tEhSlOp+NnhBesba7+krtsLCsLMqjEulbYc7SXWuup86VzDSG3HNhffdAtaC
+         cu+EPquxnFr2JeyfaAh53Jbu+C1A31jBiJ2EWUWhO9l4jQHYpuNYRTyhYBq0oLk8cxCx
+         m6Bw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797527502; x=1798132302;
+        d=1e100.net; s=20260707; t=1797527506; x=1798132306;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=VgeCWe6I+gyvfrPXaJKOzteo3sjtOgODMCRWdnTKc3o=;
-        b=gGtAJO1I/vopgh4B0OFOSc0J8boPhJQVub/LR1MTC/8PQPqo5YWMGemBFW3RK0Clq4
-         qsQ8MeiiwZE3hYp7lV4/GAT20AvvXma4ovdxUVWZNculVV5fL5MEetZlkX892H6kbmoM
-         Ik5rZq4/+89Z7QBPLE7EGRDWbbdXAv5AGNyRca6zZKoynze1dgGODs5ezBdj/b/IJLWW
-         aRlmi/QH/UfolzTCXOLTq5iEk/UcFGmxNw/M6eCGwyecmL5BtiEp2ulzII2s9hICVgAQ
-         KMclpcFiq3156p9Segq1l6KX6bb08O8zIGLCbUAB0d/qRNV3r6ynXn65Zjd7sDrD7Hkr
-         Zzyg==
-X-Forwarded-Encrypted: i=1; AL+hErFVgTljDUL1xrGwzutMtRlPINbk2bQvqlXxTKV6mjtgAK6TA62hozWOzplfve1Rug/Zkn2EyIw5kHHgjpnGXNU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGxsJGEwl5zmujmGxVyLFzZONdTrKuOFlaM7nIRx70S9yr0RMZd
-	lsdhObS8SFwD7GKa1t4bVPm+adKRJJHXdbQDflJLUSGgO8C3GEM6rQBv
-X-Gm-Gg: AZFdTZex38ggMk2ctwL2Gcq4wNUQw1rZa1hTitk+i9R1Nviu0mrJ6T0vxVWU5UAlYTl
-	ODn48IH/i+fBRwSwqehBzFEbua66gcXX8qp+2L4KgrPgwDnueQuRyMnqgG/ebLQLFzfx80rWcJ2
-	chYvXcDRvUxIpxJltwCMFycETKLcr2wjyoOj+0VDv4+Jw/vYJ5oSW4XFsWCkRI4zKAi3o6bAicg
-	NLHKN+uPV2wNaZn9AhKfxjeWBvDfRbTyo+XzTsygTYzX+vW+tSW1ltyyuYxwMKcPjxR9DRK/+73
-	8dHvjzjEofm1pFb6zO8n8nrPSDAky5TiY4UoIgUOxhSMGXAz4gYqGp/xA1fz1FvWe47QgutEfsY
-	o5we5NH5tLfkFppILgXmw6w/1stGeFMCDWjT5wKou6DaqFD1q5TvkvBpj9+XRVJ2lnpn3/v06rp
-	SL874fE5m4b++4Cd8gid6CoIiH+GtpKUiFm3KJnNaNmYTigszei9JgM8NeXEMDjyatkGapd5WHl
-	Cm5wUg2Vy/iVBI2oVpIobxoRDWEsVO8AxhkzySxDdu5x1wH4bHj3amND1mOKvPFdUZ1JbDIxP4v
-	rB8Sv2LWI5XiCoQKX5MoWpyibVmjPsu03iGcsgkujiJS1e2wJVHJA0pAuTluaNpjCT/F40CsVxX
-	FGDoJvnvN1nrzRtAKQF4XNYfWvPoJeWgqV4LJcQ==
-X-Received: by 2002:a05:600c:8283:b0:4bd:867b:6955 with SMTP id 5b1f17b1804b1-4bd9e0cc2b5mr48694765e9.24.1797527502172;
-        Thu, 17 Dec 2026 09:11:42 -0800 (PST)
+        bh=8iTVLsX0IyhZyGA0tlaWc8EPI0Po+N+Pc3LJ011FoJA=;
+        b=LIFvc6olrfgNJKlOEqV0r9AkmcaeHR/SeDR4wnBQEFU14+ar0oEh7Fg1ydptLY2lD2
+         PlPzzWR614ZdtiSX19HHEDqv8N0pCkPUSNxsI9UO3j7bJo2OWH94M0ElYh5qJe0Lwsc+
+         n4KKd2du7iELqpCjO1aEOemrymTjelpmUpmDHQqHfu9vyGEIuWmhropm8uGU7x3P4Ayr
+         vlTpd5kUtWUN1vX+rncZLqxxftdKrlTYXzNFm8fvgnPH0ItEPDcVaq7KW4Oih8rsAddD
+         4PaePz3TKil8swK43CjNY0pSLznyCh/lGrlD/VkbQCMNC/dPEQJTIcyMmSLx1mr1WRUo
+         54+w==
+X-Forwarded-Encrypted: i=1; AL+hErHsYZbfeCFD/fm0uKTLizBHBEkn3kuCRC4Kmi4inRo7+Y3+Zn3uvN+t7nhmBK4PpHM9quK4Xyyhgm0UNJX6m5Q=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHGBBkkwC/Rxk/xFxLGFIr69ujOgGT+7jjfrvV7e+0wrWznjrih
+	AgeBQqqYDAWmiol1nrp66EW29qXaIetw6nM3+aJNhqpM6qWqCYsDW1Vf
+X-Gm-Gg: AZFdTZcW06o2bqrjcFJI89z0XiAhdQHpVSxNEJhEuZ2lG9TZ9+y3tuMGKsyJQIzHQ0r
+	l7H37zObJnbcJzctttUHaH87mxYA736IWQIOsDuLPIdvANRtzCyxKr6kxBkMligwyOP30XbByHO
+	Hkh15NTidC8xZejakvxwHbtHVUCoH8WF6rrZWvXhQzqedZdUHmMCYdov8doIdspu+9HQBAxrble
+	UusfHJz2BneufZ+Xyb/MYVSz/vKz8YXOdTdPhnIMIpGVTe1KlDikySt38xFfKQGGL/hOOAo+0u8
+	o7CR/UbQDOBM9mYXEqHVZCQDejX+SfGz00R/zna4z0b7pbPTmAxA0HvrNv4G/uxfaQUxFmYCUUY
+	MZeRgrKbczdPNerk7979Z63ozVUtOSkDhFepRwy5yLdJ8/CqlnfluTctQgUatRxy4RZNEhZFrAJ
+	MDzU/2evO/QqBTNpzBKC9loId+8tO9FtiswZA1x0QBpUahKSv6je645tYIf8cvuKZr01RsZ9c0q
+	ylwskubAd6iXldYYB9ZhnV8gkpH7+Y+4A0omR7nLJhCXvoN+gSPYBvENSiIxxQQR5kbqbtGumgy
+	CFQpRODN2hl5Sa6VzlNPjEtnqjkt4VvnfLKF13T5uWhzNwEjcKgvI6dI0E3UNnirnOh4DghdBzn
+	vQjPBLw7nfzHwNxrNnA==
+X-Received: by 2002:a05:6000:2709:b0:4a7:a8f:5297 with SMTP id ffacd0b85a97d-4eb8483ec17mr7223992f8f.19.1797527505876;
+        Thu, 17 Dec 2026 09:11:45 -0800 (PST)
 Received: from sagge.tailf1e5a2.ts.net ([2a01:4f8:1c19:6102::1])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ecb42d4653sm2896567f8f.50.2026.12.17.09.11.41
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ecb42d4653sm2896567f8f.50.2026.12.17.09.11.45
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 09:11:41 -0800 (PST)
+        Thu, 17 Dec 2026 09:11:45 -0800 (PST)
 From: Christian Sagstetter <christian.sagstetter@gmail.com>
 To: netdev@vger.kernel.org
 Cc: "David S. Miller" <davem@davemloft.net>,
@@ -91,9 +91,9 @@ Cc: "David S. Miller" <davem@davemloft.net>,
 	oe-linux-nfc@lists.linux.dev,
 	Kees Cook <kees@kernel.org>,
 	linux-hardening@vger.kernel.org
-Subject: [RFC net-next 1/3] net: skbuff: Add skb_peek_data() for typed access to linear data
-Date: Thu, 17 Dec 2026 17:11:12 +0000
-Message-ID: <20261217171114.1457818-2-christian.sagstetter@gmail.com>
+Subject: [RFC net-next 2/3] net: test: Check skb_peek_data() at the linear data boundary
+Date: Thu, 17 Dec 2026 17:11:13 +0000
+Message-ID: <20261217171114.1457818-3-christian.sagstetter@gmail.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261217171114.1457818-1-christian.sagstetter@gmail.com>
 References: <20261217171114.1457818-1-christian.sagstetter@gmail.com>
@@ -108,47 +108,68 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Casting skb->data to a header pointer leaves callers to check the
-length separately. A check against skb->len includes fragments, even
-though the pointer only gives direct access to the linear data.
+Use an Ethernet header to exercise a head one byte short and an exact
+fit. Add a page fragment to verify that a complete header is still
+accessible, then pull one byte so only the total packet length is
+sufficient. Also check the return type and that the peek leaves the
+data in place.
 
-Wrap skb_pointer_if_linear() at offset zero. With
-hdr = skb_peek_data(skb, *hdr), the size and return type both follow
-the declaration of hdr. Callers can reject a short or split header
-without copying data or changing the skb.
+All 32 net_core KUnit tests passed under User-Mode Linux.
 
-OpenAI Codex drafted the helper, kernel-doc and commit message.
+OpenAI Codex drafted the test and commit message.
 
-Suggested-by: Kees Cook <kees@kernel.org>
-Link: https://github.com/KSPP/linux/issues/140
 Signed-off-by: Christian Sagstetter <christian.sagstetter@gmail.com>
 ---
- include/linux/skbuff.h | 15 +++++++++++++++
- 1 file changed, 15 insertions(+)
+ net/core/net_test.c | 32 ++++++++++++++++++++++++++++++++
+ 1 file changed, 32 insertions(+)
 
-diff --git a/include/linux/skbuff.h b/include/linux/skbuff.h
-index c609cafc7..704f62a72 100644
---- a/include/linux/skbuff.h
-+++ b/include/linux/skbuff.h
-@@ -4390,6 +4390,21 @@ skb_pointer_if_linear(const struct sk_buff *skb, int offset, int len)
- 	return NULL;
+diff --git a/net/core/net_test.c b/net/core/net_test.c
+index 80b41a2b6..86f893063 100644
+--- a/net/core/net_test.c
++++ b/net/core/net_test.c
+@@ -1,5 +1,6 @@
+ // SPDX-License-Identifier: GPL-2.0-or-later
+ 
++#include <kunit/skbuff.h>
+ #include <kunit/test.h>
+ 
+ /* GSO */
+@@ -1928,7 +1929,38 @@ static void alloc_skb_with_frags_test_tail(struct kunit *test)
+ 	kfree_skb(skb);
  }
  
-+/**
-+ * skb_peek_data - access a fixed-size object at the start of packet data
-+ * @skb: socket buffer to inspect
-+ * @obj: object type or expression, as in ``hdr = skb_peek_data(skb, *hdr)``
-+ *
-+ * This does not pull or copy data. As with skb->data, callers must ensure
-+ * proper alignment and reload the pointer after operations that may move
-+ * the data.
-+ *
-+ * Return: A pointer to @obj, or %NULL if it does not fit in the linear
-+ * part of @skb.
-+ */
-+#define skb_peek_data(skb, obj) \
-+	((typeof(obj) *)skb_pointer_if_linear((skb), 0, sizeof(obj)))
++static void skb_peek_data_test(struct kunit *test)
++{
++	const struct ethhdr *eth;
++	struct sk_buff *skb;
++	struct page *page;
++	void *data;
 +
- /**
-  *	skb_needs_linearize - check if we need to linearize a given skb
-  *			      depending on the given device features.
++	static_assert(__same_type(skb_peek_data(skb, *eth), eth));
++
++	skb = kunit_zalloc_skb(test, sizeof(*eth), GFP_KERNEL);
++	KUNIT_ASSERT_NOT_NULL(test, skb);
++	data = skb_put(skb, sizeof(*eth) - 1);
++	KUNIT_EXPECT_NULL(test, skb_peek_data(skb, *eth));
++
++	skb_put(skb, 1);
++	eth = skb_peek_data(skb, *eth);
++	KUNIT_EXPECT_PTR_EQ(test, eth, data);
++	KUNIT_EXPECT_EQ(test, skb->len, sizeof(*eth));
++
++	page = alloc_page(GFP_KERNEL);
++	KUNIT_ASSERT_NOT_NULL(test, page);
++	skb_add_rx_frag(skb, 0, page, 0, 1, PAGE_SIZE);
++	KUNIT_EXPECT_PTR_EQ(test, skb_peek_data(skb, *eth), data);
++
++	/* The packet still has enough bytes, but the last one is in a frag. */
++	skb_pull(skb, 1);
++	KUNIT_EXPECT_NULL(test, skb_peek_data(skb, *eth));
++	KUNIT_EXPECT_EQ(test, skb_headlen(skb), sizeof(*eth) - 1);
++}
++
+ static struct kunit_case net_test_cases[] = {
++	KUNIT_CASE(skb_peek_data_test),
+ 	KUNIT_CASE(alloc_skb_with_frags_test_tail),
+ 	KUNIT_CASE_PARAM(gso_test_func, gso_test_gen_params),
+ 	KUNIT_CASE_PARAM(ip_tunnel_flags_test_run,
