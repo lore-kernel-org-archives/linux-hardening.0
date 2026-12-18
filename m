@@ -1,59 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797624583;
-	b=ektzd1/NJDaUfyaCtvYVpYMkNGvj90980MpmJE3bmdWekP2BNvQQ2Ra3scvyNZnX1dZN
-	 fgE0iXLmUs+gh0rUEGa3iOkoSGpZa6ZcN2x6ZbDP9R9XucTC7PkwoWr2KAl6QEkNxWDXH
-	 QmGlyZFfAmZ3kcl7LYk6wjPqjWeFDgHpS1q7KeKrThkSOJK7k96pnAHudiDpsV05EgMW+
-	 8fDsPQYY8D0Qfx8F3bP0qiqGuX10l4wbdIeoDqqYHnQHczjMgDOX+M93FGuVoN2UTMYuY
-	 tR9bntFuWZc1GVTG48pgoM5Gt7oFGRI2v4UXECpjWEHiTAKWDVIL204y5vEQqfQaoIw==
+	t=1797625158;
+	b=C3HCqgzUc+ISJn/EzoKN8mGPGxF7ou05c38ruuA464iG2fUtCLdEwwketiW022075HOm
+	 g/lLfn8dx5+uRgNj7F8a+ISdC9Bd2JRWKab22WVU3FwOr0oltL3cy/0mubIv/TJ+PgREZ
+	 zeD4rPzRZPGpwApRFfMYE9h9sUeoJSlHLLgUgWxkroNDb8JQaLms5RYE0uqAy/Cbt7oZc
+	 O7amqkvuPfcwBXGHK7x56e0yMJiVrymgiPkmDHpBSUasWNHhE6TZNH1Cr2NJsUsTHSGel
+	 WypwuKMTGMOV4WRIYkd8s/7U1a+jDmsEJOdDYNZrss9zLLmmErTUyDzZPasl5NeLlSw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797624583;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=+NpIrtjyVKrsH3u6p+B+L1uUALSsXW0dU6xvtzALwbY=;
-	b=daMSK8mcjEYUTFdEzgeOH8dN2Spj6j+d4AZ8tJUFiqajOw2gJLiupwvKPpMBaDeKOpAa
-	 B3kPRC47+FTSEvim7NltRnLBLuUIuk+fcN4PQktWpDgJ6uGFkSfsdxcYWWhv4euFytbMg
-	 l2qmu9iS2X57z2t89nbx7gE7syeLSOydmQpUnTcaygHnJePGe58mH+YucyzUHAPz+qgIQ
-	 tJeQDYksrYdrGBRvS/xkUjXZMU+Lh0wZZBvcMWYYt921YpLcFdoonsqwBTUakRtIWQMos
-	 9iPyGZyM4YECWpMidpOYe0f7nkUAiIsi9DyMv6AcpxlVcCZSfi5ZaUASdIq6i2RxJ9w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797625158;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=TFWf9KAPw8OJBRED69pIYNAcozzCV4hRFjjIewFanwU=;
+	b=38ODlDVui/Fp8dbnOaIqphEWzFy8D4YW4xvlC9NEdin4kCOH3o6KLfALlljLQ5tpOqhC
+	 tNYzkh7IOTDD7VD1eAMAbAIUZ+g+r5fWsdCPLPkggtKojPJ0sN3MHXtbBG5pvnyhzNvoc
+	 dQ10OjB5tO/w95CyG/FM8hSTAqi0Ug6i5RmGrOduRGSIcaYmzQwSWEM+7vpSrv2c6JPG8
+	 msVlCuqs2pfIndhqLK+wuwdIj1sMIdyjKdyK8D86s7ApbyuL5DxJriMNW8OYVJQcalhS0
+	 nekM76sILut3rrTmCjxUj/jRnKy3lx3cmIky6tUpMp61bEHhBY38GBOhkK5fWuaX0VA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dMYzZHig;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xmWzE8zE;
+	arc=none smtp.remote-ip=209.85.128.44
+Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5B6A606A32D;
-	Fri, 18 Dec 2026 20:09:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA24E606A333
+	for <linux-hardening@vger.kernel.org>; Fri, 18 Dec 2026 20:19:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AA24E606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dMYzZHig
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 558501F000D9;
-	Fri, 18 Dec 2026 20:09:43 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797624583;
-	bh=+NpIrtjyVKrsH3u6p+B+L1uUALSsXW0dU6xvtzALwbY=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=dMYzZHigkczxwTSK7T2LokZ8C7+vg8ZBbJYckLtDC59rh/GEf03AHPjpxGVVjpXof
-	 fMm+0C1j75fgWnXy/uZT3JeT335BMywHDSYmQ0qpfK0Kxs8rhDJoeUq9W2iQ0E5KE7
-	 MEOXl64o0bQCme76jFJdYjhUm6/4qkI0zfGLFgT3sKrHqR137iIPeT3Q6ZTMXKw+wI
-	 COAfZSAPSRsvfQBo0UwWIdHERqQ5Lsfe9A1PxKHk0doApp+KMYF/PxxvRtfIzZ2zON
-	 Kl496c+NaAhDvl3i+hmkBoxKcFo97l8lmLL95fi1NruItbz049gMnW32mb/P97ZGH8
-	 MkAkgdmkSnEDA==
-Date: Fri, 18 Dec 2026 12:09:43 -0800
-From: Kees Cook <kees@kernel.org>
-To: Dev Jain <dev.jain@arm.com>
-Cc: Matthew Wilcox <willy@infradead.org>, akpm@linux-foundation.org,
-	gustavoars@kernel.org, linux-hardening@vger.kernel.org,
-	linux-mm@kvack.org, linux-kernel@vger.kernel.org,
-	ryan.roberts@arm.com, anshuman.khandual@arm.com, david@kernel.org,
-	urezki@gmail.com
-Subject: Re: [PATCH] mm/usercopy: harden bounds checking for vmalloc
- allocations
-Message-ID: <1797502807.8f2bbd6d71668560@kernel.org>
-References: <20260722142936.3287702-1-dev.jain@arm.com>
- <f3db438e-6cf7-4ccf-bd4f-379c549d1e9d@arm.com>
- <amXldUo3LfIGs-zs@casper.infradead.org>
- <0a312983-3d63-4d60-8ff4-d53dcfff7819@arm.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xmWzE8zE
+Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4bd8494aa62so20476325e9.2
+        for <linux-hardening@vger.kernel.org>; Fri, 18 Dec 2026 12:19:17 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797625156; x=1798229956; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=TFWf9KAPw8OJBRED69pIYNAcozzCV4hRFjjIewFanwU=;
+        b=xmWzE8zERMgUkWhvNhEJmBHFQ1ZBuKrU5vtjMURjW/dQax4XZ/B1jGPlnpL/xXgJLC
+         JdKBtAT1mOi7Fl2CXP+im15892qvv6b1LL+gozymLWzonBlNR9myiAVah73NiLf5gu2Y
+         F8KZBd5uwA6pxJdvnoi2xzX2tY0KbMmdIarNdf6uDxfnH+QhpdS8mgi5I2ZV8+67n10Q
+         MG7lghmEW6I277NeHqY+J9wYEh+F6mbmiljpATpf5Mg0WxAn9lVWts54NXcBaPMAI+LB
+         FmLIr+fipXM7Inw0nBJBYeIDhwmky7pEazWQkFJQ+/EJNN/xinOwhzzR/k649k+iYl0C
+         Acog==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797625156; x=1798229956;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=TFWf9KAPw8OJBRED69pIYNAcozzCV4hRFjjIewFanwU=;
+        b=tEVm8MWTQT87HlxZUkyXmXNnvFSHtJ6r8j0LA8eOpcT1+QdSLRcDGWczDN/1dfXKal
+         4EmUmg0lCQcElBmvjDwKlm+cbJvobVUJdAFWcF/M8UQHD3MvUeIahvH1dfBha95DACbq
+         iXZinrHrtmTj0aUvaFl+24aEtXMjRxuUias3P5S4ww5wB/OYSMlKlKnnPI+5cV0SuuL0
+         1ZQo7dJIeP9jRlqREsBO7Eti2ELENX7TynEo4OLkJKibAMr44qU+wR/ntcz+fcnO8LK4
+         e5gWVhuNHGHnNRoMm5RBlAt4VikuokmT1eimO5BQzi/rF4Y6Y/eCNJkykBiGvFcOKF0d
+         mCKA==
+X-Forwarded-Encrypted: i=1; AL+hErHoGfUGq+CFTg/JGcEBhltiR8V2OHTprrKqGXZ5xrJYA+MenDpLYUFuzuH6qT2dUi7S3dYAsnHLEMiRRD/qaVE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFPTfz85dXykpwU3tZXitbmwWTnTKNKM+FeP0usgqetAUuchQiW
+	icVa65YjGg4zL1d7Ql6o+xFwdaQgUpeXRRf7amZjc2tCb0FKuHPsceX0
+X-Gm-Gg: AZFdTZex2FoHP0fb70nkoWIdwOHUmQnYyNDkDrQxmLvmYG+uoA59W+vGNKSgRk1ii/v
+	UzE38HiafWTB4zllu4YAdlZNhknpTvm29rQo+7bB/hgaWVsvSLb+U+COTEbmaYkj7mpLqny7dII
+	v7xuSm5OuJ4ZM1PTMEuAPXhUEqpg2ziAaH42qmmhJPobQT4kQaGFEbFgsiiWpRBFDL63k4enbqS
+	IldK8WaVxkCa0hMiV/Lq7BiFpX+matjGtwooVW1sEQwhkREsXmFEK/WEtNeV8woa2hpXlLKzz/r
+	YThV93cUvTbdQBAecM/tjfBi/3wMcvJOt1MjZj4WJGRrdcoXjKCQw+TTus1GSTebDwJMemNQFbP
+	FpZSAYFYD2pDdhsNqtEnMGJm6fBRAURUONyCF745/hW70tn+8V2+liZFkxT8YZapwBnE1g88cDc
+	ZkJIDiee7ZCRaIrao1JjBJaQsdCPJyv2L6iDyQK5HNBqiqB5rZJC4vBa2ZuGhNN7li2GdHuUYZZ
+	Onsg6oNwe7/rO3pkQCgMe7Z6RwHDXh12eC4jTdBelrgzXXCEGSyziU0ZndE7XEJBlf0jUU4wnc+
+	dRSadZ/Ubzk1XkPvGgb6NC3Uomb/TjtR3y9cbyVl4ANFmPXvPj9rK2L7I6vw6cr9wAiBccl0y3a
+	U2ALQ0NiYGKNZ6mCS
+X-Received: by 2002:a05:600c:4689:b0:4bb:7757:fe6d with SMTP id 5b1f17b1804b1-4bd9e0aeddemr119600745e9.11.1797625155740;
+        Fri, 18 Dec 2026 12:19:15 -0800 (PST)
+Received: from sagge.tailf1e5a2.ts.net ([2a01:4f8:1c19:6102::1])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ebb679bb54sm15391044f8f.49.2026.12.18.12.19.14
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 18 Dec 2026 12:19:14 -0800 (PST)
+From: Christian Sagstetter <christian.sagstetter@gmail.com>
+To: kees@kernel.org
+Cc: netdev@vger.kernel.org,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	David Heidelberg <david@ixit.cz>,
+	oe-linux-nfc@lists.linux.dev,
+	linux-hardening@vger.kernel.org
+Subject: Re: [RFC net-next 0/3] net: Typed access to linear skb data
+Date: Fri, 18 Dec 2026 20:18:41 +0000
+Message-ID: <20261218201841.1956792-1-christian.sagstetter@gmail.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <1797527797.ba561d51f620b906@kernel.org>
+References: <20261217171114.1457818-1-christian.sagstetter@gmail.com> <1797527797.ba561d51f620b906@kernel.org>
 X-Mailing-List: linux-hardening@vger.kernel.org
 List-Id: <linux-hardening.vger.kernel.org>
 List-Post: <mailto:linux-hardening@vger.kernel.org>
@@ -63,40 +107,25 @@ List-Unsubscribe: <mailto:linux-hardening+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hardening+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <0a312983-3d63-4d60-8ff4-d53dcfff7819@arm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On Mon, Jul 27, 2026 at 12:33:49PM +0530, Dev Jain wrote:
-> Trivially I can move my diff below the existing check to prevent this.
+> Some 20 of them also pull the header, so could you add a typed
+> skb_pull_data() as well? Bluetooth would be a good first user of that.
 
-Yes, please. :)
+Thanks, Kees. I added skb_pull_linear_obj() in v2 and used it for the
+ACL, SCO and ISO receive headers in net/bluetooth/hci_core.c.
 
-> On 26/07/26 4:16 pm, Matthew Wilcox wrote:
-> > My quibble with this patch is that you've made this more precise at the
-> > cost of making it more expensive.  Is the extra precision worth the
-> > cost?  You're not running into anybody else's allocation (ie these pages
-> > are allocated to you exclusively), so I would tend to think not.  It's
-> > like calling kmalloc(93) and then accessing bytes 93-95.  It's out of
-> > bounds, but they're not anybody else's memory.
-> 
-> I hope Kees can jump in this as I am not a security expert :)
+The existing skb_pull_data() takes a byte count and checks skb->len.
+Since the pointer it returns only covers linear data, v2 checks
+skb_headlen() there before advancing the pointer. The typed wrapper
+then only needs to supply sizeof(*hdr) and the return type.
 
-Apologies for losing this in my Inbox for so long...
+Sashiko also pointed out that skb_peek_data() didn't make the linear
+restriction obvious [1]. I renamed it to skb_peek_linear_obj() and
+documented when to use skb_header_pointer() or pskb_may_pull() for
+headers that can span fragments.
 
-I think it's worth it. Nobody else owns those bytes now, but vmalloc()
-doesn't clear them unless init_on_alloc is set. They still hold what the
-page's last user left there, and a copy_to_user() that goes too far hands
-that to userspace. With kmalloc(93), that's 3 bytes. Here it can be
-almost a whole page.
+[1] https://sashiko.dev/#/patchset/20261217171114.1457818-1-christian.sagstetter%40gmail.com
 
-And it doesn't look expensive to me: only vmalloc'd buffers get here, and
-find_vmap_area() already takes a lock and walks a tree for them.
-
-Can you send a v2, with the LKDTM test you mentioned? If the mm folks are
-okay with it, I could take both via the hardening tree.
-
--Kees
-
--- 
-Kees Cook
+OpenAI Codex drafted the changes, tests and this reply.
