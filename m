@@ -1,58 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797618944;
-	b=x38Nf9TydbB17U98f5M+m4pTU51LTpF5Kir4U4+jG6ogT1UqruiVYyMwCMhGqEMfk75q
-	 BdBPt645EfVBnoEOg90upCsiUa9OVngqfT14PgXt+bNNMDA0zQsc7J0kuCNWc0AhoTCYH
-	 3lLcyOEZg5JPAHdDSr7vi6JA5cuL4NtLJOXtThz0boEzUo809EZOR6ippExZgrhSPIinl
-	 fkGxKRyDaUA8mIvDPgRCduTgiatIDCBhXt0k+1ckooPx4yQ7CmPgklC3vCWaia1ewRjiG
-	 ApVl+iowiTT5eXE8AYu5vC0WAlYUq/9FqD+mxqtjMnaRxv5xAHrC75SAJBoqCoPfSEQ==
+	t=1797619309;
+	b=CqqWaIFTg5lbAB1fjxjs7ZBIFMWc0/gIkeraHdq62piligcYzCpgFVgcSLDQqJYAjA48
+	 9rJr7CHC0qCv/cHlEgdpHYPCJtC9KvhpKwmJp4QAqeQAZzjeBJ2ZoI011RKFbX+dAMh7P
+	 OLBcKSJYkExEYr3wuO+Ltg5Vqv5+i3zZnIUUyjSbG0qi6smoug6B8Cp5ONgUmyVjRgUkP
+	 rT2tPg0khie5twG9ZZVmbQX1/5Sq2Ui30zavkrQ2BvWIo0zdMMYQFGvbV6iryKej4pD14
+	 p740oT1gZtggzltDofqLRKQ8yLK6JArD9/fA0o2zOWCSaJmTf22ns3SKUuaqmvdw3DQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797618944;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797619309;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=V5BLerCb964UPAOONMt7E+5ogE5KzqUga/BdWfvUqso=;
-	b=Kf6/lL4x3s/Bqr0gYGKLSyITKYTk4oQqdxaQkMNWP3H/O5NYdF93GqiDeXlXXzKW+6Jn
-	 KLfzDfMVDyg3qEqHD+IaSnIxJc6BoYCp5AWFxk/IPZk0WLYCHg4cEycXduE2Im9ipGNvc
-	 QChksGDkjLd3fHGd1YDjLBqWWQjSkohHdnEtBzyTzJAvoqUGoscrnNOyeMp1zi9xKeRS9
-	 xJ3lWVs/+sKUHOsBQmcIcFZ/T17rTOMD49Ld7pYOIm8GAZnNckfXzhYAH4ovd+5OqSHU5
-	 Up8E3LZRNPCAB0DnljKkf0lbEOJbjTAVnD+rcFcLWUHd/XO6vcOcf9satMSYWRrMzsA==
+	bh=5feq/n8n4qKKIOAVYtVHUSA6T/cg6i+XeldQjCt2dT0=;
+	b=FJfkc/RfKM/2GX5Ldkm4zfQucfYWpi9oieZCmZ+K2vqIzqawNv5VvrdO1QsfEI2uVM2o
+	 GAsnDMJfUWqgJ2QQtE4krANpblyNCoExunRmMukGdI2b1QU+dWNoNyPHYnp10KB1HzB5t
+	 in8Ix5lhX7q1CMstqihF/W4hMz6ocV3ebJuSQ1eIPgxunuE2W6ZKU/yZegIfrcFrPiryO
+	 3J144jLSe4yA26B4BhUkt56j7VF4TJR1O0wOHX+QqgYMjZ7rcDUp8wa3ap+AUVEz9Wmjf
+	 kQBaDFDDjDwf4/tt+5TqVKqzZdg6Molc+CnICDvHpZXET+N+ZDAKEJT8SWthBC3PPVA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A3Lkmnqx;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FcbFhm2o;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79E53606A32D;
-	Fri, 18 Dec 2026 18:35:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1ABC2606A32D;
+	Fri, 18 Dec 2026 18:41:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A3Lkmnqx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1D9D21F000D9;
-	Fri, 18 Dec 2026 18:35:44 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FcbFhm2o
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EB1BE1F000D9;
+	Fri, 18 Dec 2026 18:41:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797618944;
-	bh=V5BLerCb964UPAOONMt7E+5ogE5KzqUga/BdWfvUqso=;
+	s=k20260515; t=1797619309;
+	bh=5feq/n8n4qKKIOAVYtVHUSA6T/cg6i+XeldQjCt2dT0=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=A3Lkmnqx9x0ULNJypYfnokiML3Gz+OH85wfKqkza5iKEz0DKcMi184FVZapwbYutP
-	 QjKnL1j98Ens/WJe08ds2YcePrOJI/3urwjmoRpyNUm8VGFzOA2peVgQn6qpFabSfV
-	 2fhCQhSFT0eLp/YGVJXHLlHpJIGDS4ou7VSrf0x1faUjsTVGOjWxzzj/L8LjmEyf/D
-	 iSyg2CnNMEuTCvfozJvTyb4eDqSY8kMlpb6KSHCc5ozpNExaJujEw4XJQzObKfLum3
-	 sgQXdazsXk4sbdaPg575xFP5QSAhGZ/bcv+YiqjOqwCD0tSrgMzjSesUTP/NqO3eII
-	 Cqf3ELX06njoQ==
-Date: Fri, 18 Dec 2026 10:35:43 -0800
+	b=FcbFhm2oiNB5XCldhRBoBh99ABl8akanX6KV5vmO1vEHIz99GMxDP0sVE9aenL/RG
+	 KVEOjHaTEPVkjwt61sKKL+SoejGnYsHAUFVv22UlvS/kbZIEQNLfIrjAESMeg3s9Xj
+	 nVC3SD30NlmMH86VtdzM8R+l2n89a0ZU8fk+e0UuFmLHuwSpqRRZ9D/VDXCI7c52HE
+	 hMRY7r7i6Mf4+HdutI3tSY4BJTI0STGqRuLrL3zUGmaL7W0ebAJbZorcGkLYwi8P+q
+	 pl6CTAQpA25vPlELYKH2NVDZma1qwlxjtnQ5h5XfXS6B26/DaYHmIsngv5SjJ1N4GB
+	 Gx3SQdfWRmOrg==
+Date: Fri, 18 Dec 2026 10:41:48 -0800
 From: Kees Cook <kees@kernel.org>
-To: Iurii Trukhin <yuri@trukhin.com>
-Cc: Alejandro Colomar <alx+linux-hardening@kernel.org>,
-	Andy Whitcroft <apw@canonical.com>, Joe Perches <joe@perches.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	"Gustavo A. R. Silva" <gustavoars@kernel.org>,
-	linux-hardening@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] checkpatch: add vmalloc() and vzalloc() to alloc with
- multiplies check
-Message-ID: <1797502807.108f731726a44d81@kernel.org>
-References: <CAOx7e9K707oLMN94TC=FBBZYKnwACsN-8mDVjsL+N+BBCmWTOA@mail.gmail.com>
- <atXD1bP8NqDfnaoE@debian>
- <CAOx7e9J=HPvJem1fcD6coi=wQeBLUzsGiuAyLWToq0y3aqeh0w@mail.gmail.com>
+To: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+Cc: linux-hardening@vger.kernel.org, linux-kernel@vger.kernel.org,
+	Andy Shevchenko <andy@kernel.org>
+Subject: Re: [PATCH v2 1/1] string: Add missing Return sections
+Message-ID: <1797489676.e67c86a2087786ff@kernel.org>
+References: <20260714193557.868356-1-andriy.shevchenko@linux.intel.com>
 X-Mailing-List: linux-hardening@vger.kernel.org
 List-Id: <linux-hardening.vger.kernel.org>
 List-Post: <mailto:linux-hardening@vger.kernel.org>
@@ -64,16 +58,19 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <CAOx7e9J=HPvJem1fcD6coi=wQeBLUzsGiuAyLWToq0y3aqeh0w@mail.gmail.com>
+In-Reply-To: <20260714193557.868356-1-andriy.shevchenko@linux.intel.com>
 
-On Mon, Oct 19, 2026 at 02:30:08AM -0700, Iurii Trukhin wrote:
-> Kees, would you prefer the typeof() change here or as a follow-up?
+On Tue, Jul 14, 2026 at 09:34:56PM +0200, Andy Shevchenko wrote:
+> Address both problems here. Choose Returns over Return as it will be
+> less invasive change.
 
-Neither, I think: kmalloc_objs() and friends take a variable or a type,
-and use typeof() themselves. So "*p" and "typeof(*p)" are the same there,
-and your v2 doesn't need to wait for that.
+Sorry for the slow reply! I've taken this and sorted the conflict against
+your patch that groups the zero helpers[1], which I've also just added
+to the tree.
 
 -Kees
+
+[1] https://lore.kernel.org/all/20260422155824.769913-1-andriy.shevchenko@linux.intel.com/
 
 -- 
 Kees Cook
