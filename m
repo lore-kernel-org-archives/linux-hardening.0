@@ -1,85 +1,115 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.99
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797622892;
-	b=2uhM6JYLnd9k3wJ4d5t6UStVpDJRi+SBjatqwAp4zsaCX7q4+YkQXEBwUlO0Yx9fXUtp
-	 JwSk0zwGmIexHVncIWPA24VHY3EJEZbXfDq3zggJ/PbJETFet9jleEXhiXEWypWEaeGN0
-	 xueD1/EfuRHR1CiePuCh6ZlKWKdMzG6Nq1HfXbjPIjS9O9zSp0LnIz5SuX77h/G8OO7R0
-	 6j8LpEjHDFO07x2Sfrn7B1VHD3mjsGVRCE9Xh/1Zc9E7jGvaT+OBqrgYX8FAFxv3koi5l
-	 HiFYu0nrAlymo57njLQHwEShap0oybQ7g38usm4vnyRe8Ugq03eZI10/XEgkOttEeqA==
+	t=1797622986;
+	b=Sr9MP9U04poYmQFepbWKHZW/FbSOogtNIQanjpO998Hi0I6mYK3emEYkUfRZNtw4TQDU
+	 xBprdNRVqFAh5UxnNv5yI1FMo66T1BAmXj18bYpen/FEDHvB9ObyErIw61lmWWzWVg8ga
+	 c7//u3HllRtJeKfx+c39MjPK62E+vOH0O8qM/KmrDhb1A3cL0RL9zc+1Rx6O9JoqZG4kL
+	 hGlRnXL44wIGImmkBdbqAA836e/U171LB8J2X3NW5YDppaSrsxVnYcLFd02mtLV1vq8K7
+	 IJz2yC+KYAdbVb+djw7rOx8yFREfkbjbkXLOb64W8HKqUEomHrfaqFEI/p7PdD5GGFg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797622892;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=uJpL5aA/mnRn4IFe81f0yB8eYQi7KVhr3sSZetUN9uY=;
-	b=aTV3k21Joc1o/Bcy3KJ15x8jztHFnXVzn5ios52w8FUNVGhULW01UIgDCjN1QzwkzHoo
-	 EpLdOxgxCtWA/RwRJ6sqssgyzy5R6tYJwHvO+RROuetdiNRaYm+FshFVQCici0shFSM1n
-	 1Lc6FPqZkMCTHdltA59GInmfHQh9vwxkiLst1IeJzpcYAeKYQ8njkfHUNasfS94sXAj58
-	 OYCZMrbZyGuSZ7eTQ0f97B5bb3Ks2JWQODfowXlNxVGh63k8e2P67qS8UUlBBGfCXWYOG
-	 ZIe/ntQdQ2OwM7HsJ2c/LTbjvQuuAJL/haDycMn7morLD1obncckmn6Kvx5WWb5CgEQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797622986;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:X-Relaying-Domain:
+	 X-CFilter-Loop:Received:DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Received:X-Received:Received:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-DetectorID-Processed;
+	bh=fYuj6y42L9VbNcjMHuEa2s6YfJQHSsgPut8U3JGTrz4=;
+	b=kD4NT/ow9WpxUntza/tdA5b5N8ZzcfFvJBSJXsD0WsQiChFZ42tKxYSVo8YywgMhF/3Q
+	 1TP5qnYnLOfd7t4osrjqugHVwaahl1NzcGeVfF/+K0HalA6LsB2ab7zfKeyZgJZJaw0dk
+	 HzalbO1jbgUOOXQkHKJ2bpucYFnvyV/cAxym7N0shV5oGZ0GVCfNmzoVvYjwvHlkkoer2
+	 4cUOhAJwlSPpgc8oBrQUba3hF6/8eNIOFCvIZqXQh9O+DH4ZmVVHJTYPLvh6fLURdZiov
+	 wEisZNJJnUfTKO62ISjHgIvC981pLDHFvDrUBqf0YcNHe2WNXF3P5E4DPd8lFOca5lg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dtCgGesl;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=broadcom.com;
+	spf=fail smtp.mailfrom=broadcom.com;
+	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=YlL1+f57;
+	arc=none smtp.remote-ip=209.85.161.99
+Received: from mail-oo1-f99.google.com (mail-oo1-f99.google.com [209.85.161.99])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BCC9606A32D
-	for <linux-hardening@vger.kernel.org>; Fri, 18 Dec 2026 19:41:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BAF4B606A32F
+	for <linux-hardening@vger.kernel.org>; Fri, 18 Dec 2026 19:43:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BAF4B606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dtCgGesl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 720531F000D9;
-	Fri, 18 Dec 2026 19:41:31 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797622891;
-	bh=uJpL5aA/mnRn4IFe81f0yB8eYQi7KVhr3sSZetUN9uY=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=dtCgGesl0gTl4+rp967SUhKzJ7EY9AoikLd1Ey43T6yu3f8ygkxpLRn4DNztGryhb
-	 suHbxsgwE/MtPwbYlj+YgNVlm6k2+1tsYRTCkY6BWgk2dNFEmybPMPEoFafvuN0OB9
-	 gczPvIkOgF7QV40jTJA4c9cf+480ZV8sa8U4P64/qhjFnxxgFvaMwLbXXSc46QyKpV
-	 Ynr5yL2i0/i6bTo+CS+L0Ugb7UW7P+DT0xkWFA2KckaxWFa12xMdL1N07qFZkqsogH
-	 M5hHGycdJ0pHwB3J850uhrn6KjPfFWVGiSkIWsNWERuhFuiPkB1nQHGyq/Qx//45mX
-	 DW1OP3e3ZeGgQ==
-Date: Fri, 18 Dec 2026 11:41:31 -0800
-From: Kees Cook <kees@kernel.org>
-To: Jakub Jelinek <jakub@redhat.com>
-Cc: Kyrylo Tkachov <ktkachov@nvidia.com>,
-	Andrea Pinski <andrew.pinski@oss.qualcomm.com>,
-	"gcc-patches@gcc.gnu.org" <gcc-patches@gcc.gnu.org>,
-	"linux-hardening@vger.kernel.org" <linux-hardening@vger.kernel.org>,
-	Jeff Law <jeffrey.law@oss.qualcomm.com>,
-	Richard Biener <rguenther@suse.de>,
-	Joseph Myers <josmyers@redhat.com>,
-	Martin Uecker <uecker@tugraz.at>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Ard Biesheuvel <ardb@kernel.org>, Jan Hubicka <hubicka@ucw.cz>,
-	Uros Bizjak <ubizjak@gmail.com>,
-	Richard Earnshaw <richard.earnshaw@arm.com>,
-	Richard Sandiford <richard.sandiford@arm.com>,
-	Marcus Shawcroft <marcus.shawcroft@arm.com>,
-	Kyrylo Tkachov <kyrylo.tkachov@arm.com>,
-	Kito Cheng <kito.cheng@gmail.com>,
-	Palmer Dabbelt <palmer@dabbelt.com>,
-	Andrew Waterman <andrew@sifive.com>,
-	Jim Wilson <jim.wilson.gcc@gmail.com>,
-	Juergen Christ <jchrist@linux.ibm.com>,
-	Dan Li <ashimida.1990@gmail.com>,
-	Sami Tolvanen <samitolvanen@google.com>,
-	Ramon de C Valle <rcvalle@google.com>,
-	Joao Moreira <joao@overdrivepizza.com>,
-	Nathan Chancellor <nathan@kernel.org>,
+	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=YlL1+f57
+Received: by mail-oo1-f99.google.com with SMTP id 006d021491bc7-71dcdd1b8f7so1389567eaf.1
+        for <linux-hardening@vger.kernel.org>; Fri, 18 Dec 2026 11:43:05 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797622985; x=1798227785;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:dkim-signature:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=fYuj6y42L9VbNcjMHuEa2s6YfJQHSsgPut8U3JGTrz4=;
+        b=Wd7fQau9WujWd4u1WH57pa99LG5X/bSNTefo/eCDXmqKA2Ox73TvKJNgY2rmKwU0Af
+         jhp1rKc38aMNDbllR+KESVJCsi6jnu4MsB8RPoSB7WyDaEovVRNWOapz/hlr2wszv6U0
+         ydVri9WZdG3sitog5aWEQWavRndFSrurwhAf9b3y9QnJKqofYZ7Ku2FFIPBQjmnL1rok
+         RSnUAh0TDugMI86lKRZYsLLHTYo6K/LNjxBwpFWAOGG9TWhFmymvVA+dr0P8MCCny2al
+         WG8romrFF3qDgN7T1vJk1bk1atvqzBIMjAYlbo4yc6r8X/9zisiZk4oKFLwfmGXdxHmV
+         1gSA==
+X-Forwarded-Encrypted: i=1; AL+hErF13Y8qCCNuggVutpJTBi13+Jp0kfHjvJ3PtIFKJDrAaffatijqVwp5VRq2R1MgOB5Es7jviNOXlqfh/5jmkNA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHqee1CZPTx9SzaLlglEhzh0t1hw/Re/8J0lLbES5L4AZ5K1hNy
+	a/TSlShWivfwrmI2YqqtoM1m9l5zfZBx/9N6NkUoZqmqx/IaQOrjK0ykjD/nF+90otzIr4nvkFf
+	4nnBRv3YbWKc4V9QuSy22oNT1n0CpqHthhOB3VUbGcdMQlsOyEszYzQCRZc05pyPzZiJ+YwOn4I
+	AiXpAQmCpQb4rBX2SCg/GqxZOwE9Neg+5upsYxuX1kBp6xfku9YjT+5kpZ55B86ROuYz3y8sKJk
+	twQtrKOQWIfLYQp8DMX4zrQ3x8Oqw==
+X-Gm-Gg: AZFdTZd4r2HcBEiJBySO+pQ8NxCfuNRcHyrQGbRMZW5Lx99KmFL3kfdbtUIvVHsZ6FJ
+	G6wWOT8Rq2o5LQHWF/6ndJe1M4nHZfHe8sAPh6i6w2AHpM0ntMwVNAeedWBr41Iw1P+iXkFRIGg
+	c8zf6dZqVPBbxqac+CrNDCBZxdzqpLa9+j7xXHiVwHU9o8C6evl1IKzcTfW84XT/KZTx7jYqryn
+	z6vbZJb2HcRQX5z7Aitnq23teTeIUELwlEUn/l+K4JtheUsK/9Q3av7ggorVBti3omWJ7dF1d9r
+	KIuo5PYBGmt52WpP2EGUGI87/rFNI+R3eTygchsoUJeW4pprBixyu8Su2VAb0dSUcYrTbeMjbfQ
+	ap+nQktRgjlp3EPRtZxllaOdLLksbkykvcPIim4ShTcQ92+bXC+MYgpB0srC3s8kOGpZ+G3SkcJ
+	NPCr5nwQg05l2dUGk7OP882ruh0a0HINyjnI9xjYMoVrms0ng=
+X-Received: by 2002:a4a:edca:0:b0:71a:f390:ae4c with SMTP id 006d021491bc7-725e1d942f3mr4052158eaf.82.1797622984691;
+        Fri, 18 Dec 2026 11:43:04 -0800 (PST)
+Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-6.dlp.protect.broadcom.com. [144.49.247.6])
+        by smtp-relay.gmail.com with ESMTPS id 586e51a60fabf-506bc212df0sm255320fac.29.2026.12.18.11.43.03
+        for <linux-hardening@vger.kernel.org>
+        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
+        Fri, 18 Dec 2026 11:43:04 -0800 (PST)
+X-Relaying-Domain: broadcom.com
+X-CFilter-Loop: Reflected
+Received: by mail-qk1-f197.google.com with SMTP id af79cd13be357-94c92342b0dso331923485a.2
+        for <linux-hardening@vger.kernel.org>; Fri, 18 Dec 2026 11:43:03 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=broadcom.com; s=google; t=1797622983; x=1798227783; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=fYuj6y42L9VbNcjMHuEa2s6YfJQHSsgPut8U3JGTrz4=;
+        b=YlL1+f57ykyoNL69gLs1LRnGACkh54kEp+r1oFgXQ5RB+nRktnBIoH+1ev5VQCKIP5
+         U/YOT1yPo3ih3/RoDIAsIWNHtlBnnXkgrdlx7CyCyCWQujniWKQGrFlAzNF7YdYCvCqK
+         1sn2tTK2sJavtG20UmA/OyWL4kAt1w77Hwb/A=
+X-Forwarded-Encrypted: i=1; AL+hErHj3eqsD2sRsmjFE+k9jyQL8t2CjYqCCt2Nlpic7Pn+Dc9waY3sTb9qryiBu/g2zaB+p8f+mdnL4J7dRT7Iy7U=@vger.kernel.org
+X-Received: by 2002:a05:620a:298d:b0:94a:a844:53dc with SMTP id af79cd13be357-94f11149ce6mr1291855785a.29.1797622982523;
+        Fri, 18 Dec 2026 11:43:02 -0800 (PST)
+X-Received: by 2002:a05:620a:298d:b0:94a:a844:53dc with SMTP id af79cd13be357-94f11149ce6mr1291851385a.29.1797622982055;
+        Fri, 18 Dec 2026 11:43:02 -0800 (PST)
+Received: from bld-bun-02.bun.broadcom.net ([192.19.176.227])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-94e0e13d19bsm604741085a.38.2026.12.18.11.43.00
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 18 Dec 2026 11:43:01 -0800 (PST)
+From: Arend van Spriel <arend.vanspriel@broadcom.com>
+To: Mariia Nikitash <nikitash.mariiaw@gmail.com>
+Cc: linux-wireless@vger.kernel.org,
+	brcm80211@lists.linux.dev,
+	brcm80211-dev-list.pdl@broadcom.com,
+	linux-hardening@vger.kernel.org,
 	Bill Wendling <morbo@google.com>,
-	Osterlund Sebastian <sebastian.osterlund@intel.com>,
-	Constable Scott D <scott.d.constable@intel.com>,
-	Siddhesh Poyarekar <siddhesh@gotplt.org>,
-	David Malcolm <dmalcolm@redhat.com>
-Subject: Re: [PATCH v18 2/7] kcfi: Add core Kernel Control Flow Integrity
- infrastructure
-Message-ID: <1797621036.0a1e503edaaed1e2@kernel.org>
-References: <20261217065331.too.717-kees@kernel.org>
- <20261217065339.314033-2-kees@kernel.org>
- <5F7D0C5A-1F6D-4E85-96EE-2D5938356374@nvidia.com>
- <1797499030.e042b2231534b8b0@kernel.org>
- <ayV7J_JSlR91aLwW@tucnak>
+	Kees Cook <kees@kernel.org>,
+	Justin Stitt <justinstitt@google.com>,
+	Ping-Ke Shih <pkshih@realtek.com>,
+	Alejandro Colomar <alx@kernel.org>
+Subject: Re: [PATCH v2] wifi: brcmfmac: Replace strlcat() with snprintf() in brcmf_fw_alloc_request()
+Date: Fri, 18 Dec 2026 20:42:58 +0100
+Message-ID: <20261218194258.1802909-1-arend.vanspriel@broadcom.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261212071910.311041-1-nikitash.mariiaw@gmail.com>
+References: <20261212071910.311041-1-nikitash.mariiaw@gmail.com>
 X-Mailing-List: linux-hardening@vger.kernel.org
 List-Id: <linux-hardening.vger.kernel.org>
 List-Post: <mailto:linux-hardening@vger.kernel.org>
@@ -89,38 +119,20 @@ List-Unsubscribe: <mailto:linux-hardening+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hardening+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <ayV7J_JSlR91aLwW@tucnak>
+Content-Transfer-Encoding: 8bit
+X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
 
-On Fri, Dec 18, 2026 at 07:27:51PM +0100, Jakub Jelinek wrote:
-> Wonder if it wouldn't be cleaner to use a parallel, like
-> (parallel [
->   (set (reg:DI x0)
->     (call (mem:DI (reg:DI TARGET)) (const_int 0)))
->   (kcfi (const_int TYPEID))])
+On Fri, 11 Dec 2026 23:19:10 -0800, Mariia Nikitash wrote:
+> In preparation for removing the deprecated strlcat() API[1], format the
+> complete firmware path in a single snprintf() call.
 
-Hm, I think it can be done, yes. v1 and v2 had the type ID in a REG_NOTE,
-which needed way too many workarounds, so v3 moved it into the pattern
-and wrapped the CALL. IIRC I tried to use parallel but struggled
-somewhere in making it work right. But I'll try it again.
+The v1 code concern is addressed and the implementation is equivalent. I
+agree with Alejandro's comment that the commit message should explain the
+removed conditional: an empty mp_path emits no prefix, while mp_path_len
+controls whether the separator is inserted. Please add that explanation.
 
-But looking at the potential changes, with it next to the CALL, it
-doesn't need the special cases in df-scan.cc, final.cc, and rtlanal.cc
-any more. And combine, cse, and gcse look for a CALL themselves, so they
-don't even see the wrapped ones today. Which on aarch64 is a bug: with
---enable-checking=rtl, add_call_result() fails with "expected code 'set'
-or 'clobber', have 'kcfi'" for a void call to an __arm_streaming function.
+The generated-content note identifies CodeMender and the part it produced,
+but it should also summarize the prompt and state how the result was tested.
 
-In a quick test on x86_64 and aarch64, the KCFI tests compile to the same
-code with a parallel, and that failure is gone. (aarch64 wants its
-UNSPEC_CALLEE_ABI to stay element 1, so there the kcfi comes third.)
-I'll want to do some more testing to make sure there's no way for things
-to get split, but I think it should be fine.
-
-I'll give it a shot for v19. Thanks!
-
--Kees
-
--- 
-Kees Cook
+Regards,
+Arend
