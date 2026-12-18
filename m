@@ -1,83 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797625183;
-	b=SwnU6h6Bt3jMXjAo7WG2UEbGF3DgHlZUilH1FuS5dXHbRphx4D/7WCSPo7NhSuot2sBr
-	 DGgPbf7qL0LEVcQK2dwKDNhyfA2qyvjN7vm5HFQcSMw4S5OhSMy7QEvE5hd3Q2R9ANQEN
-	 dPHZ4BDOT+vlrZjEc+TcAvHYYPaWFcJDTs+RHe7pDWI4IIh/j6RvxBXJa1zTPmI+MBc9a
-	 hBJFBgdQLvloGD213aKXfgxBw0++14T1F9SJy4JOMG4MMBE5G8Bwx/5+Vg6rhUXfGtRha
-	 uEkCNOseGltMvR1GZPifWdrEjM/uSdWJMIP166IPvbvgagkwMJK6XXS9eQb2tdkS9fg==
+	t=1797625189;
+	b=3Ft7jcaYcHwtj3e0tIXoL759hEpvU4jAPVsiYRhZ9PnfXGCZwql/EpMayckS84d2OrHP
+	 FBzw+/xc3RZs9ghDYh4uXe/x/BpljRu6zW8sx345lNjfQCeT8CGGUG9ZjQu4B5FE9RGDD
+	 nK6kzEn+mnleoGDm7wxhnbBj27bYLFb7d4jbbb39QX0mr8hNVgbZXFj1wPtemgypbtUly
+	 vcWv96OG3iPTbRrp+e46n4IgArG5Wh8um2X967hvF3b4jF2pTwH4EQECyU6MLOiV6FWNR
+	 OSgRMrNsPTqBrxYuLVFIv7DtWVpdHTf3LgIb8gfIWKLJjelav0ftRDukX8Du+Pk09TA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797625183;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797625189;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=gkNym9lgjmATcelQgpKIwz8fhsr6ghKdadWBLS3n9Nc=;
-	b=OMsijBSVFHye54wZcgOxDNHF2a/Lp4bt3+TWcZrIqYnZ1yGfuXkQyEwNIjTBg+SyH5LP
-	 IvWl4KUS0OlY7jidGsdQN2T7JDl0JcXHmxsO77hR0+ZL1jkdchznXKVgPPoS7Drk+st59
-	 XwgjbnpegLbPL46JkXFz64VLUJ3joWEWdrhRLXgvtkE4MI5e6FPqlqza9zJXkeMX2Ajwg
-	 quVB7CU3xuW517Lru1UXUFWzjpcz8Q8i9OGzQSXcOdrvAQsfiI8GEqn31jm0qVH/5sX8t
-	 Ozx23cdefsLV3Lq9cLIEYO5yXs2UTBSbBeI3YPvqhDYKp3ZgvdkTIxWD9ENCPLU4Vpw==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=nVyRsMHeb9b6lqsWdw5fvcVJOQlbARs7brTA2JLnHIo=;
+	b=HCddxuOhqfR3Ie9bekGn2JkXXvnOtIVxGgRzQjx7mEDBQwdbWA6/YfIm84pyjYICKCCS
+	 3W1MXof7fPUMz2KzogNJNamD7DAoOOY1lX3spm+g4sKNXr/Z6qAM06nWeuAh7pjrXSCxu
+	 B2V3tOt8T0bGXd7xd/wh8/wcvIcF3GcYvC9SsKJ+QRtGORQvhvOITafRYYJB+nkvlIG9M
+	 uz95AGr3btrStT5dQVzn5BR3zLO9+MwwWU3kr+h+4NYJWdsTsja3EYBXNsMDQeFYChdOP
+	 Va7DxtCNiVE48tPUuBhLNLlCOpigIevvI/SWhwEL+H3LQzx/eGQy3dCLwlIXVZC6Mag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AKgiNCZC;
-	arc=none smtp.remote-ip=209.85.128.46
-Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YrBOIP2y;
+	arc=none smtp.remote-ip=209.85.128.47
+Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92992606A334
-	for <linux-hardening@vger.kernel.org>; Fri, 18 Dec 2026 20:19:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 92992606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CEAB6606A32F
+	for <linux-hardening@vger.kernel.org>; Fri, 18 Dec 2026 20:19:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CEAB6606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AKgiNCZC
-Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4bbcb9bccf6so7368765e9.1
-        for <linux-hardening@vger.kernel.org>; Fri, 18 Dec 2026 12:19:43 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YrBOIP2y
+Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bd8159a322so17973325e9.1
+        for <linux-hardening@vger.kernel.org>; Fri, 18 Dec 2026 12:19:48 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797625182; x=1798229982; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=gkNym9lgjmATcelQgpKIwz8fhsr6ghKdadWBLS3n9Nc=;
-        b=AKgiNCZCBvTlEcG6dtEfYKhgJpSJGYJDsRvZEYJXmFyX1MK4c4sOfG5uIeNG2il10i
-         DqacAJq7xaf4H7xJk8bnBRtfQMJFLgdq8Z+FfdXdOHbDMygAUza2j5KNZZI0+FJigVqf
-         cF7NXEgU29qUEePrW6thNjjoPPgk4lYm/Xa3nypAtQQ7Uyr04vzijzcflSlFWFEfM0Ii
-         7Bk8HBaCUYcVmgVgRnmSCcXVgus2ueI2jlXm/bZtwMkKwxQaOgIy/jhO0VweBPdz5uAb
-         8tY4Q0qb1zrP37iuKyguz2NUg34yetlfqWQMZr7fbqQxnHNz8j5/3DJ5eE3H1t1VHr1X
-         1ssw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797625182; x=1798229982;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1797625187; x=1798229987; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=gkNym9lgjmATcelQgpKIwz8fhsr6ghKdadWBLS3n9Nc=;
-        b=TTESfyuSXMy7hpnHDv5QVqBD3Ubx5nt9/acpvLQZfmS62jeDIrJPSBFaJuhRSdDbf3
-         iIW5NNP5lO1i9EdOjXnLpS0RjT5ZmrBkRSqRgo8xsFFxQfZGTRwbnT/g67SdRVU0euDq
-         oGi4BFGSZNy3SCGSUQHMt4C0zyCP38WgAWsg9R+o6NewiZ4vG4qa85ZO72ZBllD1bfaf
-         QWz13x7nU7X5b2q4CXlsIVdTC5xhn3Q2Hv/9mh8MgYwpsgFND9ytUJLwacw/2TBqaRWG
-         DBQ5BGykw2nYZQmYLsfABMmEnyZAVfGdKFLh+mdgiMY2N6TUQiHop5z/F4Mz4tYB8qLW
-         aNIA==
-X-Forwarded-Encrypted: i=1; AL+hErEaAq3TKeuZIRgZZt/COJgdVsB0qQfttGzrWNk5VCO+sOjFVSGKlp1SSwQLPrwqpNl1niriRvJ+MUO3Byo5tg8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHpXBuWxhPUsJNP7WYWjk7+HLjpjRogEYE43PMg7mAYzHC9bgHP
-	B5mQsqsmzH4hcgUd5fFC15QFXTBd8xd8WSy93Knkft00Dwb/0gIaNj8d
-X-Gm-Gg: AZFdTZdRMYPQhZFcD/pbqdorP8kbuMRM5EaBUnf13R1mIfGV1pcZzUUejcpX5wgegaf
-	RxlVvVFdw0IJ+oBPbhCpcgJgSvpW2iL1wooQJHhs3aojgwevd1qObd8WimvJRgaVrTsMS2jYY1J
-	e7JYSzCIerdzhntzM1rwy5bR7osoSlOezyiKHPkAKbXqrknQxLq/jtQu6IhdL3p0W4TF7/bI8ot
-	NHZ+/LVxu4eBbQUk/rWN5ZNbuLsVKrSZ0tibVH6Rfdni+kjh8zTTQvB2KGvdUD51fGj/OXsOLxy
-	2LA9+1LR0myrqpurPl7IlsS0zjdBgEuPPDTP9VDQKbREOo/w6MmW/iRTepo93lDG37TFF4XhsDa
-	7WjD1vceM97rJ9JkwIxe55JbMgKUpV+w+XrUj2+9q84PuPJkMkENKesA9CoP2gqX+vvhXxOxWWJ
-	qoj/LrdcjJhFtZL6YssAU/jUzaNnmmTdaEqblka7vuQ1M6hJYWsCQxRTbrDHRaF2Iy0+tLtUad0
-	bpd6MuTN+lOyKsXtciKkgprI8cOJ+GHEln12xItsT1hw9fT3bE3ezMqdmWEZkYpSVKaWzWC2VOn
-	qMITaNzQ+cVNte6vX//Fbf4s+Ru+IMETnZwd95iWM5T8zCwQKV+/5XV/rF428lTTuc5gXQ75bH1
-	bUYNJr0yC1EbCpM/Z
-X-Received: by 2002:a05:600c:46ca:b0:4bd:5d98:ad68 with SMTP id 5b1f17b1804b1-4bdade629femr26057535e9.14.1797625181955;
-        Fri, 18 Dec 2026 12:19:41 -0800 (PST)
+        bh=nVyRsMHeb9b6lqsWdw5fvcVJOQlbARs7brTA2JLnHIo=;
+        b=YrBOIP2y5pxZ4Ag56N+Db3WP82wL4Vc1p0yh1UBPqRRsMTDyJO2v96tiudJ+jzIpEU
+         el2IRpvtzeWM+zSp2kCcsG/WRYxqE8DWBmN8VuK8j5K3gdtYaPinqqxyDIaf0mjDtbOd
+         lA524/Ev3aZ/U61qiNprpRv3fNjrTcUQGwUUoBsgF+L0J8drv2Sdk3xz2GFhsP+kO1Un
+         P3wgDpvlbn8sZ+Sn4cVnLYFAbrKGZEntGplKnoijdPHxKnQK+/sQXirqKtS4no0lkVjm
+         PctBg7ZdpQhfd/CzY6uof7Tokhfv6OPbORKkSjJ5FjSSSGe0ecbnolPrzVniCL+7ysHQ
+         qbsQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797625187; x=1798229987;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=nVyRsMHeb9b6lqsWdw5fvcVJOQlbARs7brTA2JLnHIo=;
+        b=azePLJJ6hnZbAkMPoCQbkibT0Y7U7wA07XYgLnsPkLeeeKmM2qgvLyZVZWbaE/mxMb
+         fqSo4f3zjpLTEdxqwbYi1PMfabXrx+zjlzkS32OayG4APS+ugWTXmuTSZ59drLkBiXJO
+         hIzoNEwk6jbEKHDfnt4Ng2EX0HytXRg8mPnT2jjiWt4n6CbshRno5dEhzJe6E8y1LqnS
+         4D7ix8LSqYJRT9ug9UuZD1kf+Ox4BeOMDJehEiWedtgRT7eIFNHragZGjnQTbWFsVN/F
+         su5jOPnrROw9If5YKI8gb0SkfdezW11NEGhr71QiLJ0EGtLA6e5a0WdUgyz2PgkXVJus
+         gQgg==
+X-Forwarded-Encrypted: i=1; AL+hErFWgCX3loZNOrvvq/YVOkoJBFQAUQZeWK0D4VjDmXHtT/iSSuEYKJ88eQ4O1MCB5SdrnMPmmIWsHWE3L8pgBAU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFOjpCIl7upEmSHVblMo/dDUbsUGv3uM0YLPfoABLXONJysjkDJ
+	T83B+ZOaSX/y/QHhujfJkayp56fzI685VkuwqapjwLcg4F62k6THoMzg7FgiL5FQ
+X-Gm-Gg: AZFdTZdaGuyErCliBjHLRqoqyTJ1lYD9SVyNI6eSJp/0kaY0y4vNaYI+Kre894bcSZ8
+	xfZKR6w2Z23DzVpgXUBqOHdYmdvo0TapBil5s4kz5JcT4Uh5OW9gnqDn3mlC7mDzhvoF4A6p1AH
+	H6tzItviEGVxs7TR20dKH2M97u1IJTGL+XTXM066e0s3vxqV8CldtBnYJWZFj8P1kFYrKz7Coqs
+	eRjikcMrK3vlEHTk0p+RqCjgjUDZpAz39tG/B6VNNWkc3Unt3w+ZDLbjRnmUpSj5yI6AOtQG/h+
+	bfDY6pMjgTIWA+R4Tjr8WfpODRpi0KzJzgx1ftcjQjHpzFYe3fZYwWX4JZUvEb3QQNq58jvaMgD
+	hM1xOPyv8cHfrSjPnoJtr3392wUjcy4mYphuzTT8CaX31+WINky3pSG5xlHX4kPboAPgljXdTLB
+	HMm2OcW3EDer9qOhCk0CiMZHc0rjb9vimfhF/kbmTI1AnUc/6A4OaVsuBKOkwREWCi7u64A23Zo
+	sFe/qTsZsCnwnbZ/IB8wIUh3QCp7l2prvhpskI4Y1Snv4ORDRzhC/49WAmHEWGlbYxT//3NZtui
+	Rml4NgTT62Xq8W/z/E9VC1jlCqyWlDxDjLQFF7c/9zxHJ/Han0FfDUqqr9/lfhOMg1LopriinY0
+	Y7pER45R0CFY91QK9q3l479cIcijrgHuL50aeCg==
+X-Received: by 2002:a05:600c:a09:b0:4bd:90cb:d5b6 with SMTP id 5b1f17b1804b1-4bd9e0db92bmr122518595e9.26.1797625186625;
+        Fri, 18 Dec 2026 12:19:46 -0800 (PST)
 Received: from sagge.tailf1e5a2.ts.net ([2a01:4f8:1c19:6102::1])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eb639015a1sm16844001f8f.25.2026.12.18.12.19.41
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eb639015a1sm16844001f8f.25.2026.12.18.12.19.45
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 12:19:41 -0800 (PST)
+        Fri, 18 Dec 2026 12:19:46 -0800 (PST)
 From: Christian Sagstetter <christian.sagstetter@gmail.com>
 To: netdev@vger.kernel.org
 Cc: "David S. Miller" <davem@davemloft.net>,
@@ -93,10 +94,12 @@ Cc: "David S. Miller" <davem@davemloft.net>,
 	linux-bluetooth@vger.kernel.org,
 	Kees Cook <kees@kernel.org>,
 	linux-hardening@vger.kernel.org
-Subject: [RFC net-next v2 0/5] net: Typed peek and pull of linear skb headers
-Date: Fri, 18 Dec 2026 20:19:22 +0000
-Message-ID: <20261218201927.1956829-1-christian.sagstetter@gmail.com>
+Subject: [RFC net-next v2 1/5] net: skbuff: Check the linear length in skb_pull_data()
+Date: Fri, 18 Dec 2026 20:19:23 +0000
+Message-ID: <20261218201927.1956829-2-christian.sagstetter@gmail.com>
 X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261218201927.1956829-1-christian.sagstetter@gmail.com>
+References: <20261218201927.1956829-1-christian.sagstetter@gmail.com>
 X-Mailing-List: linux-hardening@vger.kernel.org
 List-Id: <linux-hardening.vger.kernel.org>
 List-Post: <mailto:linux-hardening@vger.kernel.org>
@@ -108,76 +111,57 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Kees suggested adding a typed pull alongside the peek, with Bluetooth
-as the first user [1]. Both helpers derive the size and pointer type
-from one expression, as proposed in KSPP #140 [2].
+skb_pull_data() returns a pointer to the bytes it removes. The check
+against skb->len counts bytes in fragments, but skb_pull() can only
+advance the data pointer within the linear head.
 
-The NCI receive path can inspect a notification header with
+Check skb_headlen() before pulling so a request that spans fragments
+returns NULL and leaves the skb intact. With that check in place,
+use __skb_pull() directly. The linear length is bounded by skb->len,
+so there is no need to test the total length again.
 
-	ntf = skb_peek_linear_obj(skb, *ntf);
+This gives the typed pull in the next patch the same linear bound as
+the typed peek. No failure in an existing driver has been observed.
 
-and the Bluetooth HCI receive path can consume a data header with
+OpenAI Codex drafted the length check, kernel-doc and changelog while
+working on typed skb access for KSPP #140.
 
-	hdr = skb_pull_linear_obj(skb, *hdr);
+Fixes: 13244cccc2b6 ("skbuff: introduce skb_pull_data")
+Signed-off-by: Christian Sagstetter <christian.sagstetter@gmail.com>
+---
+ net/core/skbuff.c | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-Both return NULL and leave the skb unchanged if the complete object
-is unavailable in the linear head. A successful pull returns the
-original address and advances skb->data by sizeof(*hdr).
-
-The existing skb_pull_data() takes a byte count and checks skb->len.
-Patch 1 checks skb_headlen() there so that both the byte-count and
-typed interfaces enforce the same bound. Is that the right place for
-the check, and should that change go through net separately?
-
-Changes since v1 [4]
-
-- Add skb_pull_linear_obj() and use it for Bluetooth ACL, SCO and ISO
-  headers, as suggested by Kees.
-- Rename skb_peek_data() to skb_peek_linear_obj() to make the linear
-  restriction explicit after feedback from Sashiko [3]. Document how
-  callers can handle split headers.
-- Check the linear length in skb_pull_data() and extend the KUnit case
-  to cover the return value and skb state after a pull.
-- Rebase on net-next db491aea7cb9.
-
-All 32 net_core KUnit tests and all eight virtual NCI selftests passed
-on x86-64 User-Mode Linux. A virtual HCI controller exercised each
-receive handler with a one-byte-short and an exact-size header. Each
-handler rejected the short packet and decoded the expected handle
-from the complete header.
-
-With GCC 16.2 on UML, the .text of hci_core.o matched the explicit
-skb_pull_data(skb, sizeof(*hdr)) calls byte for byte. The same held
-for ntf.o compared with explicit skb_pointer_if_linear() calls. The
-comparison covers only the wrappers.
-
-The four affected objects built with W=1 on x86-64 under both
-allmodconfig and allyesconfig.
-
-I asked OpenAI Codex to extend the KSPP #140 RFC following Kees's
-review. It drafted the code, tests, documentation, changelogs and
-cover letter and ran the checks above.
-
-[1] https://lore.kernel.org/netdev/1797527797.ba561d51f620b906@kernel.org/
-[2] https://github.com/KSPP/linux/issues/140
-[3] https://sashiko.dev/#/patchset/20261217171114.1457818-1-christian.sagstetter%40gmail.com
-[4] https://lore.kernel.org/netdev/20261217171114.1457818-1-christian.sagstetter@gmail.com/
-
-Christian Sagstetter (5):
-  net: skbuff: Check the linear length in skb_pull_data()
-  net: skbuff: Add typed helpers to peek and pull linear objects
-  net: test: Check typed skb access at the linear data boundary
-  NFC: nci: Use skb_peek_linear_obj() for notification headers
-  Bluetooth: hci_core: Use skb_pull_linear_obj() for data headers
-
- include/linux/skbuff.h   | 30 +++++++++++++++++++++++++
- net/bluetooth/hci_core.c |  6 ++---
- net/core/net_test.c      | 47 ++++++++++++++++++++++++++++++++++++++++
- net/core/skbuff.c        | 12 +++++-----
- net/nfc/nci/ntf.c        | 20 +++++++----------
- 5 files changed, 94 insertions(+), 21 deletions(-)
-
-base-commit: db491aea7cb921dce7a66e8442d50840eca041c9
+diff --git a/net/core/skbuff.c b/net/core/skbuff.c
+index 074058636..2a7576b05 100644
+--- a/net/core/skbuff.c
++++ b/net/core/skbuff.c
+@@ -2790,19 +2790,19 @@ EXPORT_SYMBOL(skb_pull);
+  *	@skb: buffer to use
+  *	@len: amount of data to remove
+  *
+- *	This function removes data from the start of a buffer, returning
+- *	the memory to the headroom. A pointer to the original data in the buffer
+- *	is returned after checking if there is enough data to pull. Once the
+- *	data has been pulled future pushes will overwrite the old data.
++ *	Return a pointer to the original data and move @len bytes into the
++ *	headroom. A subsequent push may overwrite the returned data.
++ *	If @len exceeds the linear data length, return %NULL without
++ *	modifying @skb.
+  */
+ void *skb_pull_data(struct sk_buff *skb, size_t len)
+ {
+ 	void *data = skb->data;
+ 
+-	if (skb->len < len)
++	if (skb_headlen(skb) < len)
+ 		return NULL;
+ 
+-	skb_pull(skb, len);
++	__skb_pull(skb, len);
+ 
+ 	return data;
+ }
 -- 
 2.53.0
 
