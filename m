@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797609141;
-	b=M38EZJohBGQAjTX2iCRPTE/Copir6fkx1bXkB9Aj++YeWrVS+ReGCkyi74fTVy76C9Jj
-	 nmUz4XWYYnU1pSqe6Q8K9vJMIyjWL4cvNQTDtdrB1pYahckJp1GfwHx0YriTgIUaxTRDr
-	 0hnY0XzDqdr+hlVWcT/nPSdwrVBcx6jq7f5XiSzyK5fUA0wHbzmqu22eBMuRN/6fLGbJ7
-	 9e2CIf47uKFBqJFYq+xlSrycbszGckY4YSREp2IhPXAdQMoBA6Y0UGTRGzZE3G8gVPQfC
-	 bvjv67ukKXLdzTXIAOW8FD3YRi9t7BZ6t5ANdzkzt63tQdvSY+3adjXhAqGZvTpiZ8A==
+	t=1797609150;
+	b=nTZGAKDBgH1Zs3TSeA3pWiKsTBnoDJAjbh410RC1svRJTYTQMq+AmEAxUzqN5hV3styt
+	 zPWztH7L93+nQ/kwanRTsmwWfDJlLCecZye2cUzXH75lBmm/LE+fS5An38MzaTjToupag
+	 a84h8NzAcpfJBFgXIMY0I4L1r848BhniQz3KUBzxuSDjej25DTK8tET3mtIgDmoqXaknA
+	 ASH+mUIscytKznN7OTi71wN8Xg/RwLjyjC0hw3ZIakope5Qy3XeeU5NHnYL52rAaFdO6r
+	 UB+FUpCU4hVz0p7+Whk7iT4DS2Qce1j04FjDuRGGRI1y2hByH9PIE6fXQx0/i/gmh2w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797609141;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797609150;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=aXswed8fk4YxQhMK/uBQi+Wwr4K9caPYGknShKNJjZg=;
-	b=JG+jyvQD927/XmkJOgKgJ+U5bFd/UmPOxHm7pFsj61nky6rZZMMKTDwCTmeqqy4VRZSw
-	 JE1vHPlkir3+QF7UVOMV+aRLPSpCBRLi5y1x7323/ozOW2aU3atKFgjAV3Z+tRO0fh3DO
-	 RaM2ONHSIxkls15z8LCsrPhUitSyEoGAkoSniuzAValkjzGPpZV0/b2OlgwDCb7tdUOIu
-	 7C9EbCiHHDpmMYiyMCyOlmPv5JpCklSzfRIt4jJ6KYdQ+e09Mu7SkibURlpP42sZEDv5b
-	 oAHJfJ7vCN47Oa0pjAZ8HkI6WfYcazc+AGxuNe7I2lJhsFZ5u5IEHTHGHP588uMUtSQ==
+	bh=ckA8zivl3ipfe5GtiHKpuyEFxFjLBlVFf0ujlqJmTQs=;
+	b=JDioquoYBa5D110Cvd9vYJlixbjXBULkQSXYj6AnLgMikc+BWbhy/aPd5wPagXmguXTz
+	 yjYBoMoSDB7ApBYFXsayzUK9HSZr/FAXtKW5DeZzpk6biNJjyg+Ei9t0KPbpjPbze4VQO
+	 U2IUlnpEUNEfHlvpDWZXbpZMInXjLsPQmesLJCTLue9k87azmgTSZWAZNzZweH9Ud6/HW
+	 j0FQ7UPPyOyjeR8GaRhOQ8dxOAvMAQANt4XKjLSmgvzGf/IFX+eEXz3JNy+6ownZthsWe
+	 afjTgkOUrFGpMBoYlxSQpgRhRedc9XfxfXkbwe3sJEpbG1IGqOe739V+jish5PRyK/Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G4MzBv91;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K4BmNtaz;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E57C606A32D;
-	Fri, 18 Dec 2026 15:52:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 691CC606A32F;
+	Fri, 18 Dec 2026 15:52:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G4MzBv91
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4E5521F000DB;
-	Fri, 18 Dec 2026 15:52:17 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K4BmNtaz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 61EB11F000DD;
+	Fri, 18 Dec 2026 15:52:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797609141;
-	bh=aXswed8fk4YxQhMK/uBQi+Wwr4K9caPYGknShKNJjZg=;
+	s=k20260515; t=1797609150;
+	bh=ckA8zivl3ipfe5GtiHKpuyEFxFjLBlVFf0ujlqJmTQs=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=G4MzBv91OO4MbdIZBSZGcPGite7Lm0e1n1uJ3P+iXSkCWu+zS/dosT4lNZhc+ZXaN
-	 DDGL3lznOZZZlEIxjCwfdBfVsX8wxoyVc11STukSUY4/BEzAZP8Kzs/vospa6L4LUU
-	 iuoYVz4WomF/9Q7Z+A+Rlf5BTvOiaduo0K69/T+4h8MUBQUvMCfCEs0xSS5mkeH7CG
-	 1k+T7tKn7RoglC2KzANpX1AKu6j9S6Jp6+d3jgmrHLcInFtC/YTvZ9tambimK6wGva
-	 UAw8h5Ti086kwx2djYj16TGDsxdPmOb/WN4+8eZY5XQOCIJdTOWgF5FlZhEJZ87mrl
-	 21dBrXJ3JInRw==
+	b=K4BmNtazFktuGBwCq9waAwuHF5LhKKUmSCV3hWrBBF7heq5yIvXzscOuSPNwIsn3Z
+	 CoRMSc/r5an18hc7OPmDpEPykb1Fl1TEkQFu+pezqhtqokbJpqQ9vuv7kW8RQ+/ZDZ
+	 1oD9lfT38LmxgTv+NNA0M1xqgJJanqxJg1Ko7eVcq6rrdMMBLxitHwaVyTAqIe6HZI
+	 0/1vB1Iv5JG99b+F0QUtOuv+2n35rJJE2uqgZkBKDCcXBFDzYEHf3me+p+TVgFMtlO
+	 EZ8NEKa1uRTVc/liZ++klXGou2n80aRFLA6z0VYmCIPBKclDvnnXstc6nT0Pks3gOS
+	 DKIuwzRmBZjEA==
 From: Hannes Reinecke <hare@kernel.org>
-Date: Fri, 18 Dec 2026 16:51:56 +0100
-Subject: [PATCH v12 04/11] Documentation/security/keys: fixup function name
+Date: Fri, 18 Dec 2026 16:51:58 +0100
+Subject: [PATCH v12 06/11] nvme-common: Separate out keytype 'psk'
 X-Mailing-List: linux-hardening@vger.kernel.org
 List-Id: <linux-hardening.vger.kernel.org>
 List-Post: <mailto:linux-hardening@vger.kernel.org>
@@ -54,7 +54,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261218-dhchap-keyring-v4-v12-4-e6c531595986@kernel.org>
+Message-Id: <20261218-dhchap-keyring-v4-v12-6-e6c531595986@kernel.org>
 References: <20261218-dhchap-keyring-v4-v12-0-e6c531595986@kernel.org>
 In-Reply-To: <20261218-dhchap-keyring-v4-v12-0-e6c531595986@kernel.org>
 To: Keith Busch <kbusch@kernel.org>, Jens Axboe <axboe@kernel.dk>, 
@@ -67,40 +67,475 @@ To: Keith Busch <kbusch@kernel.org>, Jens Axboe <axboe@kernel.dk>,
  "Gustavo A. R. Silva" <gustavoars@kernel.org>
 Cc: linux-nvme@lists.infradead.org, linux-kernel@vger.kernel.org, 
  keyrings@vger.kernel.org, linux-doc@vger.kernel.org, 
- linux-hardening@vger.kernel.org, Hannes Reinecke <hare@kernel.org>, 
- Ben Boeckel <mathstuf@gmail.com>, 
- Martin Belanger <martin.belanger@dell.com>
+ linux-hardening@vger.kernel.org, Hannes Reinecke <hare@kernel.org>
 X-Mailer: b4 0.14.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797609118; l=984;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797609118; l=14285;
  i=hare@kernel.org; s=20260619; h=from:subject:message-id;
- bh=oPwDdtY5KSDwVNl5h580xWIWvhUFvzfea1dVU7RWnvE=;
- b=Q2S387fclbVqPDD9H6eScS+J7m2x2KBSxr5RYDZzWXnSC2JtucqPWY9NkwZLkOwZazmNq5UIr
- YZ53ZrYbOp4B8l/lG0C/ZgW7sKdUp6qUfAdnyCDY+DM4Ktw/i6keajK
+ bh=kaqNlxpWQE+F6WU4vlBcg6WOBz4DQhgbEQUO+2Fl+nA=;
+ b=LIs05knwZEqHWWS7rgJj4HUadRd7QXV4+Di09t/KKVBsSXuyR1To6hareyKux5fnouo0QX5oF
+ X5X77AZcZFcDee5ZNOwbjepFyCqQAKP38YSMmLAqqC340I+FYQmUSBF
 X-Developer-Key: i=hare@kernel.org; a=ed25519;
  pk=iekPF4ZZFva3sutm7d1ryPNR1G/WFfUgHaDB423JXho=
 
-The function is called 'key_validate()', not 'validate_key()'.
+With the upcoming keystore rework each key will hold a
+reference on the associated keytype, so we cannot have the
+keyring and the keytype definitions in the same file.
+So separate out keytype 'psk' to avoid circular dependencies.
 
-Reviewed-by: Ben Boeckel <mathstuf@gmail.com>
-Reviewed-by: Martin Belanger <martin.belanger@dell.com>
 Signed-off-by: Hannes Reinecke <hare@kernel.org>
 ---
- Documentation/security/keys/core.rst | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ MAINTAINERS                       |   1 +
+ drivers/nvme/common/Kconfig       |   5 ++
+ drivers/nvme/common/Makefile      |   2 +
+ drivers/nvme/common/keyring.c     | 131 +++++++-------------------------------
+ drivers/nvme/common/keytype-psk.c | 126 ++++++++++++++++++++++++++++++++++++
+ drivers/nvme/target/Kconfig       |   1 -
+ include/linux/nvme-keyring.h      |  22 +++++--
+ 7 files changed, 173 insertions(+), 115 deletions(-)
 
-diff --git a/Documentation/security/keys/core.rst b/Documentation/security/keys/core.rst
-index 37ed42382f1672a5c822e7a042b077ffb84c7abd..c0f69e93e0c5f0efe0ae2e7a45a3a40391346423 100644
---- a/Documentation/security/keys/core.rst
-+++ b/Documentation/security/keys/core.rst
-@@ -1306,7 +1306,7 @@ payload contents" for more information.
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 93abbb315065de00c29cc02de16c38eac58ac5a1..5a329c4d10c4247f24542b468d6411d976486515 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -20051,6 +20051,7 @@ NVM EXPRESS FABRICS AUTHENTICATION
+ M:	Hannes Reinecke <hare@suse.de>
+ L:	linux-nvme@lists.infradead.org
+ S:	Supported
++F:	drivers/nvme/common/keytype-psk.c
+ F:	drivers/nvme/host/auth.c
+ F:	drivers/nvme/target/auth.c
+ F:	drivers/nvme/target/fabrics-cmd-auth.c
+diff --git a/drivers/nvme/common/Kconfig b/drivers/nvme/common/Kconfig
+index f1639db65fd38abde01832a7404cbc48cf49a93e..069d996ff7491a11a8763842610d4c968eb6d1a6 100644
+--- a/drivers/nvme/common/Kconfig
++++ b/drivers/nvme/common/Kconfig
+@@ -3,6 +3,11 @@
+ config NVME_KEYRING
+        tristate
+        select KEYS
++       select NVME_KEYTYPE_PSK if NVME_TCP_TLS || NVME_TARGET_TCP_TLS
++
++config NVME_KEYTYPE_PSK
++       tristate
++       select KEYS
  
-  *  To check the validity of a key, this function can be called::
+ config NVME_AUTH
+ 	tristate
+diff --git a/drivers/nvme/common/Makefile b/drivers/nvme/common/Makefile
+index fd9d01a609463cb1451d2fe3403bf421f7962550..60369d25a217032492169f5a1eff0be45baca7a3 100644
+--- a/drivers/nvme/common/Makefile
++++ b/drivers/nvme/common/Makefile
+@@ -3,9 +3,11 @@
+ ccflags-y			+= -I$(src)
  
--	int validate_key(struct key *key);
-+	int key_validate(struct key *key);
+ obj-$(CONFIG_NVME_AUTH)		+= nvme-auth.o
++obj-$(CONFIG_NVME_KEYTYPE_PSK)	+= nvme-keytype-psk.o
+ obj-$(CONFIG_NVME_KEYRING)	+= nvme-keyring.o
  
-     This checks that the key in question hasn't expired or and hasn't been
-     revoked. Should the key be invalid, error EKEYEXPIRED or EKEYREVOKED will
+ nvme-auth-y			+= auth.o
++nvme-keytype-psk-y		+= keytype-psk.o
+ nvme-keyring-y			+= keyring.o
+ 
+ obj-$(CONFIG_NVME_AUTH_KUNIT_TEST) += tests/auth_kunit.o
+diff --git a/drivers/nvme/common/keyring.c b/drivers/nvme/common/keyring.c
+index b546f7c91f239ef5cc5c45d265385258c526b36e..b140b73873d6738cc2ab00a39e7f9fdd1c506af9 100644
+--- a/drivers/nvme/common/keyring.c
++++ b/drivers/nvme/common/keyring.c
+@@ -18,104 +18,6 @@ key_serial_t nvme_keyring_id(void)
+ }
+ EXPORT_SYMBOL_GPL(nvme_keyring_id);
+ 
+-static bool nvme_tls_psk_match(const struct key *key,
+-			       const struct key_match_data *match_data)
+-{
+-	const char *match_id;
+-	size_t match_len;
+-
+-	if (!key->description) {
+-		pr_debug("%s: no key description\n", __func__);
+-		return false;
+-	}
+-	if (!match_data->raw_data) {
+-		pr_debug("%s: no match data\n", __func__);
+-		return false;
+-	}
+-	match_id = match_data->raw_data;
+-	match_len = strlen(match_id);
+-	pr_debug("%s: match '%s' '%s' len %zd\n",
+-		 __func__, match_id, key->description, match_len);
+-	return !memcmp(key->description, match_id, match_len);
+-}
+-
+-static int nvme_tls_psk_match_preparse(struct key_match_data *match_data)
+-{
+-	match_data->lookup_type = KEYRING_SEARCH_LOOKUP_ITERATE;
+-	match_data->cmp = nvme_tls_psk_match;
+-	return 0;
+-}
+-
+-static struct key_type nvme_tls_psk_key_type = {
+-	.name           = "psk",
+-	.flags          = KEY_TYPE_NET_DOMAIN,
+-	.preparse       = user_preparse,
+-	.free_preparse  = user_free_preparse,
+-	.match_preparse = nvme_tls_psk_match_preparse,
+-	.instantiate    = generic_key_instantiate,
+-	.revoke         = user_revoke,
+-	.destroy        = user_destroy,
+-	.describe       = user_describe,
+-	.read           = user_read,
+-};
+-
+-static struct key *nvme_tls_psk_lookup(struct key *keyring,
+-		const char *hostnqn, const char *subnqn,
+-		u8 hmac, u8 psk_ver, bool generated)
+-{
+-	char *identity;
+-	size_t identity_len = (NVMF_NQN_SIZE) * 2 + 11;
+-	key_ref_t keyref;
+-	key_serial_t keyring_id;
+-
+-	identity = kzalloc(identity_len, GFP_KERNEL);
+-	if (!identity)
+-		return ERR_PTR(-ENOMEM);
+-
+-	snprintf(identity, identity_len, "NVMe%u%c%02u %s %s",
+-		 psk_ver, generated ? 'G' : 'R', hmac, hostnqn, subnqn);
+-
+-	if (!keyring)
+-		keyring = nvme_keyring;
+-	keyring_id = key_serial(keyring);
+-	pr_debug("keyring %x lookup tls psk '%s'\n",
+-		 keyring_id, identity);
+-	keyref = keyring_search(make_key_ref(keyring, true),
+-				&nvme_tls_psk_key_type,
+-				identity, false);
+-	if (IS_ERR(keyref)) {
+-		pr_debug("lookup tls psk '%s' failed, error %ld\n",
+-			 identity, PTR_ERR(keyref));
+-		kfree(identity);
+-		return ERR_PTR(-ENOKEY);
+-	}
+-	kfree(identity);
+-
+-	return key_ref_to_ptr(keyref);
+-}
+-
+-int nvme_tls_psk_validate_key(struct key *key)
+-{
+-	int ret = -ENOKEY;
+-
+-	if (IS_ERR_OR_NULL(key))
+-		return -ENOKEY;
+-	down_read(&key->sem);
+-	if (key_is_positive(key))
+-		ret = key_validate(key);
+-	/*
+-	 * Map EKEYEXPIRED to ENOKEY so as not
+-	 * to break TLS rekeying.
+-	 */
+-	if (ret == -EKEYEXPIRED)
+-		ret = -ENOKEY;
+-	if (!ret && key->type != &nvme_tls_psk_key_type)
+-		ret = -EKEYREJECTED;
+-	up_read(&key->sem);
+-	return ret;
+-}
+-EXPORT_SYMBOL_GPL(nvme_tls_psk_validate_key);
+-
+ /**
+  * nvme_tls_psk_refresh - Refresh TLS PSK
+  * @keyring: Keyring holding the TLS PSK
+@@ -136,6 +38,8 @@ struct key *nvme_tls_psk_refresh(struct key *keyring,
+ 		const char *hostnqn, const char *subnqn, u8 hmac_id,
+ 		u8 *data, size_t data_len, const char *digest)
+ {
++	struct key *key = ERR_PTR(-ENOKEY);
++#if IS_ENABLED(CONFIG_NVME_KEYTYPE_PSK)
+ 	key_perm_t keyperm =
+ 		KEY_POS_SEARCH | KEY_POS_VIEW | KEY_POS_READ |
+ 		KEY_POS_WRITE | KEY_POS_LINK | KEY_POS_SETATTR |
+@@ -143,7 +47,6 @@ struct key *nvme_tls_psk_refresh(struct key *keyring,
+ 	char *identity;
+ 	key_ref_t keyref;
+ 	key_serial_t keyring_id;
+-	struct key *key;
+ 
+ 	if (!hostnqn || !subnqn || !data || !data_len)
+ 		return ERR_PTR(-EINVAL);
+@@ -176,10 +79,12 @@ struct key *nvme_tls_psk_refresh(struct key *keyring,
+ 	 */
+ 	key = key_ref_to_ptr(keyref);
+ 	key_set_timeout(key, 3600);
++#endif
+ 	return key;
+ }
+ EXPORT_SYMBOL_GPL(nvme_tls_psk_refresh);
+ 
++#if IS_ENABLED(CONFIG_NVME_KEYTYPE_PSK)
+ /*
+  * NVMe PSK priority list
+  *
+@@ -217,16 +122,31 @@ static struct nvme_tls_psk_priority_list {
+ 	  .psk_ver = 0,
+ 	  .cipher = NVME_TCP_TLS_CIPHER_SHA256, },
+ };
++#endif
+ 
+ /*
+- * nvme_tls_psk_default - Return the preferred PSK to use for TLS ClientHello
++ * nvme_tls_psk_default - Select the preferred PSK to use for TLS ClientHello
++ * @keyring: Keyring to use for key lookup
++ * @hostnqn: Host NQN of the NVME TLS connection
++ * @subnqn: Subsystem NQN of the NVME TLS connection
++ *
++ * Looks up the preferred PSK in keyring @keyring for the @hostnqn and @subnqn
++ * combination to be used for the TLC ClientHello.
++ * The preferred PSK is the first matching PSK from the nvme_tls_psk_prio
++ * array.
++ *
++ * Returns: the key serial number of the preferred PSK or 0 if no matchine
++ * PSK was found.
+  */
+ key_serial_t nvme_tls_psk_default(struct key *keyring,
+-		      const char *hostnqn, const char *subnqn)
++		const char *hostnqn, const char *subnqn)
+ {
++#if IS_ENABLED(CONFIG_NVME_KEYTYPE_PSK)
+ 	struct key *tls_key;
+ 	key_serial_t tls_key_id;
+ 	int prio;
++	if (!keyring)
++		keyring = nvme_keyring;
+ 
+ 	for (prio = 0; prio < ARRAY_SIZE(nvme_tls_psk_prio); prio++) {
+ 		bool generated = nvme_tls_psk_prio[prio].generated;
+@@ -241,6 +161,7 @@ key_serial_t nvme_tls_psk_default(struct key *keyring,
+ 			return tls_key_id;
+ 		}
+ 	}
++#endif
+ 	return 0;
+ }
+ EXPORT_SYMBOL_GPL(nvme_tls_psk_default);
+@@ -263,8 +184,6 @@ EXPORT_SYMBOL_GPL(nvme_keyring_validate);
+ 
+ static int __init nvme_keyring_init(void)
+ {
+-	int err;
+-
+ 	nvme_keyring = keyring_alloc(".nvme",
+ 				     GLOBAL_ROOT_UID, GLOBAL_ROOT_GID,
+ 				     current_cred(),
+@@ -274,17 +193,11 @@ static int __init nvme_keyring_init(void)
+ 	if (IS_ERR(nvme_keyring))
+ 		return PTR_ERR(nvme_keyring);
+ 
+-	err = register_key_type(&nvme_tls_psk_key_type);
+-	if (err) {
+-		key_put(nvme_keyring);
+-		return err;
+-	}
+ 	return 0;
+ }
+ 
+ static void __exit nvme_keyring_exit(void)
+ {
+-	unregister_key_type(&nvme_tls_psk_key_type);
+ 	key_revoke(nvme_keyring);
+ 	key_put(nvme_keyring);
+ }
+diff --git a/drivers/nvme/common/keytype-psk.c b/drivers/nvme/common/keytype-psk.c
+new file mode 100644
+index 0000000000000000000000000000000000000000..14b5bcdbe1c1573a0938f5d0ebe203d8d2de58b5
+--- /dev/null
++++ b/drivers/nvme/common/keytype-psk.c
+@@ -0,0 +1,126 @@
++// SPDX-License-Identifier: GPL-2.0
++/*
++ * Copyright (c) 2023 Hannes Reinecke, SUSE Labs
++ */
++
++#include <linux/module.h>
++#include <linux/key-type.h>
++#include <keys/user-type.h>
++#include <linux/nvme.h>
++#include <linux/nvme-keyring.h>
++
++static bool nvme_tls_psk_match(const struct key *key,
++		const struct key_match_data *match_data)
++{
++	const char *match_id;
++	size_t match_len;
++
++	if (!key->description) {
++		pr_debug("%s: no key description\n", __func__);
++		return false;
++	}
++	if (!match_data->raw_data) {
++		pr_debug("%s: no match data\n", __func__);
++		return false;
++	}
++	match_id = match_data->raw_data;
++	match_len = strlen(match_id);
++	pr_debug("%s: match '%s' '%s' len %zd\n",
++		 __func__, match_id, key->description, match_len);
++	return !memcmp(key->description, match_id, match_len);
++}
++
++static int nvme_tls_psk_match_preparse(struct key_match_data *match_data)
++{
++	match_data->lookup_type = KEYRING_SEARCH_LOOKUP_ITERATE;
++	match_data->cmp = nvme_tls_psk_match;
++	return 0;
++}
++
++static struct key_type nvme_tls_psk_key_type = {
++	.name           = "psk",
++	.flags          = KEY_TYPE_NET_DOMAIN,
++	.preparse       = user_preparse,
++	.free_preparse  = user_free_preparse,
++	.match_preparse = nvme_tls_psk_match_preparse,
++	.instantiate    = generic_key_instantiate,
++	.revoke         = user_revoke,
++	.destroy        = user_destroy,
++	.describe       = user_describe,
++	.read           = user_read,
++};
++
++struct key *nvme_tls_psk_lookup(struct key *keyring,
++		const char *hostnqn, const char *subnqn,
++		u8 hmac, u8 psk_ver, bool generated)
++{
++	char *identity;
++	size_t identity_len = (NVMF_NQN_SIZE) * 2 + 11;
++	key_ref_t keyref;
++	key_serial_t keyring_id;
++
++	if (!keyring)
++		return ERR_PTR(-EINVAL);
++
++	identity = kzalloc(identity_len, GFP_KERNEL);
++	if (!identity)
++		return ERR_PTR(-ENOMEM);
++
++	snprintf(identity, identity_len, "NVMe%u%c%02u %s %s",
++		 psk_ver, generated ? 'G' : 'R', hmac, hostnqn, subnqn);
++
++	keyring_id = key_serial(keyring);
++	pr_debug("keyring %x lookup tls psk '%s'\n",
++		 keyring_id, identity);
++	keyref = keyring_search(make_key_ref(keyring, true),
++				&nvme_tls_psk_key_type,
++				identity, false);
++	if (IS_ERR(keyref)) {
++		pr_debug("lookup tls psk '%s' failed, error %ld\n",
++			 identity, PTR_ERR(keyref));
++		kfree(identity);
++		return ERR_PTR(-ENOKEY);
++	}
++	kfree(identity);
++
++	return key_ref_to_ptr(keyref);
++}
++EXPORT_SYMBOL_GPL(nvme_tls_psk_lookup);
++
++int nvme_tls_psk_validate_key(struct key *key)
++{
++	int ret = -ENOKEY;
++
++	if (IS_ERR_OR_NULL(key))
++		return ret;
++	down_read(&key->sem);
++	if (key_is_positive(key))
++		ret = key_validate(key);
++	/*
++	 * Map EKEYEXPIRED to ENOKEY so as not
++	 * to break TLS rekeying.
++	 */
++	if (ret == -EKEYEXPIRED)
++		ret = -ENOKEY;
++	if (!ret && key->type != &nvme_tls_psk_key_type)
++		ret = -EKEYREJECTED;
++	up_read(&key->sem);
++	return ret;
++}
++EXPORT_SYMBOL_GPL(nvme_tls_psk_validate_key);
++
++static int __init nvme_keytype_psk_init(void)
++{
++	return register_key_type(&nvme_tls_psk_key_type);
++}
++
++static void __exit nvme_keytype_psk_exit(void)
++{
++	unregister_key_type(&nvme_tls_psk_key_type);
++}
++
++MODULE_LICENSE("GPL");
++MODULE_AUTHOR("Hannes Reinecke <hare@suse.de>");
++MODULE_DESCRIPTION("NVMe TLS PSK keytype implementation");
++module_init(nvme_keytype_psk_init);
++module_exit(nvme_keytype_psk_exit);
+diff --git a/drivers/nvme/target/Kconfig b/drivers/nvme/target/Kconfig
+index 69bde270115e29bc8c89f4f58791190932dbe852..700e87d9e610e2532a871ad8af90573a1931c30b 100644
+--- a/drivers/nvme/target/Kconfig
++++ b/drivers/nvme/target/Kconfig
+@@ -5,7 +5,6 @@ config NVME_TARGET
+ 	depends on BLOCK
+ 	select CONFIGFS_FS
+ 	select NVME_KEYRING if NVME_TARGET_TCP_TLS
+-	select KEYS if NVME_TARGET_TCP_TLS
+ 	select SGL_ALLOC
+ 	help
+ 	  This enabled target side support for the NVMe protocol, that is
+diff --git a/include/linux/nvme-keyring.h b/include/linux/nvme-keyring.h
+index 8032beccbe6fc703572a12cc8e00cd949715a3ec..335526b4b53f88225f93b668a6a65fb3264f720f 100644
+--- a/include/linux/nvme-keyring.h
++++ b/include/linux/nvme-keyring.h
+@@ -8,6 +8,23 @@
+ 
+ #include <linux/key.h>
+ 
++#if IS_ENABLED(CONFIG_NVME_KEYTYPE_PSK)
++struct key *nvme_tls_psk_lookup(struct key *keyring,
++		const char *hostnqn, const char *subnqn,
++		u8 hmac, u8 psk_ver, bool generated);
++int nvme_tls_psk_validate_key(struct key *key);
++#else
++static inline struct key *nvme_tls_psk_lookup(struct key *keyring,
++		const char *hostnqn, const char *subnqn,
++		u8 hmac, u8 psk_ver, bool generated)
++{
++	return ERR_PTR(-ENOKEY);
++}
++static inline int nvme_tls_psk_validate_key(struct key *key)
++{
++	return -EKEYREJECTED;
++}
++#endif
+ #if IS_ENABLED(CONFIG_NVME_KEYRING)
+ 
+ struct key *nvme_tls_psk_refresh(struct key *keyring,
+@@ -17,7 +34,6 @@ key_serial_t nvme_tls_psk_default(struct key *keyring,
+ 		const char *hostnqn, const char *subnqn);
+ 
+ key_serial_t nvme_keyring_id(void);
+-int nvme_tls_psk_validate_key(struct key *key);
+ int nvme_keyring_validate(struct key *keyring);
+ #else
+ static inline struct key *nvme_tls_psk_refresh(struct key *keyring,
+@@ -35,10 +51,6 @@ static inline key_serial_t nvme_keyring_id(void)
+ {
+ 	return 0;
+ }
+-static inline int nvme_tls_psk_validate_key(struct key *key)
+-{
+-	return -EKEYREJECTED;
+-}
+ static inline int nvme_keyring_validate(struct key *keyring)
+ {
+ 	return -EKEYREJECTED;
 
 -- 
 2.51.0
