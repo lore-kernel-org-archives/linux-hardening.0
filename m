@@ -1,98 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.43
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797601492;
-	b=zvocObht4AN8P/ybwMUOYNNPO040YP0BAn2xtZdSdVIG6EQqSHCSaZ9ZRNaqjLKIzFtq
-	 CcjPDzZVtSbtNl4dB1Wq55ba/vAut/qGIcYGZcsDxuQm5MnJ1xSkVYH0HCawtEVu4LlGA
-	 2K36jKtELsARYq6/QuRYwwPYx08jtnlG0w9+qViM10I+4VxOA19BZLgUmRnZDxBewnA78
-	 1JurpgdfjT5N2yZGXO31wn+C/bCtxzPQOIzq2BFrajZzwvFRw/uO36+GnCY12ktlUaex+
-	 LytXaeq68yp/3lF2gtuxtWArxP7B7sJonnH2k+X05+ALcorJgnU57bHQuavoIXari8Q==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797601492;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:MIME-Version:Date:
-	 X-Gm-Features:Message-ID:Subject:To:Content-Type;
-	bh=ShhSenj8wzI569Zjf/N+zI2mRYtLTuKyLkDVwfh6lhs=;
-	b=YKElVvoupfhvKcR9fKeXLpY+uExVBZcdKNJE7CUm4xbT93FPwTcKGr7QuEapMZXbqMOd
-	 jTXYq7GX81TvGf6gWxU9zHebedq+8dt29IeqFDW86FWuedvVrRs7WNjMNIVGoQ4oUkTId
-	 AWi7m66Fl/bFfErgZI2HRp/jggYJVyHa5ku9xJlV7ghnpuqd8PqfRTiLxXFhkNeeyD2Wa
-	 HNV1KwEk67guZlDNwlz6D3YkOLA8zH70+knoYgcPp/lAbR7Hq8l3mmrya/IJJaBJUSJt5
-	 UA7DVcrEDhjEmBPtggzlkEzsj17LcKBohyN0U8apjxkCHwA89oxExEjqQ0RU5AgQmUA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=medios.digiscrypt.com;
-	spf=pass smtp.mailfrom=medios.digiscrypt.com;
-	dkim=pass header.d=medios.digiscrypt.com header.i=@medios.digiscrypt.com header.a=rsa-sha256 header.s=google header.b=dV84F2FO;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.43
-Received: from mail-ed1-f43.google.com (mail-ed1-f43.google.com [209.85.208.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.37.111.173
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797603642;
+	b=yA6oI2w98topAR1lJ8h89teHQxM/4cF38GpVUlOhiSKtinlnNqmmov8Vob93HVJKJzvH
+	 zk/SlfYxcSW+K27Rt8Twj+jOD07WTpt7PcG+S5ou/tlVkicq/pCJyEbdVHMrRFCkY0QzX
+	 QaiPtgHlDWaOaYvT6Zk//SoUs0ZytiFdAiWmSw5YdzByz1iUWmQ8CuOHmfDD6WIoeh+wp
+	 3clQFFubOQx08PemUkFQAkBDmEUkymfCfjMRb4VhclW7wvoaLp59uGWTXxx6RtJQ6mhDr
+	 HYegiJzGX7GkjQt+pcnXZKagUhsA4DcgsugZCSWozGwzerrDDSYrS/VAETQZnv8306Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797603642;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
+	 Date:In-Reply-To:References:Autocrypt:Content-Type:
+	 Content-Transfer-Encoding:User-Agent:MIME-Version;
+	bh=/taDzTg1byPTJzDq/8if+TzHLgBRuPnV3GytO7hQeyY=;
+	b=nz/WhvDEflUVJgEmnrgF7EeeNEFhmWCovBwEzMsWMJK1OwO/Z2P5J3GydwI4aLRbc5Qr
+	 Up5tD9WWSFuWOid84GBeVpQdLlrg0FKmOYnuylUQ28gfcC3s3HPXFA8R4ki2s2dzEW93J
+	 asXCcnaWbWH/BNSHDjSpUizzR0uA+gp5HBJqOT7XSPuKcw19zV3PsyoDhOj7rmLT+98os
+	 BtStVR9fi48Y8NAxwubKB4ysp8fe7+aiAqxI2akXMhOrxo/paXeHH/Ouh2U1gRnJim4SI
+	 7KUrzWY3437bRa5T48PCEt8/m+5/Mc4gbhHtlVoF6lXdhjXVpshl5+E02s0MDo6YSEQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=HansenPartnership.com;
+	spf=pass smtp.mailfrom=HansenPartnership.com;
+	dkim=pass header.d=hansenpartnership.com header.i=@hansenpartnership.com header.a=rsa-sha256 header.s=20151216 header.b=UAzna2KX;
+	arc=none smtp.remote-ip=198.37.111.173
+Received: from lamorak.hansenpartnership.com (lamorak.hansenpartnership.com [198.37.111.173])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10074606A32D
-	for <linux-hardening@vger.kernel.org>; Fri, 18 Dec 2026 13:44:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 10074606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=medios.digiscrypt.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=medios.digiscrypt.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D71A606A32D;
+	Fri, 18 Dec 2026 14:20:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0D71A606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=HansenPartnership.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=HansenPartnership.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=medios.digiscrypt.com header.i=@medios.digiscrypt.com header.a=rsa-sha256 header.s=google header.b=dV84F2FO
-Received: by mail-ed1-f43.google.com with SMTP id 4fb4d7f45d1cf-6b894a5ce3dso2519010a12.2
-        for <linux-hardening@vger.kernel.org>; Fri, 18 Dec 2026 05:44:51 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797601490; cv=none;
-        d=google.com; s=arc-20260327;
-        b=Q09FOwpn+y8wDwLiAPQRxGpOepWJbz7DrD1WhOw7U9wCQnkIWI1S3moH9kVL/M8yC/
-         p78tcf/tEPsscsqdqrHsOxG1w11kiHvQAmd5VSUFSGRuPtu1cmEcAcuP/4mpRugIcPsW
-         4Id9IOXlgUaZwPIc1oWVP9G0bI2tHe7NMTu3hqD+SAIdSk1bMREa15xtV4QTPManeIQG
-         DXp5nF4IRHDcO6jpGflEJ405yBZpBxrA5OZZ8cwhJRN+pBzb09w8szNmLnUl0JLaFnj2
-         vWUu5mVEtU7hnILcvEW8h4QSgw572hWiAeCWuBGPtjl9dnZbIC2rfcDqybxgIZjCY10L
-         gS8w==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=to:subject:message-id:date:mime-version:from:dkim-signature;
-        bh=ShhSenj8wzI569Zjf/N+zI2mRYtLTuKyLkDVwfh6lhs=;
-        fh=cwK4rRt+/Js4c+3VEmbPJ1e8WzcGR27MpunX3j3EkDI=;
-        b=qz6alYU0ZBsk8DyCkcQqCTrcbYpDPQwKgFV/ZKnmhaYHhACUQ+pzlhxacwTUELGXMv
-         iKbcc2IqFijQvVhN6QBgs0/FKxLEQ8lt2x4V1JM9B4uptZWTsEX2tXqfVOcTSDZITPxq
-         3ne1KiEyX61Pz0voq7WqO40YqJYHumhPfRszh+4xA2WUF+mlF/QLhm7+cIaZpMbjoU1J
-         GD2P4zFrb3AfsL0MjIA3xmZ3rn2m8ostL1Hx33+TeoACkVAFnjuDwLHfU+mSBfD33RmO
-         TWrop2BcOUbRWBy5OZvHy8BN14TynHk2y1ZhSmuXkaFlC5boford94GuhuTa66DsUPtn
-         DIgg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=medios.digiscrypt.com; s=google; t=1797601490; x=1798206290; darn=vger.kernel.org;
-        h=content-type:to:subject:message-id:date:mime-version:from:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=ShhSenj8wzI569Zjf/N+zI2mRYtLTuKyLkDVwfh6lhs=;
-        b=dV84F2FOGyc5ARhOEQ5nO52KAtWCsxzDujjWBrpQhflp26UoWqqiUYWp2QbVd+KXol
-         Jd/kpUHpLh3Wwhv+Qyrd/7rfdDJVHcQTi2ZoDGh/lj30GHKPCXl2qM05ehcUWTu+Ll2L
-         uy+nC0Slr9sSRUNaEbiB9eb1dXWOMzp2iGERo38x0nNiAcDij77ta9FXRrcD02l0DfWF
-         hnMwKIjcXiX3NuimVd477gwWik5LgJNW96R8NpuTqyBcsWETkAMB67BfNzVcHSKplcLF
-         H+DtFs2IFZQ8yMOA054NmUCERD/I2mYT3HMg5qD0IGDfftgXEU6b7WzpCz8NHghzw0hm
-         fgOQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797601490; x=1798206290;
-        h=content-type:to:subject:message-id:date:mime-version:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ShhSenj8wzI569Zjf/N+zI2mRYtLTuKyLkDVwfh6lhs=;
-        b=ZGLow/fKHjahOocXrR+CyB8r5ncSiN1vFmc63ez9YfaKZVdPeAQBnBHEQUQzEiWt6C
-         Z1eVyC3J7WB7B2ONBW7+Li8wjaM2brZGT2DCvG3DTvWjzZ2vlJlReaFzpUpDUoJO0pUq
-         27l4jk0DZZniI2KSDD9H3uV5V0Izq25xQlPJdThWSmQrkDlAuVKMpyauC6wp7jTW7ZVF
-         /ueWTbcC9NAdl1SbnkSYYjx9Kit7AOVWaLQtWMtb1yENMRUGZj4KSAaOKFbV/eGOQ+yx
-         7sKyQy7OqCcWsDFH5TVN3fuHbs5i82Ac2d5HzXKEN7iFLgMPJ8QM1WZs8LbvEny4oW3t
-         rf+Q==
-X-Gm-Message-State: AB4q+uEo1CLm/tNP/gPzEvjGhEQU5961m3owFzqbO6nQcNgwssqGO182
-	JDw0O4YLagah8KXdPEIF2xOuIW+wxZ0MUIsWw6Jy/TEAl6Y4t1elJB9fy07g88rM183OFi/TLVg
-	OiDs9ypR8rj2OiMN56/kxoyz0v++wIbbklXbKaH0epxpWH7WbW5Lzdg==
-X-Gm-Gg: AZFdTZcTs6IGcXBBQIBPXn30tOmZM1kAMOam6kHrh4r0LEf4d0QjZDuYpXmFgHZ/R11
-	7aoMn+/YkrP0MN3pImwcpzF1H7wHEyHd2UAZUhUlFj+8Srcl1HqtfVJJpRCLoT3ybeCFRQHSbCB
-	3CPRAd53Qf91iYa5L0cn2HfLC/Wkd62JTVt7lcNe/QtO7NFZl/zcZI+5SNzIFrlKwWt3gwKy4X+
-	TxeDWHl8HdlBzF7+CHxBiqTx7aWx7vaaRH0qLZNO+hP6Kro136EweTrT3FrcfA7eesH0ic89/OX
-	0GnwqqSmAhSQKLidFjn+8L7LKD821BH3pxm/IRRb3UDAgFDPrp1i6LrsVSnHav2RS6w/0F3Ks+t
-	99hbxG54WzQ1hS2e13iRxgxnl2v8jJgl8hLAkBlFwQ4Ba8Brfjt4v6vWSNw==
-X-Received: by 2002:a05:6402:274b:b0:6bc:ab23:6fb0 with SMTP id
- 4fb4d7f45d1cf-6cb344da35dmr3632499a12.11.1797601490250; Fri, 18 Dec 2026
- 05:44:50 -0800 (PST)
-Received: from 796743478778 named unknown by gmailapi.google.com with
- HTTPREST; Fri, 18 Dec 2026 07:44:49 -0600
-From: ramsha <ramsha@medios.digiscrypt.com>
+	dkim=pass (1024-bit key, unprotected) header.d=hansenpartnership.com header.i=@hansenpartnership.com header.a=rsa-sha256 header.s=20151216 header.b=UAzna2KX
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+	d=hansenpartnership.com; s=20151216; t=1797603640;
+	bh=Zh5coVEeuZ2KGU+R1H4bZOggzxFiFvEladbMqR8MdF8=;
+	h=Message-ID:Subject:From:To:Date:In-Reply-To:References:From;
+	b=UAzna2KXoju9Ok6hA1sPvE6sTUy6Jfxvr5Pg7iepln5rgcq5m6jBZahn2/1FHtaIa
+	 zRAF1DQrc0Ske9vUQv3+PVxGI6zl/9yyxMTuImV2hxrZN24BofcEmJ454j2ndF2h9x
+	 ctTy1AGWeVJFUVtIc33qgOfIkd2JKpmJXr850RiI=
+Received: from lingrow.int.hansenpartnership.com (unknown [IPv6:2601:5c4:4300:8521::8309])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by lamorak.hansenpartnership.com (Postfix) with ESMTPSA id 904BC1C03B9;
+	Fri, 18 Dec 2026 09:20:40 -0500 (EST)
+Message-ID: <e7a83b4aa7fc5b1e5afd1e843e88a7a89f163836.camel@HansenPartnership.com>
+Subject: Re: [PATCH] docs: security-bugs: ask for a fix up front for
+ AI-found bugs
+From: James Bottomley <James.Bottomley@HansenPartnership.com>
+To: Willy Tarreau <w@1wt.eu>
+Cc: Kees Cook <kees@kernel.org>, Greg Kroah-Hartman
+ <gregkh@linuxfoundation.org>,  Jonathan Corbet	 <corbet@lwn.net>, Shuah
+ Khan <skhan@linuxfoundation.org>, Randy Dunlap	 <rdunlap@infradead.org>,
+ Security Officers <security@kernel.org>, 	workflows@vger.kernel.org,
+ linux-doc@vger.kernel.org, 	linux-kernel@vger.kernel.org,
+ linux-hardening@vger.kernel.org
+Date: Fri, 18 Dec 2026 09:20:40 -0500
+In-Reply-To: <ayTS-NyB55ZbrMld@1wt.eu>
+References: <20261217050604.i.756-kees@kernel.org>
+	 <5d73642da7663c7c91c99cab84b6e2876126b10a.camel@HansenPartnership.com>
+	 <ayTS-NyB55ZbrMld@1wt.eu>
+Autocrypt: addr=James.Bottomley@HansenPartnership.com;
+ keydata=mQENBE58FlABCADPM714lRLxGmba4JFjkocqpj1/6/Cx+IXezcS22azZetzCXDpm2MfNE
+ lecY3qkFjfnoffQiw5rrOO0/oRSATOh8+2fmJ6el7naRbDuh+i8lVESfdlkoqX57H5R8h/UTIp6gn
+ 1mpNlxjQv6QSZbl551zQ1nmkSVRbA5TbEp4br5GZeJ58esmYDCBwxuFTsSsdzbOBNthLcudWpJZHU
+ RfMc0ew24By1nldL9F37AktNcCipKpC2U0NtGlJjYPNSVXrCd1izxKmO7te7BLP+7B4DNj1VRnaf8
+ X9+VIApCi/l4Kdx+ZR3aLTqSuNsIMmXUJ3T8JRl+ag7kby/KBp+0OpotABEBAAG0N0phbWVzIEJvd
+ HRvbWxleSA8SmFtZXMuQm90dG9tbGV5QEhhbnNlblBhcnRuZXJzaGlwLmNvbT6JAVgEEwEIAEICGw
+ MGCwkIBwMCBhUIAgkKCwQWAgMBAh4BAheAAhkBFiEE1WBuc8i0YnG+rZrfgUrkfCFIVNYFAml2ZBI
+ FCS3GUMIACgkQgUrkfCFIVNZKjQf/deRzlXZClKxTC/Ee2yEPqqS7mm/INUA49KdQQ5oIhSxkUBy0
+ 9J4qjMIo5F8ZFkFTqikBqeL35LKu7O7rn8WETfX8Bxvos3HUsl3jHo34DES4MUFIpoQPgtiLRGwLb
+ K0cVCAArR2u2qj4ABmTRrs1I1kvdjEw6gatOuXtEe/j5O2fvfzTq9GBr0Q3n2IAsFXi4hLlx6VPE8
+ tyWUZ8BWJKtih3JAeUiXFvASL3McV0rV9RnU0VbjEQEhSE7PMYhWpnDC9AyBb0lXJllQRvC3NSkUB
+ 8KVQgNNxRPss0WE/nBoZ4dFA42jTyzTz8lNylxZoAWV7WJb3QxVg4oCodRVrxxrQhSmFtZXMgQm90
+ dG9tbGV5IDxqZWpiQGtlcm5lbC5vcmc+iQFVBBMBCAA/AhsDBgsJCAcDAgYVCAIJCgsEFgIDAQIeA
+ QIXgBYhBNVgbnPItGJxvq2a34FK5HwhSFTWBQJgS5mYBQkbNYS9AAoJEIFK5HwhSFTWBpwIAL5Bk3
+ 5FB34U6iHmDzzgdCbxLTs43T/YQyJpcGIvopBvnI/fDY8oSG6Df64/O6B+1R+A8TDp6ZG5ysUWnCC
+ 6GuIaEHemBYkitMPglR6+sGCMQY7O0mlsPvdssvKK1KI9Bno4VU6ogaF2qVzefSqg1Djmf/DcsxWP
+ rI/jdJ8FB5AYR2rjIdDFc+zRdAJuavo1/anyY2wgpFh/3R8IOYAEfWV9nGgYkf9+tA4EIn1sxE0I3
+ L5oW2N3mbyRrkzuBwO8ztMCwqEPk7moWzhokcZqMXiAIahaZdkashJC+s2X2RZSGCy+g+pvY5NN4B
+ BVG5XwLgVBqbHMTcxE0fbmPqz+q6O0LEphbWVzIEJvdHRvbWxleSA8amVqYkBoYW5zZW5wYXJ0bmV
+ yc2hpcC5jb20+iQFXBBMBCABBFiEE1WBuc8i0YnG+rZrfgUrkfCFIVNYFAmODZ5ACGwMFCRs1hL0F
+ CwkIBwICIgIGFQoJCAsCBBYCAwECHgcCF4AACgkQgUrkfCFIVNZu0Af/TzvL2/NdgAcw9uN3x60H8
+ jc4QUq14VpxcFEFEMpcj1morkX/G93V+56HBBaXZj+yK8PhxIA/SIz+sU7C/0YvKuvzakP8ZX/7WJ
+ e32SOUtjfr/VTaqjIBzNj6OxLvZpmNbBw7s6DwhhNpHOWqJ/1ml+PtDRDV71IB58yVqQjp1xlNKVl
+ ZppcJ5908EJzsFnRIVjiQiDSKoppqB2BCibBbrWcln7CiWMyOC/cco6SIn6twH+f7+aivJ3xGcOE2
+ a9gBKF5rNi9TBoX9oyPmshv/TDmnohsVrH7AYXlGYfZTk15SWEiROh1QX8/uD9wl/gcIv5EDUpT/F
+ L2jzOsA5663bw==
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.56.2 
 X-Mailing-List: linux-hardening@vger.kernel.org
 List-Id: <linux-hardening.vger.kernel.org>
 List-Post: <mailto:linux-hardening@vger.kernel.org>
@@ -102,221 +101,38 @@ List-Unsubscribe: <mailto:linux-hardening+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hardening+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 07:44:49 -0600
-X-Gm-Features: Aa3M54ommdnjHUn084JClJ_eSC9pnxD_PG4pliw00ptA1WwXmkd6rP5MTzQrJww
-Message-ID: <CAHUbcTMHfLZ-f+EBFMQk+EWrTYJjFPf2KkOzAX4fQ0D9+y_zKA@mail.gmail.com>
-Subject: [PATCH] platform/x86: thinkpad_acpi: use READ_ONCE/WRITE_ONCE for
- shared state
-To: linux-hardening@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
 
-The debug emulation flags and debug_level are written from driver sysfs
-stores while rfkill get/set callbacks and debug macros read them from other
-contexts. The accesses are plain loads and stores with no lock, which is a
-data race in C and lets a store go unobserved by a concurrent reader.
+On Fri, 2026-12-18 at 07:30 +0100, Willy Tarreau wrote:
+> On Thu, Dec 17, 2026 at 08:12:40AM -0500, James Bottomley wrote:
+[...]
+> > > If you are unsure whether an issue qualifies, err on the side of
+> > > reporting privately: the security team would rather triage a
+> > > borderline report than miss a real vulnerability.=C2=A0 Reporting
+> > > ordinary bugs to the security list, however, does not make them
+> > > move faster and consumes triage capacity that other reports need.
+> >=20
+> > I'd suggest it be updated to
+> >=20
+> > If you did not use AI to find the issue and are unsure whether it
+> > qualifies, err on the side of reporting privately.=C2=A0 The security
+> > team would rather triage a borderline report than miss a real
+> > vulnerability.  Reporting ordinary or AI discovered bugs to the
+> > security list however ....
+>=20
+> Good catch James, that could indeed be one source of possible
+> contradiction. I had tested the doc rules through 3 different LLMs
+> with dummy reports to verify they would understand the expected
+> instructions but this one could definitely be one which could fail in
+> other situations and trigger extra private reports for no reason.
 
-Use READ_ONCE()/WRITE_ONCE() for all accesses to the four emulstate flags
-and to debug_level, so the driver has one consistent, intentional pattern
-for its unsynchronised shared state.
+Actually, I was more doing it for humans than AI.  When there's
+ambiguity like this, human nature causes us to construe it in a way
+that supports our desired outcome (in this case discovering a bug so
+serious it has to be reported only to a closed list).  So a human
+driving AI discovery could take that paragraph as support for reporting
+to the security list in spite of the updated preceding paragraphs
+because they think the bug is "too important".
 
-Signed-off-by: Ramsha <ramsha@medios.digiscrypt.com>
----
- drivers/platform/x86/lenovo/thinkpad_acpi.c | 42 ++++++++++-----------
- 1 file changed, 21 insertions(+), 21 deletions(-)
+Regards,
 
-diff --git a/drivers/platform/x86/lenovo/thinkpad_acpi.c
-b/drivers/platform/x86/lenovo/thinkpad_acpi.c
-index 4f81855ad721..bd5aa4123c4f 100644
---- a/drivers/platform/x86/lenovo/thinkpad_acpi.c
-+++ b/drivers/platform/x86/lenovo/thinkpad_acpi.c
-@@ -452,7 +452,7 @@ static bool tpacpi_uwb_emulstate;
-
- #define dbg_printk(a_dbg_level, format, arg...)				\
- do {									\
--	if (dbg_level & (a_dbg_level))					\
-+	if (READ_ONCE(dbg_level) & (a_dbg_level))			\
- 		printk(KERN_DEBUG pr_fmt("%s: " format),		\
- 		       __func__, ##arg);				\
- } while (0)
-@@ -472,7 +472,7 @@ static void tpacpi_log_usertask(const char * const what)
-
- #define tpacpi_disclose_usertask(what, format, arg...)			\
- do {									\
--	if (unlikely((dbg_level & TPACPI_DBG_DISCLOSETASK) &&		\
-+	if (unlikely(READ_ONCE(dbg_level) & TPACPI_DBG_DISCLOSETASK &&	\
- 		     (tpacpi_lifecycle == TPACPI_LIFE_RUNNING))) {	\
- 		printk(KERN_DEBUG pr_fmt("%s: PID %d: " format),	\
- 		       what, task_tgid_vnr(current), ## arg);		\
-@@ -1344,7 +1344,7 @@ static DRIVER_ATTR_RO(interface_version);
- /* debug_level --------------------------------------------------------- */
- static ssize_t debug_level_show(struct device_driver *drv, char *buf)
- {
--	return sysfs_emit(buf, "0x%04x\n", dbg_level);
-+	return sysfs_emit(buf, "0x%04x\n", READ_ONCE(dbg_level));
- }
-
- static ssize_t debug_level_store(struct device_driver *drv, const char *buf,
-@@ -1355,7 +1355,7 @@ static ssize_t debug_level_store(struct
-device_driver *drv, const char *buf,
- 	if (parse_strtoul(buf, 0xffff, &t))
- 		return -EINVAL;
-
--	dbg_level = t;
-+	WRITE_ONCE(dbg_level, t);
-
- 	return count;
- }
-@@ -1376,7 +1376,7 @@ static DRIVER_ATTR_RO(version);
- /* wlsw_emulstate ------------------------------------------------------ */
- static ssize_t wlsw_emulstate_show(struct device_driver *drv, char *buf)
- {
--	return sysfs_emit(buf, "%d\n", !!tpacpi_wlsw_emulstate);
-+	return sysfs_emit(buf, "%d\n", !!READ_ONCE(tpacpi_wlsw_emulstate));
- }
-
- static ssize_t wlsw_emulstate_store(struct device_driver *drv, const char *buf,
-@@ -1387,8 +1387,8 @@ static ssize_t wlsw_emulstate_store(struct
-device_driver *drv, const char *buf,
- 	if (parse_strtoul(buf, 1, &t))
- 		return -EINVAL;
-
--	if (tpacpi_wlsw_emulstate != !!t) {
--		tpacpi_wlsw_emulstate = !!t;
-+	if (READ_ONCE(tpacpi_wlsw_emulstate) != !!t) {
-+		WRITE_ONCE(tpacpi_wlsw_emulstate, !!t);
- 		tpacpi_rfk_update_hwblock_state(!t);	/* negative logic */
- 	}
-
-@@ -1399,7 +1399,7 @@ static DRIVER_ATTR_RW(wlsw_emulstate);
- /* bluetooth_emulstate ------------------------------------------------- */
- static ssize_t bluetooth_emulstate_show(struct device_driver *drv, char *buf)
- {
--	return sysfs_emit(buf, "%d\n", !!tpacpi_bluetooth_emulstate);
-+	return sysfs_emit(buf, "%d\n", !!READ_ONCE(tpacpi_bluetooth_emulstate));
- }
-
- static ssize_t bluetooth_emulstate_store(struct device_driver *drv,
-@@ -1410,7 +1410,7 @@ static ssize_t bluetooth_emulstate_store(struct
-device_driver *drv,
- 	if (parse_strtoul(buf, 1, &t))
- 		return -EINVAL;
-
--	tpacpi_bluetooth_emulstate = !!t;
-+	WRITE_ONCE(tpacpi_bluetooth_emulstate, !!t);
-
- 	return count;
- }
-@@ -1419,7 +1419,7 @@ static DRIVER_ATTR_RW(bluetooth_emulstate);
- /* wwan_emulstate ------------------------------------------------- */
- static ssize_t wwan_emulstate_show(struct device_driver *drv, char *buf)
- {
--	return sysfs_emit(buf, "%d\n", !!tpacpi_wwan_emulstate);
-+	return sysfs_emit(buf, "%d\n", !!READ_ONCE(tpacpi_wwan_emulstate));
- }
-
- static ssize_t wwan_emulstate_store(struct device_driver *drv, const char *buf,
-@@ -1430,7 +1430,7 @@ static ssize_t wwan_emulstate_store(struct
-device_driver *drv, const char *buf,
- 	if (parse_strtoul(buf, 1, &t))
- 		return -EINVAL;
-
--	tpacpi_wwan_emulstate = !!t;
-+	WRITE_ONCE(tpacpi_wwan_emulstate, !!t);
-
- 	return count;
- }
-@@ -1439,7 +1439,7 @@ static DRIVER_ATTR_RW(wwan_emulstate);
- /* uwb_emulstate ------------------------------------------------- */
- static ssize_t uwb_emulstate_show(struct device_driver *drv, char *buf)
- {
--	return sysfs_emit(buf, "%d\n", !!tpacpi_uwb_emulstate);
-+	return sysfs_emit(buf, "%d\n", !!READ_ONCE(tpacpi_uwb_emulstate));
- }
-
- static ssize_t uwb_emulstate_store(struct device_driver *drv, const char *buf,
-@@ -1450,7 +1450,7 @@ static ssize_t uwb_emulstate_store(struct
-device_driver *drv, const char *buf,
- 	if (parse_strtoul(buf, 1, &t))
- 		return -EINVAL;
-
--	tpacpi_uwb_emulstate = !!t;
-+	WRITE_ONCE(tpacpi_uwb_emulstate, !!t);
-
- 	return count;
- }
-@@ -1924,7 +1924,7 @@ static int hotkey_get_wlsw(void)
-
- #ifdef CONFIG_THINKPAD_ACPI_DEBUGFACILITIES
- 	if (dbg_wlswemul)
--		return (tpacpi_wlsw_emulstate) ?
-+		return (READ_ONCE(tpacpi_wlsw_emulstate)) ?
- 				TPACPI_RFK_RADIO_ON : TPACPI_RFK_RADIO_OFF;
- #endif
-
-@@ -3495,7 +3495,7 @@ static int __init hotkey_init(struct
-ibm_init_struct *iibm)
- #ifdef CONFIG_THINKPAD_ACPI_DEBUGFACILITIES
- 	if (dbg_wlswemul) {
- 		tp_features.hotkey_wlsw = 1;
--		radiosw_state = !!tpacpi_wlsw_emulstate;
-+		radiosw_state = !!READ_ONCE(tpacpi_wlsw_emulstate);
- 		pr_info("radio switch emulation enabled\n");
- 	} else
- #endif
-@@ -4198,7 +4198,7 @@ static int bluetooth_get_status(void)
-
- #ifdef CONFIG_THINKPAD_ACPI_DEBUGFACILITIES
- 	if (dbg_bluetoothemul)
--		return (tpacpi_bluetooth_emulstate) ?
-+		return (READ_ONCE(tpacpi_bluetooth_emulstate)) ?
- 		       TPACPI_RFK_RADIO_ON : TPACPI_RFK_RADIO_OFF;
- #endif
-
-@@ -4218,7 +4218,7 @@ static int bluetooth_set_status(enum
-tpacpi_rfkill_state state)
-
- #ifdef CONFIG_THINKPAD_ACPI_DEBUGFACILITIES
- 	if (dbg_bluetoothemul) {
--		tpacpi_bluetooth_emulstate = (state == TPACPI_RFK_RADIO_ON);
-+		WRITE_ONCE(tpacpi_bluetooth_emulstate, state == TPACPI_RFK_RADIO_ON);
- 		return 0;
- 	}
- #endif
-@@ -4464,7 +4464,7 @@ static int wan_get_status(void)
-
- #ifdef CONFIG_THINKPAD_ACPI_DEBUGFACILITIES
- 	if (dbg_wwanemul)
--		return (tpacpi_wwan_emulstate) ?
-+		return (READ_ONCE(tpacpi_wwan_emulstate)) ?
- 		       TPACPI_RFK_RADIO_ON : TPACPI_RFK_RADIO_OFF;
- #endif
-
-@@ -4484,7 +4484,7 @@ static int wan_set_status(enum tpacpi_rfkill_state state)
-
- #ifdef CONFIG_THINKPAD_ACPI_DEBUGFACILITIES
- 	if (dbg_wwanemul) {
--		tpacpi_wwan_emulstate = (state == TPACPI_RFK_RADIO_ON);
-+		WRITE_ONCE(tpacpi_wwan_emulstate, state == TPACPI_RFK_RADIO_ON);
- 		return 0;
- 	}
- #endif
-@@ -4641,7 +4641,7 @@ static int uwb_get_status(void)
-
- #ifdef CONFIG_THINKPAD_ACPI_DEBUGFACILITIES
- 	if (dbg_uwbemul)
--		return (tpacpi_uwb_emulstate) ?
-+		return (READ_ONCE(tpacpi_uwb_emulstate)) ?
- 		       TPACPI_RFK_RADIO_ON : TPACPI_RFK_RADIO_OFF;
- #endif
-
-@@ -4661,7 +4661,7 @@ static int uwb_set_status(enum tpacpi_rfkill_state state)
-
- #ifdef CONFIG_THINKPAD_ACPI_DEBUGFACILITIES
- 	if (dbg_uwbemul) {
--		tpacpi_uwb_emulstate = (state == TPACPI_RFK_RADIO_ON);
-+		WRITE_ONCE(tpacpi_uwb_emulstate, state == TPACPI_RFK_RADIO_ON);
- 		return 0;
- 	}
- #endif
--- 
-2.56.1
+James
