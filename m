@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797615702;
-	b=1c2JD+zBlPxTbPTBIZ3Qn1z7FRZU1kRCfIci+SE8xegh6hVxrW5JMmcZ8HV9AwZNh7fL
-	 1+jJVIPwha9vMtaf1UYFTDs9/rBekNwrntpo7j0hYoRrJYP2ZC19Odv1Dckx7iM5MTySs
-	 J1IfrvOQw6Axy0f0nHX7HwVvYVxp65QAcipZIG7jEHA2GWQHZO+Rvt+AI8Tg5aWaQy2JS
-	 3CCBa9I8E/TFYPghFMgOBf5pEYPePhDCIsYahIEz5tkgoGdFexWTE173l8StSlKNNWHQH
-	 SwC61r6QIfiqaQQ7Jk2VdcChM0wVs0W4/zjCpzykjFqy2WAgX22tfzhjKdMJjDWrEcg==
+	t=1797615815;
+	b=VnwJn6fx5rTa8uLrO0HK3kwNTadyOmtQVYIzi8Y5rHsoTraTLDlaFIV8NAwqY5D/5r/F
+	 TIcLt5KdS0n3AZejWXap3A3MIb0L+CZBsH9YZDN2AOvwCGgbr0SceLcfmHJy0TVoEoQBh
+	 H4IIkFYt9fENxa5+U6tbMVYGHAMhiak67HpGVYCubWuBjEdfDuuogwih+0olCZ+93LpoK
+	 ZpFi0rN4Au4QcrCFlRo4nkGTnPXQhsIo2K0ZY9+FM/heiDYhUzHNgUpTi19yAhC9JqjOf
+	 lC4RmGVFkEPhXErsKI5VBfxAh288eKjrEdkYgk/1KuTTZ2SwUL7OHPnmHlhTygHCGiw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797615702;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797615815;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 MIME-Version:Content-Type:Content-Disposition;
-	bh=E3vg5aGPBwj1nUB8An9OmkdgZBKubSTcZMc4tt/pIGQ=;
-	b=ke4TENDAKTgMRDgmUjBIBjRfJpvey3mXrhOz/JKl+83FpyhCepu0AeEoV1egb5GwBH0j
-	 13zuiHByRyoxZQ6s8oQg0oIVgc0+22mnLTssiNSvXR/He/+zcOXe3/W6Eaok+XWHZgeXh
-	 7wgGwlO/+KWOnB/mFCWOahJ2UucBD1XzBmOIrFelu4GE6q/XnNwH3FNIiUQ0TDgTzjNqQ
-	 zfDKyURmSUMeCqMtcKOslmxXapYsH+62L7CgF3KKhwcym/ka7fuk64b3qJkCxSNehqsk7
-	 g3NlKE4YjS+4ErgYVLlkkPKJcN/OygvfpfixaoLwpoJRE0boAWwhmPb3PioMVsmJbvw==
+	bh=59nGjqMYCX7EQCUF/Fh/sLOuKhhRS1lzDIcEYmj74Vs=;
+	b=lpB+t7G0KYSeOsOSJPQY6Spta0LxKy6BtApr93hwS/GbHpWcmhL1wAe6wpNniBVv5LnO
+	 N3gNOfMA387cbl5Vobxu2L1KMoCgZ2vAJGg9PmMwwv+cACo1wsXhtfqTMxOtcuxlzuZUF
+	 eIROsUIfeShy85HrmjRDHlkWY8MlcXyUDDLGj3fYMiZjIDvClATCpKBrqL2Zk8MpABu2g
+	 wM/w5rGF1EdH/QJuMN5c3j6Zq/olmvvD0O50154PfOsM2oRR1xkRBMvrmR4vDztstEhuS
+	 gleuPvVZQDHS9OdD3KZpoOyvql2RJKgdgvFaHbLXiSwtnsztZvviTpTfLgo2GaU2KrA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OphrfgCz;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DMuXY0dZ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC8A7606A32D;
-	Fri, 18 Dec 2026 17:41:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98BBB606A32D;
+	Fri, 18 Dec 2026 17:43:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OphrfgCz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A7CCE1F000D9;
-	Fri, 18 Dec 2026 17:41:42 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DMuXY0dZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6F2DA1F000D9;
+	Fri, 18 Dec 2026 17:43:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797615702;
-	bh=E3vg5aGPBwj1nUB8An9OmkdgZBKubSTcZMc4tt/pIGQ=;
+	s=k20260515; t=1797615815;
+	bh=59nGjqMYCX7EQCUF/Fh/sLOuKhhRS1lzDIcEYmj74Vs=;
 	h=Date:From:To:Cc:Subject;
-	b=OphrfgCzo/DzH9N0FsDSW7jePkXunQ+HUfhSynORRrBY+tHHYcWF3oVW0JBn0xDVO
-	 Tn49za22smJw7fqtkt7oxKCU3PxcjFJKxsmHRsJ64Lx6Ex57m6zTaGWqcT3D0ce3ev
-	 YBNEFts1I/4O8DB/NLt8Um7fXXdKRyDIbrariRLpU8caBJx6yHxNnPQmWFkcfgV1XL
-	 kGCQhWYxKAYQwTAzK8cDNXUxW3EeFUssGIeKpA04QaKyKcX5tocj3O+oHeEN44CUY1
-	 dPsHElZB58ljmUAmk/2ZYOyppNj8phfySCFUKGeeN7xve2kX7+Cva9Q9g4qMfvq+oD
-	 eDkigl5cyctfA==
-Date: Fri, 18 Dec 2026 09:41:42 -0800
+	b=DMuXY0dZF5KNXxyoPiywKjB7BdsGaCgMd5k+CUeGpPDzxjXY2nyFzw7Q+ZpQDZmBB
+	 i/ef6CucBZdVXmpr/ol3/JZVL3vShXPM4TjkbwOwLGBbGSXYsnPD9njaAnv9VyKG3c
+	 rC2b/N3r1KA/Y+xPwimP7VyRVdrM3D4j0N6AreBmeclA1M02DQidnVOM3PrWI1IRxd
+	 Wcmw7VlPW/TJpTa3vAThOLHH8tF6rRnPliHUKUccgcAxgMfMFKdJogsUDCCA5/VVFx
+	 hnHEM+WN3H4WlPS8LB7SogVzlts9auiEvN+b+ES8MqhgFR2b93nVLeE4OLc4btGS44
+	 N5iIKYgWaAAsg==
+Date: Fri, 18 Dec 2026 09:43:35 -0800
 From: Kees Cook <kees@kernel.org>
-To: Wei-chung Hsu <weihsu@google.com>
-Cc: Shuah Khan <shuah@kernel.org>, Russell King <linux@armlinux.org.uk>,
-	Arnd Bergmann <arnd@arndb.de>, linux-arm-kernel@lists.infradead.org,
-	linux-hardening@vger.kernel.org,
+To: Oleg Nesterov <oleg@redhat.com>
+Cc: Jonathan Corbet <corbet@lwn.net>, Will Deacon <will@kernel.org>,
 	Andy Lutomirski <luto@amacapital.net>,
-	Will Drewry <wad@chromium.org>, linux-kselftest@vger.kernel.org,
-	linux-kernel@vger.kernel.org, bpf@vger.kernel.org
-Subject: [PATCH] selftests/seccomp: Test a traced syscall(-1) on arm32
-Message-ID: <20261217224244.1431528-1-kees@kernel.org>
+	Will Drewry <wad@chromium.org>, linux-doc@vger.kernel.org,
+	linux-hardening@vger.kernel.org,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>, linux-kernel@vger.kernel.org
+Subject: [PATCH] seccomp: Document that the filters run again after a tracer
+Message-ID: <20261217103053.2607438-1-kees@kernel.org>
 X-Mailing-List: linux-hardening@vger.kernel.org
 List-Id: <linux-hardening.vger.kernel.org>
 List-Post: <mailto:linux-hardening@vger.kernel.org>
@@ -62,79 +62,45 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 
-negative_ENOSYS skips 32-bit ARM, also under a tracer or a seccomp filter,
-so nothing notices that a traced syscall(-1) returns its first argument
-there, and not -ENOSYS.
+The documentation says that the seccomp check isn't run again after
+a tracer is notified, and that ptracers can use this to escape from a
+sandbox. That was true until v4.8. Since commit ce6526e8afa4b ("seccomp:
+recheck the syscall after RET_TRACE"), the filters run again, on the
+system call that the tracer leaves.
 
-Run that part on ARM too. What remains skipped still raises SIGILL: any
-negative syscall that is not traced, and negative ones other than -1. Give
-the latter a test of its own, and have both say why they get skipped.
-
-Tested on 32-bit ARM in QEMU, where both variants of the traced test fail
-now, and pass if syscall_trace_enter() sets -ENOSYS first.
+Describe that, and what remains of the warning: if the filters return
+SECCOMP_RET_TRACE again, the system call is allowed, so a process that
+can trace another one can let such calls through.
 
 Written with an LLM's help.
 
+Fixes: ce6526e8afa4b ("seccomp: recheck the syscall after RET_TRACE")
 Signed-off-by: Kees Cook <kees@kernel.org>
 ---
-Both variants of TRACE_syscall.negative_ENOSYS fail on arm32 until
-Wei-chung Hsu's fix[1] is in, so this should follow it landing.
+ Documentation/userspace-api/seccomp_filter.rst | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
 
-[1] https://lore.kernel.org/all/20261209223459.3959288-1-weihsu@google.com/
-
- tools/testing/selftests/seccomp/seccomp_bpf.c | 27 +++++++++++++------
- 1 file changed, 19 insertions(+), 8 deletions(-)
-
-diff --git a/tools/testing/selftests/seccomp/seccomp_bpf.c b/tools/testing/selftests/seccomp/seccomp_bpf.c
-index 66bb53bad93bc..32f17197f0222 100644
---- a/tools/testing/selftests/seccomp/seccomp_bpf.c
-+++ b/tools/testing/selftests/seccomp/seccomp_bpf.c
-@@ -2234,27 +2234,38 @@ FIXTURE_TEARDOWN(TRACE_syscall)
- 	teardown_trace_fixture(_metadata, self->tracer);
- }
+diff --git a/Documentation/userspace-api/seccomp_filter.rst b/Documentation/userspace-api/seccomp_filter.rst
+index 0a00336d773af..89b419531580e 100644
+--- a/Documentation/userspace-api/seccomp_filter.rst
++++ b/Documentation/userspace-api/seccomp_filter.rst
+@@ -146,10 +146,13 @@ In precedence order, they are:
+ 	appear to return the value that the tracer puts in the return value
+ 	register.
  
-+static void expect_ENOSYS(struct __test_metadata *_metadata, long nr)
-+{
-+	errno = 0;
-+	EXPECT_EQ(-1, syscall(nr));
-+	EXPECT_EQ(errno, ENOSYS);
-+}
-+
- TEST(negative_ENOSYS)
- {
- #if defined(__arm__)
--	SKIP(return, "arm32 does not support calling syscall -1");
-+	SKIP(return, "arm32 raises SIGILL for untraced negative syscalls");
- #endif
- 	/*
- 	 * There should be no difference between an "internal" skip
- 	 * and userspace asking for syscall "-1".
- 	 */
--	errno = 0;
--	EXPECT_EQ(-1, syscall(-1));
--	EXPECT_EQ(errno, ENOSYS);
-+	expect_ENOSYS(_metadata, -1);
- 	/* And no difference for "still not valid but not -1". */
--	errno = 0;
--	EXPECT_EQ(-1, syscall(-101));
--	EXPECT_EQ(errno, ENOSYS);
-+	expect_ENOSYS(_metadata, -101);
- }
+-	The seccomp check will not be run again after the tracer is
+-	notified.  (This means that seccomp-based sandboxes MUST NOT
+-	allow use of ptrace, even of other sandboxed processes, without
+-	extreme care; ptracers can use this mechanism to escape.)
++	Unless the tracer skips the system call, the filters are run again
++	after the tracer is notified, on the system call as the tracer left
++	it.  Their result is acted on as usual, except that
++	``SECCOMP_RET_TRACE`` then allows the system call, without notifying
++	the tracer again.  (This means that seccomp-based sandboxes that
++	allow use of ptrace, even if only of other sandboxed processes,
++	should not rely on ``SECCOMP_RET_TRACE`` to block a system call.)
  
- TEST_F(TRACE_syscall, negative_ENOSYS)
- {
--	negative_ENOSYS(_metadata);
-+	expect_ENOSYS(_metadata, -1);
-+}
-+
-+TEST_F(TRACE_syscall, other_negative_ENOSYS)
-+{
-+#if defined(__arm__)
-+	SKIP(return, "arm32 raises SIGILL for negative syscalls other than -1");
-+#endif
-+	expect_ENOSYS(_metadata, -101);
- }
- 
- TEST_F(TRACE_syscall, syscall_allowed)
+ ``SECCOMP_RET_LOG``:
+ 	Results in the system call being executed after it is logged. This
 
 base-commit: db76e4b3b62c3466ba829ce49da26324be6ae1f2
