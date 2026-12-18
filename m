@@ -1,55 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797615815;
-	b=VnwJn6fx5rTa8uLrO0HK3kwNTadyOmtQVYIzi8Y5rHsoTraTLDlaFIV8NAwqY5D/5r/F
-	 TIcLt5KdS0n3AZejWXap3A3MIb0L+CZBsH9YZDN2AOvwCGgbr0SceLcfmHJy0TVoEoQBh
-	 H4IIkFYt9fENxa5+U6tbMVYGHAMhiak67HpGVYCubWuBjEdfDuuogwih+0olCZ+93LpoK
-	 ZpFi0rN4Au4QcrCFlRo4nkGTnPXQhsIo2K0ZY9+FM/heiDYhUzHNgUpTi19yAhC9JqjOf
-	 lC4RmGVFkEPhXErsKI5VBfxAh288eKjrEdkYgk/1KuTTZ2SwUL7OHPnmHlhTygHCGiw==
+	t=1797616166;
+	b=AzGPOhYrMV/hwEAcED3MxA1Oz3Pb+ranCMx4Oy1kyjycx4mytvA4MHVTRV9ePR/ZVGK+
+	 l9Xo6b6ifTsljOdIx+CUHu/KIrYwHabhumP9h+Hu4Fx3clT8UT3wxrw5oS4DCoiEUnoYi
+	 Ne7udzze79ZvXWsR1YNbjdG0D7K5iy9hFRN7F+Z3zzZe0W1dBBtDA7hV0yVxqDsTnESRO
+	 Rwtx9bWn4rpPFYpvUezgV/jxoySij3leqR3flU/v/JDHci0K9q6fuvz7OCDjodAhhO/JO
+	 11xwynjcs6aPCH72b0nN9CJGPt2EHcMZ2fAUwsWtgKjPbtDZZOwXnys0WKNdq53CHDA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797615815;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797616166;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 MIME-Version:Content-Type:Content-Disposition;
-	bh=59nGjqMYCX7EQCUF/Fh/sLOuKhhRS1lzDIcEYmj74Vs=;
-	b=lpB+t7G0KYSeOsOSJPQY6Spta0LxKy6BtApr93hwS/GbHpWcmhL1wAe6wpNniBVv5LnO
-	 N3gNOfMA387cbl5Vobxu2L1KMoCgZ2vAJGg9PmMwwv+cACo1wsXhtfqTMxOtcuxlzuZUF
-	 eIROsUIfeShy85HrmjRDHlkWY8MlcXyUDDLGj3fYMiZjIDvClATCpKBrqL2Zk8MpABu2g
-	 wM/w5rGF1EdH/QJuMN5c3j6Zq/olmvvD0O50154PfOsM2oRR1xkRBMvrmR4vDztstEhuS
-	 gleuPvVZQDHS9OdD3KZpoOyvql2RJKgdgvFaHbLXiSwtnsztZvviTpTfLgo2GaU2KrA==
+	bh=4GdyCo/HOqvEkUgTl19bwBhA2lMtDmLXZAKAs0jGkKs=;
+	b=zT4AhqGWSphJdTGygmrqE6kHlru9ba9yv5CuijND9E8aH7M7drFqXQiJF1c5djMAKVds
+	 KU/GUrJ6xQ6xo7Rye5HJ4S3IJikQ4/yENpLZWyA884QAofTf6phrkHD86puRsZ4dCAYOH
+	 OJTjj+7xRcC8Ip6QggPngAuSRn2bOFPHfcYtnhnQTompukbv+IyUQI8XAQmJVBD8XbIYb
+	 twh5MC8a10asJY2O7B2yJSn9ttaluW3viQ7jF4XR3gO6UWck3w+ZwRaXB9a4znu8fHou4
+	 nxPWecVQQb08i7T3CvjH+vQFNL026gP6w7sxRErxHa9qQ3sqTB18ETHVoQZZoYFu7aQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DMuXY0dZ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dz3KETjW;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98BBB606A32D;
-	Fri, 18 Dec 2026 17:43:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50B81606A32D;
+	Fri, 18 Dec 2026 17:49:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DMuXY0dZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6F2DA1F000D9;
-	Fri, 18 Dec 2026 17:43:35 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dz3KETjW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2D9AD1F000D9;
+	Fri, 18 Dec 2026 17:49:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797615815;
-	bh=59nGjqMYCX7EQCUF/Fh/sLOuKhhRS1lzDIcEYmj74Vs=;
+	s=k20260515; t=1797616166;
+	bh=4GdyCo/HOqvEkUgTl19bwBhA2lMtDmLXZAKAs0jGkKs=;
 	h=Date:From:To:Cc:Subject;
-	b=DMuXY0dZF5KNXxyoPiywKjB7BdsGaCgMd5k+CUeGpPDzxjXY2nyFzw7Q+ZpQDZmBB
-	 i/ef6CucBZdVXmpr/ol3/JZVL3vShXPM4TjkbwOwLGBbGSXYsnPD9njaAnv9VyKG3c
-	 rC2b/N3r1KA/Y+xPwimP7VyRVdrM3D4j0N6AreBmeclA1M02DQidnVOM3PrWI1IRxd
-	 Wcmw7VlPW/TJpTa3vAThOLHH8tF6rRnPliHUKUccgcAxgMfMFKdJogsUDCCA5/VVFx
-	 hnHEM+WN3H4WlPS8LB7SogVzlts9auiEvN+b+ES8MqhgFR2b93nVLeE4OLc4btGS44
-	 N5iIKYgWaAAsg==
-Date: Fri, 18 Dec 2026 09:43:35 -0800
+	b=dz3KETjWC8wqX/FvggxO7v2YnXyPmXgl6BfZ6Sjeab8Rs1/ZLSDc5WaWC8Q/nsvI4
+	 okE5rFogIwmxUsrAPmEZAb3Sv57H4wziJdQv+m/V/wQXr9WbJrHqzzPPc+KFJspcKX
+	 83ZXXm2b4LescyVy/WWULjU96R/8ayfb96/4tgZJY3wYiJH4zsYUesE7lbndtl3CIT
+	 bSyOyb9UOCvlpIMHKonHsy9Opok8QW11pznj/J96opNY1ffGOmh4UqWrF4OAc+clYN
+	 592TqoWxkeFXSfyHcSak/BxyUwuKWfSkNLwPOOT+3kPFIa7Q6mP6yUR5B8102f90DS
+	 n9Z+r37v7AOWg==
+Date: Fri, 18 Dec 2026 09:49:25 -0800
 From: Kees Cook <kees@kernel.org>
-To: Oleg Nesterov <oleg@redhat.com>
-Cc: Jonathan Corbet <corbet@lwn.net>, Will Deacon <will@kernel.org>,
-	Andy Lutomirski <luto@amacapital.net>,
-	Will Drewry <wad@chromium.org>, linux-doc@vger.kernel.org,
-	linux-hardening@vger.kernel.org,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>, linux-kernel@vger.kernel.org
-Subject: [PATCH] seccomp: Document that the filters run again after a tracer
-Message-ID: <20261217103053.2607438-1-kees@kernel.org>
+To: Nimantha Kariyakarawana <nimantha.kariyakarawana@kuleuven.be>
+Cc: linux-hardening@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: [PATCH] gcc-plugins: latent_entropy: Handle functions with several
+ exits
+Message-ID: <20261217104239.2664908-1-kees@kernel.org>
 X-Mailing-List: linux-hardening@vger.kernel.org
 List-Id: <linux-hardening.vger.kernel.org>
 List-Post: <mailto:linux-hardening@vger.kernel.org>
@@ -62,45 +58,94 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
 
-The documentation says that the seccomp check isn't run again after
-a tracer is notified, and that ptracers can use this to escape from a
-sandbox. That was true until v4.8. Since commit ce6526e8afa4b ("seccomp:
-recheck the syscall after RET_TRACE"), the filters run again, on the
-system call that the tracer leaves.
+The plugin crashes GCC on a __latent_entropy function that returns a
+value on some paths, but can also reach its end without a return:
 
-Describe that, and what remains of the warning: if the filters return
-SECCOMP_RET_TRACE again, the system call is allowed, so a process that
-can trace another one can let such calls through.
+    int __latent_entropy f(int a)
+    {
+            switch (a % 3) {
+            case 0: return a;
+            case 1: return -a;
+            }
+    }
 
-Written with an LLM's help.
+    internal compiler error: in perturb_latent_entropy
 
-Fixes: ce6526e8afa4b ("seccomp: recheck the syscall after RET_TRACE")
+GCC gives the missing return a block of its own, so the exit block has
+two predecessors, but the plugin asserts that there is only one.
+
+Mix the local entropy into the global variable in each predecessor
+instead.
+
+The kernel has no such functions, since it is built with
+-Werror=return-type, so this isn't needed in stable kernels.
+
+Tested with GCC 13.3 to 16.2, at -O0 to -O3 and -Os: such functions
+compile, and have their entropy code on each path. The code of an
+ARCH=x86_64 defconfig kernel with the plugin is the same with and
+without this change.
+
+Fixed with an LLM's help.
+
+Reported-by: Nimantha Kariyakarawana <nimantha.kariyakarawana@kuleuven.be>
+Closes: https://lore.kernel.org/all/MI9PR08MB234246EA8EF4C2A94F491418B6F34C2@MI9PR08MB234246.eurprd08.prod.outlook.com/
+Fixes: 38addce8b600c ("gcc-plugins: Add latent_entropy plugin")
 Signed-off-by: Kees Cook <kees@kernel.org>
 ---
- Documentation/userspace-api/seccomp_filter.rst | 11 +++++++----
- 1 file changed, 7 insertions(+), 4 deletions(-)
+ scripts/gcc-plugins/latent_entropy_plugin.c | 17 ++++++++---------
+ 1 file changed, 8 insertions(+), 9 deletions(-)
 
-diff --git a/Documentation/userspace-api/seccomp_filter.rst b/Documentation/userspace-api/seccomp_filter.rst
-index 0a00336d773af..89b419531580e 100644
---- a/Documentation/userspace-api/seccomp_filter.rst
-+++ b/Documentation/userspace-api/seccomp_filter.rst
-@@ -146,10 +146,13 @@ In precedence order, they are:
- 	appear to return the value that the tracer puts in the return value
- 	register.
+diff --git a/scripts/gcc-plugins/latent_entropy_plugin.c b/scripts/gcc-plugins/latent_entropy_plugin.c
+index ff0b192be91ff..cec339e4afda6 100644
+--- a/scripts/gcc-plugins/latent_entropy_plugin.c
++++ b/scripts/gcc-plugins/latent_entropy_plugin.c
+@@ -402,16 +402,12 @@ static bool handle_tail_calls(basic_block bb, tree local_entropy)
+ 	return false;
+ }
  
--	The seccomp check will not be run again after the tracer is
--	notified.  (This means that seccomp-based sandboxes MUST NOT
--	allow use of ptrace, even of other sandboxed processes, without
--	extreme care; ptracers can use this mechanism to escape.)
-+	Unless the tracer skips the system call, the filters are run again
-+	after the tracer is notified, on the system call as the tracer left
-+	it.  Their result is acted on as usual, except that
-+	``SECCOMP_RET_TRACE`` then allows the system call, without notifying
-+	the tracer again.  (This means that seccomp-based sandboxes that
-+	allow use of ptrace, even if only of other sandboxed processes,
-+	should not rely on ``SECCOMP_RET_TRACE`` to block a system call.)
+-static void perturb_latent_entropy(tree local_entropy)
++static void perturb_latent_entropy(basic_block last_bb, tree local_entropy)
+ {
+ 	edge_iterator ei;
+-	edge e, last_bb_e;
+-	basic_block last_bb;
++	edge e;
  
- ``SECCOMP_RET_LOG``:
- 	Results in the system call being executed after it is logged. This
+-	gcc_assert(single_pred_p(EXIT_BLOCK_PTR_FOR_FN(cfun)));
+-	last_bb_e = single_pred_edge(EXIT_BLOCK_PTR_FOR_FN(cfun));
+-
+-	FOR_EACH_EDGE(e, ei, last_bb_e->src->preds) {
++	FOR_EACH_EDGE(e, ei, last_bb->preds) {
+ 		if (ENTRY_BLOCK_PTR_FOR_FN(cfun) == e->src)
+ 			continue;
+ 		if (EXIT_BLOCK_PTR_FOR_FN(cfun) == e->src)
+@@ -420,7 +416,6 @@ static void perturb_latent_entropy(tree local_entropy)
+ 		handle_tail_calls(e->src, local_entropy);
+ 	}
+ 
+-	last_bb = single_pred(EXIT_BLOCK_PTR_FOR_FN(cfun));
+ 	if (!handle_tail_calls(last_bb, local_entropy)) {
+ 		gimple_stmt_iterator gsi = gsi_last_bb(last_bb);
+ 
+@@ -500,6 +495,8 @@ static bool create_latent_entropy_decl(void)
+ 
+ static unsigned int latent_entropy_execute(void)
+ {
++	edge_iterator ei;
++	edge e;
+ 	basic_block bb;
+ 	tree local_entropy;
+ 
+@@ -533,7 +530,9 @@ static unsigned int latent_entropy_execute(void)
+ 	}
+ 
+ 	/* 4. mix local entropy into the global entropy variable */
+-	perturb_latent_entropy(local_entropy);
++	FOR_EACH_EDGE(e, ei, EXIT_BLOCK_PTR_FOR_FN(cfun)->preds)
++		perturb_latent_entropy(e->src, local_entropy);
++
+ 	return 0;
+ }
+ 
 
 base-commit: db76e4b3b62c3466ba829ce49da26324be6ae1f2
