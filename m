@@ -1,88 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=93.93.131.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797594578;
-	b=tW455xQI1XaKTXUxGOaBbmVomB3m4j+doCYb7uQpWxCHQvxjE798C3kZeCKjuZsNrytB
-	 P8PkqV+N0zsqSvmTN0JCvG+2pEhOStnHM4iAcRa0uq2P355ukRTxovbX++xH8Utovu/Nc
-	 f6gxPpv91LYj9h+4pCF85Hx/28C9PvUzPYFIHKIuYFZUaUA7FI0JVs16BXTIXz1rRN6Vt
-	 sg6ynSX2IWo0Bp6L+ltcm/kQF8tlsKELjxmjI6m+JgyhcByFAs8NB3K6K8nv1PSnQs67E
-	 ZAmCmHU3/T/rHS9Kv0RptyKCRbl+FTTcVi/l75znx4Zrqn5o6LKv0tDc+JQpm32coDQ==
+	t=1797595051;
+	b=mdJQ+xDBmNrPPg4W6HaIDDdhdRJyWeBNAj/OJ4HfhNH4dK5ni7Ea9en/O032f0f2caqW
+	 eW4VKmfOJrZwrT0/WQ4ZgwhJixhIKkhTEHA/2ucRCCIFjU3f//oX5F3SwSq/op+Kr6Fob
+	 Y1mdiYvoK55ICJL994UrNXuAPoxQvS2FK8MOPOirNvthcGsnRiYfECorjioMpfljNoWvP
+	 CfCJGhK+itZXT001+fW64ViHGxBuzAmNV3lTy9/tX+HMIk6KgOY4LRDx5lbG2ez2328fC
+	 vaLbZ7eF7p/luLpzMpqRBe8/ss7X1B69XzySOh6XaO1x0pAy2wFTlvaMZWPHMj00UMA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797594578;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=tjIqmw1u/KtiTBb5hWHIC6Z4kcwWTU8+8AKFx12k164=;
-	b=tiKVzveXzktGmOH2SCZREbrMRDDlVgggbJuTLQZVIHrkomJM7AWTmTPMmMd7veaTOe4T
-	 /5PIMvT8ndx1NSNuvHqJN6k33i0Q5hOB3bc/kE6kWmGl7J8Nj/1PB+JYhDld/sat24nhI
-	 HX0M/PTHw4q75Ut+H0/Yuy/OEyPkHHuWUwWEG4SB7PuLZgJGZmz8FKiIE/Oe1SsJkfqgF
-	 GOBUaSGVFXpmjmFCyalHds7fyvk0Mlz2altoR98fs2qU1B6Don3n4oTYOgye0cSgNk/9p
-	 U5Hi4pCGUoIBqCt41StnrcAE8PmqroUzaXZewX8qsPsobbHTtMS3EQgnM/FLQGUx5Xw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797595051;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=ZNoerZ7EIl4FL0gqnTV/ykbtb6n6fucFRm9RKDaaOBs=;
+	b=FEfi0h9E2hYk6CK7HmHsaQBiRvmjWQ5wYb+qF2BK3xZxtDJzxKRCia6kk9fJI3qn6aif
+	 J3S9AUJgqRVX7PuYDeLi4c1c4Gc6XW3qOVYv5ugZXecBg4eDbelT4HnWapT3ftH4qXwJw
+	 sarn9GCH1foqVX7Ovs7KB+uS3/3MNp+Z2znXNaL6gq6FAc6SJRipA+lRjmleHot/wmL36
+	 I0+DsibJ1Q0l8nJq2KS38vRV2qqUFBznIvfk5j6jJbV0Za9RdQQkUitk6rjTpWn4wl1M1
+	 05CaZ7wJgjsAZSPCyiIVldUDhqha4rXHQTEb14cQas9G/twxht76UOj3Nof/Yil6jAw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JrV1ekJM;
-	arc=none smtp.remote-ip=74.125.224.131
-Received: from mail-yx2-f3.google.com (mail-yx2-f3.google.com [74.125.224.131])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=earth.li;
+	spf=pass smtp.mailfrom=earth.li;
+	dkim=pass header.d=earth.li header.i=@earth.li header.a=rsa-sha256 header.s=the header.b=QQzglBAX;
+	arc=none smtp.remote-ip=93.93.131.124
+Received: from the.earth.li (the.earth.li [93.93.131.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EDE00606A681
-	for <linux-hardening@vger.kernel.org>; Fri, 18 Dec 2026 11:49:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EDE00606A681
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C996606A32D;
+	Fri, 18 Dec 2026 11:57:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2C996606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=earth.li
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=earth.li
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JrV1ekJM
-Received: by mail-yx2-f3.google.com with SMTP id 00721157ae682-8b35e6f613dso3635957b3.1
-        for <linux-hardening@vger.kernel.org>; Fri, 18 Dec 2026 03:49:36 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797594576; x=1798199376; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=tjIqmw1u/KtiTBb5hWHIC6Z4kcwWTU8+8AKFx12k164=;
-        b=JrV1ekJMHaX/zJTZmna7PRqSWlUfF7+EdiAvOyAMnHHl54TNt+jD4nrJF1qOR5YXtF
-         UetdB2nyIsCX+YdgKFgzcrrMscKLiSVaf1LeoXaQqvDz+Pp23rLLZFDeGWlh61TO8vvL
-         zM1+iXDJR+/FkmkhGzUC31dKeJhC3bu780+PTPhODE/JHmtnxg039cBX19M7eW0Sk6Pr
-         NiTu2Y9Jgt9NR25saZwWLnwpL3ZydXjScFVokF/BWP1Ob0qqQFvuk2z8TwqrH5SSEet0
-         3d0YpBLQy4aDHO25M0jHGyid3Ih6aOe/mJsRcFQCafrPunVSS8nNyWYnQo9qN7CPNIvJ
-         avRQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797594576; x=1798199376;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=tjIqmw1u/KtiTBb5hWHIC6Z4kcwWTU8+8AKFx12k164=;
-        b=Rgu9Ml63/uQA44QTl8ENU+av3Zc2BWhXac/P75IWUQ0bNsEqqmRNx0ds753Byq9GvN
-         AojQUetNboSg4YkzGoI5Vp+zWrpq5aUO0Ue0qGHLVNb+aPF+abx25TrKiSd//f0VPEyJ
-         jNAsJ6HRwP6aYLKRWyxUHNtlNcahjFUF1ix8x9uHYhHaFKlpCNIuF87zh1haqIIB6YGF
-         czJvWxSG/SmpvBPzHe3CuJ1HfBW99fQjGfAgXOxYb6svbXQ7yPdUQzSP9aR2MeVsCuD2
-         Q4mYn0yDoLQCUGQUJfNYvcOwPqDa6qhOV2aCe0jDAFSq6Wx9e7517TOlujtTxBZkMuQQ
-         nHYQ==
-X-Forwarded-Encrypted: i=1; AL+hErHNgz9MSzlQx11UjYTi80Oe+rs2UjrgqaSms1UcbFDUhV6RN5Dai8BqJ/VXfevBXIpusrLZYry5OWXe3yH0eXw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHBVO4j1JuTHmWih21tTLlvfk2Y8DVrtCjDcel1/hwwgUWQ4M2M
-	xiuVSk0unTreY2sQ+zlr3VZzKQ5mGEKu2bVQ1B+J25Q9oOUT+EegRHKp
-X-Gm-Gg: AZFdTZdKIS0xkhXOcAsLMKMJf0DNk9x/dv4xfGfgAfOmFZYvOpeO83+gAVsktqrXYsj
-	N1CkkcBCnvmCaPSNMKVpYdbOUXRvi2ZWFANitnRHFtYfuqEENnrj4TENz8nHNQRQg7HFn5iJJTc
-	gVBrXiw8PDhX2CRNW6K0+KYPE1Ul+1FnUksQqGNvo5bWKUiPYfc0CRyq0PENrlaLr99d1P9lgk0
-	M0/dxT+ftQSyr9AYgtI5/DcudcdLppACB0P7Sb1Mg4XPvkDsfsiSEcg4tRfjOtKWqRCYmDUU+eO
-	jyAtx8wD+0Z5r2YncjU2jFJEYJLVLOZ2AifH8zmokvFITH8vNPDUqwrpv3H/3Qv8COaucd8/KTF
-	w1mPKJHa4+UGq7i/pJ1kghRfyXFJc5FDuwAEel4D+vYsH8oKGWo/HtE48wItSYPDyVV4L8tEd8i
-	cve3Za6r+lCeCPaixS5VCGJyYMSOLWL7hJ6bsZJrW6x4YqooSysKqLO1kxn49jW1V+yoIwLld1L
-	iFWYXmnmhwQaa9MmhMiXpAVXYZOou0LB+RFUk+sQJrMqVK/UFaffYPwZMXxvfA3HTRI+AHDTTTI
-	vfiQI1sUGTjJjLFSs7QZ0uVtzJltA/NHBF0xqTdsUYSCQTMuSTdPv2Mwww==
-X-Received: by 2002:a05:690c:a845:10b0:8b7:f07b:784e with SMTP id 00721157ae682-8b7f07b78e6mr7933487b3.42.1797594575620;
-        Fri, 18 Dec 2026 03:49:35 -0800 (PST)
-Received: from [10.0.0.48] ([71.69.222.122])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b7a8462fe3sm52356017b3.28.2026.12.18.03.49.34
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 18 Dec 2026 03:49:34 -0800 (PST)
-Message-ID: <2d4c2df3-3502-4fd5-825a-5c4ab9b3f90f@gmail.com>
-Date: Fri, 18 Dec 2026 06:49:33 -0500
+	dkim=pass (2048-bit key) header.d=earth.li header.i=@earth.li header.a=rsa-sha256 header.s=the header.b=QQzglBAX
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=earth.li;
+	s=the; h=In-Reply-To:Content-Type:MIME-Version:References:Message-ID:Subject:
+	Cc:To:From:Date:Sender:Reply-To:Content-Transfer-Encoding:Content-ID:
+	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
+	:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:List-Subscribe:
+	List-Post:List-Owner:List-Archive;
+	bh=ZNoerZ7EIl4FL0gqnTV/ykbtb6n6fucFRm9RKDaaOBs=; b=QQzglBAXY1faj8rgGMJcXKXEQj
+	QP8NO6YODpm7sNCZBnCJBNDF/pv4E3ZYbxDqHVFyVE6VXSJl8SeseztH2dc9FwW0Um/rm6rGfzXzj
+	RgUvTZilc0f2+6fbv+cdfLcwhpU7FcV1v6b2W46HrSf8i2cc46BJNwcXXV1OUHcoMwZYiAxNXp3He
+	qUz+QkWGIyImS0BTpY3310UWEbAs9pzdxcK31h145W9sAi0N+DRls4IgcXxj0TRx2yR8GQk6ZFr/W
+	KNFEGZraDMiL3uBkGkkGBSApai2ORd1YFlMmddjKimLOOTDhHlBxZFZLRfq1xuacZkbAgNUT6nnNi
+	UqODC1Rg==;
+Received: from noodles by the.earth.li with local (Exim 4.98.2)
+	(envelope-from <noodles@earth.li>)
+	id 1xeWaU-0000000CQ5Q-3YxF;
+	Fri, 18 Dec 2026 11:57:26 +0000
+Date: Fri, 18 Dec 2026 11:57:26 +0000
+From: Jonathan McDowell <noodles@earth.li>
+To: Jarkko Sakkinen <jarkko@kernel.org>
+Cc: keyrings@vger.kernel.org, linux-crypto@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-hardening@vger.kernel.org,
+	linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
+	linux-security-module@vger.kernel.org,
+	Ahmad Fatoum <a.fatoum@pengutronix.de>,
+	Ard Biesheuvel <ardb@kernel.org>, David Gstir <david@sigma-star.at>,
+	David Howells <dhowells@redhat.com>,
+	Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
+	Eric Biggers <ebiggers@kernel.org>,
+	Eric Snowberg <eric.snowberg@oracle.com>,
+	"Gustavo A. R. Silva" <gustavoars@kernel.org>,
+	Hannes Reinecke <hare@kernel.org>,
+	James Bottomley <James.Bottomley@hansenpartnership.com>,
+	James Morris <jmorris@namei.org>,
+	"Jason A. Donenfeld" <Jason@zx2c4.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>, Jonathan Corbet <corbet@lwn.net>,
+	Kees Cook <kees@kernel.org>, Matthew Garrett <matthewg@nvidia.com>,
+	Mimi Zohar <zohar@linux.ibm.com>, Paul Moore <paul@paul-moore.com>,
+	Peter Huewe <peterhuewe@gmx.de>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Roberto Sassu <roberto.sassu@huawei.com>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Sumit Garg <sumit.garg@kernel.org>,
+	Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
+Subject: Re: [PATCH v5 17/38] tcg: Move algorithm identifiers to linux/tcg.h
+Message-ID: <ayUfpiqQm16wyVbC@earth.li>
+References: <20261217235106.2732079-1-jarkko@kernel.org>
+ <20261217235106.2732079-18-jarkko@kernel.org>
 X-Mailing-List: linux-hardening@vger.kernel.org
 List-Id: <linux-hardening.vger.kernel.org>
 List-Post: <mailto:linux-hardening@vger.kernel.org>
@@ -92,838 +91,412 @@ List-Unsubscribe: <mailto:linux-hardening+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hardening+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v10 11/11] nvme-auth: distinguish between generated and
- pre-provisioned keys
-To: Hannes Reinecke <hare@kernel.org>, Keith Busch <kbusch@kernel.org>,
- Jens Axboe <axboe@kernel.dk>, Christoph Hellwig <hch@lst.de>,
- Sagi Grimberg <sagi@grimberg.me>, Hannes Reinecke <hare@suse.de>,
- Chaitanya Kulkarni <kch@nvidia.com>, Eric Biggers <ebiggers@kernel.org>,
- David Howells <dhowells@redhat.com>, Jarkko Sakkinen <jarkko@kernel.org>,
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
- Randy Dunlap <rdunlap@infradead.org>, Kees Cook <kees@kernel.org>,
- "Gustavo A. R. Silva" <gustavoars@kernel.org>
-Cc: linux-nvme@lists.infradead.org, linux-kernel@vger.kernel.org,
- keyrings@vger.kernel.org, linux-doc@vger.kernel.org,
- linux-hardening@vger.kernel.org
-References: <20261218-dhchap-keyring-v4-v10-0-12bb3090bc9a@kernel.org>
- <20261218-dhchap-keyring-v4-v10-11-12bb3090bc9a@kernel.org>
-Content-Language: en-US
-From: Martin Belanger <martin.nvme.dev@gmail.com>
-In-Reply-To: <20261218-dhchap-keyring-v4-v10-11-12bb3090bc9a@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261217235106.2732079-18-jarkko@kernel.org>
 
-
-
-On 12/18/26 04:30, Hannes Reinecke wrote:
-> To handle pre-provisioned keys add a flag 'generated' to distinguish
-> whether the keys have been auto-generated (which should be invalidated
-> after use) or pre-provisioned (which should not be invalidated).
-> Pre-provisioned keys can only be changed by updating the key contents
-> (ie calling 'keyctl update') independent on the nvme connections;
-> once that is done a re-authentication can be triggered by writing the
-> key serial of the key into 'kxchap_host_key' or 'kxchap_ctrl_key';
-> this will pick up the modified keys and start re-authentication.
-> Generated and pre-provisioned keys are mutually exclusive for the host
-> side. If a connection starts with pre-provisioned keys any updates via
-> the 'dhchap_secret' and 'dhchap_ctrl_secret' sysfs attributes are
-> disallowed, and writes to 'kxchap_host_key' and 'kxchap_ctrl_key' sysfs
-> attributes are allowed. If a connection starts with generated keys any
-> writes to the 'dhchap_secret' and 'dhchap_ctrl' sysfs attributes are
-> allowed, and writes to the 'kxchap_host_key' and 'kxchap_ctrl_key' sysfs
-> attributes are disallowed.
-> For the target side one can change between pre-provisioned and generated
-> keys, but be aware that generated keys are invalidated once a new key has
-> been generated. That doesn't affect any currently running authentication,
-> but any authentication starting after the change will be using the new
-> keys.
+On Fri, Dec 18, 2026 at 01:50:45AM +0200, Jarkko Sakkinen wrote:
+> From: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
 > 
-> Suggested-by: Martin Belanger <martin.nvme.dev@gmail.com>
-> Signed-off-by: Hannes Reinecke <hare@kernel.org>
+> The TCG Algorithm Registry assigns identifiers used by both TPM commands
+> and measured boot. Users of these identifiers should not have to include
+> the TPM command definitions.
+> 
+> Move the assigned values to a standalone header and use the TCG_ALG_
+> prefix from Table 2 of the registry. Keep the TPM-specific error value
+> and PCR bank limit in <linux/tpm_command.h>.
+> 
+> Link: https://www.trustedcomputinggroup.org/resources/documents/tcg-algorithm-registry
+> Link: https://lore.kernel.org/r/20261211203945.GL2497031@ziepe.ca
+> Signed-off-by: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
 
-Tested-by: Martin Belanger <martin.belanger@dell.com>
+Reviewed-by: Jonathan McDowell <noodles@meta.com>
 
 > ---
->  Documentation/ABI/stable/sysfs-nvme  |  21 +++--
->  drivers/nvme/common/keytype-dhchap.c |  33 ++++++++
->  drivers/nvme/host/auth.c             |  22 ++++++
->  drivers/nvme/host/fabrics.c          |  92 ++++++++++++++++++++--
->  drivers/nvme/host/fabrics.h          |   6 ++
->  drivers/nvme/host/nvme.h             |   2 +
->  drivers/nvme/host/sysfs.c            | 144 +++++++++++++++++++++++++++++++----
->  drivers/nvme/target/auth.c           |  47 +++++++++---
->  drivers/nvme/target/configfs.c       |  28 ++++---
->  drivers/nvme/target/nvmet.h          |   2 +
->  include/linux/nvme-keyring.h         |   5 ++
->  11 files changed, 356 insertions(+), 46 deletions(-)
+>  MAINTAINERS                               |  1 +
+>  drivers/char/tpm/tpm-sysfs.c              | 24 ++++++++---------
+>  drivers/char/tpm/tpm1-cmd.c               |  2 +-
+>  drivers/char/tpm/tpm2-cmd.c               | 18 ++++++-------
+>  drivers/char/tpm/tpm2-sessions.c          | 32 +++++++++++------------
+>  include/linux/tcg.h                       | 21 +++++++++++++++
+>  include/linux/tpm_command.h               | 22 +++-------------
+>  security/integrity/ima/ima_crypto.c       |  4 +--
+>  security/keys/trusted-keys/trusted_tpm2.c |  4 +--
+>  9 files changed, 67 insertions(+), 61 deletions(-)
+>  create mode 100644 include/linux/tcg.h
 > 
-> diff --git a/Documentation/ABI/stable/sysfs-nvme b/Documentation/ABI/stable/sysfs-nvme
-> index eb1cf2acf72f92ec65ada40ecea0fad0bc8b76a5..19a82866ce4a96b1fbd7a672de41933beb31ae86 100644
-> --- a/Documentation/ABI/stable/sysfs-nvme
-> +++ b/Documentation/ABI/stable/sysfs-nvme
-> @@ -174,8 +174,12 @@ Description:
->  		dhchap_secret: Shows or sets the host DH-HMAC-CHAP secret
->  		for this controller. Reading returns "none" if not set
->  		or an error if the key holding the secret is invalid.
-> +		For pre-populated keys (ie keys which are specified via
-> +		kxchap_host_key) reading returns the key serial in
-> +		hexadecimal.
->  		Writing must use the "DHHC-1:" key format and triggers
-> -		re-authentication.
-> +		re-authentication, and returns an error for pre-populated
-> +		keys.
+> diff --git a/MAINTAINERS b/MAINTAINERS
+> index 8eaabe2747c5..acd228dcfb60 100644
+> --- a/MAINTAINERS
+> +++ b/MAINTAINERS
+> @@ -28941,6 +28941,7 @@ Q:	https://patchwork.kernel.org/project/linux-integrity/list/
+>  T:	git git://git.kernel.org/pub/scm/linux/kernel/git/jarkko/linux-tpmdd.git
+>  F:	Documentation/devicetree/bindings/tpm/
+>  F:	drivers/char/tpm/
+> +F:	include/linux/tcg.h
+>  F:	include/linux/tpm*.h
+>  F:	include/uapi/linux/vtpm_proxy.h
+>  F:	tools/testing/selftests/tpm2/
+> diff --git a/drivers/char/tpm/tpm-sysfs.c b/drivers/char/tpm/tpm-sysfs.c
+> index 533b0ae63541..4917b3390869 100644
+> --- a/drivers/char/tpm/tpm-sysfs.c
+> +++ b/drivers/char/tpm/tpm-sysfs.c
+> @@ -476,11 +476,11 @@ static ssize_t pcr_value_show(struct device *dev,
+>   * pcr-<hash>, so it must not clash with any other names already
+>   * in the sysfs directory.
+>   */
+> -PCR_ATTR_BUILD(TPM_ALG_SHA1, sha1);
+> -PCR_ATTR_BUILD(TPM_ALG_SHA256, sha256);
+> -PCR_ATTR_BUILD(TPM_ALG_SHA384, sha384);
+> -PCR_ATTR_BUILD(TPM_ALG_SHA512, sha512);
+> -PCR_ATTR_BUILD(TPM_ALG_SM3_256, sm3);
+> +PCR_ATTR_BUILD(TCG_ALG_SHA1, sha1);
+> +PCR_ATTR_BUILD(TCG_ALG_SHA256, sha256);
+> +PCR_ATTR_BUILD(TCG_ALG_SHA384, sha384);
+> +PCR_ATTR_BUILD(TCG_ALG_SHA512, sha512);
+> +PCR_ATTR_BUILD(TCG_ALG_SM3_256, sm3);
 >  
->  		dhchap_ctrl_secret: Shows or sets the controller
->  		DH-HMAC-CHAP secret for bidirectional authentication.
-> @@ -192,13 +196,18 @@ Contact:	Hannes Reinecke <hare@suse.de>
->  Description:
->  		kxchap_host_key: Shows the key serial (in hexadecimal format)
->  		of the key containing the DH-HMAC-CHAP secret for this controller.
-> -		Reading returns an empty string if not set or an error code
-> -		if the key is invalid.
-> +		Reading returns an empty string if not set or an error
-> +		if the key is invalid. Writing the key serial of
-> +		a pre-provisioned key triggers re-authentication with
-> +		the current key contents; this allows to rotate a
-> +		pre-provisioned key by updating the key contents.
-> +		Writing any other value (including the key serial of keys
-> +		set via dhchap_secret) returns an error.
 >  
->  		kxchap_ctrl_key: Shows the key serial (in hexadecimal format)
-> -		of the key containing
-> -		the DH-HMAC-CHAP controller secret for bidirectional authentication.
-> -		Same format as dhchap_key.
-> +		of the key containing the DH-HMAC-CHAP controller secret for
-> +		bidirectional authentication.
-> +		Same format as kxchap_host_key.
->  
->  		Only available when CONFIG_NVME_HOST_AUTH is enabled and
->  		for fabrics controllers.
-> diff --git a/drivers/nvme/common/keytype-dhchap.c b/drivers/nvme/common/keytype-dhchap.c
-> index 04162c913d34119764e9d8baa7b84e6272b02de5..1df9bc5d07376215feb00e44eaa9f92825dfb163 100644
-> --- a/drivers/nvme/common/keytype-dhchap.c
-> +++ b/drivers/nvme/common/keytype-dhchap.c
-> @@ -293,6 +293,39 @@ struct key *nvme_dhchap_psk_create(const char *data, size_t data_len)
->  }
->  EXPORT_SYMBOL_GPL(nvme_dhchap_psk_create);
->  
-> +/**
-> + * nvme_dhchap_lookup_key - lookup a pre-provisioned DH-HMAC-CHAP key
-> + * @key_id: key serial of the key
-> + *
-> + * Looks up the key with serial @key_id and checks whether it is
-> + * a valid DH-HMAC-CHAP key.
-> + *
-> + * Returns the key with a reference held or an error pointer on failure.
-> + */
-> +struct key *nvme_dhchap_lookup_key(key_serial_t key_id)
-> +{
-> +	key_ref_t keyref;
-> +	struct key *key;
-> +	int ret;
-> +
-> +	keyref = lookup_user_key(key_id, 0, KEY_NEED_SEARCH);
-> +	if (IS_ERR(keyref)) {
-> +		pr_debug("dhchap key %08x not found\n", key_id);
-> +		return ERR_CAST(keyref);
-> +	}
-> +	key = key_ref_to_ptr(keyref);
-> +	down_read(&key->sem);
-> +	ret = nvme_dhchap_validate_key(key);
-> +	up_read(&key->sem);
-> +	if (ret) {
-> +		pr_debug("dhchap key %08x invalid\n", key_id);
-> +		key_put(key);
-> +		return ERR_PTR(ret);
-> +	}
-> +	return key;
-> +}
-> +EXPORT_SYMBOL_GPL(nvme_dhchap_lookup_key);
-> +
->  /**
->   * nvme_dhchap_psk_hash - return the hmac number
->   * @key: key to use
-> diff --git a/drivers/nvme/host/auth.c b/drivers/nvme/host/auth.c
-> index ba1408d951a13a38d5262009de7864c2d36c426e..9dda5efd8a31dcd1c54381f90b7216b8bc13da33 100644
-> --- a/drivers/nvme/host/auth.c
-> +++ b/drivers/nvme/host/auth.c
-> @@ -1027,15 +1027,32 @@ static void nvme_ctrl_auth_work(struct work_struct *work)
->  static void nvme_auth_clear_key(struct nvme_ctrl *ctrl, bool is_ctrl)
->  {
->  	struct key *key;
-> +	key_serial_t key_id;
-> +	bool generated;
->  
-> +	if (!ctrl->opts)
-> +		return;
->  	if (is_ctrl) {
-> +		key_id = key_serial(ctrl->opts->dhchap_ctrl_key);
->  		key = ctrl->ctrl_key;
->  		ctrl->ctrl_key = NULL;
-> +		generated = ctrl->ctrl_key_generated;
-> +		ctrl->ctrl_key_generated = false;
->  	} else {
-> +		key_id = key_serial(ctrl->opts->dhchap_key);
->  		key = ctrl->host_key;
->  		ctrl->host_key = NULL;
-> +		generated = ctrl->host_key_generated;
-> +		ctrl->host_key_generated = false;
->  	}
->  	if (key) {
-> +		if (generated && key_serial(key) != key_id) {
-> +			dev_dbg(ctrl->device,
-> +				"%s: invalidate dhchap%s key %08x\n",
-> +				__func__, is_ctrl ? " ctrl" : " host",
-> +				key_serial(key));
-> +			key_invalidate(key);
-> +		}
->  		dev_dbg(ctrl->device, "%s: drop dhchap%s key %08x\n",
->  			__func__, is_ctrl ? " ctrl" : " host",
->  			key_serial(key));
-> @@ -1050,6 +1067,7 @@ int nvme_auth_init_ctrl(struct nvme_ctrl *ctrl)
->  {
->  	struct nvme_dhchap_queue_context *chap;
->  	struct key *host_key, *ctrl_key = NULL;
-> +	bool host_key_generated, ctrl_key_generated = false;
->  	int i, ret;
->  
->  	mutex_init(&ctrl->dhchap_auth_mutex);
-> @@ -1072,6 +1090,7 @@ int nvme_auth_init_ctrl(struct nvme_ctrl *ctrl)
->  			key_serial(ctrl->opts->dhchap_key));
->  		return ret;
->  	}
-> +	host_key_generated = ctrl->opts->dhchap_key_generated;
->  
->  	if (ctrl->opts->dhchap_ctrl_key) {
->  		ctrl_key = key_get(ctrl->opts->dhchap_ctrl_key);
-> @@ -1085,6 +1104,7 @@ int nvme_auth_init_ctrl(struct nvme_ctrl *ctrl)
->  				key_serial(ctrl->opts->dhchap_ctrl_key));
->  			return ret;
->  		}
-> +		ctrl_key_generated = ctrl->opts->dhchap_ctrl_key_generated;
->  	}
->  
->  	pr_debug("%s: using dhchap host key %08x\n",
-> @@ -1092,6 +1112,7 @@ int nvme_auth_init_ctrl(struct nvme_ctrl *ctrl)
->  	if (ctrl->host_key)
->  		nvme_auth_clear_host_key(ctrl);
->  	ctrl->host_key = host_key;
-> +	ctrl->host_key_generated = host_key_generated;
->  
->  	if (ctrl->ctrl_key)
->  		nvme_auth_clear_ctrl_key(ctrl);
-> @@ -1099,6 +1120,7 @@ int nvme_auth_init_ctrl(struct nvme_ctrl *ctrl)
->  		pr_debug("%s: using dhchap ctrl key %08x\n",
->  			 __func__, key_serial(ctrl_key));
->  		ctrl->ctrl_key = ctrl_key;
-> +		ctrl->ctrl_key_generated = ctrl_key_generated;
->  	}
->  
->  	ctrl->dhchap_ctxs = kvzalloc_objs(*chap, ctrl_max_dhchaps(ctrl));
-> diff --git a/drivers/nvme/host/fabrics.c b/drivers/nvme/host/fabrics.c
-> index e14c6b828fac316dc7342a3738a961ae3aa1b725..3b06b38f58c0988a91baad7a422ae28b6456abd0 100644
-> --- a/drivers/nvme/host/fabrics.c
-> +++ b/drivers/nvme/host/fabrics.c
-> @@ -741,6 +741,8 @@ static const match_table_t opt_tokens = {
->  #ifdef CONFIG_NVME_HOST_AUTH
->  	{ NVMF_OPT_DHCHAP_SECRET,	"dhchap_secret=%s"	},
->  	{ NVMF_OPT_DHCHAP_CTRL_SECRET,	"dhchap_ctrl_secret=%s"	},
-> +	{ NVMF_OPT_KXCHAP_HOST_KEY,	"kxchap_host_key=%d"	},
-> +	{ NVMF_OPT_KXCHAP_CTRL_KEY,	"kxchap_ctrl_key=%d"	},
->  #endif
->  #ifdef CONFIG_NVME_TCP_TLS
->  	{ NVMF_OPT_TLS,			"tls"			},
-> @@ -755,6 +757,7 @@ static int nvmf_parse_options(struct nvmf_ctrl_options *opts,
->  	substring_t args[MAX_OPT_ARGS];
->  	char *options, *o, *p;
->  	char *host_secret = NULL, *ctrl_secret = NULL;
-> +	key_serial_t kxchap_host_key_id = 0, kxchap_ctrl_key_id = 0;
->  	int token, ret = 0;
->  	size_t nqnlen  = 0;
->  	int ctrl_loss_tmo = NVMF_DEF_CTRL_LOSS_TMO, key_id;
-> @@ -777,7 +780,9 @@ static int nvmf_parse_options(struct nvmf_ctrl_options *opts,
->  	opts->keyring = NULL;
->  	opts->concat = false;
->  	opts->dhchap_key = NULL;
-> +	opts->dhchap_key_generated = false;
->  	opts->dhchap_ctrl_key = NULL;
-> +	opts->dhchap_ctrl_key_generated = false;
->  
->  	options = o = kstrdup(buf, GFP_KERNEL);
->  	if (!options)
-> @@ -1072,6 +1077,20 @@ static int nvmf_parse_options(struct nvmf_ctrl_options *opts,
->  			kfree_sensitive(ctrl_secret);
->  			ctrl_secret = p;
+>  void tpm_sysfs_add_device(struct tpm_chip *chip)
+> @@ -500,19 +500,19 @@ void tpm_sysfs_add_device(struct tpm_chip *chip)
+>  	/* add one group for each bank hash */
+>  	for (i = 0; i < chip->nr_allocated_banks; i++) {
+>  		switch (chip->allocated_banks[i].alg_id) {
+> -		case TPM_ALG_SHA1:
+> +		case TCG_ALG_SHA1:
+>  			chip->groups[chip->groups_cnt++] = &pcr_group_sha1;
 >  			break;
-> +		case NVMF_OPT_KXCHAP_HOST_KEY:
-> +			if (match_int(args, &kxchap_host_key_id) ||
-> +			    kxchap_host_key_id <= 0) {
-> +				ret = -EINVAL;
-> +				goto out;
-> +			}
-> +			break;
-> +		case NVMF_OPT_KXCHAP_CTRL_KEY:
-> +			if (match_int(args, &kxchap_ctrl_key_id) ||
-> +			    kxchap_ctrl_key_id <= 0) {
-> +				ret = -EINVAL;
-> +				goto out;
-> +			}
-> +			break;
->  		case NVMF_OPT_TLS:
->  			if (!IS_ENABLED(CONFIG_NVME_TCP_TLS)) {
->  				pr_err("TLS is not supported\n");
-> @@ -1122,19 +1141,58 @@ static int nvmf_parse_options(struct nvmf_ctrl_options *opts,
->  		goto out;
+> -		case TPM_ALG_SHA256:
+> +		case TCG_ALG_SHA256:
+>  			chip->groups[chip->groups_cnt++] = &pcr_group_sha256;
+>  			break;
+> -		case TPM_ALG_SHA384:
+> +		case TCG_ALG_SHA384:
+>  			chip->groups[chip->groups_cnt++] = &pcr_group_sha384;
+>  			break;
+> -		case TPM_ALG_SHA512:
+> +		case TCG_ALG_SHA512:
+>  			chip->groups[chip->groups_cnt++] = &pcr_group_sha512;
+>  			break;
+> -		case TPM_ALG_SM3_256:
+> +		case TCG_ALG_SM3_256:
+>  			chip->groups[chip->groups_cnt++] = &pcr_group_sm3;
+>  			break;
+>  		default:
+> @@ -530,9 +530,7 @@ void tpm_sysfs_add_device(struct tpm_chip *chip)
 >  	}
 >  
-> -	if (host_secret) {
-> +	if (kxchap_host_key_id > 0) {
-> +		if (host_secret) {
-> +			pr_warn("cannot specify both 'dhchap_secret' and 'kxchap_host_key'\n");
-> +			ret = -EINVAL;
-> +			goto out;
-> +		}
->  #ifdef CONFIG_NVME_HOST_AUTH
-> +		key = nvme_dhchap_lookup_key(kxchap_host_key_id);
-> +		if (IS_ERR(key)) {
-> +			pr_err("invalid dhchap host key %08x\n",
-> +			       kxchap_host_key_id);
-> +			ret = PTR_ERR(key);
-> +			goto out;
-> +		}
-> +		pr_debug("using pre-populated host key %08x\n",
-> +			 key_serial(key));
-> +		opts->dhchap_key = key;
-> +		opts->dhchap_key_generated = false;
-> +	} else if (host_secret) {
->  		key = nvme_dhchap_psk_create(host_secret, strlen(host_secret));
->  		if (IS_ERR(key)) {
->  			ret = PTR_ERR(key);
->  			goto out;
->  		}
-> -		pr_debug("using dhchap host key %08x\n", key_serial(key));
-> +		pr_debug("using generated host key %08x\n", key_serial(key));
->  		opts->dhchap_key = key;
-> +		opts->dhchap_key_generated = true;
->  #endif
->  	}
-> -	if (ctrl_secret) {
-> +	if (kxchap_ctrl_key_id > 0) {
-> +		if (!opts->dhchap_key) {
-> +			ret = -EINVAL;
-> +			goto out;
-> +		}
-> +		if (ctrl_secret) {
-> +			pr_warn("cannot specify both 'dhchap_ctrl_secret' and 'kxchap_ctrl_key'\n");
-> +			ret = -EINVAL;
-> +			goto out;
-> +		}
->  #ifdef CONFIG_NVME_HOST_AUTH
-> +		key = nvme_dhchap_lookup_key(kxchap_ctrl_key_id);
-> +		if (IS_ERR(key)) {
-> +			pr_err("invalid dhchap ctrl key %08x\n",
-> +			       kxchap_ctrl_key_id);
-> +			ret = PTR_ERR(key);
-> +			goto out;
-> +		}
-> +		pr_debug("using pre-populated ctrl key %08x\n",
-> +			 key_serial(key));
-> +		opts->dhchap_ctrl_key = key;
-> +		opts->dhchap_ctrl_key_generated = false;
-> +	} else if (ctrl_secret) {
->  		if (!opts->dhchap_key) {
->  			ret = -EINVAL;
->  			goto out;
-> @@ -1144,8 +1202,9 @@ static int nvmf_parse_options(struct nvmf_ctrl_options *opts,
->  			ret = PTR_ERR(key);
->  			goto out;
->  		}
-> -		pr_debug("using dhchap ctrl key %08x\n", key_serial(key));
-> +		pr_debug("using generated ctrl key %08x\n", key_serial(key));
->  		opts->dhchap_ctrl_key = key;
-> +		opts->dhchap_ctrl_key_generated = true;
->  #endif
->  	}
->  
-> @@ -1353,9 +1412,27 @@ static int nvmf_check_allowed_opts(struct nvmf_ctrl_options *opts,
->  
->  void nvmf_free_options(struct nvmf_ctrl_options *opts)
+>  	/*
+> -	 * This will only trigger if someone has added an additional
+> -	 * hash to the tpm_algorithms enum without incrementing
+> -	 * TPM_MAX_HASHES.
+> +	 * Adding a new PCR hash algorithm here requires updating TPM_MAX_HASHES.
+>  	 */
+>  	WARN_ON(chip->groups_cnt > TPM_MAX_HASHES + 1);
+>  }
+> diff --git a/drivers/char/tpm/tpm1-cmd.c b/drivers/char/tpm/tpm1-cmd.c
+> index 1f4e42db0cfa..7633c13e4933 100644
+> --- a/drivers/char/tpm/tpm1-cmd.c
+> +++ b/drivers/char/tpm/tpm1-cmd.c
+> @@ -740,7 +740,7 @@ int tpm1_pm_suspend(struct tpm_chip *chip, u32 tpm_suspend_pcr)
+>   */
+>  int tpm1_get_pcr_allocation(struct tpm_chip *chip)
 >  {
-> +	struct key *key;
-> +
->  	nvmf_host_put(opts->host);
-> -	key_put(opts->dhchap_key);
-> -	key_put(opts->dhchap_ctrl_key);
-> +	if (opts->dhchap_key) {
-> +		key = opts->dhchap_key;
-> +		if (opts->dhchap_key_generated) {
-> +			pr_debug("invalidate dhchap host key %08x\n",
-> +				 key_serial(key));
-> +			key_invalidate(key);
-> +		}
-> +		key_put(key);
-> +	}
-> +	if (opts->dhchap_ctrl_key) {
-> +		key = opts->dhchap_ctrl_key;
-> +		if (opts->dhchap_ctrl_key_generated) {
-> +			pr_debug("invalidate dhchap ctrl key %08x\n",
-> +				 key_serial(key));
-> +			key_invalidate(key);
-> +		}
-> +		key_put(key);
-> +	}
->  	key_put(opts->keyring);
->  	key_put(opts->tls_key);
->  	kfree(opts->transport);
-> @@ -1374,7 +1451,8 @@ EXPORT_SYMBOL_GPL(nvmf_free_options);
->  				 NVMF_OPT_HOST_ID | NVMF_OPT_DUP_CONNECT |\
->  				 NVMF_OPT_DISABLE_SQFLOW | NVMF_OPT_DISCOVERY |\
->  				 NVMF_OPT_FAIL_FAST_TMO | NVMF_OPT_DHCHAP_SECRET |\
-> -				 NVMF_OPT_DHCHAP_CTRL_SECRET)
-> +				 NVMF_OPT_DHCHAP_CTRL_SECRET |\
-> +				 NVMF_OPT_KXCHAP_HOST_KEY | NVMF_OPT_KXCHAP_CTRL_KEY)
+> -	chip->allocated_banks[0].alg_id = TPM_ALG_SHA1;
+> +	chip->allocated_banks[0].alg_id = TCG_ALG_SHA1;
+>  	chip->allocated_banks[0].digest_size = hash_digest_size[HASH_ALGO_SHA1];
+>  	chip->allocated_banks[0].crypto_id = HASH_ALGO_SHA1;
+>  	chip->nr_allocated_banks = 1;
+> diff --git a/drivers/char/tpm/tpm2-cmd.c b/drivers/char/tpm/tpm2-cmd.c
+> index 0a5830b26177..f044a8115559 100644
+> --- a/drivers/char/tpm/tpm2-cmd.c
+> +++ b/drivers/char/tpm/tpm2-cmd.c
+> @@ -25,11 +25,11 @@ module_param(disable_pcr_integrity, bool, 0444);
+>  MODULE_PARM_DESC(disable_pcr_integrity, "Disable integrity protection of TPM2_PCR_Extend");
 >  
->  static struct nvme_ctrl *
->  nvmf_create_ctrl(struct device *dev, const char *buf)
-> diff --git a/drivers/nvme/host/fabrics.h b/drivers/nvme/host/fabrics.h
-> index 786f1b4819f076ac1f133070523be1780ec4d8b7..e3bd4176136480387ac59f215aa925bf52af16f7 100644
-> --- a/drivers/nvme/host/fabrics.h
-> +++ b/drivers/nvme/host/fabrics.h
-> @@ -67,6 +67,8 @@ enum {
->  	NVMF_OPT_KEYRING	= 1 << 26,
->  	NVMF_OPT_TLS_KEY	= 1 << 27,
->  	NVMF_OPT_CONCAT		= 1 << 28,
-> +	NVMF_OPT_KXCHAP_HOST_KEY = 1 << 29,
-> +	NVMF_OPT_KXCHAP_CTRL_KEY = 1 << 30,
+>  static const struct tpm2_hash tpm2_hash_map[] = {
+> -	{HASH_ALGO_SHA1, TPM_ALG_SHA1},
+> -	{HASH_ALGO_SHA256, TPM_ALG_SHA256},
+> -	{HASH_ALGO_SHA384, TPM_ALG_SHA384},
+> -	{HASH_ALGO_SHA512, TPM_ALG_SHA512},
+> -	{HASH_ALGO_SM3_256, TPM_ALG_SM3_256},
+> +	{HASH_ALGO_SHA1, TCG_ALG_SHA1},
+> +	{HASH_ALGO_SHA256, TCG_ALG_SHA256},
+> +	{HASH_ALGO_SHA384, TCG_ALG_SHA384},
+> +	{HASH_ALGO_SHA512, TCG_ALG_SHA512},
+> +	{HASH_ALGO_SM3_256, TCG_ALG_SM3_256},
 >  };
 >  
->  /**
-> @@ -99,6 +101,8 @@ enum {
->   * @dhchap_key: DH-HMAC-CHAP pre-shared key
->   * @dhchap_ctrl_key: DH-HMAC-CHAP controller pre-shared key for bi-directional
->   *              authentication
-> + * @dhchap_key_generated: True if the @dhchap_key has been auto-generated
-> + * @dhchap_ctrl_key_generated: True if @dhchap_ctrl_key has been auto-generated
->   * @keyring:    Keyring to use for key lookups
->   * @tls_key:    TLS key for encrypted connections (TCP)
->   * @tls:        Start TLS encrypted connections (TCP)
-> @@ -129,6 +133,8 @@ struct nvmf_ctrl_options {
->  	struct nvmf_host	*host;
->  	struct key		*dhchap_key;
->  	struct key		*dhchap_ctrl_key;
-> +	bool			dhchap_key_generated;
-> +	bool			dhchap_ctrl_key_generated;
->  	struct key		*keyring;
->  	struct key		*tls_key;
->  	bool			tls;
-> diff --git a/drivers/nvme/host/nvme.h b/drivers/nvme/host/nvme.h
-> index 434e3612c996a969075aa5844c51906c605e6f56..1161f94cca19b1e223ebc4e2894c6e3ae7d6779a 100644
-> --- a/drivers/nvme/host/nvme.h
-> +++ b/drivers/nvme/host/nvme.h
-> @@ -464,6 +464,8 @@ struct nvme_ctrl {
->  	struct key *host_key;
->  	struct key *ctrl_key;
->  	u16 transaction;
-> +	bool host_key_generated;
-> +	bool ctrl_key_generated;
->  #endif
->  	key_serial_t tls_pskid;
+>  int tpm2_find_hash_alg(unsigned int crypto_id)
+> @@ -679,13 +679,13 @@ static int name_size(const u8 *name)
+>  	u16 hash_alg = get_unaligned_be16(name);
 >  
-> diff --git a/drivers/nvme/host/sysfs.c b/drivers/nvme/host/sysfs.c
-> index dcc7b657af4e6efda917b18d9eccd0149860da69..eb279bd83247c372d8d20adc5fbdf76abf020261 100644
-> --- a/drivers/nvme/host/sysfs.c
-> +++ b/drivers/nvme/host/sysfs.c
-> @@ -833,11 +833,15 @@ static ssize_t dhchap_secret_show(struct device *dev,
->  	down_read(&key->sem);
->  	ret = nvme_dhchap_validate_key(key);
->  	if (!ret) {
-> -		count = key->type->read(key, buf, PAGE_SIZE);
-> -		if (count > 0) {
-> -			buf[count] = '\n';
-> -			count++;
-> -		}
-> +		if (ctrl->host_key_generated) {
-> +			count = key->type->read(key, buf, PAGE_SIZE);
-> +			if (count > 0) {
-> +				buf[count] = '\n';
-> +				count++;
-> +			}
-> +		} else
-> +			count = sysfs_emit(buf, "0x%08x\n",
-> +					   key_serial(key));
->  	}
->  	up_read(&key->sem);
->  	mutex_unlock(&ctrl->dhchap_auth_mutex);
-> @@ -855,7 +859,12 @@ static ssize_t dhchap_secret_store(struct device *dev,
+>  	switch (hash_alg) {
+> -	case TPM_ALG_SHA1:
+> +	case TCG_ALG_SHA1:
+>  		return SHA1_DIGEST_SIZE + 2;
+> -	case TPM_ALG_SHA256:
+> +	case TCG_ALG_SHA256:
+>  		return SHA256_DIGEST_SIZE + 2;
+> -	case TPM_ALG_SHA384:
+> +	case TCG_ALG_SHA384:
+>  		return SHA384_DIGEST_SIZE + 2;
+> -	case TPM_ALG_SHA512:
+> +	case TCG_ALG_SHA512:
+>  		return SHA512_DIGEST_SIZE + 2;
+>  	default:
+>  		pr_warn("tpm: unsupported name algorithm: 0x%04x\n", hash_alg);
+> diff --git a/drivers/char/tpm/tpm2-sessions.c b/drivers/char/tpm/tpm2-sessions.c
+> index dd2d2c89612f..06cc6d1bba25 100644
+> --- a/drivers/char/tpm/tpm2-sessions.c
+> +++ b/drivers/char/tpm/tpm2-sessions.c
+> @@ -878,13 +878,13 @@ int tpm2_start_auth_session(struct tpm_chip *chip)
 >  
->  	if (!ctrl->opts->dhchap_key || !count)
->  		return -EINVAL;
-> -
-> +	/* Pre-populated keys have to be changed via 'kxchap_host_key' */
-> +	if (!ctrl->opts->dhchap_key_generated) {
-> +		dev_warn(ctrl->device,
-> +			 "cannot change pre-populated host key\n");
-> +		return -EPERM;
-> +	}
->  	len = strcspn(buf, "\n");
->  	dhchap_secret = kzalloc(len + 1, GFP_KERNEL);
->  	if (!dhchap_secret)
-> @@ -878,6 +887,7 @@ static ssize_t dhchap_secret_store(struct device *dev,
->  		}
->  	}
->  	ctrl->host_key = key;
-> +	ctrl->host_key_generated = true;
->  	mutex_unlock(&ctrl->dhchap_auth_mutex);
->  	kfree_sensitive(dhchap_secret);
->  	/* Start re-authentication */
-> @@ -911,11 +921,14 @@ static ssize_t dhchap_ctrl_secret_show(struct device *dev,
->  	down_read(&key->sem);
->  	ret = nvme_dhchap_validate_key(key);
->  	if (!ret) {
-> -		count = key->type->read(key, buf, PAGE_SIZE);
-> -		if (count > 0) {
-> -			buf[count] = '\n';
-> -			count++;
-> -		}
-> +		if (ctrl->ctrl_key_generated) {
-> +			count = key->type->read(key, buf, PAGE_SIZE);
-> +			if (count > 0) {
-> +				buf[count] = '\n';
-> +				count++;
-> +			}
-> +		} else
-> +			count = sysfs_emit(buf, "0x%08x\n", key_serial(key));
->  	}
->  	up_read(&key->sem);
->  	mutex_unlock(&ctrl->dhchap_auth_mutex);
-> @@ -933,6 +946,12 @@ static ssize_t dhchap_ctrl_secret_store(struct device *dev,
+>  	/* symmetric encryption parameters */
+>  	/* symmetric algorithm */
+> -	tpm_buf_append_u16(buf, TPM_ALG_AES);
+> +	tpm_buf_append_u16(buf, TCG_ALG_AES);
+>  	/* bits for symmetric algorithm */
+>  	tpm_buf_append_u16(buf, AES_KEY_BITS);
+>  	/* symmetric algorithm mode (must be CFB) */
+> -	tpm_buf_append_u16(buf, TPM_ALG_CFB);
+> +	tpm_buf_append_u16(buf, TCG_ALG_CFB);
+>  	/* hash algorithm for session */
+> -	tpm_buf_append_u16(buf, TPM_ALG_SHA256);
+> +	tpm_buf_append_u16(buf, TCG_ALG_SHA256);
 >  
->  	if (!ctrl->opts->dhchap_ctrl_key || !count)
->  		return -EINVAL;
-> +	/* Pre-populated keys have to be changed via 'kxchap_ctrl_key' */
-> +	if (!ctrl->opts->dhchap_ctrl_key_generated) {
-> +		dev_warn(ctrl->device,
-> +			 "cannot change pre-populated ctrl key\n");
-> +		return -EPERM;
-> +	}
+>  	rc = tpm_ret_to_err(tpm_transmit_cmd(chip, 0, "TPM2_StartAuthSession"));
+>  	if (!rc)
+> @@ -967,7 +967,7 @@ static int tpm2_parse_create_primary(struct tpm_chip *chip, struct tpm_buf *buf,
+>  	/*
+>  	 * Now we have the public area, compute the name of the object.
+>  	 */
+> -	put_unaligned_be16(TPM_ALG_SHA256, resp_name);
+> +	put_unaligned_be16(TCG_ALG_SHA256, resp_name);
+>  	sha256(&buf->data[offset_t], len, resp_name + 2);
 >  
->  	len = strcspn(buf, "\n");
->  	dhchap_secret = kzalloc(len + 1, GFP_KERNEL);
-> @@ -956,6 +975,7 @@ static ssize_t dhchap_ctrl_secret_store(struct device *dev,
->  		}
->  	}
->  	ctrl->ctrl_key = key;
-> +	ctrl->ctrl_key_generated = true;
->  	mutex_unlock(&ctrl->dhchap_auth_mutex);
->  	kfree_sensitive(dhchap_secret);
->  	/* Start re-authentication */
-> @@ -994,7 +1014,56 @@ static ssize_t kxchap_host_key_show(struct device *dev,
->  	mutex_unlock(&ctrl->dhchap_auth_mutex);
->  	return ret < 0 ? ret : count;
->  }
-> -static DEVICE_ATTR_ADMIN_RO(kxchap_host_key);
+>  	/* validate the public key */
+> @@ -975,14 +975,14 @@ static int tpm2_parse_create_primary(struct tpm_chip *chip, struct tpm_buf *buf,
+>  		goto err;
+>  
+>  	/* key type (must be what we asked for) */
+> -	if (val != TPM_ALG_ECC)
+> +	if (val != TCG_ALG_ECC)
+>  		goto err_inval;
+>  
+>  	if (!tpm_buf_read_u16(buf, &offset_t, &val))
+>  		goto err;
+>  
+>  	/* name algorithm */
+> -	if (val != TPM_ALG_SHA256)
+> +	if (val != TCG_ALG_SHA256)
+>  		goto err_inval;
+>  
+>  	if (!tpm_buf_read_u32(buf, &offset_t, &val32))
+> @@ -1001,7 +1001,7 @@ static int tpm2_parse_create_primary(struct tpm_chip *chip, struct tpm_buf *buf,
+>  	/* symmetric key parameters */
+>  	if (!tpm_buf_read_u16(buf, &offset_t, &val))
+>  		goto err;
+> -	if (val != TPM_ALG_AES)
+> +	if (val != TCG_ALG_AES)
+>  		goto err_inval;
+>  
+>  	/* symmetric key length */
+> @@ -1013,13 +1013,13 @@ static int tpm2_parse_create_primary(struct tpm_chip *chip, struct tpm_buf *buf,
+>  	/* symmetric encryption scheme */
+>  	if (!tpm_buf_read_u16(buf, &offset_t, &val))
+>  		goto err;
+> -	if (val != TPM_ALG_CFB)
+> +	if (val != TCG_ALG_CFB)
+>  		goto err_inval;
+>  
+>  	/* signing scheme */
+>  	if (!tpm_buf_read_u16(buf, &offset_t, &val))
+>  		goto err;
+> -	if (val != TPM_ALG_NULL)
+> +	if (val != TCG_ALG_NULL)
+>  		goto err_inval;
+>  
+>  	/* ECC Curve */
+> @@ -1031,7 +1031,7 @@ static int tpm2_parse_create_primary(struct tpm_chip *chip, struct tpm_buf *buf,
+>  	/* KDF Scheme */
+>  	if (!tpm_buf_read_u16(buf, &offset_t, &val))
+>  		goto err;
+> -	if (val != TPM_ALG_NULL)
+> +	if (val != TCG_ALG_NULL)
+>  		goto err_inval;
+>  
+>  	/* extract public key (x and y points) */
+> @@ -1172,10 +1172,10 @@ static int tpm2_create_primary(struct tpm_chip *chip, u32 hierarchy,
+>  	 */
+>  
+>  	/* key type */
+> -	tpm_buf_append_u16(template, TPM_ALG_ECC);
+> +	tpm_buf_append_u16(template, TCG_ALG_ECC);
+>  
+>  	/* name algorithm */
+> -	tpm_buf_append_u16(template, TPM_ALG_SHA256);
+> +	tpm_buf_append_u16(template, TCG_ALG_SHA256);
+>  
+>  	/* object properties */
+>  	tpm_buf_append_u32(template, TPM2_OA_NULL_KEY);
+> @@ -1186,22 +1186,22 @@ static int tpm2_create_primary(struct tpm_chip *chip, u32 hierarchy,
+>  	/* BEGIN parameters: key specific; for ECC*/
+>  
+>  	/* symmetric algorithm */
+> -	tpm_buf_append_u16(template, TPM_ALG_AES);
+> +	tpm_buf_append_u16(template, TCG_ALG_AES);
+>  
+>  	/* bits for symmetric algorithm */
+>  	tpm_buf_append_u16(template, AES_KEY_BITS);
+>  
+>  	/* algorithm mode (must be CFB) */
+> -	tpm_buf_append_u16(template, TPM_ALG_CFB);
+> +	tpm_buf_append_u16(template, TCG_ALG_CFB);
+>  
+>  	/* scheme (NULL means any scheme) */
+> -	tpm_buf_append_u16(template, TPM_ALG_NULL);
+> +	tpm_buf_append_u16(template, TCG_ALG_NULL);
+>  
+>  	/* ECC Curve ID */
+>  	tpm_buf_append_u16(template, TPM2_ECC_NIST_P256);
+>  
+>  	/* KDF Scheme */
+> -	tpm_buf_append_u16(template, TPM_ALG_NULL);
+> +	tpm_buf_append_u16(template, TCG_ALG_NULL);
+>  
+>  	/* unique: key specific; for ECC it is two zero size points */
+>  	tpm_buf_append_u16(template, 0);
+> diff --git a/include/linux/tcg.h b/include/linux/tcg.h
+> new file mode 100644
+> index 000000000000..e85ec46d9aa3
+> --- /dev/null
+> +++ b/include/linux/tcg.h
+> @@ -0,0 +1,21 @@
+> +/* SPDX-License-Identifier: GPL-2.0 */
+> +/* Copyright (C) 2026 Opinsys Oy */
 > +
-> +static ssize_t kxchap_host_key_store(struct device *dev,
-> +		struct device_attribute *attr, const char *buf, size_t count)
-> +{
-> +	struct nvme_ctrl *ctrl = dev_get_drvdata(dev);
-> +	struct key *old_key;
-> +	key_serial_t key_id;
-> +	int ret;
+> +#ifndef _LINUX_TCG_H
+> +#define _LINUX_TCG_H
 > +
-> +	if (!ctrl->opts->dhchap_key || !count)
-> +		return -EINVAL;
+> +/* TCG Algorithm Registry, version 2.0, Table 2: TCG_ALG_ID */
+
+Nit: Is it perhaps worth expanding TCG to "Trusted Computing Group 
+(TCG)" here, to help those who aren't as familiar with it?
+
+> +enum tcg_algorithm {
+> +	TCG_ALG_SHA1		= 0x0004,
+> +	TCG_ALG_AES		= 0x0006,
+> +	TCG_ALG_KEYEDHASH	= 0x0008,
+> +	TCG_ALG_SHA256		= 0x000B,
+> +	TCG_ALG_SHA384		= 0x000C,
+> +	TCG_ALG_SHA512		= 0x000D,
+> +	TCG_ALG_NULL		= 0x0010,
+> +	TCG_ALG_SM3_256		= 0x0012,
+> +	TCG_ALG_ECC		= 0x0023,
+> +	TCG_ALG_CFB		= 0x0043,
+> +};
 > +
-> +	/* Generated keys have to be changed via 'dhchap_secret' */
-> +	if (ctrl->opts->dhchap_key_generated) {
-> +		dev_warn(ctrl->device,
-> +			 "cannot change generated host key\n");
-> +		return -EPERM;
-> +	}
-> +	ret = kstrtos32(buf, 0, &key_id);
-> +	if (ret)
-> +		return ret;
-> +	mutex_lock(&ctrl->dhchap_auth_mutex);
-> +	old_key = ctrl->host_key;
-> +	if (!old_key) {
-> +		ret = -ENOKEY;
-> +		goto out_unlock;
-> +	}
-> +	down_read(&old_key->sem);
-> +	if (key_serial(old_key) != key_id) {
-> +		dev_warn(ctrl->device, "cannot change pre-populated key %08x\n",
-> +			 key_id);
-> +		ret = -EBUSY;
-> +	} else {
-> +		ret = nvme_dhchap_validate_key(old_key);
-> +		if (ret)
-> +			dev_warn(ctrl->device, "host key %08x invalid\n",
-> +				 key_serial(old_key));
-> +	}
-> +	up_read(&old_key->sem);
-> +out_unlock:
-> +	mutex_unlock(&ctrl->dhchap_auth_mutex);
-> +	if (!ret) {
-> +		/* Start re-authentication */
-> +		dev_info(ctrl->device, "re-authenticating controller\n");
-> +		queue_work(nvme_wq, &ctrl->dhchap_auth_work);
-> +		flush_work(&ctrl->dhchap_auth_work);
-> +	}
-> +	return ret ? ret : count;
-> +}
-> +static DEVICE_ATTR_ADMIN_RW(kxchap_host_key);
->  
->  static ssize_t kxchap_ctrl_key_show(struct device *dev,
->  		struct device_attribute *attr, char *buf)
-> @@ -1018,7 +1087,56 @@ static ssize_t kxchap_ctrl_key_show(struct device *dev,
->  	mutex_unlock(&ctrl->dhchap_auth_mutex);
->  	return ret < 0 ? ret : count;
->  }
-> -static DEVICE_ATTR_ADMIN_RO(kxchap_ctrl_key);
+> +#endif /* _LINUX_TCG_H */
+> diff --git a/include/linux/tpm_command.h b/include/linux/tpm_command.h
+> index ccdea1ef43bc..ba6fc24d16df 100644
+> --- a/include/linux/tpm_command.h
+> +++ b/include/linux/tpm_command.h
+> @@ -1,8 +1,10 @@
+>  /* SPDX-License-Identifier: GPL-2.0 */
 > +
-> +static ssize_t kxchap_ctrl_key_store(struct device *dev,
-> +		struct device_attribute *attr, const char *buf, size_t count)
-> +{
-> +	struct nvme_ctrl *ctrl = dev_get_drvdata(dev);
-> +	struct key *old_key;
-> +	key_serial_t key_id;
-> +	int ret;
-> +
-> +	if (!ctrl->opts->dhchap_ctrl_key || !count)
-> +		return -EINVAL;
-> +	/* Generated keys have to be changed via 'dhchap_ctrl_secret' */
-> +	if (ctrl->opts->dhchap_ctrl_key_generated) {
-> +		dev_warn(ctrl->device,
-> +			 "cannot change generated ctrl key\n");
-> +		return -EPERM;
-> +	}
-> +
-> +	ret = kstrtos32(buf, 0, &key_id);
-> +	if (ret)
-> +		return ret;
-> +	mutex_lock(&ctrl->dhchap_auth_mutex);
-> +	old_key = ctrl->ctrl_key;
-> +	if (!old_key) {
-> +		ret = -ENOKEY;
-> +		goto out_unlock;
-> +	}
-> +	down_read(&old_key->sem);
-> +	if (key_serial(old_key) != key_id) {
-> +		dev_warn(ctrl->device, "cannot change pre-populated key %08x\n",
-> +			 key_id);
-> +		ret = -EBUSY;
-> +	} else {
-> +		ret = nvme_dhchap_validate_key(old_key);
-> +		if (ret)
-> +			dev_warn(ctrl->device, "ctrl key %08x invalid\n",
-> +				 key_serial(old_key));
-> +	}
-> +	up_read(&old_key->sem);
-> +out_unlock:
-> +	mutex_unlock(&ctrl->dhchap_auth_mutex);
-> +	if (!ret) {
-> +		/* Start re-authentication */
-> +		dev_info(ctrl->device, "re-authenticating controller\n");
-> +		queue_work(nvme_wq, &ctrl->dhchap_auth_work);
-> +		flush_work(&ctrl->dhchap_auth_work);
-> +	}
-> +	return ret ? ret : count;
-> +}
-> +static DEVICE_ATTR_ADMIN_RW(kxchap_ctrl_key);
->  #endif
+>  #ifndef __LINUX_TPM_COMMAND_H__
+>  #define __LINUX_TPM_COMMAND_H__
 >  
->  static struct attribute *nvme_dev_attrs[] = {
-> diff --git a/drivers/nvme/target/auth.c b/drivers/nvme/target/auth.c
-> index 6339ac3731cede2acd6efd13787cddce5f301e08..64f65b951cc18ca82dd0edebeaeac109c09afae8 100644
-> --- a/drivers/nvme/target/auth.c
-> +++ b/drivers/nvme/target/auth.c
-> @@ -20,59 +20,82 @@
->  #include "nvmet.h"
+>  #include <crypto/sha2.h>
+> +#include <linux/tcg.h>
 >  
->  static void nvmet_auth_update_key(struct nvmet_host *host, bool set_ctrl,
-> -				 struct key *new_key)
-> +				  struct key *new_key, bool new_generated)
->  {
->  	struct key *old_key = NULL;
-> +	bool old_generated = false;
+>  /*
+>   * == TPM 1 Family Chips ==
+> @@ -454,20 +456,7 @@ struct tpm2_context {
+>   */
+>  #define TPM2_MAX_PCR_BANKS	8
 >  
->  	if (set_ctrl) {
->  		if (host->dhchap_ctrl_key) {
->  			old_key = host->dhchap_ctrl_key;
-> +			old_generated = host->dhchap_ctrl_key_generated;
->  			if (key_serial(old_key) == key_serial(new_key))
->  				return;
->  		}
->  		host->dhchap_ctrl_key = key_get(new_key);
-> +		host->dhchap_ctrl_key_generated = new_generated;
->  	} else {
->  		if (host->dhchap_key) {
->  			old_key = host->dhchap_key;
-> +			old_generated = host->dhchap_key_generated;
->  			if (key_serial(old_key) == key_serial(new_key))
->  				return;
->  		}
->  		host->dhchap_key = key_get(new_key);
-> +		host->dhchap_key_generated = new_generated;
->  	}
->  	if (old_key) {
-> -		pr_debug("%s: invalidated %s key %08x\n", __func__,
-> -			 set_ctrl ? "ctrl" : "host", key_serial(old_key));
-> -		key_invalidate(old_key);
-> +		/*
-> +		 * Generated keys are private to this host and can be
-> +		 * invalidated; pre-provisioned keys must not be modified,
-> +		 * we just drop our reference.
-> +		 */
-> +		if (old_generated) {
-> +			pr_debug("%s: invalidate %s key %08x\n", __func__,
-> +				 set_ctrl ? "ctrl" : "host",
-> +				 key_serial(old_key));
-> +			key_invalidate(old_key);
-> +		}
->  		key_put(old_key);
->  	}
->  }
+> -/* If you add a new hash to this, increment TPM_MAX_HASHES below */
+> -enum tpm_algorithms {
+> -	TPM_ALG_ERROR		= 0x0000,
+> -	TPM_ALG_SHA1		= 0x0004,
+> -	TPM_ALG_AES		= 0x0006,
+> -	TPM_ALG_KEYEDHASH	= 0x0008,
+> -	TPM_ALG_SHA256		= 0x000B,
+> -	TPM_ALG_SHA384		= 0x000C,
+> -	TPM_ALG_SHA512		= 0x000D,
+> -	TPM_ALG_NULL		= 0x0010,
+> -	TPM_ALG_SM3_256		= 0x0012,
+> -	TPM_ALG_ECC		= 0x0023,
+> -	TPM_ALG_CFB		= 0x0043,
+> -};
+> +#define TPM_ALG_ERROR		0x0000
 >  
->  void nvmet_auth_clear_key(struct nvmet_host *host)
->  {
-> -	nvmet_auth_update_key(host, false, NULL);
-> -	nvmet_auth_update_key(host, true, NULL);
-> +	nvmet_auth_update_key(host, false, NULL, false);
-> +	nvmet_auth_update_key(host, true, NULL, false);
->  }
->  
->  int nvmet_auth_set_key(struct nvmet_host *host, const char *secret,
->  		       bool set_ctrl)
->  {
-> +	key_serial_t key_id;
-> +	bool generated;
->  	struct key *key;
->  	size_t len;
->  
->  	if (!secret || !strlen(secret)) {
->  		down_write(&nvmet_config_sem);
-> -		nvmet_auth_update_key(host, set_ctrl, NULL);
-> +		nvmet_auth_update_key(host, set_ctrl, NULL,
-> +				      false);
->  		up_write(&nvmet_config_sem);
->  		return 0;
->  	}
-> -	len = strcspn(secret, "\n");
-> -	key = nvme_dhchap_psk_create(secret, len);
-> +	if (!kstrtos32(secret, 0, &key_id) && key_id > 0) {
-> +		/* Pre-provisioned key */
-> +		key = nvme_dhchap_lookup_key(key_id);
-> +		generated = false;
-> +	} else {
-> +		len = strcspn(secret, "\n");
-> +		key = nvme_dhchap_psk_create(secret, len);
-> +		generated = true;
-> +	}
->  	if (IS_ERR(key)) {
->  		pr_debug("%s: invalid key specification\n", __func__);
->  		return PTR_ERR(key);
->  	}
->  	down_write(&nvmet_config_sem);
-> -	nvmet_auth_update_key(host, set_ctrl, key);
-> +	nvmet_auth_update_key(host, set_ctrl, key, generated);
->  	up_write(&nvmet_config_sem);
->  	key_put(key);
->  	return 0;
-> @@ -194,6 +217,10 @@ u8 nvmet_setup_auth(struct nvmet_ctrl *ctrl, struct nvmet_sq *sq, bool reset)
->  
->  	if (!host->dhchap_key) {
->  		pr_debug("No authentication provided\n");
-> +		key_put(ctrl->host_key);
-> +		ctrl->host_key = NULL;
-> +		key_put(ctrl->ctrl_key);
-> +		ctrl->ctrl_key = NULL;
->  		goto out_unlock;
->  	}
->  	host_key = key_get(host->dhchap_key);
-> diff --git a/drivers/nvme/target/configfs.c b/drivers/nvme/target/configfs.c
-> index dc99478f8c0d154dbef3b28e698dccd00c5f2b70..3137d701420eafa7a8a189244be730991e7fcda7 100644
-> --- a/drivers/nvme/target/configfs.c
-> +++ b/drivers/nvme/target/configfs.c
-> @@ -2248,11 +2248,15 @@ static ssize_t nvmet_host_dhchap_key_show(struct config_item *item,
->  	down_read(&key->sem);
->  	ret = nvme_dhchap_validate_key(key);
->  	if (!ret) {
-> -		ret = key->type->read(key, page, PAGE_SIZE);
-> -		if (ret > 0) {
-> -			page[ret] = '\n';
-> -			ret++;
-> -		}
-> +		if (host->dhchap_key_generated) {
-> +			ret = key->type->read(key, page, PAGE_SIZE);
-> +			if (ret > 0) {
-> +				page[ret] = '\n';
-> +				ret++;
-> +			}
-> +		} else
-> +			ret = scnprintf(page, PAGE_SIZE,
-> +					"%d\n", key_serial(key));
->  	}
->  	up_read(&key->sem);
->  	key_put(key);
-> @@ -2294,11 +2298,15 @@ static ssize_t nvmet_host_dhchap_ctrl_key_show(struct config_item *item,
->  	down_read(&key->sem);
->  	ret = nvme_dhchap_validate_key(key);
->  	if (!ret) {
-> -		ret = key->type->read(key, page, PAGE_SIZE);
-> -		if (ret > 0) {
-> -			page[ret] = '\n';
-> -			ret++;
-> -		}
-> +		if (host->dhchap_ctrl_key_generated) {
-> +			ret = key->type->read(key, page, PAGE_SIZE);
-> +			if (ret > 0) {
-> +				page[ret] = '\n';
-> +				ret++;
-> +			}
-> +		} else
-> +			ret = scnprintf(page, PAGE_SIZE,
-> +					"%d\n", key_serial(key));
->  	}
->  	up_read(&key->sem);
->  	key_put(key);
-> diff --git a/drivers/nvme/target/nvmet.h b/drivers/nvme/target/nvmet.h
-> index 9ed125858cd574778c334f9c38f78c2819b4b9de..68f569a63940697e2896fa928d6f620ac1e7881a 100644
-> --- a/drivers/nvme/target/nvmet.h
-> +++ b/drivers/nvme/target/nvmet.h
-> @@ -400,7 +400,9 @@ static inline struct nvmet_subsys *namespaces_to_subsys(
->  struct nvmet_host {
->  	struct config_group	group;
->  	struct key		*dhchap_key;
-> +	bool			dhchap_key_generated;
->  	struct key		*dhchap_ctrl_key;
-> +	bool			dhchap_ctrl_key_generated;
->  	u8			dhchap_hash_id;
->  	u8			dhchap_dhgroup_id;
+>  /*
+>   * The locality (0 - 4) for a TPM, as defined in section 3.2 of the
+> @@ -492,10 +481,7 @@ struct tpm_bank_info {
+>  	u16 crypto_id;
 >  };
-> diff --git a/include/linux/nvme-keyring.h b/include/linux/nvme-keyring.h
-> index 3f6a89cf56ea14f1f281694de4888f3009ebd980..457c63614fd5f2371d01470942ea7a3d8a442a31 100644
-> --- a/include/linux/nvme-keyring.h
-> +++ b/include/linux/nvme-keyring.h
-> @@ -29,6 +29,7 @@ static inline int nvme_tls_psk_validate_key(struct key *key)
->  u8 nvme_dhchap_psk_hash(struct key *key);
->  int nvme_dhchap_validate_key(struct key *key);
->  struct key *nvme_dhchap_psk_create(const char *data, size_t data_len);
-> +struct key *nvme_dhchap_lookup_key(key_serial_t key_id);
->  #else
->  static inline u8 nvme_dhchap_psk_hash(struct key *key)
->  {
-> @@ -43,6 +44,10 @@ static inline struct key *nvme_dhchap_psk_create(const char *data,
->  {
->  	return ERR_PTR(-EOPNOTSUPP);
->  }
-> +static inline struct key *nvme_dhchap_lookup_key(key_serial_t key_id)
-> +{
-> +	return ERR_PTR(-ENOKEY);
-> +}
->  #endif
->  #if IS_ENABLED(CONFIG_NVME_KEYRING)
 >  
+> -/*
+> - * Maximum number of hashing algorithms a TPM can have.  This is
+> - * basically a count of every hash in tpm_algorithms above
+> - */
+> +/* Number of hash algorithms supported by the TPM PCR bank code. */
+>  #define TPM_MAX_HASHES		5
+>  
+>  struct tpm_digest {
+> diff --git a/security/integrity/ima/ima_crypto.c b/security/integrity/ima/ima_crypto.c
+> index 0d72b48249ee..bd8d40a9d711 100644
+> --- a/security/integrity/ima/ima_crypto.c
+> +++ b/security/integrity/ima/ima_crypto.c
+> @@ -342,7 +342,7 @@ int ima_calc_field_array_hash(struct ima_field_data *field_data,
+>  	if (rc)
+>  		return rc;
+>  
+> -	entry->digests[ima_sha1_idx].alg_id = TPM_ALG_SHA1;
+> +	entry->digests[ima_sha1_idx].alg_id = TCG_ALG_SHA1;
+>  
+>  	for (i = 0; i < NR_BANKS(ima_tpm_chip) + ima_extra_slots; i++) {
+>  		if (i == ima_sha1_idx)
+> @@ -466,7 +466,7 @@ static int ima_calc_boot_aggregate_tfm(char *digest, u16 alg_id,
+>  	 * in a typical PCR allocation. Registers 8-9 are only included in
+>  	 * non-SHA1 boot_aggregate digests to avoid ambiguity.
+>  	 */
+> -	if (alg_id != TPM_ALG_SHA1) {
+> +	if (alg_id != TCG_ALG_SHA1) {
+>  		for (i = TPM_PCR8; i < TPM_PCR10; i++) {
+>  			ima_pcrread(i, &d);
+>  			rc = crypto_shash_update(shash, d.digest,
+> diff --git a/security/keys/trusted-keys/trusted_tpm2.c b/security/keys/trusted-keys/trusted_tpm2.c
+> index 3d7a23a7584e..7974b99f9cf2 100644
+> --- a/security/keys/trusted-keys/trusted_tpm2.c
+> +++ b/security/keys/trusted-keys/trusted_tpm2.c
+> @@ -263,7 +263,7 @@ int tpm2_seal_trusted(struct tpm_chip *chip,
+>  
+>  	/* public */
+>  	tpm_buf_append_u16(buf, 5 * sizeof(u16) + sizeof(u32) + private->policydigest_len);
+> -	tpm_buf_append_u16(buf, TPM_ALG_KEYEDHASH);
+> +	tpm_buf_append_u16(buf, TCG_ALG_KEYEDHASH);
+>  	tpm_buf_append_u16(buf, hash);
+>  
+>  	/* key properties */
+> @@ -277,7 +277,7 @@ int tpm2_seal_trusted(struct tpm_chip *chip,
+>  	tpm_buf_append(buf, private->policydigest, private->policydigest_len);
+>  
+>  	/* public parameters */
+> -	tpm_buf_append_u16(buf, TPM_ALG_NULL);
+> +	tpm_buf_append_u16(buf, TCG_ALG_NULL);
+>  	tpm_buf_append_u16(buf, 0);
+>  
+>  	/* outside info */
+> -- 
+> 2.47.3
+> 
 > 
 
+J.
+
+-- 
+May you live in interesting times.
