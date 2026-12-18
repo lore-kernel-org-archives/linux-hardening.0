@@ -1,61 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797615483;
-	b=KT6zcUHrjJ/XCYa0EVWO/F85z1/SZAxMVyUdARr12AHOVKjgcpYthmBc799LHnERkCzz
-	 bPwqLCLmDvYgNAppgd5XcjDlS9t3KtBARQtuNSnBMN6Xez2KAZyPpfCaacKTyGh6VwTiY
-	 sC9D/R3rL+76BfpJ8YCG9nT51KoDwYYhy/4KbpNvQiBKlXf0tU7Kf6/8yVxlpQVac9mld
-	 jG7rC5lu71VpCXSt22Oq/qw5rved+TZ2a7mk8X5llJ8W/r/ttviV94ibx3BWAnBsK2Px2
-	 GFQffaxJz2hstNeYN5vuKTKW8Snex7mKx/yqvL/dTwSAGk8gRDisfMzQzbuej8yu9QQ==
+	t=1797615702;
+	b=1c2JD+zBlPxTbPTBIZ3Qn1z7FRZU1kRCfIci+SE8xegh6hVxrW5JMmcZ8HV9AwZNh7fL
+	 1+jJVIPwha9vMtaf1UYFTDs9/rBekNwrntpo7j0hYoRrJYP2ZC19Odv1Dckx7iM5MTySs
+	 J1IfrvOQw6Axy0f0nHX7HwVvYVxp65QAcipZIG7jEHA2GWQHZO+Rvt+AI8Tg5aWaQy2JS
+	 3CCBa9I8E/TFYPghFMgOBf5pEYPePhDCIsYahIEz5tkgoGdFexWTE173l8StSlKNNWHQH
+	 SwC61r6QIfiqaQQ7Jk2VdcChM0wVs0W4/zjCpzykjFqy2WAgX22tfzhjKdMJjDWrEcg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797615483;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797615702;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=N+7ZO7PK7BVg4UApI0TXi5YR7hEvXTNcf0ueaQ23Fec=;
-	b=cSyBzRzVZ7/PoZvReeWTS059jP/ffLLBN5RfwqjxOv4Zpcr/bHb5fEnsibz19B73fiUa
-	 537tMf6428LtiYM3e0gqVlAQCV5ryazDfsGaUTKxOU+frlRIpvsPfVTzbklDPrpUsh0jf
-	 kc8bLuuLod2jPOJxhy1HDq7lFxWDtXuAuoFrb6ZCSSwFq5+e0PLcPdzUEBzU2wnmX7HnG
-	 gekOKp7CgeC2pgBSO4e1r4B0rKrJfYayt6MaHqIBv2sCr1f30zwxo2w93Vz6qK/eRnFxQ
-	 IqSHetTRzkTlV/2NlWF+wSASso/y+v1An2OxQzwAJ0oDlNpH6srkz3x1iew/ssuGPAQ==
+	 MIME-Version:Content-Type:Content-Disposition;
+	bh=E3vg5aGPBwj1nUB8An9OmkdgZBKubSTcZMc4tt/pIGQ=;
+	b=ke4TENDAKTgMRDgmUjBIBjRfJpvey3mXrhOz/JKl+83FpyhCepu0AeEoV1egb5GwBH0j
+	 13zuiHByRyoxZQ6s8oQg0oIVgc0+22mnLTssiNSvXR/He/+zcOXe3/W6Eaok+XWHZgeXh
+	 7wgGwlO/+KWOnB/mFCWOahJ2UucBD1XzBmOIrFelu4GE6q/XnNwH3FNIiUQ0TDgTzjNqQ
+	 zfDKyURmSUMeCqMtcKOslmxXapYsH+62L7CgF3KKhwcym/ka7fuk64b3qJkCxSNehqsk7
+	 g3NlKE4YjS+4ErgYVLlkkPKJcN/OygvfpfixaoLwpoJRE0boAWwhmPb3PioMVsmJbvw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ab1ZBItN;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OphrfgCz;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4A57606A331;
-	Fri, 18 Dec 2026 17:38:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC8A7606A32D;
+	Fri, 18 Dec 2026 17:41:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ab1ZBItN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D60691F000D9;
-	Fri, 18 Dec 2026 17:38:00 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OphrfgCz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A7CCE1F000D9;
+	Fri, 18 Dec 2026 17:41:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797615483;
-	bh=N+7ZO7PK7BVg4UApI0TXi5YR7hEvXTNcf0ueaQ23Fec=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=ab1ZBItNJj2ZGLu0W78X6mEN3OEkjKkx9uvtFK9zrP+gE0PmRU9YmP1hD4e2b2ATj
-	 ADLEShgQt3uLdiq8dQnehe2OOaroWg3fGTuR+e/WDKlyAWw7t5WYJSf8GaApelYtCF
-	 ndLMz4MM1gKNjMswsXWHhFKqi2IkF+ucLgbpI0LItljmj+UMaBCUDjG5KCT9n6T3vE
-	 tokfUY0b3JoZc7TiA6ETcRzRSFMfisZm7pPnbmUGa8avziAdIho6DPmInD3etq4pwH
-	 6z8Cs5o/fjTjhvVxUKdeDJpBQfd53elLzfg9nFLBS35dzjrZ5COmZgMCOTckHC+XA1
-	 4yiEW8JYCAy3g==
-Date: Fri, 18 Dec 2026 10:37:58 -0700
-From: Nathan Chancellor <nathan@kernel.org>
-To: Kees Cook <kees@kernel.org>
-Cc: Nicolas Schier <nsc@kernel.org>,
-	Nick Desaulniers <ndesaulniers@google.com>,
-	Bill Wendling <morbo@google.com>,
-	Justin Stitt <justinstitt@google.com>,
-	Ben Cressey <ben@cressey.dev>, llvm@lists.linux.dev,
+	s=k20260515; t=1797615702;
+	bh=E3vg5aGPBwj1nUB8An9OmkdgZBKubSTcZMc4tt/pIGQ=;
+	h=Date:From:To:Cc:Subject;
+	b=OphrfgCzo/DzH9N0FsDSW7jePkXunQ+HUfhSynORRrBY+tHHYcWF3oVW0JBn0xDVO
+	 Tn49za22smJw7fqtkt7oxKCU3PxcjFJKxsmHRsJ64Lx6Ex57m6zTaGWqcT3D0ce3ev
+	 YBNEFts1I/4O8DB/NLt8Um7fXXdKRyDIbrariRLpU8caBJx6yHxNnPQmWFkcfgV1XL
+	 kGCQhWYxKAYQwTAzK8cDNXUxW3EeFUssGIeKpA04QaKyKcX5tocj3O+oHeEN44CUY1
+	 dPsHElZB58ljmUAmk/2ZYOyppNj8phfySCFUKGeeN7xve2kX7+Cva9Q9g4qMfvq+oD
+	 eDkigl5cyctfA==
+Date: Fri, 18 Dec 2026 09:41:42 -0800
+From: Kees Cook <kees@kernel.org>
+To: Wei-chung Hsu <weihsu@google.com>
+Cc: Shuah Khan <shuah@kernel.org>, Russell King <linux@armlinux.org.uk>,
+	Arnd Bergmann <arnd@arndb.de>, linux-arm-kernel@lists.infradead.org,
 	linux-hardening@vger.kernel.org,
-	Julian Braha <julianbraha@gmail.com>,
-	"Gustavo A. R. Silva" <gustavoars@kernel.org>,
-	linux-kernel@vger.kernel.org, linux-kbuild@vger.kernel.org
-Subject: Re: [PATCH] compiler_types: Require Clang 22.1.0 for __counted_by
-Message-ID: <20261218173758.GA2122431@ax162>
-References: <20261217071545.2135165-1-kees@kernel.org>
- <20261217203336.GA4178260@ax162>
- <1797540234.11034e75e51c7da3@kernel.org>
+	Andy Lutomirski <luto@amacapital.net>,
+	Will Drewry <wad@chromium.org>, linux-kselftest@vger.kernel.org,
+	linux-kernel@vger.kernel.org, bpf@vger.kernel.org
+Subject: [PATCH] selftests/seccomp: Test a traced syscall(-1) on arm32
+Message-ID: <20261217224244.1431528-1-kees@kernel.org>
 X-Mailing-List: linux-hardening@vger.kernel.org
 List-Id: <linux-hardening.vger.kernel.org>
 List-Post: <mailto:linux-hardening@vger.kernel.org>
@@ -67,31 +61,80 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <1797540234.11034e75e51c7da3@kernel.org>
 
-On Fri, Dec 18, 2026 at 09:29:36AM -0800, Kees Cook wrote:
-> On Thu, Dec 17, 2026 at 01:33:36PM -0700, Nathan Chancellor wrote:
-> > Yeah, I think this is the right call from a long term maintenance
-> > perspective.
-> >
-> > Reviewed-by: Nathan Chancellor <nathan@kernel.org>
-> 
-> Thanks! I'll take this through the hardening tree for v7.5, then (unless
-> you'd rather have it in kbuild, since Kconfig.toolchain lives there now).
-> It merges cleanly with what's in linux-next either way.
+negative_ENOSYS skips 32-bit ARM, also under a tracer or a seccomp filter,
+so nothing notices that a traced syscall(-1) returns its first argument
+there, and not -ENOSYS.
 
-Nah, take it via the hardening tree, the 7.5 Kbuild pull request has
-already shipped:
+Run that part on ARM too. What remains skipped still raises SIGILL: any
+negative syscall that is not traced, and negative ones other than -1. Give
+the latter a test of its own, and have both say why they get skipped.
 
-  https://lore.kernel.org/ayVNcc4lA-F1ZmQ0@levanger/
+Tested on 32-bit ARM in QEMU, where both variants of the traced test fail
+now, and pass if syscall_trace_enter() sets -ENOSYS first.
 
-> We still have some open issues with Clang vs the union case too
-> (landlock's issue), so we may need to revisit this yet again, but I'm
-> going to try to get all the Clang corner cases found and fixed first,
-> then we can see where things stand.
+Written with an LLM's help.
 
-Sounds good to me.
+Signed-off-by: Kees Cook <kees@kernel.org>
+---
+Both variants of TRACE_syscall.negative_ENOSYS fail on arm32 until
+Wei-chung Hsu's fix[1] is in, so this should follow it landing.
 
--- 
-Cheers,
-Nathan
+[1] https://lore.kernel.org/all/20261209223459.3959288-1-weihsu@google.com/
+
+ tools/testing/selftests/seccomp/seccomp_bpf.c | 27 +++++++++++++------
+ 1 file changed, 19 insertions(+), 8 deletions(-)
+
+diff --git a/tools/testing/selftests/seccomp/seccomp_bpf.c b/tools/testing/selftests/seccomp/seccomp_bpf.c
+index 66bb53bad93bc..32f17197f0222 100644
+--- a/tools/testing/selftests/seccomp/seccomp_bpf.c
++++ b/tools/testing/selftests/seccomp/seccomp_bpf.c
+@@ -2234,27 +2234,38 @@ FIXTURE_TEARDOWN(TRACE_syscall)
+ 	teardown_trace_fixture(_metadata, self->tracer);
+ }
+ 
++static void expect_ENOSYS(struct __test_metadata *_metadata, long nr)
++{
++	errno = 0;
++	EXPECT_EQ(-1, syscall(nr));
++	EXPECT_EQ(errno, ENOSYS);
++}
++
+ TEST(negative_ENOSYS)
+ {
+ #if defined(__arm__)
+-	SKIP(return, "arm32 does not support calling syscall -1");
++	SKIP(return, "arm32 raises SIGILL for untraced negative syscalls");
+ #endif
+ 	/*
+ 	 * There should be no difference between an "internal" skip
+ 	 * and userspace asking for syscall "-1".
+ 	 */
+-	errno = 0;
+-	EXPECT_EQ(-1, syscall(-1));
+-	EXPECT_EQ(errno, ENOSYS);
++	expect_ENOSYS(_metadata, -1);
+ 	/* And no difference for "still not valid but not -1". */
+-	errno = 0;
+-	EXPECT_EQ(-1, syscall(-101));
+-	EXPECT_EQ(errno, ENOSYS);
++	expect_ENOSYS(_metadata, -101);
+ }
+ 
+ TEST_F(TRACE_syscall, negative_ENOSYS)
+ {
+-	negative_ENOSYS(_metadata);
++	expect_ENOSYS(_metadata, -1);
++}
++
++TEST_F(TRACE_syscall, other_negative_ENOSYS)
++{
++#if defined(__arm__)
++	SKIP(return, "arm32 raises SIGILL for negative syscalls other than -1");
++#endif
++	expect_ENOSYS(_metadata, -101);
+ }
+ 
+ TEST_F(TRACE_syscall, syscall_allowed)
+
+base-commit: db76e4b3b62c3466ba829ce49da26324be6ae1f2
