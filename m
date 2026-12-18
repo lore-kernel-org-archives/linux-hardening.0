@@ -1,67 +1,77 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797622211;
-	b=BJXhH1RK6QBTD1Ik1ZqBgMaxfNqn848al/PTaivdHNouHVnJ16d2+xgkcw8dqZvpbEKc
-	 07xtOn/oUSLZw/auUfBgjA9JyIAikJ1/4VmRonBg9L6KOWVmTp3jtl+8VshMYARq4j8Cq
-	 tOMnS3hjO6ORDYodcwPXJnpEFk6MP6OZOGlqorfhVUMqqpeQOYSa/cjcx7fgyWUGBDjTX
-	 X0DmVfDz9M4E7lUFJv+ZaxlnoBKL11Xh+u3duXApgoisDQkBUWxKoBfoSbk4SMpa0qdL7
-	 3qhyot7zEYTFWUXxW6NmGIwnxLc6dOb9fsEiLX8BkLzv0zD08sx5dy1fRRWSJCnMTXQ==
+	t=1797622573;
+	b=pE88QSdE3xh30dMgBxwUU5ehMwXJC10KRzgbhHOibjGSaN46X836d7QHD3wX/lwM1RT1
+	 hHRSeu6i6qQjerkSyZILDhmFsJCHieKcSGaUlUod/3GVkD8G0Rj+Dl0GgK9Bg21cvLSQH
+	 ug5r+HF+Ak4okwdPr6C+r43v5tEGS74vWpFgxgZeLIzkctalsJJULOwxSfBcnvwCtocsp
+	 edTDclrnz3I0l70V1X5/Va4qiIgF+oHtMfZpY/e1S2WUKqE9WtEN6XnDu86tWvD1iyGOM
+	 Q4hqiaIF3PB//bAZRZxCpGqdpmOjRF16hlOxIbWck7Hh1/yiOQomMCEYqJTgoNkKcMA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797622211;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797622573;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=Pk42vJmApqgFSLCz9W03vsko1R1/xFRDOiwh3yzfbOY=;
-	b=UC2L48eX94Ja6ySnjEOW8uIy7XCft0v/6Wp38f5kymvVRmtbkbDcPBl6JX2reub7rMIn
-	 pse11VUO+1yOoMvHtK/W8vB6xmEJN06Z4TXXzlI1YEf4WCk8jDHmOF3tttO6srAThiSgL
-	 ZksfQJdZfSFEl6dJxTKvHrL6h8qCICZFUOLIBRqcxn6Tu0hg+3xHD1b4ZhPzEefsCMVkm
-	 OIJDh+WAfPsFrf9WiScHLIdE03nyt8LSPupMhw80fr1u9tElpHo70vHejSw9YjmE+8H31
-	 zKC+QNcL0kE5juvsktug8F/EfzpgBdFdpURjFAcnb5kxLiBmj7zkjzHGlpCqOdnI7FA==
+	bh=4PNQecBvhj3R212Z0aNi/xNktaiW4dZm5Zmia1P0uMA=;
+	b=ktR8/CdE4SxaDt4xAYSm8FciK7t0RZrXECPwsxN20RguByDpu2CvaSDsUlcWYNvB9Gpp
+	 fsYbpJfY7PO4aZS7240L3KBHtzVQuqx/dhGLnTYLZ4T/LZTjFTFB79ewEUNL9mxJPJVcG
+	 mmtmm513UyPmhJgmzx2SsGh+2aj0rIoVijktqrT11g2+k6C3jxjzJTsSoerTuyrr1ipUC
+	 ugnIdiWul7hn5Vc9zcMAk79IfGpWqysbf2Pa4Mxd8k8qpPC8IszUhr5SArzdY7+RGkVrB
+	 5EVNh+rvH7rFZEOVCLxuJMIftmdp4fJnC+am3DS0HGBnjZ7SBfBj9/htNhgzyG4epWw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UfqlakF5;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YxtjbJrQ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 854AF606A687;
-	Fri, 18 Dec 2026 19:30:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id A7B66606A32D;
+	Fri, 18 Dec 2026 19:36:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UfqlakF5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 24F2D1F000DB;
-	Fri, 18 Dec 2026 19:30:11 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YxtjbJrQ
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id B2B611F000D9;
+	Fri, 18 Dec 2026 19:36:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797622211;
-	bh=Pk42vJmApqgFSLCz9W03vsko1R1/xFRDOiwh3yzfbOY=;
+	s=k20260515; t=1797622573;
+	bh=4PNQecBvhj3R212Z0aNi/xNktaiW4dZm5Zmia1P0uMA=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=UfqlakF58QuYVpsnODrXjsINEqTmTint07kYww9hOO2+IWqQmLWtJibgzyrjikpG+
-	 pUmQl1oWlQx79fvtIUaVN+GCF1Y6s9UzXDkG7xvjDQimK4qGuwo8wQrwxpcTT2biNL
-	 jbqpJfvL9q1o3g2UmbA69fMKPvXOY1wtJXR8Ar6qL/E5Ye6+9c7/ZWLO1W2GKxANIb
-	 aPP3pNu70SCdRygcUSXuQrUVMznCKSFPZy+MIYyZ3El6OLoWkOS81pba0S0sJ9xQzn
-	 UNvg8tb9ue56B+d+RxseDIfPAQRrbPsHwvUIKqmgAFvOiAQ/Ia3MNEd6jVz4TJ1h2s
-	 PM/lPeKLoTY1g==
-Date: Fri, 18 Dec 2026 11:30:10 -0800
-From: Kees Cook <kees@kernel.org>
-To: Hang Zhengyang <hang.zhengyang1010@gmail.com>
-Cc: Andrew Morton <akpm@linux-foundation.org>,
-	Lorenzo Stoakes <ljs@kernel.org>, Chris Mason <mason@kernel.org>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Joey Gouly <joey.gouly@arm.com>,
-	Christian Brauner <brauner@kernel.org>,
-	Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>,
-	David Hildenbrand <david@kernel.org>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Vlastimil Babka <vbabka@kernel.org>,
-	Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>,
-	Suren Baghdasaryan <surenb@google.com>,
-	Shuah Khan <shuah@kernel.org>, Gregory Price <gourry@gourry.net>,
-	Jann Horn <jannh@google.com>, Pedro Falcato <pfalcato@suse.de>,
-	Florent Revest <revest@chromium.org>, linux-mm@kvack.org,
-	linux-fsdevel@vger.kernel.org, linux-kselftest@vger.kernel.org,
-	linux-hardening@vger.kernel.org, linux-api@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 0/2] exec: don't honor PT_GNU_STACK PF_X under MDWE
-Message-ID: <1797489672.5794b424a0e756ce@kernel.org>
-References: <20261205105547.1251214-1-hang.zhengyang1010@gmail.com>
+	b=YxtjbJrQPvZnyhOpatqF/rQztLHdJn5nPhwUWwCEaSem1YfcFiYNvO1EC2u/roDrC
+	 JTJRxMY52sbW0Y4/vYV6FdIwSXJW2BKun7jZc9thlWaWcK6zpZ9aK+Shd4euE7E2ur
+	 6gVPhb5rLVSA1TX4K6Zc2qboHwXeSH8YpJBFPKgc+TdOYgBvoarsjPLrtUuYvUgU0L
+	 NipHsQkncXQpQkTI4QbEDWLDfJroGEQY7w5T7xgbhKNhl8hr5TFhxG6mgzo9f7t//C
+	 vFUISBASc9TXCHrZZfTPyzoBtq+ysG6ApyiLBB1XNbJyWpm7YGyK73Pgaj0AJhF4nD
+	 JTHw25dv+/eqQ==
+Date: Fri, 18 Dec 2026 21:36:09 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: keyrings@vger.kernel.org
+Cc: linux-crypto@vger.kernel.org, linux-doc@vger.kernel.org,
+	linux-hardening@vger.kernel.org, linux-integrity@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
+	linux-security-module@vger.kernel.org,
+	Ahmad Fatoum <a.fatoum@pengutronix.de>,
+	Ard Biesheuvel <ardb@kernel.org>, David Gstir <david@sigma-star.at>,
+	David Howells <dhowells@redhat.com>,
+	Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
+	Eric Biggers <ebiggers@kernel.org>,
+	Eric Snowberg <eric.snowberg@oracle.com>,
+	"Gustavo A. R. Silva" <gustavoars@kernel.org>,
+	Hannes Reinecke <hare@kernel.org>,
+	James Bottomley <James.Bottomley@hansenpartnership.com>,
+	James Morris <jmorris@namei.org>,
+	"Jason A. Donenfeld" <Jason@zx2c4.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>, Jonathan Corbet <corbet@lwn.net>,
+	Kees Cook <kees@kernel.org>, Matthew Garrett <matthewg@nvidia.com>,
+	Mimi Zohar <zohar@linux.ibm.com>, Paul Moore <paul@paul-moore.com>,
+	Peter Huewe <peterhuewe@gmx.de>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Roberto Sassu <roberto.sassu@huawei.com>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Sumit Garg <sumit.garg@kernel.org>,
+	Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
+Subject: Re: [PATCH v5 35/38] docs: trusted-encrypted: Correct the TPMKey
+ field descriptions
+Message-ID: <ayWLKe5uagme5XP6@kernel.org>
+References: <20261217235106.2732079-1-jarkko@kernel.org>
+ <20261217235106.2732079-36-jarkko@kernel.org>
 X-Mailing-List: linux-hardening@vger.kernel.org
 List-Id: <linux-hardening.vger.kernel.org>
 List-Post: <mailto:linux-hardening@vger.kernel.org>
@@ -73,27 +83,23 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261205105547.1251214-1-hang.zhengyang1010@gmail.com>
+In-Reply-To: <20261217235106.2732079-36-jarkko@kernel.org>
 
-On Sat, Dec 05, 2026 at 10:55:45AM +0000, Hang Zhengyang wrote:
-> Failing the exec is the other choice, and the one Kees Cook suggested
-> for such programs on the RFC that led to MDWE [1]. I chose to drop
-> VM_EXEC because the marking can be an accident [...]
+On Fri, Dec 18, 2026 at 01:51:03AM +0200, Jarkko Sakkinen wrote:
+> From: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
+> 
+> The TPMKey field descriptions swap the public and private areas and omit
+> their size fields. Describe the complete TPM2B values, the plaintext limits
+> for new and loaded keys and how emptyAuth and blobauth= work.
+> 
+> Signed-off-by: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
 
-That works for me. It's what mm is going to do for brk(), too, and it
-only creates problems (i.e. SEGV) for a program that actually runs code
-from its stack. I like it! :)
+I've rewrote most of this and other documentation patches to be more
+trimmed and consistent (not yet pushed).
 
-> Patch 1 leaves the arch default alone, so a program without
-> PT_GNU_STACK can still get an executable stack where that is the
-> default. [...] I can do the same for the stack.
+One infrastructural change is renaming tpm2-sessions.c into
+tpm2-integrity.c because it has turned into central of software crypto
+associated with TPM2.
 
-Yes, please. Then MDWE means the same thing for every program.
+Br, Jarkko
 
-It tests well here, under x86_64 QEMU: the two new exec_stack tests fail
-on v7.4-rc7 and pass with patch 1.
-
--Kees
-
--- 
-Kees Cook
