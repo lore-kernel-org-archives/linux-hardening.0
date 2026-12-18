@@ -1,69 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797623775;
-	b=YzAQtFVFITtlEkJELFW+2cAjXZNTVDrniFIlkP0O/j08roGMa9L+LHxYJJfEkpTabHpH
-	 d+SG5xr1gxSI6ORiTLf9Yaur/8ifCNzH8vKdlMC1+kRh1UNXBlWjTZoOoynHfI3mbNhni
-	 jt2fphMimvkHmu2FzHEuqy6LCyjzvgaiWy/Z906U4ZWxL6ZGd4g3sg/zFa47gFirZ9JFK
-	 pOBEKi/d1qzP7TccRth66a4wkseZAvnSnbqUMGf/R4M5nAKWQgMOe90jtcKJJxl2Gjesc
-	 Q72iNI+2uDMGeXzU7FKjuumEteuMlagI8C+3Hdw8WVHE2PSKfMrg9v9CXvf3XyI3CVQ==
+	t=1797624071;
+	b=5S64THbwIbnNP0Ogn6clREOJ+HIjQzMyCp6rDgi/JC37qm1ZTUkZARmDRQXtLwSlNFu+
+	 yCoAET2Yj0fU8/5tIsEfYw1AsvZOhR/m3MA5nqI30sYAc3DPd79aVwpXNecRIjyP7Xh04
+	 eFhlSx8GjRkKxqfkGLyKyc+8tnbQMpvjcZ5nB3RjJiOIrFAbMU+zCo9t22RHb4t9++g0z
+	 ZytOdRefyoHTR1BoZggJ4pzdZome0usi1pin7Usx5mG8/kmZ+4X5OGEgGDTwkhnvphHXp
+	 cfaGjFi8ACVfFGD41Cd7rK2Z0KvNaKMX52WHwmRQ79bTqUZShCM60UoCkC+pc99ZaRA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797623775;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797624071;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=pRr+IjxeEpID3dIdjnFZK+aeyNjljCmoQ6QQwNlmL3c=;
-	b=z/hyNKUoJwYr/BizgCQCRiHydPdhzHWDZDWg/KDTuyR5AQOXEqoQ68YcyP8GrYHMZeJ2
-	 t11sHTPTFtjRUr0+RBBxHdBQ7Xme032tV4LxQEUomqcaTX1S155kehvwvQTgsnGCrz8ly
-	 LKSX+XbTUxv5be2cQvuUL9SoqtE/h6/7xSus5/2oPAUJOnt+XUmoidLj4jEqyF4wxlidb
-	 QpYSG6TD7J3Nc1C8sd9G65TcFU8lRLbchuBZ1m1CkIw9X4cCCR3rEoB7doV8gjAxC1yQY
-	 RLrIYFo6r++qh6kuWryR4KgmY6ObFhmxte8u0iboaWx4ZRJ8AmjV2BcI7Z/nwP4wbFQ==
+	bh=kMBYksRuV6EfAJ6dRo/vU3SL+OIV5JVsVy24JqY+OZo=;
+	b=5lJ1KL1Z2rNQz0ifHTirKuz5OPr+I9gFc68zgoaLDOdxf7//h67xRD9Cnd7m9+RcM8XW
+	 3g1UpCwAX0qk09TRjeybq2Pd6e9vzzXwbWl98a0wULNsOTCxyQKKLxYBkO58ySp8nIL78
+	 nv0Rf3LckYfh1ooba0xF7L5O1h+vdU2xMp0TBz60gmDAOPBHMLCo9Dyc8+t9Du2pYPICE
+	 fWZkKSV8Q5SF+tDefYUq3WprKYaCwk7nW8Z0/Nsle1p6qBdKv/Cg+7Bshe6vhDUW1PJ+t
+	 qR2vdsMOrGZFMJYsaOjZHWmRRpMeV9mfbYgdhNpqOnksmtBY98Xsax/bm4LSRHC6Kjg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HyWLX1IQ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gbw2Muc6;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BDF91606A683;
-	Fri, 18 Dec 2026 19:56:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E291606A32E;
+	Fri, 18 Dec 2026 20:01:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HyWLX1IQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6C3E01F000DB;
-	Fri, 18 Dec 2026 19:56:15 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gbw2Muc6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C5D961F000D9;
+	Fri, 18 Dec 2026 20:01:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797623775;
-	bh=pRr+IjxeEpID3dIdjnFZK+aeyNjljCmoQ6QQwNlmL3c=;
+	s=k20260515; t=1797624070;
+	bh=kMBYksRuV6EfAJ6dRo/vU3SL+OIV5JVsVy24JqY+OZo=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=HyWLX1IQ6g303I1HnR3B1Z/kt0sbm4Rfcq7uCzT+jOxYgGlWAGwX/gminwfj0r5Sd
-	 GnMk8O3JtKZMqUQNPIr5Pn0tQkPmB6SjFC0Js1itFl90yATczXQb4b8ug3Pmel76/D
-	 /ykL6Qxp6OMfm0+s7mhOPOaYZYN3l03bP8R8L4OZEDZPDwefNuNEO7kvnKWWdun7wk
-	 QK++3tQho4xwMk1CKGmxZ6IgISboT0YLekgPeWEMQ675wuXNKsQVgpcOmuRmVnEG9A
-	 jDkVoFK3sEdSNgWI0RYBmVjO/SgXLjeVE+2xW3Gwp5P50gg0n/HxBNaa7wpFyNiR82
-	 W+k9K0Nd/ZWjA==
-Date: Fri, 18 Dec 2026 11:56:15 -0800
+	b=gbw2Muc6vD6QUSS5Jxr28YWQCF4nrCtLoaslvo9Q2RsK7pcYVmoJf/QV0/L/sQgkL
+	 PfSCrxWn7NVZXFCJCt5dmkn9ALmjO19N4+2fwLv3h8+efOlxrWz01nkMEocNXdk0+q
+	 RBd3+50XR7ZISGIx2Arkoqq9x28RMMl5YREFrRVyfzVj5GJR3ye6CzPc+Ndl4l6J2P
+	 gz1cKu2IssfNzwK6yP1MJzOoBECd0uojHTZo1j2m/W4fkLHIxLkNq+fj7WziSMJgoT
+	 oKaC1mD5+ULzowN/XI6CkBmCU6xrVp3kxNLOiyN8Hk30LCx7ecmxhLGrp5bcQGA93H
+	 5m8sC6FEikKyw==
+Date: Fri, 18 Dec 2026 12:01:10 -0800
 From: Kees Cook <kees@kernel.org>
-To: Karl Mehltretter <kmehltretter@gmail.com>
-Cc: Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Rasmus Villemoes <linux@rasmusvillemoes.dk>,
-	Hao Li <hao.li@linux.dev>, Christoph Lameter <cl@gentwo.org>,
-	David Rientjes <rientjes@google.com>,
-	Roman Gushchin <roman.gushchin@linux.dev>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	"Gustavo A . R . Silva" <gustavoars@kernel.org>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Shuah Khan <shuah@kernel.org>,
-	Nathan Chancellor <nathan@kernel.org>,
-	Nick Desaulniers <ndesaulniers@google.com>,
-	Bill Wendling <morbo@google.com>,
-	Justin Stitt <justinstitt@google.com>,
-	linux-hardening@vger.kernel.org, linux-mm@kvack.org,
-	linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org,
-	llvm@lists.linux.dev
-Subject: Re: [PATCH v3 0/5] slab: ZERO_SIZE_PTR alignment and ERR_PTR
- hardening
-Message-ID: <1797489676.123c392a062150c9@kernel.org>
-References: <20260903203720.63689-1-kmehltretter@gmail.com>
+To: Chuck Lever <cel@kernel.org>
+Cc: Al Viro <viro@zeniv.linux.org.uk>,
+	"Gustavo A. R. Silva" <gustavoars@kernel.org>,
+	linux-hardening@vger.kernel.org, linux-block@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org, netdev@vger.kernel.org,
+	Chuck Lever <chuck.lever@oracle.com>
+Subject: Re: [PATCH v2 0/2] Bypass usercopy hardening for kernel-only
+ iterators
+Message-ID: <1797489676.21b6b308f34d9265@kernel.org>
+References: <20260330-bypass-user-copy-v2-0-f236179e7fd6@oracle.com>
 X-Mailing-List: linux-hardening@vger.kernel.org
 List-Id: <linux-hardening.vger.kernel.org>
 List-Post: <mailto:linux-hardening@vger.kernel.org>
@@ -75,27 +62,21 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20260903203720.63689-1-kmehltretter@gmail.com>
+In-Reply-To: <20260330-bypass-user-copy-v2-0-f236179e7fd6@oracle.com>
 
-On Thu, Sep 03, 2026 at 10:37:15PM +0200, Karl Mehltretter wrote:
-> Patch 2 limits ZERO_OR_NULL_PTR() to NULL and ZERO_SIZE_PTR. Patch 3
-> handles ERR_PTR explicitly in kfree() and hardened usercopy, without
-> giving ERR_PTR special meaning to other users such as krealloc().
+On Mon, Mar 30, 2026 at 10:36:29AM -0400, Chuck Lever wrote:
+> Changes since v1:
+> - Updated commit message for clarity and completeness
+> - Rename the check_copy_size() function (Kees)
 
-Sorry for the slow reply, and thanks for doing this! Keeping ERR_PTR out
-of ZERO_OR_NULL_PTR() makes sense to me, and the usercopy and LKDTM parts
-look good.
+Sorry I missed this for so long! The new name says what's left of the check,
+thanks. And everything that crosses the user boundary still goes through
+the full one, so I'm fine with this. I expect to use compiler-assisted
+checks for kernel-to-kernel buffer checks (i.e. counted_by, etc), so
+I don't see a problem splitting this logic: it make it actually do what
+it set out to do for checking the user/kernel boundary.
 
-I'd lean towards Vlastimil's suggestion to use WARN_ON_ONCE(), though,
-just to avoid potential log spam. As far as fault vs warn, I think it's
-better to warn to make the system survive on what would have otherwise
-wrecked it. And as mentioned, the truly paranoid setups will have
-panic_on_warn already, so no problem with "survive" being bad for them,
-since they won't. ;)
-
-Also, answering Harry's concerns, I'm fine with these changes all going
-via slub (or hardening), too. (It's easier than coordinating 2, or 3,
-dependent sets of patches.)
+Al, unless you want to take this, I'll carry it via the hardening tree.
 
 Thanks!
 
