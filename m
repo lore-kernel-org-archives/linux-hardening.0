@@ -1,88 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797588712;
-	b=inogDUqHVjI4kEnGp8cdiehnzS32zhKVFJoiNamm2Zm+sdOHhR7ZwDGfO8ZA95fTyJA+
-	 ST7l1VOgFCJ+5FdaTDYuWoKlXF2laW2apUm2pFNP9U4aGYq92iThAvLlqtaavn05lWbBg
-	 iBP9VtsO/zPQrFIsB0tNFeovO7/QOwS7wbmDPEVmw3mocyYkmvd9JXT9RX4vGQg4z7ujH
-	 SlPupcQOE3IZMQ3/LmbxhfsfoNG5jrPiYtF2q8M1XTiXlgKEGZDW5dU2Uo7ZrZoAG9452
-	 Uvf8+5KBsiB2eMS2CxSAxSCienVqZ+v9S5ttItvD9M7Cbk53JWMI8fijEoUU9D7X1GA==
+	t=1797589393;
+	b=yR8/dPi3WoiC9fNtCnfpQq70fr4p2mdac8MtSqK5L9YLbMdLy2M8IW1tFo3sZjjR/CPm
+	 N6xizbzweJJIo1phY1vyD96GuB6TWjzXhGbWpmvDt78z81NGZUEsgq+1JKCCKr+ob4Osg
+	 HI2jftdbD7yzoj2wp2Xl5HtxIqClYQ8Z6mlfL0HtzRuGDFudMOrUfLPya2ltPaN3zCcIk
+	 UM4A8x6dSdFuo0mgfvnn/Rf9EVWkvei6dxfVE+EzqetSQTgHn8hK6HZRSDJ9S8yS1JAsx
+	 S/yvBRR86YfGAhgnrJlF6bCEaUhm+tVTdzBPhUjizV9kHcnN+tGm5d8E0X9sayfyLnA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797588712;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=ZlFJT3TmGoC1L7tolZJ/2qRLdvA2je0fLPNUU0fRhjg=;
-	b=sYE9CS5iDv+4O1ABng0JP+JUQYKnSJcSyjt96rm4vCclYa7SifWiVqFSHfs+NTFfduqK
-	 QK8tDuFqwtRwrHBE/fdMtWswso4sxXJpmDjc751pxPPH1CSrAgPxtr1vEi+5+TeSatoro
-	 pAUSrMs+7KkuHETBGueIz3D1aZd3wD0licPYZqCB3iFaPV03baMDQ9n4HYQl8aKVj2i9+
-	 mFxfICfi0qP4KTJZaoyprQ/xsm2s9DbqPp9GlUZ8pmOXCEmPlOdIYFIPZK5rUzY+9uuHJ
-	 F74vKhB+8k1gxvGLYjF1V5um2t6KO5JhiU4oKPCKTdpjtTJcDf5glpRBzK1EhyqbMtQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797589393;
+	h=Received:DKIM-Signature:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
+	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=cq/IbKRJFKVRYQAwkKeA5LKyGyjN7KIirsDZyIsYoPg=;
+	b=2C9fWjOGsXxOcc9Nb9wvvOTawoKBBVA5RRW5yZ6uQQmWwSRYIsAAj2Y5Ne/zs6/EFO50
+	 Om14tm+5+Hl8094Z+MxO30UhV2VHhzmL3mtTP3TiwTJoHWkQrtcBb/X+jw4BTQpFnJhGS
+	 Klk9BGod9r0rKwHZpO1euutU8P8Jej25spjzcdoyW1rPFgNMj0Rn6qIqUllNPtIjJTbpL
+	 9FYSVQgWg4vPU8fn6X3J1CfHOf3gTXwqECfdOlx4OtTPtlgd/SpFpgDTaGsMucbfufImP
+	 kQJkI/d6QoLN1I7VKLSpHeckcnfiF34uZ96FemxUXMzEgSzWpmWcwvRsN6KJKf7bOlQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=DxqBYTpf;
-	arc=none smtp.remote-ip=209.85.208.45
-Received: from mail-ed1-f45.google.com (mail-ed1-f45.google.com [209.85.208.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GDQdcUjN;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF46F606A336
-	for <linux-hardening@vger.kernel.org>; Fri, 18 Dec 2026 10:11:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BF46F606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86E1F606A6B0;
+	Fri, 18 Dec 2026 10:23:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=DxqBYTpf
-Received: by mail-ed1-f45.google.com with SMTP id 4fb4d7f45d1cf-6b86bbce3d1so1978643a12.0
-        for <linux-hardening@vger.kernel.org>; Fri, 18 Dec 2026 02:11:51 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1797588710; x=1798193510; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ZlFJT3TmGoC1L7tolZJ/2qRLdvA2je0fLPNUU0fRhjg=;
-        b=DxqBYTpfmWfpIRu9IP+u4U+PgBCs2hDkKOlbwk6GUg+WiD1KRmfC+t3gNxWQWkpTaj
-         oOCvHKIP1YgkVR/fGXfQVA+BsTzDnZvmFM9E1+nKSFm6Llrb1CQBSZ+Kxp2lQlPToNrP
-         BloEjgKU6oH3/6ikyKE7zQGxmTLJSVnQWUsxPc8GPudLcHqnySiQkf0c+kZuuJahfmmr
-         a3mmhFSKtPFrFFnBCf9NF0NN3c2/OyF/tU4bKK+YqWv1JZQ06aCyTyvUljn6SNNnEpLx
-         MmF9vkmOPip+uuU1Mc8o1pyUGE94RdA/146SScP4ckPgHwf3uxCYPZlJUlTR6XD7uC5+
-         0LlQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797588710; x=1798193510;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ZlFJT3TmGoC1L7tolZJ/2qRLdvA2je0fLPNUU0fRhjg=;
-        b=IIDzSE+ptn3NS8DQXIOY9h9NhY0yHZLx8vjQEi2o+tjnkm8qMM8LMCO/M2jMO5Qd24
-         p7a3RJvezfhUPoYOjpnBVjXpmAP2MDiZkLV+0B5Cqi6fMZBgRPb6jGHf0p4YV1iLKRhf
-         mrLXQ3tU4g2PlZwabNSzAHPuwxvZbClMdpq46vJ6YItY5toUfbvGWxydBFHdZAO3tjDF
-         ruVpwZxvwrFtzDzXmutFNqZJPC4+QR6DQVGp00JK/1bRl6J18PqtO2Do3eMtTQq1s/b1
-         AP7nntEEoT0F0tY/ud2GkUYjb2owMrsSRIqQ2ena7K6c7hJHkU2p1/J4LGXj/JIPqVMm
-         8h0w==
-X-Forwarded-Encrypted: i=1; AL+hErGxPKr6UYmbPnnklN0Z8JnaEqSsiJ+eGAsZ22eLyCPZr0O5TfnIfrJObyNQaUkVLKlRwrNMAH3EzOg6VJevDsI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHMGbyJ5c2Cs2rEa7P93zunBLf/p7J/a8Rmct7+474PLI7uggST
-	8cKe5wfAx6fCDcIcktzQwNST16usm1jJr4L1YhJOcJO1hmYTgzLP7W7EZZBcaf+P7pc=
-X-Gm-Gg: AZFdTZeIeT9lGs8TDw9ySecap3wlFTYTVhE+SrZRdZZhiZn4MIrt3g47b07FqMLq+Mb
-	rAE5OnjrVnu3WXZ3FnxdqiNohXCzS6wTZ3ZaJDo6okLA5qCMYPfTdbD5AffrbmAG/03co7iPuc5
-	MSVfLPR+CpV5VlA8L0IVa6jFaWcVAKyo3XYJhQCo+WC5BaP0O82flgbo8r7C6q8/QiQO1VD+PVd
-	lRQJPIB/Wfw58LlKB+iVhvj+vGAP+c0u7SMem745PrZfKj4kaHgM7XPSUyUN0jPa6uZ+sQASqe3
-	s6frdx/GhTbbeKzCDJawiZX9u0dt2rM25xm7u9PNoDTkpjJDj8vt37klPxxiwIulYlrtfGRCZDJ
-	URXgw9terRHmeVKSgEkYIPmqEiwRmw3lIX0p32was/NZmoX2WrFI3JUqUXG1sta384zw3G+cAes
-	DI8uq4hQprQWwd+/lvd6O03KxhPagvw90VGOId7moc1J/Jaip4LyM2j8A7O8eDxcvAAbeMoGeDz
-	EhhpiTcUU4wjXQER9TLQAOHBqwLxSm45irByg+yK6gtmQHkOymnLPivWbnIKE9qLdBdqdOtntW4
-	WTGPdDdWGAKUynvV6E/kVhyTEn862d92eIHRxJYT3f6PWGDQ7fTVDXEnaqU16B3Y/DmUK0/bwZP
-	W93JvpiPSfuxgxsTGoVjMmXdFmZZAN9RyCH7NzWU=
-X-Received: by 2002:a05:6402:210e:b0:6c4:4db9:131f with SMTP id 4fb4d7f45d1cf-6cb34daa884mr3022184a12.16.1797588710164;
-        Fri, 18 Dec 2026 02:11:50 -0800 (PST)
-Received: from puffmais2.c.googlers.com (226.124.90.34.bc.googleusercontent.com. [34.90.124.226])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c805c1d950sm3882837a12.21.2026.12.18.02.11.49
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 02:11:49 -0800 (PST)
-From: =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>
-Date: Fri, 18 Dec 2026 10:11:40 +0000
-Subject: [PATCH RESEND v2 3/3] phy: samsung-ufs: use counted config tables
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GDQdcUjN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DF87A1F008B4;
+	Fri, 18 Dec 2026 10:23:02 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797589393;
+	bh=cq/IbKRJFKVRYQAwkKeA5LKyGyjN7KIirsDZyIsYoPg=;
+	h=Subject:From:To:Cc:In-Reply-To:References:Date;
+	b=GDQdcUjNRH0umRztM9I7c1PByQkq8lsiMQxa1QIKTo/SxOx7SNuiF5cSDRIj/HOVN
+	 s0tswUj/3FTiCJhSfzjEXPpoIIvFdlQGv5ChqVcmJfRCtGEz++OE+hqq+bzdaxTFY/
+	 Pg/tTDeaPtZXj6Nlu3wHzYXAv3jItq1T+7vp+o3G/B6spXs+UgyLxeKTeZj48KF2hS
+	 qBr3k7ldLCMMoaA0XohPQLTIAxbokeK5uARqrVV7XYdYwTS+Bg99PYvzY0jw6+JY/a
+	 LsJE8AKZhlPKUv0YsWapDIP6Yw/1Qv8iYQ8N2UIN+1KME00vROxu6UCGs/ve6cG5n5
+	 XMe67FOCDZ9xw==
 X-Mailing-List: linux-hardening@vger.kernel.org
 List-Id: <linux-hardening.vger.kernel.org>
 List-Post: <mailto:linux-hardening@vger.kernel.org>
@@ -93,463 +50,502 @@ List-Owner: <mailto:linux-hardening+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-Message-Id: <20261218-gs101-ufs-phy-oob-v2-3-446067929919@linaro.org>
-References: <20261218-gs101-ufs-phy-oob-v2-0-446067929919@linaro.org>
-In-Reply-To: <20261218-gs101-ufs-phy-oob-v2-0-446067929919@linaro.org>
-To: Peter Griffin <peter.griffin@linaro.org>, 
- Tudor Ambarus <tudor.ambarus@linaro.org>, Vinod Koul <vkoul@kernel.org>, 
- Neil Armstrong <neil.armstrong@linaro.org>, 
- Manivannan Sadhasivam <mani@kernel.org>, 
- Krzysztof Kozlowski <krzk@kernel.org>, 
- Alim Akhtar <alim.akhtar@samsung.com>
-Cc: Kees Cook <kees@kernel.org>, 
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH v4 31/37] KEYS: trusted: Size payloads for larger
+ TPMKey policies
+From: Sumit Garg <sumit.garg@kernel.org>
+To: Jarkko Sakkinen <jarkko@kernel.org>
+Cc: keyrings@vger.kernel.org, Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>, 
+ linux-crypto@vger.kernel.org, linux-doc@vger.kernel.org, 
+ linux-hardening@vger.kernel.org, linux-integrity@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org, 
+ linux-security-module@vger.kernel.org, 
+ Ahmad Fatoum <a.fatoum@pengutronix.de>, Ard Biesheuvel <ardb@kernel.org>, 
+ David Gstir <david@sigma-star.at>, David Howells <dhowells@redhat.com>, 
+ Dmitry Kasatkin <dmitry.kasatkin@gmail.com>, 
+ Eric Biggers <ebiggers@kernel.org>, 
+ Eric Snowberg <eric.snowberg@oracle.com>, 
  "Gustavo A. R. Silva" <gustavoars@kernel.org>, 
- Nathan Chancellor <nathan@kernel.org>, 
- Nick Desaulniers <ndesaulniers@google.com>, 
- Bill Wendling <morbo@google.com>, Justin Stitt <justinstitt@google.com>, 
- Juan Yescas <jyescas@google.com>, kernel-team@android.com, 
- linux-arm-kernel@lists.infradead.org, linux-samsung-soc@vger.kernel.org, 
- linux-phy@lists.infradead.org, linux-hardening@vger.kernel.org, 
- llvm@lists.linux.dev, 
- =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>
-X-Mailer: b4 0.15.2
+ Hannes Reinecke <hare@kernel.org>, 
+ James Bottomley <James.Bottomley@HansenPartnership.com>, 
+ James Morris <jmorris@namei.org>, "Jason A. Donenfeld" <Jason@zx2c4.com>, 
+ Jason Gunthorpe <jgg@ziepe.ca>, Jonathan Corbet <corbet@lwn.net>, 
+ Kees Cook <kees@kernel.org>, Mimi Zohar <zohar@linux.ibm.com>, 
+ Paul Moore <paul@paul-moore.com>, 
+ Pengutronix Kernel Team <kernel@pengutronix.de>, 
+ Peter Huewe <peterhuewe@gmx.de>, Randy Dunlap <rdunlap@infradead.org>, 
+ Roberto Sassu <roberto.sassu@huawei.com>, 
+ "Serge E. Hallyn" <serge@hallyn.com>, 
+ Shuah Khan <skhan@linuxfoundation.org>, 
+ sigma star Kernel Team <upstream+dcp@sigma-star.at>, 
+ Sumit Garg <sumit.garg@kernel.org>
+In-Reply-To: <20261217000802.3450604-32-jarkko@kernel.org>
+References: <20261217000802.3450604-1-jarkko@kernel.org>
+ <20261217000802.3450604-32-jarkko@kernel.org>
+Date: Fri, 18 Dec 2026 15:52:57 +0530
+Message-Id: <179758937711.13118.545400411522972391.b4-review@b4>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=14807;
+ i=sumit.garg@kernel.org; h=from:subject:message-id;
+ bh=HdQxSy+4CDbC7mvy6ofcxnlT+chFljtoBMJcuKXN6+g=;
+ b=owGbwMvMwCV2RWpxpe9rmzmMp9WSGLJVOdvKsz8/3rvPh/P3iTdCVpozH4TxN8Wn3tc5KOmQu
+ NhLocqgo5SFQYyLQVZMkSX167dp24T+1YZaneCBmcPKBDKEgYtTACaiUMHI8PvLTZcy+f4pUheN
+ 5iluXLbm0vcHE/3P6012u/crOPZmwUFGhr3rNupYffb7ZPPlYXtks9mraPP6i83bvUy+zfznmhr
+ ymR0A
+X-Developer-Key: i=sumit.garg@kernel.org; a=openpgp;
+ fpr=65F5F696B612FE7D553AC80CD41AA3794DEB3C9C
 
-samsung_ufs_phy_calibrate() and samsung_ufs_phy_notify_state() walk a
-table of register writes until they find an entry whose id is 0, so
-each table has to end with END_UFS_PHY_CFG.
+> Eight SHA-512 PCR branches and a PolicyOR list of eight sized digests
+> exceed the current limits. Allow 24 commands and TPM blobs up to 2048
+> bytes. Allocate policy state only on the first command.
+> 
+> Size the payload and quota charge to the loaded blob, retaining
+> MAX_BLOB_SIZE as the minimum capacity and the limit for other backends.
+> Share payload setup and cleanup between creation and update. Reuse the
+> original capacity and quota on update.
+> 
+> Size the TPMKey encoding buffer to the payload instead of a page and check
+> the ASN.1 encoder results rather than estimating header sizes.
+> 
+> Signed-off-by: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
+>
+> diff --git a/include/keys/trusted-type.h b/include/keys/trusted-type.h
+> index 13519b2967af..594d3ff7c377 100644
+> --- a/include/keys/trusted-type.h
+> +++ b/include/keys/trusted-type.h
+> @@ -31,11 +31,12 @@ struct trusted_key_payload {
+>  	struct rcu_head rcu;
+>  	unsigned int key_len;
+>  	unsigned int blob_len;
+> +	unsigned int blob_size;
+>  	unsigned char migratable;
+>  	unsigned char old_format;
+> -	unsigned char key[MAX_KEY_SIZE + 1];
+> -	unsigned char blob[MAX_BLOB_SIZE];
+>  	bool has_policy;
+> +	unsigned char key[MAX_KEY_SIZE + 1];
+> +	unsigned char blob[] __counted_by(blob_size);
+>  };
+>  
+>  struct trusted_key_options {
+> @@ -50,6 +51,9 @@ struct trusted_key_ops {
+>  	 */
+>  	unsigned char migratable;
+>  
+> +	/* Optional: Maximum size of a loaded blob, MAX_BLOB_SIZE if zero. */
+> +	unsigned int max_blob_size;
+> +
+>  	/* Initialize key interface. */
+>  	int (*init)(void);
+>  
+> diff --git a/include/keys/trusted_tpm.h b/include/keys/trusted_tpm.h
+> index e099cec33afb..1ceb7c454197 100644
+> --- a/include/keys/trusted_tpm.h
+> +++ b/include/keys/trusted_tpm.h
+> @@ -5,6 +5,9 @@
+>  
+>  #include <keys/trusted-type.h>
+>  
+> +/* Allow for eight SHA-512 PolicyOR branches and their digest list. */
+> +#define TPM_MAX_BLOB_SIZE	2048
+> +
+>  extern struct trusted_key_ops trusted_key_tpm_ops;
+>  
+>  struct trusted_key_tpm {
+> diff --git a/security/keys/trusted-keys/trusted_caam.c b/security/keys/trusted-keys/trusted_caam.c
+> index 33000d7bb1cc..071feb200822 100644
+> --- a/security/keys/trusted-keys/trusted_caam.c
+> +++ b/security/keys/trusted-keys/trusted_caam.c
+> @@ -97,7 +97,7 @@ static int trusted_caam_seal(struct trusted_key_payload *p, char *datablob)
+>  	int ret;
+>  	struct caam_blob_info info = {
+>  		.input  = p->key,  .input_len   = p->key_len,
+> -		.output = p->blob, .output_len  = MAX_BLOB_SIZE,
+> +		.output = p->blob, .output_len  = p->blob_size,
+>  		.key_mod = KEYMOD, .key_mod_len = sizeof(KEYMOD) - 1,
+>  	};
+>  
+> diff --git a/security/keys/trusted-keys/trusted_core.c b/security/keys/trusted-keys/trusted_core.c
+> index 5603718526db..fe5af1e414d2 100644
+> --- a/security/keys/trusted-keys/trusted_core.c
+> +++ b/security/keys/trusted-keys/trusted_core.c
+> @@ -2,6 +2,7 @@
+>  /*
+>   * Copyright (C) 2010 IBM Corporation
+>   * Copyright (c) 2019-2021, Linaro Limited
+> + * Copyright (C) 2026 Opinsys Oy
+>   *
+>   * See Documentation/security/keys/trusted-encrypted.rst
+>   */
+> @@ -66,31 +67,36 @@ DEFINE_STATIC_CALL_NULL(trusted_key_get_random,
+>  			*trusted_key_sources[0].ops->get_random);
+>  static void (*trusted_key_exit)(void);
+>  static unsigned char migratable __ro_after_init;
+> +static unsigned int max_blob_size __ro_after_init;
+>  
+>  enum {
+> -	Opt_err,
+> -	Opt_new, Opt_load, Opt_update,
+> +	OPT_ERR,
+> +	OPT_NEW,
+> +	OPT_LOAD,
+> +	OPT_UPDATE,
+>  };
+>  
+>  static const match_table_t key_tokens = {
+> -	{Opt_new, "new"},
+> -	{Opt_load, "load"},
+> -	{Opt_update, "update"},
+> -	{Opt_err, NULL}
+> +	{ OPT_NEW, "new" },
+> +	{ OPT_LOAD, "load" },
+> +	{ OPT_UPDATE, "update" },
+> +	{ OPT_ERR, NULL },
+>  };
+>  
+>  /*
+> - * datablob_parse - parse the keyctl data and fill in the
+> - *                  payload structure
+> + * datablob_parse - parse the keyctl data and allocate the payload
+>   *
+> - * On success returns 0, otherwise -EINVAL.
+> + * Size the payload for a loaded blob. Return the command on success,
+> + * otherwise a negative errno.
+>   */
+> -static int datablob_parse(char **datablob, struct trusted_key_payload *p)
+> +static int datablob_parse(char **datablob, struct key *key,
+> +			  const struct trusted_key_payload *old,
+> +			  struct trusted_key_payload **payload)
+>  {
+>  	substring_t args[MAX_OPT_ARGS];
+> -	long keylen;
+> -	int ret = -EINVAL;
+> -	int key_cmd;
+> +	unsigned int key_len = 0, blob_len = 0;
+> +	unsigned int blob_size;
+> +	int key_cmd, ret;
+>  	char *c;
+>  
+>  	/* main command */
+> @@ -98,133 +104,109 @@ static int datablob_parse(char **datablob, struct trusted_key_payload *p)
+>  	if (!c)
+>  		return -EINVAL;
+>  	key_cmd = match_token(c, key_tokens, args);
+> +	if (old && key_cmd != OPT_UPDATE)
+> +		return -EINVAL;
+> +
+>  	switch (key_cmd) {
+> -	case Opt_new:
+> +	case OPT_NEW:
+>  		/* first argument is key size */
+>  		c = strsep(datablob, " \t");
+> -		if (!c)
+> -			return -EINVAL;
+> -		ret = kstrtol(c, 10, &keylen);
+> -		if (ret < 0 || keylen < MIN_KEY_SIZE || keylen > MAX_KEY_SIZE)
+> +		if (!c || kstrtouint(c, 10, &key_len) ||
+> +		    key_len < MIN_KEY_SIZE || key_len > MAX_KEY_SIZE)
+>  			return -EINVAL;
+> -		p->key_len = keylen;
+> -		ret = Opt_new;
+>  		break;
+> -	case Opt_load:
+> +	case OPT_LOAD:
+>  		/* first argument is sealed blob */
+>  		c = strsep(datablob, " \t");
+>  		if (!c)
+>  			return -EINVAL;
+> -		p->blob_len = strlen(c) / 2;
+> -		if (p->blob_len > MAX_BLOB_SIZE)
+> +		blob_len = strlen(c) / 2;
+> +		if (blob_len > max_blob_size)
+>  			return -EINVAL;
+> -		ret = hex2bin(p->blob, c, p->blob_len);
+> -		if (ret < 0)
+> -			return -EINVAL;
+> -		ret = Opt_load;
+>  		break;
+> -	case Opt_update:
+> -		ret = Opt_update;
+> +	case OPT_UPDATE:
+> +		if (!old)
+> +			return -EINVAL;
+>  		break;
+> -	case Opt_err:
+> +	default:
+>  		return -EINVAL;
+>  	}
+> -	return ret;
+> -}
+>  
+> -static struct trusted_key_payload *trusted_payload_alloc(struct key *key)
+> -{
+> -	struct trusted_key_payload *p = NULL;
+> -	int ret;
+> -
+> -	ret = key_payload_reserve(key, sizeof(*p));
+> -	if (ret < 0)
+> -		goto err;
+> -	p = kzalloc_obj(*p);
+> +	blob_size = old ? old->blob_size : max(blob_len, MAX_BLOB_SIZE);
+> +	if (!old) {
+> +		ret = key_payload_reserve(key, struct_size_t(struct trusted_key_payload,
+> +							     blob, blob_size));
+> +		if (ret)
+> +			return ret;
+> +	}
+> +	struct trusted_key_payload *p __free(kfree_sensitive) =
+> +		kzalloc_flex(*p, blob, blob_size);
+>  	if (!p)
+> -		goto err;
+> +		return -ENOMEM;
+>  
+> -	p->migratable = migratable;
+> -err:
+> -	return p;
+> +	p->blob_size = blob_size;
+> +	p->migratable = old ? old->migratable : migratable;
+> +	p->key_len = old ? old->key_len : key_len;
+> +	p->blob_len = blob_len;
+> +	if (old)
+> +		memcpy(p->key, old->key, old->key_len);
+> +	else if (key_cmd == OPT_LOAD && hex2bin(p->blob, c, blob_len))
+> +		return -EINVAL;
+> +
+> +	*payload = no_free_ptr(p);
+> +	return key_cmd;
+>  }
+>  
+> -/*
+> - * trusted_instantiate - create a new trusted key
+> - *
+> - * Unseal an existing trusted blob or, for a new key, get a
+> - * random key, then seal and create a trusted key-type key,
+> - * adding it to the specified keyring.
+> - *
+> - * On success, return 0. Otherwise return errno.
+> - */
+> -static int trusted_instantiate(struct key *key,
+> -			       struct key_preparsed_payload *prep)
+> +static int trusted_set_payload(struct key *key, struct key_preparsed_payload *prep,
+> +			       const struct trusted_key_payload *old)
+>  {
+> -	struct trusted_key_payload *payload = NULL;
+> +	struct trusted_key_payload *payload __free(kfree_sensitive) = NULL;
+>  	size_t datalen = prep->datalen;
+> -	char *datablob, *orig_datablob;
+> -	int ret = 0;
+> -	int key_cmd;
+> -	size_t key_len;
+> +	int key_cmd, ret;
+>  
+>  	if (datalen == 0 || datalen > 32767 || !prep->data)
+>  		return -EINVAL;
+>  
+> -	orig_datablob = datablob = kmalloc(datalen + 1, GFP_KERNEL);
+> -	if (!datablob)
+> +	char *data __free(kfree_sensitive) = kmemdup_nul(prep->data, datalen, GFP_KERNEL);
+> +	char *datablob = data;
+> +
+> +	if (!data)
+>  		return -ENOMEM;
+> -	memcpy(datablob, prep->data, datalen);
+> -	datablob[datalen] = '\0';
+> +	key_cmd = datablob_parse(&datablob, key, old, &payload);
+> +	if (key_cmd < 0)
+> +		return key_cmd;
+>  
+> -	payload = trusted_payload_alloc(key);
+> -	if (!payload) {
+> -		ret = -ENOMEM;
+> -		goto out;
+> -	}
+> +	dump_payload(payload);
+>  
+> -	key_cmd = datablob_parse(&datablob, payload);
+> -	if (key_cmd < 0) {
+> -		ret = key_cmd;
+> -		goto out;
+> +	if (key_cmd == OPT_NEW) {
+> +		ret = static_call(trusted_key_get_random)(payload->key, payload->key_len);
+> +		if (ret < 0)
+> +			return ret;
+> +		if (ret != payload->key_len) {
+> +			pr_info("key_create failed (%d)\n", ret);
+> +			return -EIO;
+> +		}
+>  	}
+>  
+> -	dump_payload(payload);
+> -
+> -	switch (key_cmd) {
+> -	case Opt_load:
+> +	if (key_cmd == OPT_LOAD) {
+>  		ret = static_call(trusted_key_unseal)(payload, datablob);
+>  		dump_payload(payload);
+>  		if (ret < 0)
+>  			pr_info("key_unseal failed (%d)\n", ret);
+> -		break;
+> -	case Opt_new:
+> -		key_len = payload->key_len;
+> -		ret = static_call(trusted_key_get_random)(payload->key,
+> -							  key_len);
+> -		if (ret < 0)
+> -			goto out;
+> -
+> -		if (ret != key_len) {
+> -			pr_info("key_create failed (%d)\n", ret);
+> -			ret = -EIO;
+> -			goto out;
+> -		}
+> -
+> +	} else {
+>  		ret = static_call(trusted_key_seal)(payload, datablob);
+>  		if (ret < 0)
+>  			pr_info("key_seal failed (%d)\n", ret);
+> -		break;
+> -	default:
+> -		ret = -EINVAL;
+>  	}
+> -out:
+> -	kfree_sensitive(orig_datablob);
+> -	if (!ret)
+> -		rcu_assign_keypointer(key, payload);
+> -	else
+> -		kfree_sensitive(payload);
+> -	return ret;
+> +	if (ret)
+> +		return ret;
+> +	rcu_assign_keypointer(key, no_free_ptr(payload));
+> +	return 0;
+> +}
+> +
+> +static int trusted_instantiate(struct key *key, struct key_preparsed_payload *prep)
+> +{
+> +	return trusted_set_payload(key, prep, NULL);
+>  }
+>  
+>  static void trusted_rcu_free(struct rcu_head *rcu)
+> @@ -241,10 +223,7 @@ static void trusted_rcu_free(struct rcu_head *rcu)
+>  static int trusted_update(struct key *key, struct key_preparsed_payload *prep)
+>  {
+>  	struct trusted_key_payload *p;
+> -	struct trusted_key_payload *new_p;
+> -	size_t datalen = prep->datalen;
+> -	char *datablob, *orig_datablob;
+> -	int ret = 0;
+> +	int ret;
+>  
+>  	if (key_is_negative(key))
+>  		return -ENOKEY;
+> @@ -253,46 +232,11 @@ static int trusted_update(struct key *key, struct key_preparsed_payload *prep)
+>  		return -EOPNOTSUPP;
+>  	if (!p->migratable)
+>  		return -EPERM;
+> -	if (datalen == 0 || datalen > 32767 || !prep->data)
+> -		return -EINVAL;
+> -
+> -	orig_datablob = datablob = kmalloc(datalen + 1, GFP_KERNEL);
+> -	if (!datablob)
+> -		return -ENOMEM;
+> -
+> -	new_p = trusted_payload_alloc(key);
+> -	if (!new_p) {
+> -		ret = -ENOMEM;
+> -		goto out;
+> -	}
+> -
+> -	memcpy(datablob, prep->data, datalen);
+> -	datablob[datalen] = '\0';
+> -	ret = datablob_parse(&datablob, new_p);
+> -	if (ret != Opt_update) {
+> -		ret = -EINVAL;
+> -		kfree_sensitive(new_p);
+> -		goto out;
+> -	}
+>  
+> -	/* copy old key values, and reseal with new pcrs */
+> -	new_p->migratable = p->migratable;
+> -	new_p->key_len = p->key_len;
+> -	memcpy(new_p->key, p->key, p->key_len);
+>  	dump_payload(p);
+> -	dump_payload(new_p);
+> -
+> -	ret = static_call(trusted_key_seal)(new_p, datablob);
+> -	if (ret < 0) {
+> -		pr_info("key_seal failed (%d)\n", ret);
+> -		kfree_sensitive(new_p);
+> -		goto out;
+> -	}
+> -
+> -	rcu_assign_keypointer(key, new_p);
+> -	call_rcu(&p->rcu, trusted_rcu_free);
+> -out:
+> -	kfree_sensitive(orig_datablob);
+> +	ret = trusted_set_payload(key, prep, p);
+> +	if (!ret)
+> +		call_rcu(&p->rcu, trusted_rcu_free);
+>  	return ret;
+>  }
+>  
+> @@ -379,6 +323,8 @@ static int __init init_trusted(void)
+>  		static_call_update(trusted_key_unseal, trusted_key_sources[i].ops->unseal);
+>  		static_call_update(trusted_key_get_random, get_random);
+>  		migratable = trusted_key_sources[i].ops->migratable;
+> +		max_blob_size = trusted_key_sources[i].ops->max_blob_size ?:
+> +				MAX_BLOB_SIZE;
+>  
+>  		ret = trusted_key_sources[i].ops->init();
+>  		if (!ret) {
+> diff --git a/security/keys/trusted-keys/trusted_dcp.c b/security/keys/trusted-keys/trusted_dcp.c
+> index c078adebe190..d4747330fb65 100644
+> --- a/security/keys/trusted-keys/trusted_dcp.c
+> +++ b/security/keys/trusted-keys/trusted_dcp.c
+> @@ -205,7 +205,7 @@ static int trusted_dcp_seal(struct trusted_key_payload *p, char *datablob)
+>  	u8 *plain_blob_key;
+>  
+>  	blen = calc_blob_len(p->key_len);
+> -	if (blen > MAX_BLOB_SIZE)
+> +	if (blen > p->blob_size)
+>  		return -E2BIG;
+>  
+>  	plain_blob_key = kmalloc(AES_KEYSIZE_128, GFP_KERNEL);
+> diff --git a/security/keys/trusted-keys/trusted_tee.c b/security/keys/trusted-keys/trusted_tee.c
+> index 87ea549f7f0b..b669adab9f5c 100644
+> --- a/security/keys/trusted-keys/trusted_tee.c
+> +++ b/security/keys/trusted-keys/trusted_tee.c
+> @@ -79,8 +79,7 @@ static int trusted_tee_seal(struct trusted_key_payload *p, char *datablob)
+>  	memset(&inv_arg, 0, sizeof(inv_arg));
+>  	memset(&param, 0, sizeof(param));
+>  
+> -	reg_shm = tee_shm_register_kernel_buf(pvt_data.ctx, p->key,
+> -					      sizeof(p->key) + sizeof(p->blob));
+> +	reg_shm = tee_shm_register_kernel_buf(pvt_data.ctx, p->key, sizeof(p->key) + p->blob_size);
+>  	if (IS_ERR(reg_shm)) {
+>  		dev_err(pvt_data.dev, "shm register failed\n");
+>  		ret = PTR_ERR(reg_shm);
+> @@ -97,7 +96,7 @@ static int trusted_tee_seal(struct trusted_key_payload *p, char *datablob)
+>  	param[0].u.memref.shm_offs = 0;
+>  	param[1].attr = TEE_IOCTL_PARAM_ATTR_TYPE_MEMREF_OUTPUT;
+>  	param[1].u.memref.shm = reg_shm;
+> -	param[1].u.memref.size = sizeof(p->blob);
+> +	param[1].u.memref.size = p->blob_size;
+>  	param[1].u.memref.shm_offs = sizeof(p->key);
+>  
+>  	ret = tee_client_invoke_func(pvt_data.ctx, &inv_arg, param);
+> @@ -134,8 +133,7 @@ static int trusted_tee_unseal(struct trusted_key_payload *p, char *datablob)
+>  	memset(&inv_arg, 0, sizeof(inv_arg));
+>  	memset(&param, 0, sizeof(param));
+>  
+> -	reg_shm = tee_shm_register_kernel_buf(pvt_data.ctx, p->key,
+> -					      sizeof(p->key) + sizeof(p->blob));
+> +	reg_shm = tee_shm_register_kernel_buf(pvt_data.ctx, p->key, sizeof(p->key) + p->blob_size);
 
-Nothing checks that this sentinel exists. Without it, the loop reads
-past the end of the table and writes adjacent memory to the PHY until
-it happens to hit an id of 0. The compiler can't detect this, because
-a table is just a pointer without a length.
+FWIW, for the TEE bits:
 
-To address this, this patch describes each table using a new struct
-samsung_ufs_phy_cfg_table which annotates entries with
-__counted_by_ptr(), and replaces for_each_phy_cfg() and the duplicated
-calibrate/notify loops with an index-based samsung_ufs_phy_write_cfgs()
-helper.
+Acked-by: Sumit Garg <sumit.garg@oss.qualcomm.com> # For TEE bits
 
-Compilers that support __counted_by_ptr() (GCC >= 16, Clang >= 22) can
-now enforce UBSAN_BOUNDS and FORTIFY_SOURCE checks on accesses to the
-entries against their count.
-
-While at it:
-- drop the unused sentinel from the non-iterated cfg[] array in
-  exynosautov920_ufs_phy_wait_cdr_lock() and make cfg[] static const to
-  avoid a 48-byte stack copy per call
-- fix the "atfer" comment typo in exynos7 and fsd.
-
-On arm64 (non-debug build), switching to counted tables shrinks
-phy-exynos-ufs.o by 96 bytes overall (.text -128, .rodata +32).
-
-No functional change intended.
-
-Note 1:
-To avoid copy-paste mismatches due to open-coding, add a new macro
-SAMSUNG_UFS_PHY_CFG_TABLE() to combine entries with their count in one
-place.
-While it triggers checkpatch --strict's argument reuse check, that's
-preferable to risking copy-paste mismatches.
-
-Note 2:
-samsung_ufs_phy_calibrate() only waits for calibration and CDR lock if
-the table for the current state exists, even if the table has no entries.
-ExynosAuto v920 and FSD have such an empty table for CFG_POST_PWR_HS and
-therefore wait for CDR lock, whereas ExynosAuto v9 has no table and
-doesn't wait. To keep this behaviour, turn the tables which only contain
-the sentinel into empty arrays.
-
-Reviewed-by: Peter Griffin <peter.griffin@linaro.org>
-Signed-off-by: André Draszik <andre.draszik@linaro.org>
----
- drivers/phy/samsung/phy-exynos7-ufs.c        | 11 +++-----
- drivers/phy/samsung/phy-exynosautov9-ufs.c   |  8 ++----
- drivers/phy/samsung/phy-exynosautov920-ufs.c | 19 ++++++-------
- drivers/phy/samsung/phy-fsd-ufs.c            | 17 +++++++-----
- drivers/phy/samsung/phy-gs101-ufs.c          | 15 ++++------
- drivers/phy/samsung/phy-samsung-ufs.c        | 41 +++++++++++++++-------------
- drivers/phy/samsung/phy-samsung-ufs.h        | 23 ++++++++++++++--
- 7 files changed, 72 insertions(+), 62 deletions(-)
-
-diff --git a/drivers/phy/samsung/phy-exynos7-ufs.c b/drivers/phy/samsung/phy-exynos7-ufs.c
-index ea3951ca1331..44e8f71240e0 100644
---- a/drivers/phy/samsung/phy-exynos7-ufs.c
-+++ b/drivers/phy/samsung/phy-exynos7-ufs.c
-@@ -29,7 +29,6 @@ static const struct samsung_ufs_phy_cfg exynos7_pre_init_cfg[] = {
- 	PHY_TRSV_REG_CFG(0x04c, 0x5b, PWR_MODE_ANY),
- 	PHY_TRSV_REG_CFG(0x04d, 0x83, PWR_MODE_ANY),
- 	PHY_TRSV_REG_CFG(0x05c, 0x14, PWR_MODE_ANY),
--	END_UFS_PHY_CFG
- };
- 
- /* Calibration for HS mode series A/B */
-@@ -52,14 +51,12 @@ static const struct samsung_ufs_phy_cfg exynos7_pre_pwr_hs_cfg[] = {
- 	PHY_TRSV_REG_CFG(0x034, 0x36, PWR_MODE_HS_G2_SER_B),
- 	PHY_TRSV_REG_CFG(0x035, 0x5b, PWR_MODE_HS_G2_SER_A),
- 	PHY_TRSV_REG_CFG(0x035, 0x5c, PWR_MODE_HS_G2_SER_B),
--	END_UFS_PHY_CFG
- };
- 
--/* Calibration for HS mode series A/B atfer PMC */
-+/* Calibration for HS mode series A/B after PMC */
- static const struct samsung_ufs_phy_cfg exynos7_post_pwr_hs_cfg[] = {
- 	PHY_COMN_REG_CFG(0x015, 0x00, PWR_MODE_HS_ANY),
- 	PHY_TRSV_REG_CFG(0x04d, 0x83, PWR_MODE_HS_ANY),
--	END_UFS_PHY_CFG
- };
- 
- static const char * const exynos7_ufs_phy_clks[] = {
-@@ -68,9 +65,9 @@ static const char * const exynos7_ufs_phy_clks[] = {
- 
- const struct samsung_ufs_phy_drvdata exynos7_ufs_phy = {
- 	.cfgs = {
--		[CFG_PRE_INIT]		= exynos7_pre_init_cfg,
--		[CFG_PRE_PWR_HS]	= exynos7_pre_pwr_hs_cfg,
--		[CFG_POST_PWR_HS]	= exynos7_post_pwr_hs_cfg,
-+		[CFG_PRE_INIT] = SAMSUNG_UFS_PHY_CFG_TABLE(exynos7_pre_init_cfg),
-+		[CFG_PRE_PWR_HS] = SAMSUNG_UFS_PHY_CFG_TABLE(exynos7_pre_pwr_hs_cfg),
-+		[CFG_POST_PWR_HS] = SAMSUNG_UFS_PHY_CFG_TABLE(exynos7_post_pwr_hs_cfg),
- 	},
- 	.isol = {
- 		.offset = EXYNOS7_EMBEDDED_COMBO_PHY_CTRL,
-diff --git a/drivers/phy/samsung/phy-exynosautov9-ufs.c b/drivers/phy/samsung/phy-exynosautov9-ufs.c
-index 00b8eabd3cf2..1a3c77a16cdf 100644
---- a/drivers/phy/samsung/phy-exynosautov9-ufs.c
-+++ b/drivers/phy/samsung/phy-exynosautov9-ufs.c
-@@ -34,8 +34,6 @@ static const struct samsung_ufs_phy_cfg exynosautov9_pre_init_cfg[] = {
- 
- 	PHY_TRSV_REG_CFG_AUTOV9(0x042, 0x5d, PWR_MODE_ANY),
- 	PHY_TRSV_REG_CFG_AUTOV9(0x043, 0x80, PWR_MODE_ANY),
--
--	END_UFS_PHY_CFG,
- };
- 
- /* Calibration for HS mode series A/B */
-@@ -48,8 +46,6 @@ static const struct samsung_ufs_phy_cfg exynosautov9_pre_pwr_hs_cfg[] = {
- 	PHY_TRSV_REG_CFG_AUTOV9(0x04b, 0x10, PWR_MODE_HS_G1_SER_B |
- 				PWR_MODE_HS_G3_SER_B),
- 	PHY_TRSV_REG_CFG_AUTOV9(0x04d, 0x63, PWR_MODE_HS_G3_SER_B),
--
--	END_UFS_PHY_CFG,
- };
- 
- static const char * const exynosautov9_ufs_phy_clks[] = {
-@@ -58,8 +54,8 @@ static const char * const exynosautov9_ufs_phy_clks[] = {
- 
- const struct samsung_ufs_phy_drvdata exynosautov9_ufs_phy = {
- 	.cfgs = {
--		[CFG_PRE_INIT]		= exynosautov9_pre_init_cfg,
--		[CFG_PRE_PWR_HS]	= exynosautov9_pre_pwr_hs_cfg,
-+		[CFG_PRE_INIT] = SAMSUNG_UFS_PHY_CFG_TABLE(exynosautov9_pre_init_cfg),
-+		[CFG_PRE_PWR_HS] = SAMSUNG_UFS_PHY_CFG_TABLE(exynosautov9_pre_pwr_hs_cfg),
- 	},
- 	.isol = {
- 		.offset = EXYNOSAUTOV9_EMBEDDED_COMBO_PHY_CTRL,
-diff --git a/drivers/phy/samsung/phy-exynosautov920-ufs.c b/drivers/phy/samsung/phy-exynosautov920-ufs.c
-index 7cf229b2b261..268d72b4763b 100644
---- a/drivers/phy/samsung/phy-exynosautov920-ufs.c
-+++ b/drivers/phy/samsung/phy-exynosautov920-ufs.c
-@@ -89,20 +89,20 @@ static const struct samsung_ufs_phy_cfg exynosautov920_pre_init_cfg[] = {
- 
- 	PHY_COMN_REG_CFG(0x43, 0x18, PWR_MODE_ANY),
- 	PHY_COMN_REG_CFG(0x43, 0x00, PWR_MODE_ANY),
--
--	END_UFS_PHY_CFG,
- };
- 
- /* Calibration for HS mode series A/B */
- static const struct samsung_ufs_phy_cfg exynosautov920_pre_pwr_hs_cfg[] = {
- 	PHY_TRSV_REG_CFG_AUTOV920(0x369, 0x11, PWR_MODE_ANY),
- 	PHY_TRSV_REG_CFG_AUTOV920(0x246, 0x03, PWR_MODE_ANY),
--
--	END_UFS_PHY_CFG,
- };
- 
-+/*
-+ * Intentionally empty: samsung_ufs_phy_calibrate() only waits for CDR lock
-+ * after the power mode change if the table for CFG_POST_PWR_HS exists, even
-+ * if that table has no entries.
-+ */
- static const struct samsung_ufs_phy_cfg exynosautov920_post_pwr_hs_cfg[] = {
--	END_UFS_PHY_CFG,
- };
- 
- #define DELAY_IN_US	40
-@@ -114,11 +114,10 @@ int exynosautov920_ufs_phy_wait_cdr_lock(struct phy *phy, u8 lane)
- 	struct samsung_ufs_phy *ufs_phy = get_samsung_ufs_phy(phy);
- 	u32 reg, i;
- 
--	struct samsung_ufs_phy_cfg cfg[4] = {
-+	static const struct samsung_ufs_phy_cfg cfg[] = {
- 		PHY_TRSV_REG_CFG_AUTOV920(0x222, 0x10, PWR_MODE_ANY),
- 		PHY_TRSV_REG_CFG_AUTOV920(0x222, 0x18, PWR_MODE_ANY),
- 		PHY_TRSV_REG_CFG_AUTOV920(0x246, 0x01, PWR_MODE_ANY),
--		END_UFS_PHY_CFG,
- 	};
- 
- 	for (i = 0; i < RETRY_CNT; i++) {
-@@ -150,9 +149,9 @@ static const char * const exynosautov920_ufs_phy_clks[] = {
- 
- const struct samsung_ufs_phy_drvdata exynosautov920_ufs_phy = {
- 	.cfgs = {
--		[CFG_PRE_INIT]		= exynosautov920_pre_init_cfg,
--		[CFG_PRE_PWR_HS]	= exynosautov920_pre_pwr_hs_cfg,
--		[CFG_POST_PWR_HS]	= exynosautov920_post_pwr_hs_cfg,
-+		[CFG_PRE_INIT] = SAMSUNG_UFS_PHY_CFG_TABLE(exynosautov920_pre_init_cfg),
-+		[CFG_PRE_PWR_HS] = SAMSUNG_UFS_PHY_CFG_TABLE(exynosautov920_pre_pwr_hs_cfg),
-+		[CFG_POST_PWR_HS] = SAMSUNG_UFS_PHY_CFG_TABLE(exynosautov920_post_pwr_hs_cfg),
- 	},
- 	.isol = {
- 		.offset = EXYNOSAUTOV920_EMBEDDED_COMBO_PHY_CTRL,
-diff --git a/drivers/phy/samsung/phy-fsd-ufs.c b/drivers/phy/samsung/phy-fsd-ufs.c
-index d02742289654..316bab2c9ca0 100644
---- a/drivers/phy/samsung/phy-fsd-ufs.c
-+++ b/drivers/phy/samsung/phy-fsd-ufs.c
-@@ -27,17 +27,20 @@ static const struct samsung_ufs_phy_cfg fsd_pre_init_cfg[] = {
- 	PHY_TRSV_REG_CFG(0x04c, 0x5b, PWR_MODE_ANY),
- 	PHY_TRSV_REG_CFG(0x04d, 0x83, PWR_MODE_ANY),
- 	PHY_TRSV_REG_CFG(0x05c, 0x14, PWR_MODE_ANY),
--	END_UFS_PHY_CFG
- };
- 
- /* Calibration for HS mode series A/B */
- static const struct samsung_ufs_phy_cfg fsd_pre_pwr_hs_cfg[] = {
--	END_UFS_PHY_CFG
- };
- 
--/* Calibration for HS mode series A/B atfer PMC */
-+/*
-+ * Calibration for HS mode series A/B after PMC
-+ *
-+ * Intentionally empty: samsung_ufs_phy_calibrate() only waits for CDR lock
-+ * after the power mode change if the table for CFG_POST_PWR_HS exists, even
-+ * if that table has no entries.
-+ */
- static const struct samsung_ufs_phy_cfg fsd_post_pwr_hs_cfg[] = {
--	END_UFS_PHY_CFG
- };
- 
- static const char * const fsd_ufs_phy_clks[] = {
-@@ -46,9 +49,9 @@ static const char * const fsd_ufs_phy_clks[] = {
- 
- const struct samsung_ufs_phy_drvdata fsd_ufs_phy = {
- 	.cfgs = {
--		[CFG_PRE_INIT]		= fsd_pre_init_cfg,
--		[CFG_PRE_PWR_HS]	= fsd_pre_pwr_hs_cfg,
--		[CFG_POST_PWR_HS]	= fsd_post_pwr_hs_cfg,
-+		[CFG_PRE_INIT] = SAMSUNG_UFS_PHY_CFG_TABLE(fsd_pre_init_cfg),
-+		[CFG_PRE_PWR_HS] = SAMSUNG_UFS_PHY_CFG_TABLE(fsd_pre_pwr_hs_cfg),
-+		[CFG_POST_PWR_HS] = SAMSUNG_UFS_PHY_CFG_TABLE(fsd_post_pwr_hs_cfg),
- 	},
- 	.isol = {
- 		.offset = FSD_EMBEDDED_COMBO_PHY_CTRL,
-diff --git a/drivers/phy/samsung/phy-gs101-ufs.c b/drivers/phy/samsung/phy-gs101-ufs.c
-index 5b6dca37b5a3..7b0c0afd16a4 100644
---- a/drivers/phy/samsung/phy-gs101-ufs.c
-+++ b/drivers/phy/samsung/phy-gs101-ufs.c
-@@ -92,13 +92,11 @@ static const struct samsung_ufs_phy_cfg tensor_gs101_pre_init_cfg[] = {
- 	PHY_TRSV_REG_CFG_GS101(0x354, 0x01, PWR_MODE_ANY),
- 	PHY_COMN_REG_CFG(0x43, 0x18, PWR_MODE_ANY),
- 	PHY_COMN_REG_CFG(0x43, 0x00, PWR_MODE_ANY),
--	END_UFS_PHY_CFG,
- };
- 
- static const struct samsung_ufs_phy_cfg tensor_gs101_pre_pwr_hs_config[] = {
- 	PHY_TRSV_REG_CFG_GS101(0x369, 0x11, PWR_MODE_ANY),
- 	PHY_TRSV_REG_CFG_GS101(0x246, 0x03, PWR_MODE_ANY),
--	END_UFS_PHY_CFG,
- };
- 
- /* Calibration for HS mode series A/B */
-@@ -106,7 +104,6 @@ static const struct samsung_ufs_phy_cfg tensor_gs101_post_pwr_hs_config[] = {
- 	PHY_COMN_REG_CFG(0x8, 0x60, PWR_MODE_PWM_ANY),
- 	PHY_TRSV_REG_CFG_GS101(0x222, 0x08, PWR_MODE_PWM_ANY),
- 	PHY_TRSV_REG_CFG_GS101(0x246, 0x01, PWR_MODE_ANY),
--	END_UFS_PHY_CFG,
- };
- 
- static const struct samsung_ufs_phy_cfg tensor_gs101_post_h8_enter[] = {
-@@ -117,7 +114,6 @@ static const struct samsung_ufs_phy_cfg tensor_gs101_post_h8_enter[] = {
- 	PHY_COMN_REG_CFG(0x8, 0x60,  PWR_MODE_HS_ANY),
- 	PHY_TRSV_REG_CFG_GS101(0x222, 0x08, PWR_MODE_HS_ANY),
- 	PHY_TRSV_REG_CFG_GS101(0x246, 0x01, PWR_MODE_HS_ANY),
--	END_UFS_PHY_CFG,
- };
- 
- static const struct samsung_ufs_phy_cfg tensor_gs101_pre_h8_exit[] = {
-@@ -128,7 +124,6 @@ static const struct samsung_ufs_phy_cfg tensor_gs101_pre_h8_exit[] = {
- 	PHY_COMN_REG_CFG(0x8, 0xE0,  PWR_MODE_HS_ANY),
- 	PHY_TRSV_REG_CFG_GS101(0x246, 0x03, PWR_MODE_HS_ANY),
- 	PHY_TRSV_REG_CFG_GS101(0x222, 0x18, PWR_MODE_HS_ANY),
--	END_UFS_PHY_CFG,
- };
- 
- static const char * const tensor_gs101_ufs_phy_clks[] = {
-@@ -187,13 +182,13 @@ static int gs101_phy_wait_for_cdr_lock(struct phy *phy, u8 lane)
- 
- const struct samsung_ufs_phy_drvdata tensor_gs101_ufs_phy = {
- 	.cfgs = {
--		[CFG_PRE_INIT]		= tensor_gs101_pre_init_cfg,
--		[CFG_PRE_PWR_HS]	= tensor_gs101_pre_pwr_hs_config,
--		[CFG_POST_PWR_HS]	= tensor_gs101_post_pwr_hs_config,
-+		[CFG_PRE_INIT] = SAMSUNG_UFS_PHY_CFG_TABLE(tensor_gs101_pre_init_cfg),
-+		[CFG_PRE_PWR_HS] = SAMSUNG_UFS_PHY_CFG_TABLE(tensor_gs101_pre_pwr_hs_config),
-+		[CFG_POST_PWR_HS] = SAMSUNG_UFS_PHY_CFG_TABLE(tensor_gs101_post_pwr_hs_config),
- 	},
- 	.cfgs_hibern8 = {
--		[CFG_POST_HIBERN8_ENTER]	= tensor_gs101_post_h8_enter,
--		[CFG_PRE_HIBERN8_EXIT]		= tensor_gs101_pre_h8_exit,
-+		[CFG_POST_HIBERN8_ENTER] = SAMSUNG_UFS_PHY_CFG_TABLE(tensor_gs101_post_h8_enter),
-+		[CFG_PRE_HIBERN8_EXIT] = SAMSUNG_UFS_PHY_CFG_TABLE(tensor_gs101_pre_h8_exit),
- 	},
- 	.isol = {
- 		.offset = TENSOR_GS101_PHY_CTRL,
-diff --git a/drivers/phy/samsung/phy-samsung-ufs.c b/drivers/phy/samsung/phy-samsung-ufs.c
-index 4f2db2ca83c0..49c69855f7ee 100644
---- a/drivers/phy/samsung/phy-samsung-ufs.c
-+++ b/drivers/phy/samsung/phy-samsung-ufs.c
-@@ -23,8 +23,6 @@
- 
- #define for_each_phy_lane(phy, i) \
- 	for (i = 0; i < (phy)->lane_cnt; i++)
--#define for_each_phy_cfg(cfg) \
--	for (; (cfg)->id; (cfg)++)
- 
- #define PHY_DEF_LANE_CNT	1
- 
-@@ -45,6 +43,19 @@ void samsung_ufs_phy_config(struct samsung_ufs_phy *phy,
- 	}
- }
- 
-+static void samsung_ufs_phy_write_cfgs(struct samsung_ufs_phy *phy,
-+				       const struct samsung_ufs_phy_cfg_table *tbl)
-+{
-+	unsigned int n;
-+	int i;
-+
-+	for (n = 0; n < tbl->num_entries; n++) {
-+		for_each_phy_lane(phy, i) {
-+			samsung_ufs_phy_config(phy, &tbl->entries[n], i);
-+		}
-+	}
-+}
-+
- int samsung_ufs_phy_wait_for_lock_acq(struct phy *phy, u8 lane)
- {
- 	struct samsung_ufs_phy *ufs_phy = get_samsung_ufs_phy(phy);
-@@ -76,7 +87,7 @@ int samsung_ufs_phy_wait_for_lock_acq(struct phy *phy, u8 lane)
- static int samsung_ufs_phy_calibrate(struct phy *phy)
- {
- 	struct samsung_ufs_phy *ufs_phy = get_samsung_ufs_phy(phy);
--	const struct samsung_ufs_phy_cfg *cfg;
-+	const struct samsung_ufs_phy_cfg_table *tbl;
- 	int err = 0;
- 	int i;
- 
-@@ -86,15 +97,11 @@ static int samsung_ufs_phy_calibrate(struct phy *phy)
- 		return -EINVAL;
- 	}
- 
--	cfg = ufs_phy->drvdata->cfgs[ufs_phy->ufs_phy_state];
--	if (!cfg)
-+	tbl = &ufs_phy->drvdata->cfgs[ufs_phy->ufs_phy_state];
-+	if (!tbl->entries)
- 		goto out;
- 
--	for_each_phy_cfg(cfg) {
--		for_each_phy_lane(ufs_phy, i) {
--			samsung_ufs_phy_config(ufs_phy, cfg, i);
--		}
--	}
-+	samsung_ufs_phy_write_cfgs(ufs_phy, tbl);
- 
- 	for_each_phy_lane(ufs_phy, i) {
- 		if (ufs_phy->ufs_phy_state == CFG_PRE_INIT &&
-@@ -219,24 +226,20 @@ static int samsung_ufs_phy_notify_state(struct phy *phy,
- 					union phy_notify state)
- {
- 	struct samsung_ufs_phy *ufs_phy = get_samsung_ufs_phy(phy);
--	const struct samsung_ufs_phy_cfg *cfg;
-+	const struct samsung_ufs_phy_cfg_table *tbl;
- 	int i, err = -EINVAL;
- 
- 	if (state.ufs_state == PHY_UFS_HIBERN8_ENTER)
--		cfg = ufs_phy->drvdata->cfgs_hibern8[CFG_POST_HIBERN8_ENTER];
-+		tbl = &ufs_phy->drvdata->cfgs_hibern8[CFG_POST_HIBERN8_ENTER];
- 	else if (state.ufs_state == PHY_UFS_HIBERN8_EXIT)
--		cfg = ufs_phy->drvdata->cfgs_hibern8[CFG_PRE_HIBERN8_EXIT];
-+		tbl = &ufs_phy->drvdata->cfgs_hibern8[CFG_PRE_HIBERN8_EXIT];
- 	else
- 		goto err_out;
- 
--	if (!cfg)
-+	if (!tbl->entries)
- 		return 0;
- 
--	for_each_phy_cfg(cfg) {
--		for_each_phy_lane(ufs_phy, i) {
--			samsung_ufs_phy_config(ufs_phy, cfg, i);
--		}
--	}
-+	samsung_ufs_phy_write_cfgs(ufs_phy, tbl);
- 
- 	if (state.ufs_state == PHY_UFS_HIBERN8_EXIT) {
- 		for_each_phy_lane(ufs_phy, i) {
-diff --git a/drivers/phy/samsung/phy-samsung-ufs.h b/drivers/phy/samsung/phy-samsung-ufs.h
-index f9680915545a..fd2dd9e19bcc 100644
---- a/drivers/phy/samsung/phy-samsung-ufs.h
-+++ b/drivers/phy/samsung/phy-samsung-ufs.h
-@@ -10,12 +10,12 @@
- #ifndef _PHY_SAMSUNG_UFS_
- #define _PHY_SAMSUNG_UFS_
- 
-+#include <linux/array_size.h>
- #include <linux/phy/phy.h>
- #include <linux/regmap.h>
- 
- #define PHY_COMN_BLK	1
- #define PHY_TRSV_BLK	2
--#define END_UFS_PHY_CFG { 0 }
- #define PHY_TRSV_CH_OFFSET	0x30
- #define PHY_APB_ADDR(off)	((off) << 2)
- 
-@@ -106,6 +106,23 @@ struct samsung_ufs_phy_cfg {
- 	u8 id;
- };
- 
-+/**
-+ * struct samsung_ufs_phy_cfg_table - register writes for one calibration point
-+ * @entries: the register writes, applied in array order. NULL if the SoC has
-+ *	     no table for this calibration point.
-+ * @num_entries: number of elements in @entries. Can be 0 for a table that
-+ *		 exists, but doesn't write any register.
-+ */
-+struct samsung_ufs_phy_cfg_table {
-+	const struct samsung_ufs_phy_cfg *entries __counted_by_ptr(num_entries);
-+	unsigned int num_entries;
-+};
-+
-+#define SAMSUNG_UFS_PHY_CFG_TABLE(arr) {	\
-+	.entries = (arr),			\
-+	.num_entries = ARRAY_SIZE(arr),		\
-+}
-+
- struct samsung_ufs_phy_pmu_isol {
- 	u32 offset;
- 	u32 mask;
-@@ -113,8 +130,8 @@ struct samsung_ufs_phy_pmu_isol {
- };
- 
- struct samsung_ufs_phy_drvdata {
--	const struct samsung_ufs_phy_cfg *cfgs[CFG_TAG_MAX];
--	const struct samsung_ufs_phy_cfg *cfgs_hibern8[CFG_HIBERN8_MAX];
-+	struct samsung_ufs_phy_cfg_table cfgs[CFG_TAG_MAX];
-+	struct samsung_ufs_phy_cfg_table cfgs_hibern8[CFG_HIBERN8_MAX];
- 	struct samsung_ufs_phy_pmu_isol isol;
- 	const char * const *clk_list;
- 	int num_clks;
+-Sumit
 
 -- 
-2.98.0.rc1.299.g237ac43ce3-goog
-
+Sumit Garg <sumit.garg@kernel.org>
