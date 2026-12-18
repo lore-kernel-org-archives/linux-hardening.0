@@ -1,61 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797613745;
-	b=DG/yF++urPSURgv8lJRKrU0qsvm4FAb240r2bpABXqqPGSu7UdP5qujR2FrfmAEquAkW
-	 sT65ILSpEifkL/t/8a6tov7jBaofXKGBlov6HOiOVQr730CctO6Xb0Nb9z+HlFXL9gnD3
-	 KZs5IMvNeGjMGe23SKzbXKp9qpSWWYVmBLxJZOl0/2mJZWRSHN0gys+IGJP1l3SPPU3dm
-	 2qOOTQPA6vcl7+H88jIJd68e5Zgg8e+5OjVoDGM/WSz0RQcmSmchyu/gvNiu7+HeuwAzN
-	 bRsqzuQuljWWeC2MA/TzB3sn7lU/4OzB21lNhpe6ssi0O81A71ULsudj1k+2QlULuDg==
+	t=1797614977;
+	b=ruzGVcHVz+Dr9RmvTDFViavg2J8RbVeyM4AK5ReP+y1xv15+cDYbnQ7s2z2WUOtXmKvQ
+	 VM4WREV5S8oS7IfGQavtshvEu7L7k/5TcqsvxoB12PHkBK0dNpX9eZeXngrfksgmM/pqh
+	 93yAF5oMXXupl0G4t4W/7HRzEHZksVriIDNVef7q2MRujs8EJ1oRv0K3px+wIwGymmi9r
+	 hfhcXF8NEyQcAaM5RxBzC710DRxYKOK/nx3tokH8TtcRMxBe0TOrMssi4WV5gJFCC/RcX
+	 joujeIxVpwCUBmZJiGYK1I9pSKyHRRJv+QpyRB4NjdKRfQdawCb7jLNoHJYBqzKfOTA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797613745;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797614977;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=bHrOF/s4EQD0hhdlRaQ/swlSFIUntqW8CK4q9KMbQhM=;
-	b=jJAYDrTERcPDYkiVo4NU5nbOk5V/ZCYgjcrHvbmGjI65PDOp0Lv0s29VjwczkcCl467F
-	 jEm25mJTE/GX8Kfq6eYMNy94gc0b0Q68ZxDOTG+NXPEhWZjbUlOVV6sr/ZUWk+kFmV3nm
-	 ZbAW2woe//pAgQAgCcTKSqw2yA/j+iJOKLmo0ORkaSmLWR7czUWY6J5WyEaFDj7Y6h/mn
-	 hHaWr/TTQWAso5g7y9R/2z2RYatteE5yChcoq80mIVL3OIYKwu+5Vj24AUt8kZ4dqs1xV
-	 Vznuv/vpTk5wiXPxma852tupD+5Q9tawpZDwYIXvF3WKmW27JVQSUcnas2kRQMKnMtQ==
+	bh=zvu+cTPzAazov8BlrmE69n3GobNTJ4QO3NV/KK46ztk=;
+	b=rTXXvyT5yhMoAlqOZy+0RLNotwSO7QCfrlV2562/nw2Qr6xcZ79j448AKOAvZP2HKLFF
+	 83oSNnEb+wNQfy/zGboPMSQE0jCr5mpN6DYBioEYcS/Q2E30JhoX1n7G4LQ4D/BQnvFQC
+	 XXTSo0dSowW/WUPYN3X7wH4jQ0BW7ErYUx5Vt64A4lwSOgyNIPcWUeLLFxrhXtIE6L96x
+	 idLwBH5GGxvfMb9z+y8upGIGcCQkGUJyCSq6WWowLEltxRao+YPN/iRTslzkFEjuHG+OI
+	 aFQ9ESCTkK8cJqlbzO5JU+aRoZOeW++znoNIwZ+Q8VJywyk//8PsZ+FzEUNtgAGbORA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Z9Vq4172;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hbScXpwK;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8FFAD606A331;
-	Fri, 18 Dec 2026 17:09:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50D6F606A32D;
+	Fri, 18 Dec 2026 17:29:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=Z9Vq4172
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 42F931F000E4;
-	Fri, 18 Dec 2026 17:09:04 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797613745;
-	bh=bHrOF/s4EQD0hhdlRaQ/swlSFIUntqW8CK4q9KMbQhM=;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hbScXpwK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D45191F000D9;
+	Fri, 18 Dec 2026 17:29:36 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797614976;
+	bh=zvu+cTPzAazov8BlrmE69n3GobNTJ4QO3NV/KK46ztk=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Z9Vq41724Qro9tFEHxcT7jRGQmsxjoxSAMUD6H2ieP2ZyJ5wEQpi2MPhu5QdGWlIu
-	 eK1tP/wxFDptVh37sX3w5ApkEB95ZFmJsqaYDrduX6jfoeSrx//ZW9jbR5fjC/ox6X
-	 E8ucVlrIiXDK4YRUsB2ymqY3heHdPQYmKD6iXpu0=
-Date: Fri, 18 Dec 2026 18:08:56 +0100
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: Kees Cook <kees@kernel.org>
-Cc: Jakub Kicinski <kuba@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
-	Daniel Pereira <danielmaraboo@gmail.com>,
-	Carlos Bilbao <carlos.bilbao@kernel.org>,
-	Alex Shi <alexs@kernel.org>, Yanteng Si <si.yanteng@linux.dev>,
-	Chen-Yu Yeh <chenyou910331@gmail.com>, Weijie Yuan <wy@wyuan.org>,
+	b=hbScXpwKp30nMMALy0KCyT2eUntjymTqZtdwk0zYUJXZwp0/qGRYbiheGN9KHfj3S
+	 QobKyU/kh6cCc+qaVfRrOUwEFnvK78ROsUDWBvtFtMkdW7UU+NO+F6pBCrNCUSTdvh
+	 +lGgjwr4eI0j93eG+oij5peeUsX36CFTaEgHM/QGrAaLTVvUFCbIUaV7ytJeYnml3J
+	 CKmjC5H+WOticHQgcfedrvAdYrNI/5YU6i9d87vj93bLNZfXCdV09JfrUgb0YuJRqi
+	 sUMVE5MQ5dUvsZvfaWFT4cYxQr45gxZ/UGpEWbRnnYpNAXp64/KuLYnj8bWc1Al28E
+	 4B6MMuaxzINpw==
+Date: Fri, 18 Dec 2026 09:29:36 -0800
+From: Kees Cook <kees@kernel.org>
+To: Nathan Chancellor <nathan@kernel.org>
+Cc: Nicolas Schier <nsc@kernel.org>,
 	Nick Desaulniers <ndesaulniers@google.com>,
+	Bill Wendling <morbo@google.com>,
+	Justin Stitt <justinstitt@google.com>,
+	Ben Cressey <ben@cressey.dev>, llvm@lists.linux.dev,
 	linux-hardening@vger.kernel.org,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Dongliang Mu <dzm91@hust.edu.cn>, workflows@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] Documentation: embargoed-hardware-issues.rst: Remove
- myself
-Message-ID: <2026121810-moonlight-boring-2d5d@gregkh>
-References: <20261217071707.2135364-1-kees@kernel.org>
- <20261218065325.7ab9ab02@kernel.org>
- <1797605928.daeec8eacec94cd0@kernel.org>
+	Julian Braha <julianbraha@gmail.com>,
+	"Gustavo A. R. Silva" <gustavoars@kernel.org>,
+	linux-kernel@vger.kernel.org, linux-kbuild@vger.kernel.org
+Subject: Re: [PATCH] compiler_types: Require Clang 22.1.0 for __counted_by
+Message-ID: <1797540234.11034e75e51c7da3@kernel.org>
+References: <20261217071545.2135165-1-kees@kernel.org>
+ <20261217203336.GA4178260@ax162>
 X-Mailing-List: linux-hardening@vger.kernel.org
 List-Id: <linux-hardening.vger.kernel.org>
 List-Post: <mailto:linux-hardening@vger.kernel.org>
@@ -67,22 +66,24 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <1797605928.daeec8eacec94cd0@kernel.org>
+In-Reply-To: <20261217203336.GA4178260@ax162>
 
-On Fri, Dec 18, 2026 at 09:01:08AM -0800, Kees Cook wrote:
-> On Fri, Dec 18, 2026 at 06:53:25AM -0800, Jakub Kicinski wrote:
-> > <peanut gallery> Why not delete Google's entry completely? </>
-> 
-> That's how Greg did it for Oracle earlier this month, in 75220eba3399
-> ("Documentation: embargoed-hardware-issues: remove Konrad from the
-> document"): the line stays open until the company names somebody. I'm
-> fine with dropping it instead, if folks prefer that.
+On Thu, Dec 17, 2026 at 01:33:36PM -0700, Nathan Chancellor wrote:
+> Yeah, I think this is the right call from a long term maintenance
+> perspective.
+>
+> Reviewed-by: Nathan Chancellor <nathan@kernel.org>
 
-Let's leave it as is to show that these companies have agreed from a
-legal point of view to abide by these rules and participate in the
-group, BUT do not actually have anyone assigned to do so.  That's a good
-signal as to how they view these types of issues I think :)
+Thanks! I'll take this through the hardening tree for v7.5, then (unless
+you'd rather have it in kbuild, since Kconfig.toolchain lives there now).
+It merges cleanly with what's in linux-next either way.
 
-thanks,
+We still have some open issues with Clang vs the union case too
+(landlock's issue), so we may need to revisit this yet again, but I'm
+going to try to get all the Clang corner cases found and fixed first,
+then we can see where things stand.
 
-greg k-h
+-Kees
+
+-- 
+Kees Cook
