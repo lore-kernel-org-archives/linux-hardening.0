@@ -1,51 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797616166;
-	b=AzGPOhYrMV/hwEAcED3MxA1Oz3Pb+ranCMx4Oy1kyjycx4mytvA4MHVTRV9ePR/ZVGK+
-	 l9Xo6b6ifTsljOdIx+CUHu/KIrYwHabhumP9h+Hu4Fx3clT8UT3wxrw5oS4DCoiEUnoYi
-	 Ne7udzze79ZvXWsR1YNbjdG0D7K5iy9hFRN7F+Z3zzZe0W1dBBtDA7hV0yVxqDsTnESRO
-	 Rwtx9bWn4rpPFYpvUezgV/jxoySij3leqR3flU/v/JDHci0K9q6fuvz7OCDjodAhhO/JO
-	 11xwynjcs6aPCH72b0nN9CJGPt2EHcMZ2fAUwsWtgKjPbtDZZOwXnys0WKNdq53CHDA==
+	t=1797616303;
+	b=14VjSiDAFZcSLefqKWj0Rj9MgRHcziOwIsiDc8ytuMWI9W4wF+HHdpJyjIq4tsTsc8QX
+	 pzLFLL5TIMOgdTC1/3gnrpCgOge+P62j0luzgW1P1f4p+7gxP6QQzyu53fso3KwedKGG/
+	 /0UT3MVPcJltVX6DNmaQ18InehH4srNRQJzlfzuBeq7E4sDCPutl+NSUad4V9G21RXELX
+	 qza1BopMabeJbJP7M7htqueApXRMHTHiKlgsLa5XawpAPZHd4RkVYmG14yUsLacER+rKf
+	 NH1xo0wcj7CpKpsN/MzHxFkesENRYbqozqdp44OqSG5c9WIiTZ8WhJy4hdpNQeRgqow==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797616166;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797616303;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 MIME-Version:Content-Type:Content-Disposition;
-	bh=4GdyCo/HOqvEkUgTl19bwBhA2lMtDmLXZAKAs0jGkKs=;
-	b=zT4AhqGWSphJdTGygmrqE6kHlru9ba9yv5CuijND9E8aH7M7drFqXQiJF1c5djMAKVds
-	 KU/GUrJ6xQ6xo7Rye5HJ4S3IJikQ4/yENpLZWyA884QAofTf6phrkHD86puRsZ4dCAYOH
-	 OJTjj+7xRcC8Ip6QggPngAuSRn2bOFPHfcYtnhnQTompukbv+IyUQI8XAQmJVBD8XbIYb
-	 twh5MC8a10asJY2O7B2yJSn9ttaluW3viQ7jF4XR3gO6UWck3w+ZwRaXB9a4znu8fHou4
-	 nxPWecVQQb08i7T3CvjH+vQFNL026gP6w7sxRErxHa9qQ3sqTB18ETHVoQZZoYFu7aQ==
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=wQM4T8QRDh3pXaAO1qN28RJlT9JwYbgf9trzDmL0tQw=;
+	b=3sxm/duSCBPmhBKDobF7R2IQrx6Tq5alwIqKYDeJPGY2RhVre2SMKjrAd02qqQnEdCaU
+	 BD5zpK0cEtRIHBq8gcYqo5NH1SFQtldHvMwO8CTdWrPxiUxOObOcMwZxSIwsTpy8uqu07
+	 kqw0aK8bHozaUm1Hu/PhYY12v7VYioAJno07jyXkcZWNBDWcU1J+ProvDu89xucPN8xWM
+	 4owbg76u3+fQytk52a4+cjFwYD+75f7eelAlxkIlAlSf8BcMqIYBwTALy9Uz4Nib8tSLV
+	 NeZnN5M2rSqkR4cXTTqaO+5+cG/2hcRTeAt07NZjUyOtkzQp2fujb5xJx28gAiAmfCw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dz3KETjW;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oOsdgQA2;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50B81606A32D;
-	Fri, 18 Dec 2026 17:49:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0259A606A336;
+	Fri, 18 Dec 2026 17:51:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dz3KETjW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2D9AD1F000D9;
-	Fri, 18 Dec 2026 17:49:26 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oOsdgQA2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A25771F000DA;
+	Fri, 18 Dec 2026 17:51:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797616166;
-	bh=4GdyCo/HOqvEkUgTl19bwBhA2lMtDmLXZAKAs0jGkKs=;
-	h=Date:From:To:Cc:Subject;
-	b=dz3KETjWC8wqX/FvggxO7v2YnXyPmXgl6BfZ6Sjeab8Rs1/ZLSDc5WaWC8Q/nsvI4
-	 okE5rFogIwmxUsrAPmEZAb3Sv57H4wziJdQv+m/V/wQXr9WbJrHqzzPPc+KFJspcKX
-	 83ZXXm2b4LescyVy/WWULjU96R/8ayfb96/4tgZJY3wYiJH4zsYUesE7lbndtl3CIT
-	 bSyOyb9UOCvlpIMHKonHsy9Opok8QW11pznj/J96opNY1ffGOmh4UqWrF4OAc+clYN
-	 592TqoWxkeFXSfyHcSak/BxyUwuKWfSkNLwPOOT+3kPFIa7Q6mP6yUR5B8102f90DS
-	 n9Z+r37v7AOWg==
-Date: Fri, 18 Dec 2026 09:49:25 -0800
+	s=k20260515; t=1797616302;
+	bh=wQM4T8QRDh3pXaAO1qN28RJlT9JwYbgf9trzDmL0tQw=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=oOsdgQA2RIZCMlrcTtv10T8zJQwj38smtPGvoIeg4YMEweZoIIEFWDJevDooKcl62
+	 C3kxpEosGMDzETYjlGmYgJeNsmPwaqHbq+507kfXkEdHAd/1Adf7aUKfSpJm6AW75M
+	 pQfArCiF12/txwwrDGfERpBV5/1dNetv/xLesEFQVFfpzt5gCjlWMUKoa87uI+KXTY
+	 +yUmFtpU5CB7h8xoPCvyS1KPpv0sACHGpu3G8/HI2APwJjpW2yVmqWq62nFh3X/kiJ
+	 uRE1tfIqh5yT/PGb+icwZs+Kqgv3kGVMsKvYsS4wlMQxWKVESbHg78EYqwVgQ1wcC/
+	 I5ojCnBONay6A==
+Date: Fri, 18 Dec 2026 09:51:42 -0800
 From: Kees Cook <kees@kernel.org>
-To: Nimantha Kariyakarawana <nimantha.kariyakarawana@kuleuven.be>
-Cc: linux-hardening@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: [PATCH] gcc-plugins: latent_entropy: Handle functions with several
- exits
-Message-ID: <20261217104239.2664908-1-kees@kernel.org>
+To: Christian Sagstetter <christian.sagstetter@gmail.com>
+Cc: netdev@vger.kernel.org, "David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>, David Heidelberg <david@ixit.cz>,
+	oe-linux-nfc@lists.linux.dev, linux-hardening@vger.kernel.org
+Subject: Re: [RFC net-next 0/3] net: Typed access to linear skb data
+Message-ID: <1797527797.ba561d51f620b906@kernel.org>
+References: <20261217171114.1457818-1-christian.sagstetter@gmail.com>
 X-Mailing-List: linux-hardening@vger.kernel.org
 List-Id: <linux-hardening.vger.kernel.org>
 List-Post: <mailto:linux-hardening@vger.kernel.org>
@@ -57,95 +62,34 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
+In-Reply-To: <20261217171114.1457818-1-christian.sagstetter@gmail.com>
 
-The plugin crashes GCC on a __latent_entropy function that returns a
-value on some paths, but can also reach its end without a return:
+On Thu, Dec 17, 2026 at 05:11:11PM +0000, Christian Sagstetter wrote:
+> Is the typed wrapper useful to netdev and NFC maintainers, or would
+> you prefer to see skb_pointer_if_linear(skb, 0, sizeof(*ntf)) at each
+> call site?
 
-    int __latent_entropy f(int a)
-    {
-            switch (a % 3) {
-            case 0: return a;
-            case 1: return -a;
-            }
-    }
+Thanks for picking this up! To me, the type is the point of it: nobody
+can check the size of one struct and then cast to another, and there's no
+pointer to use before the check.
 
-    internal compiler error: in perturb_latent_entropy
+And people keep running into this. An LLM went through linux-next, and
+found 53 patches from the last year that add a missing length check ahead
+of a cast of skb->data: 29 in mt76, 14 in Bluetooth, 3 in NCI, and 7 in
+other wireless drivers. For example:
 
-GCC gives the missing return a block of its own, so the exit block has
-two predecessors, but the plugin asserts that there is only one.
+  60ec1b9e43c9 ("wifi: mt76: mt7915: validate MCU response lengths")
+  23882b828c3c ("Bluetooth: RFCOMM: validate skb length in MCC handlers")
+  76dcee15afd0 ("nfc: nci: Validate skb length in nci_core_conn_create_rsp_packet()")
 
-Mix the local entropy into the global variable in each predecessor
-instead.
+Some 20 of them also pull the header, so could you add a typed
+skb_pull_data() as well? Bluetooth would be a good first user of that.
 
-The kernel has no such functions, since it is built with
--Werror=return-type, so this isn't needed in stable kernels.
+Jakub liked the idea when it came up in 2022[1].
 
-Tested with GCC 13.3 to 16.2, at -O0 to -O3 and -Os: such functions
-compile, and have their entropy code on each path. The code of an
-ARCH=x86_64 defconfig kernel with the plugin is the same with and
-without this change.
+-Kees
 
-Fixed with an LLM's help.
+[1] https://github.com/KSPP/linux/issues/140#issuecomment-1258853861
 
-Reported-by: Nimantha Kariyakarawana <nimantha.kariyakarawana@kuleuven.be>
-Closes: https://lore.kernel.org/all/MI9PR08MB234246EA8EF4C2A94F491418B6F34C2@MI9PR08MB234246.eurprd08.prod.outlook.com/
-Fixes: 38addce8b600c ("gcc-plugins: Add latent_entropy plugin")
-Signed-off-by: Kees Cook <kees@kernel.org>
----
- scripts/gcc-plugins/latent_entropy_plugin.c | 17 ++++++++---------
- 1 file changed, 8 insertions(+), 9 deletions(-)
-
-diff --git a/scripts/gcc-plugins/latent_entropy_plugin.c b/scripts/gcc-plugins/latent_entropy_plugin.c
-index ff0b192be91ff..cec339e4afda6 100644
---- a/scripts/gcc-plugins/latent_entropy_plugin.c
-+++ b/scripts/gcc-plugins/latent_entropy_plugin.c
-@@ -402,16 +402,12 @@ static bool handle_tail_calls(basic_block bb, tree local_entropy)
- 	return false;
- }
- 
--static void perturb_latent_entropy(tree local_entropy)
-+static void perturb_latent_entropy(basic_block last_bb, tree local_entropy)
- {
- 	edge_iterator ei;
--	edge e, last_bb_e;
--	basic_block last_bb;
-+	edge e;
- 
--	gcc_assert(single_pred_p(EXIT_BLOCK_PTR_FOR_FN(cfun)));
--	last_bb_e = single_pred_edge(EXIT_BLOCK_PTR_FOR_FN(cfun));
--
--	FOR_EACH_EDGE(e, ei, last_bb_e->src->preds) {
-+	FOR_EACH_EDGE(e, ei, last_bb->preds) {
- 		if (ENTRY_BLOCK_PTR_FOR_FN(cfun) == e->src)
- 			continue;
- 		if (EXIT_BLOCK_PTR_FOR_FN(cfun) == e->src)
-@@ -420,7 +416,6 @@ static void perturb_latent_entropy(tree local_entropy)
- 		handle_tail_calls(e->src, local_entropy);
- 	}
- 
--	last_bb = single_pred(EXIT_BLOCK_PTR_FOR_FN(cfun));
- 	if (!handle_tail_calls(last_bb, local_entropy)) {
- 		gimple_stmt_iterator gsi = gsi_last_bb(last_bb);
- 
-@@ -500,6 +495,8 @@ static bool create_latent_entropy_decl(void)
- 
- static unsigned int latent_entropy_execute(void)
- {
-+	edge_iterator ei;
-+	edge e;
- 	basic_block bb;
- 	tree local_entropy;
- 
-@@ -533,7 +530,9 @@ static unsigned int latent_entropy_execute(void)
- 	}
- 
- 	/* 4. mix local entropy into the global entropy variable */
--	perturb_latent_entropy(local_entropy);
-+	FOR_EACH_EDGE(e, ei, EXIT_BLOCK_PTR_FOR_FN(cfun)->preds)
-+		perturb_latent_entropy(e->src, local_entropy);
-+
- 	return 0;
- }
- 
-
-base-commit: db76e4b3b62c3466ba829ce49da26324be6ae1f2
+-- 
+Kees Cook
