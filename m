@@ -1,102 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797684050;
-	b=xVH8rLPOqRufbyPgI1qxnb0CWigTX7DgxbRJEnuK3y4ftfR1ppoQVxnWpCPkpnDZkilR
-	 wFbh/iW60RlTRrkzEQqYRPdaKsUgjuQStqyCJIApCP/oK5lhK6lJrbH4XUwuRDzOw69bf
-	 99iVG+7Y2HFCx9vssk1ieCKakEOfHxTpKZXYc+2+nFog+cxQF3wNAQirEHXA8/UC2I9ms
-	 kaIlqVf1jXvqPDfhMxvo07275QMY3AXEaARBOXALKj8FH3+ehQonGH67yGwzdllOwrpK4
-	 w3AL8/ERajeMGmfLH9+liRkP5387boakdo/30m3UIh5ysuQsSS058+Ssw6msiZJ+yGA==
+	t=1797684163;
+	b=WcNgK1JIlVzSnPN1okJL/Y+9vccyjv94hj9ImWGOEMEjY0CQcgbVuHZyoAwvegk7Vaml
+	 s4Hy6MrMyIrPus5mGkrxXrRnui6y8kst4dkjz/caWUsC63b3xhoQhtfendszm2STIZtS7
+	 W+eOY65S+x0q4DDDzcgpw/zqysQFDwlMWM3mLu/FGAJjmuySOCpJbtEYWUYxtI28agovX
+	 nCQQRqLK2yv6a9NLzxAmHwcGA20UFQ1krASzXfeLOcsp2tcDNM6DUrbXC6yHaVg/hWdWp
+	 trP+39KzpULBrmqkTN6BBHX21m9AP6l+5yOMwWkcrVxPWlkNBa/2xv+f5Nf5TqBcsZQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797684050;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Spam-Flag:X-Spam-Score:
-	 X-Spamd-Result:X-Spam-Level;
-	bh=zuFrdRIb9MLaYmMbW1H2dtQs/7/kjbTb1mWGluC2xDU=;
-	b=s/pvZA6lTS92IovPflNgt6tmcmq2OIiHtrmcNXMq7AUCiOyNXstAWFO7nv0cus09dWiH
-	 XtEWjgami5oAqhNXGVl0E1tdeDeTqx01WdWzicy4JgWnIpA1w9mS6J4RPWbwcqhCKzVEe
-	 3R02tUBMC3c8b08oq3zZRTTWW3HTgLhxLBAsr0AWRb99BDmgORgJFA0gGHkaDkkDEkwbe
-	 ebux/iMBgB4T/wpbHCFi9NyS4JO4VZCIJ4UI87HEFric8YFskKKurwgSM78OhNrOM6+ng
-	 ZYfSWtJdB0O4Ug9Tq5I2bziXe7rF/XO3FMVe+nexG5/JxnNEZYCTglsfLJwstgGMRNg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797684163;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=XUb16mOOCxWsZtgnmbvsIg0ynOsM9AHe/eIVtZcFCIY=;
+	b=MIiesUbBirwHKhF2m59/eshE7kRpqVolh3uKHhtpbUKAXrDlh5zWdyo7u+X2GBtnVMF5
+	 VzDkwxnSbzeWVNpxZi4TMbrojv73DclN7kRFShXNpOQ5ZfBPyysHi7K3QqvwOFi4nG/jk
+	 R9t3lHIhmDCgikPeLGi0VvGb4TIlH8l+RJUhGjzVbRGa9r7DNYKkppSZwaMS1XePN5keB
+	 jiDxUrB4Z1gnWfbyMZyGUniYsh6W5bGmlzEEDJlCU2WWNCkCoZEb8D4N9sIs0wXWLRDBs
+	 qxZaS1CdRhvQgdU6YJ0P9MFQNKXLY49MxbpzQjPM5YpYMprDxcqG5reV6A5fhet9Y5Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.de;
-	spf=pass smtp.mailfrom=suse.de;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=gbKhK3eV;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b="/ZjKKBeL";
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=gbKhK3eV;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b="/ZjKKBeL";
-	arc=none smtp.remote-ip=195.135.223.130
-Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hYUb8DcN;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7DED606A32F;
-	Sat, 19 Dec 2026 12:40:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A7DED606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9BDE606A32F;
+	Sat, 19 Dec 2026 12:42:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=gbKhK3eV;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=/ZjKKBeL;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=gbKhK3eV;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=/ZjKKBeL
-Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out1.suse.de (Postfix) with ESMTPS id 0032A22253;
-	Sat, 19 Dec 2026 12:40:41 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1797684041; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=zuFrdRIb9MLaYmMbW1H2dtQs/7/kjbTb1mWGluC2xDU=;
-	b=gbKhK3eVGJ4s2ZtctLwvGt2OlK+D5rDwVK/ysP72COrx12AUr30cEhiyNmI0FlH99pj9+l
-	Fb0bDdKXq8lNUdnMQO8zJlBRgY/aYbj1tMdNM0UTdfJzWvazZyHcsdgEjdlGa1F4Q4IoqX
-	D9xnv2HMeX4JKhknqhSj7xjbSOLktAI=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1797684041;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=zuFrdRIb9MLaYmMbW1H2dtQs/7/kjbTb1mWGluC2xDU=;
-	b=/ZjKKBeLgJtA13pSH5QV0QZl6POJXrUB8hVkPWhDFS5eHd6JFp8GnjPkaxS2GmXKi87sVE
-	ioJJEoNc6n1KTmBA==
-Authentication-Results: smtp-out1.suse.de;
-	none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1797684041; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=zuFrdRIb9MLaYmMbW1H2dtQs/7/kjbTb1mWGluC2xDU=;
-	b=gbKhK3eVGJ4s2ZtctLwvGt2OlK+D5rDwVK/ysP72COrx12AUr30cEhiyNmI0FlH99pj9+l
-	Fb0bDdKXq8lNUdnMQO8zJlBRgY/aYbj1tMdNM0UTdfJzWvazZyHcsdgEjdlGa1F4Q4IoqX
-	D9xnv2HMeX4JKhknqhSj7xjbSOLktAI=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1797684041;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=zuFrdRIb9MLaYmMbW1H2dtQs/7/kjbTb1mWGluC2xDU=;
-	b=/ZjKKBeLgJtA13pSH5QV0QZl6POJXrUB8hVkPWhDFS5eHd6JFp8GnjPkaxS2GmXKi87sVE
-	ioJJEoNc6n1KTmBA==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id D807E1363A;
-	Sat, 19 Dec 2026 12:40:39 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id s2VIMEd7JmvQUgAAD6G6ig
-	(envelope-from <hare@suse.de>); Sat, 19 Dec 2026 12:40:39 +0000
-Message-ID: <81c98d2a-3f72-43bd-b061-ec21a95fb00c@suse.de>
-Date: Sat, 19 Dec 2026 13:40:39 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hYUb8DcN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BB9F41F000D9;
+	Sat, 19 Dec 2026 12:42:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797684163;
+	bh=XUb16mOOCxWsZtgnmbvsIg0ynOsM9AHe/eIVtZcFCIY=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=hYUb8DcNECC5MMXqiV/62QL+KZr8CjJIWHItKiNwS8l4iL4Oqx8Gz7D0hlVEXTeSJ
+	 Ws6H7ciiaMwrUJw/ZJoD6jDRr5H2d8rOUMAx2JBnipJ1klZcAfy4p6E1GVFfrWuhrn
+	 EQeJB0qiLVBORnIUyah1kz8Nz/iHhLs/QYWJsUHXAZvifIuaiZsL9IDRrwPKH3IT2J
+	 FrT0B9mLyUdsL0g5YX/G+oWesm9eiNH6WZDtVeh1LwXrZra2Hn48PcCVMq0+BoYlk0
+	 qvZZW5nysxyCBkzLZrN5n9o2/YeaFKWDnCG8YC+ErHAC5WKx8EF8BFZ0B5m0jadU+W
+	 h4xoRaRz1YztA==
+Date: Sat, 19 Dec 2026 13:42:39 +0100
+From: Alejandro Colomar <alx+linux-hardening@kernel.org>
+To: Kees Cook <kees@kernel.org>
+Cc: Iurii Trukhin <yuri@trukhin.com>, Andy Whitcroft <apw@canonical.com>, 
+	Joe Perches <joe@perches.com>, Andrew Morton <akpm@linux-foundation.org>, 
+	"Gustavo A. R. Silva" <gustavoars@kernel.org>, linux-hardening@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] checkpatch: add vmalloc() and vzalloc() to alloc with
+ multiplies check
+Message-ID: <ayZ6SKEjp3rZH8_9@devuan>
+References: <CAOx7e9K707oLMN94TC=FBBZYKnwACsN-8mDVjsL+N+BBCmWTOA@mail.gmail.com>
+ <atXD1bP8NqDfnaoE@debian>
+ <CAOx7e9J=HPvJem1fcD6coi=wQeBLUzsGiuAyLWToq0y3aqeh0w@mail.gmail.com>
+ <1797502807.108f731726a44d81@kernel.org>
+ <ayWU1aq4Bd9K5I50@devuan>
+ <1797635978.cc36d8dbe7a19915@kernel.org>
 X-Mailing-List: linux-hardening@vger.kernel.org
 List-Id: <linux-hardening.vger.kernel.org>
 List-Post: <mailto:linux-hardening@vger.kernel.org>
@@ -106,66 +63,101 @@ List-Unsubscribe: <mailto:linux-hardening+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hardening+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v12 00/11] nvme-auth: switch to use the kernel keyring
-To: Jens Axboe <axboe@kernel.dk>, Hannes Reinecke <hare@kernel.org>,
- Keith Busch <kbusch@kernel.org>, Christoph Hellwig <hch@lst.de>,
- Sagi Grimberg <sagi@grimberg.me>, Chaitanya Kulkarni <kch@nvidia.com>,
- Eric Biggers <ebiggers@kernel.org>, David Howells <dhowells@redhat.com>,
- Jarkko Sakkinen <jarkko@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
- Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
- <rdunlap@infradead.org>, Kees Cook <kees@kernel.org>,
- "Gustavo A. R. Silva" <gustavoars@kernel.org>
-Cc: linux-nvme@lists.infradead.org, linux-kernel@vger.kernel.org,
- keyrings@vger.kernel.org, linux-doc@vger.kernel.org,
- linux-hardening@vger.kernel.org, Martin Belanger <martin.belanger@dell.com>,
- Ben Boeckel <mathstuf@gmail.com>, Martin Belanger <martin.nvme.dev@gmail.com>
-References: <20261218-dhchap-keyring-v4-v12-0-e6c531595986@kernel.org>
- <f5585ab8-0ef4-45da-938d-d8775246b0fe@kernel.dk>
-Content-Language: en-US
-From: Hannes Reinecke <hare@suse.de>
-In-Reply-To: <f5585ab8-0ef4-45da-938d-d8775246b0fe@kernel.dk>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-Spam-Flag: NO
-X-Spam-Score: -11.79
-X-Spamd-Result: default: False [-11.79 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	SUSPICIOUS_RECIPS(1.50)[];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	XM_UA_NO_VERSION(0.01)[];
-	URIBL_BLOCKED(0.00)[imap1.dmz-prg2.suse.org:helo,suse.de:email];
-	ARC_NA(0.00)[];
-	TAGGED_RCPT(0.00)[];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	RCPT_COUNT_TWELVE(0.00)[22];
-	MIME_TRACE(0.00)[0:+];
-	RCVD_TLS_ALL(0.00)[];
-	FREEMAIL_ENVRCPT(0.00)[gmail.com];
-	TO_DN_SOME(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	FREEMAIL_CC(0.00)[lists.infradead.org,vger.kernel.org,dell.com,gmail.com];
-	MID_RHS_MATCH_FROM(0.00)[];
-	FROM_EQ_ENVFROM(0.00)[];
-	RCVD_COUNT_TWO(0.00)[2];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo,suse.de:email]
-X-Spam-Level: 
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="f4z3zi6emorcdkrp"
+Content-Disposition: inline
+In-Reply-To: <1797635978.cc36d8dbe7a19915@kernel.org>
 
-On 12/18/26 4:54 PM, Jens Axboe wrote:
-> Will you stop respinning ours after spamming with a v11?
-> 
-yes, sorry.
 
-Cheers,
+--f4z3zi6emorcdkrp
+Content-Type: text/plain; protected-headers=v1; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+From: Alejandro Colomar <alx+linux-hardening@kernel.org>
+To: Kees Cook <kees@kernel.org>
+Cc: Iurii Trukhin <yuri@trukhin.com>, Andy Whitcroft <apw@canonical.com>, 
+	Joe Perches <joe@perches.com>, Andrew Morton <akpm@linux-foundation.org>, 
+	"Gustavo A. R. Silva" <gustavoars@kernel.org>, linux-hardening@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] checkpatch: add vmalloc() and vzalloc() to alloc with
+ multiplies check
+Message-ID: <ayZ6SKEjp3rZH8_9@devuan>
+References: <CAOx7e9K707oLMN94TC=FBBZYKnwACsN-8mDVjsL+N+BBCmWTOA@mail.gmail.com>
+ <atXD1bP8NqDfnaoE@debian>
+ <CAOx7e9J=HPvJem1fcD6coi=wQeBLUzsGiuAyLWToq0y3aqeh0w@mail.gmail.com>
+ <1797502807.108f731726a44d81@kernel.org>
+ <ayWU1aq4Bd9K5I50@devuan>
+ <1797635978.cc36d8dbe7a19915@kernel.org>
+MIME-Version: 1.0
+In-Reply-To: <1797635978.cc36d8dbe7a19915@kernel.org>
 
-Hannes
--- 
-Dr. Hannes Reinecke                  Kernel Storage Architect
-hare@suse.de                                +49 911 74053 688
-SUSE Software Solutions GmbH, Frankenstr. 146, 90461 Nürnberg
-HRB 36809 (AG Nürnberg), GF: I. Totev, A. McDonald, W. Knoblich
+Hi Kees,
+
+> Date: 2026-12-18 21:07:17-0800
+> From: Kees Cook <kees@kernel.org>
+>
+> On Fri, Dec 18, 2026 at 09:20:50PM +0100, Alejandro Colomar wrote:
+> > Yes, the current kmalloc_objs() uses typeof() internally, but is that
+> > something we really want?
+>=20
+> I think so, yes. :)
+
+
+> You're right that typeof(*p) is more explicit, but
+> what makes these helpers work is that they're easy to use.
+
+The idea is that new code should not use typeof() explicitly either.
+It should use T, where T is the type name of *p.  That would be easy to
+use as well, as it doesn't need much typing, and one knows the type of
+what they're using (or they should).
+
+> I know you're
+> not a fan of how things aren't as robust as possible,
+
+Apart from the robustness, one useful consequence of explicit types is
+greppability.  With kmalloc_objs(struct foo, ...), you could grep(1) for
+all allocations of a given type with a very simple regex.  That's
+something I found very useful when working with programs that make heavy
+use of threads and events, since you never know where objects came from.
+
+> but changing this
+> just isn't something I think we want the churn for. What we have now is
+> flexible, and I think that quality is more important here.
+
+I kind of agree about the churn.  But for new code, there wouldn't be
+churn.  I propose writing the new code as kmalloc_objs(struct foo, ...),
+while leaving the old code as is.
+
+
+Have a lovely day!
+Alex
+
+>=20
+> -Kees
+>=20
+> --=20
+> Kees Cook
+
+--=20
+<https://www.alejandro-colomar.es>
+
+--f4z3zi6emorcdkrp
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAABCgAdFiEES7Jt9u9GbmlWADAi64mZXMKQwqkFAmsme7gACgkQ64mZXMKQ
+wqla+BAAhSUeFXXzh8Xe5rlRtO4DotlLOUPgg8+cXcNhOA9wTn9DP1GH7QNEp5Fg
+OGhZqLl1M7mcnRie15y7pHpaasJ9T+70jaFK64lKoEzaFEfBytxn6QYA+llo7Z4b
+7+50jmNcC+JIKPDm5C0PkyQy733v7BYzARzv9fmh0jVVHdZjCk5dnQSyVVDCYnL4
+Ui3sN6AM+rmdz49e7gGZ2nW0G7cftBWDWwgQSj5AvLsBqQJXQmmSrQqoTq1PCLWS
+nS8Giur+AD4F6OXzNpJDz9Fuy/TQCnyToum9al9DqZt1DlMNBrZbtrytBT0fzPh6
+I6aH4gb0LO+oj1nvJSEaPjHQEeR02nc6F8OjF7TzGbS6YZwDenLR8dRBLSzaGMb4
+VBZHqMvBTkIj/xSl9MpKoguBXWOD3hqKVUwXBui0NQTQJGpTKzNW3jV2gms//ULT
+IbwwCXAvdlIFBERhfQC+5XwDL1BWmIUIV1AyR2zqJa6llv0jgWMP8u/Oep7hzr9c
+79DFpOLzZ+OsFBLwnO33ninLEhWgt6jmyzrWNqckX68vHD6wjbMikQFmWQN9GMBh
+MKlLJkh3k3edSWTHmuLQHKIWfnCMv12Db/8qIRwVFeuYJOTFQT3AHh6+fB3f+sny
+LxsibmRY7Y9O3xQHJ5xlLPxLYZMm+r3CqbWu5V9ra1EKIRQXqUE=
+=XTE1
+-----END PGP SIGNATURE-----
+
+--f4z3zi6emorcdkrp--
