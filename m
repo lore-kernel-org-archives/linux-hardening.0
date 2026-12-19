@@ -1,62 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797657384;
-	b=Bwpc0xVj7lu1Hjnj+uFYV5Kvo42bBIQwhvMNCLnT/k/UWMILZiLV5w8WCHoEugadCU2T
-	 7tQnvaUXvBh76TSOR/CDwKMqpfNMRsdFosMMiq317t1V1ybDOtR8c5a4yKSnWJRcA0Jmb
-	 nbUwjGPEcvGCfVG1l/DxBWMghTOzDuYVHKJpXXnpekQoLRvsczhLgOTvN1gPdISJri+YZ
-	 JvkaJx8iFUrY0Ezqt2/JSvbu2jOsfVMa1hGfCv00pE1TQ/KpCol2AcSRXBUztz/IuRXIe
-	 cR1oVJN/mVEC6Obndx1WH/JvL/Bc3mHl1UfzG9EvkqJSCpYWzkiB4HSscfadGe8a6+w==
+	t=1797658227;
+	b=i0PTdlhsbctG9wy57KHQmRljVFiLS7geJXfHB8TnM/LWMaNoBlbGNaNVC31GL298fxn8
+	 /Jbq1IugBoGcmdUhrHFHhgyt4+QjoYSHA5Ya1se9bf2h5ae7hbjBUFM7qBuwvF2bf70n6
+	 xpA7C+iHbDJowbgv7kaZnjc869ZR23d4t4/Kmu9Qtx7sn7SO9WdxklHx6DdQLzy/rzv7J
+	 0v7OWU8ZIQribseWHxUAAbKIVV3AJPaKadmjXfmKHe/a4g1CBHEr3ue7avmIot5nV8RiN
+	 Lfqe+jBvJAI23HDCrcg6uE5gx1pyBPAg/TO2qpimvRRvSVb3HLmk1Fzgm6HdWMwvAnQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797657384;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797658227;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=U93QqmPxOGUPsnDTWljul46m/ZKGPd8mi92O8VrE2Hw=;
-	b=qUitJxWNh6fGKKgmRuQidyb+Ls+yqkBfWCarl1ziHm9v2BD1rFfXg1wyAt/ghCvunibA
-	 /xZ4KfbD3NDt35UJK8DrGPbQoo2s9L15CIaldIK4Z6hV/EI5hkiJk8hKthLmPdIiNEB/r
-	 v4F39L0SC1DEHbA0b9N6ocN/I6XtLVDDikjdil8lxNZ0Ad5bIWQhpz0kEpwyBZBrSwQJW
-	 p64gwMvPkG1I+Nz+hGoO74+kyYWue41cv31fFceC1GOIumeDVHgFTYuwfpkM0iep0+lP+
-	 hk3dM0jJZNR1YILICRSqupOpDLrWqmV0d3QMVo4YlyBPSy/qByh/tZSZu90cGuITtzg==
+	 MIME-Version:Content-Type:Content-Disposition;
+	bh=uFPgDlLQBKFhInNO5ok/xcNOaarT98IstU3rXKi7c7M=;
+	b=0WVxAk8dKJlyOPOB/ADursWWDDR/ejQtgx8ZXpHJwVROyAEBfgZi2bcXMVKLdwXECbr2
+	 ExdhQsgTN1KUqD48vWba9LOtZvZ4YA6YjSHbnoS+aD7w0PW3JICMvOT7CAFvVaBpMNYJ/
+	 DJl2zj6eJ0POdgZFW78PA4t0YMTKdshbbE3jqF+k3lphhzSqKHrjLTk/6m5Wbu10RaF6o
+	 zBT2lZeh2TaVK5+GRTukJ5tibWwQN+7isAZt/eobrKGoFAHZ+j7WarD61DaHrn8zfWWpA
+	 XYIIQIs0upbG20Y/tlJ2DBRXx1kX9h1hMH7Dy+PWQSdXneUYGWmo/Q8OR958SJ0+vyA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N8MR9MVY;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gjG1Dq5K;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D93A4606A32D;
-	Sat, 19 Dec 2026 05:16:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FAF1606A32D;
+	Sat, 19 Dec 2026 05:30:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N8MR9MVY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 67F211F000D9;
-	Sat, 19 Dec 2026 05:16:24 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gjG1Dq5K
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 41E751F000DB;
+	Sat, 19 Dec 2026 05:30:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797657384;
-	bh=U93QqmPxOGUPsnDTWljul46m/ZKGPd8mi92O8VrE2Hw=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=N8MR9MVYpBu/mhW8ExqoAcX0+sOKqH0g9ANJrbRokeRaTfCoqkStiAnvk0F2dGyAL
-	 WD1p3tg9/TqS64gJ1F2Ma+Okx/4rmco4Ff09wicog9e3A7pVkjJl1P2FEtZyP6NBsM
-	 EBM6xxc2SGt9DLSmw9UROL5IifUdYUbvZldDgsdqczsdF75+fdLsHPh29W6fuStF1/
-	 c6w5SUIDCQk1Cfyp7kohiamfEusYHyNEPDFWqqPoYzQAKmsnI3lKa1uNQcLv2CWOko
-	 y90xCwr31b6Ne1g9H/zblao1+xM5ZS5rRFSkzTdSmX/M4zi3NriL4ShEnQPVyuBzYc
-	 1+nTnWV/ubbUw==
-Date: Fri, 18 Dec 2026 21:16:24 -0800
+	s=k20260515; t=1797658227;
+	bh=uFPgDlLQBKFhInNO5ok/xcNOaarT98IstU3rXKi7c7M=;
+	h=Date:From:To:Cc:Subject;
+	b=gjG1Dq5KvJLGUOgOO1gwTYLK6qUnzLd0jlzml5r6VZAmA7yBt8CoEkD9pnjYdGB7S
+	 8y4WBUzs14uXgGs+rxqwQ+jBjiXF0k8YPHQ8c4LRAv8nmQ9Dq71z5w5pkMHvKmsbud
+	 JrSL2KFl5FfMMrcZbd2P+yIyiks0MLouKaUASSZJ2RHXfJWZzTL+0HQFovD/LPyhmj
+	 R1vG4YK2ABktkq8XQg32aBOHkO1fwfotPXfePH8G4sccnFPATMK+WPA9RrQLpAw914
+	 c9X21bYr/HkCcf7mudnNaqYfJkc+BUh8w9OHuH5lMoMJV2SkyrRIyLUtuH4TLB1/FR
+	 HO8bl3IlOG96g==
+Date: Fri, 18 Dec 2026 21:30:27 -0800
 From: Kees Cook <kees@kernel.org>
-To: Chris Down <chris@chrisdown.name>
-Cc: Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Hao Li <hao.li@linux.dev>, Christoph Lameter <cl@gentwo.org>,
-	David Rientjes <rientjes@google.com>,
-	Roman Gushchin <roman.gushchin@linux.dev>,
-	Marco Elver <elver@google.com>,
-	GONG Ruiqi <gongruiqi@huaweicloud.com>,
-	Jonathan Corbet <corbet@lwn.net>, linux-mm@kvack.org,
-	linux-hardening@vger.kernel.org, linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org, kernel-team@meta.com,
-	sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 0/6] mm/slab: Support selecting slab hardening
- features at boot
-Message-ID: <1797516472.c1ceb80ee97ecc9c@kernel.org>
-References: <cover.1796415960.git.chris@chrisdown.name>
+To: Namjae Jeon <linkinjeon@kernel.org>
+Cc: linux-hardening@vger.kernel.org,
+	Sergey Senozhatsky <senozhatsky@chromium.org>,
+	Tom Talpey <tom@talpey.com>,
+	ChenXiaoSong <chenxiaosong@chenxiaosong.com>,
+	"Gustavo A. R. Silva" <gustavoars@kernel.org>,
+	linux-cifs@vger.kernel.org, linux-kernel@vger.kernel.org,
+	Ian Bridges <icb@fastmail.org>
+Subject: [PATCH v2] ksmbd: Avoid a false FORTIFY_SOURCE panic with Clang 23
+Message-ID: <202612182128.E5969EB378@keescook>
 X-Mailing-List: linux-hardening@vger.kernel.org
 List-Id: <linux-hardening.vger.kernel.org>
 List-Post: <mailto:linux-hardening@vger.kernel.org>
@@ -68,41 +62,51 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <cover.1796415960.git.chris@chrisdown.name>
 
-On Sun, Dec 06, 2026 at 07:09:13PM -0800, Chris Down wrote:
-> - Replace slab_buckets= and kmalloc_partition= with a single
->   slab_hardening=, which takes "on" and "off" for everything it
->   controls, and [no]buckets and [no]partition for each feature (Harry,
->   Marco).
-> - Always build the buckets code and have CONFIG_SLAB_BUCKETS only set
->   the default, so that kernels built without it can still enable the
->   buckets at boot (Vlastimil, Harry). kmem_buckets_create() now returns
->   NULL instead of ZERO_SIZE_PTR on those kernels when the buckets are
->   off.
+struct sd_parsed has several members of type struct sd_in, whose pointer
+has __counted_by_ptr(len). For such a pointer in a struct variable,
+Clang 23 takes the counter from the first member of that type. So in
+ksmbd_sd_decode(), it checks the read from parsed.sacl.p against
+parsed.owner.len, and three of the ksmbd_secdesc KUnit tests die with
+CONFIG_FORTIFY_SOURCE:
 
-Sorry, I said I'd go look at v3, and then didn't. This is even nicer: both
-flags are __ro_after_init, they're only looked at when the caches are made,
-and nothing is added to an allocation. That's all I was after, so there's
-no need for a static branch.
+  memcpy: detected buffer overflow: 48 byte read of buffer size 28
 
-Reviewed-by: Kees Cook <kees@kernel.org>
+The code is correct, and Clang 22 doesn't have this bug. Access the
+member through a pointer, for which Clang 23 uses the right counter.
 
-And with the buckets always built, my kmemdup_nul() ones[1] shouldn't need
-an #ifdef any more.
+Tested on x86_64 with Clang 23.1.7: all of ksmbd's KUnit tests now pass.
 
-And a reminder note for myself: my skb bucket series[2] still
-looks at CONFIG_SLAB_BUCKETS, to skip its KUnit tests, and to do
-nothing in kmem_buckets_destroy(). On top of yours, it has to go by
-slab_buckets_enabled and by the NULL instead. I'll fix that up on my end.
+Found and fixed with an LLM's help, while testing a fix for Clang.
 
-Thanks for continuing to work on this; I'm glad to have this all built
-in now.
+Fixes: 217d4249c651 ("ksmbd: add a security descriptor decoder and encoder")
+Signed-off-by: Kees Cook <kees@kernel.org>
+---
+v2: I lost my SoB. :P
 
--Kees
+ fs/smb/server/secdesc.c | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-[1] https://lore.kernel.org/all/20260521124026.work.036-kees@kernel.org/
-[2] https://lore.kernel.org/all/20261006092030.got.500-kees@kernel.org/
+diff --git a/fs/smb/server/secdesc.c b/fs/smb/server/secdesc.c
+index d4a292adf074a..621b6db8c4821 100644
+--- a/fs/smb/server/secdesc.c
++++ b/fs/smb/server/secdesc.c
+@@ -522,9 +522,11 @@ int ksmbd_sd_decode(const u8 *buf, size_t len, struct ksmbd_sd **out)
+ 	}
+ 	kept += wire.len;
+ 	if (parsed.sacl.len) {
+-		struct sd_in copy = { .len = parsed.sacl.len, .p = kept };
++		/* Clang 23 would bound parsed.sacl.p by parsed.owner.len. */
++		const struct sd_in *sacl = &parsed.sacl;
++		struct sd_in copy = { .len = sacl->len, .p = kept };
+ 
+-		memcpy(kept, parsed.sacl.p, parsed.sacl.len);
++		memcpy(kept, sacl->p, sacl->len);
+ 		if (sd_check_acl(&copy)) {
+ 			sd->sacl = KSMBD_ACL_ABSENT;
+ 			sd->part_dropped = true;
+
+base-commit: 63882ae693398cf44d7f347929777aca846ef9dc
 
 -- 
 Kees Cook
