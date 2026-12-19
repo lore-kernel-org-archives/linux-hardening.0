@@ -1,59 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797684163;
-	b=WcNgK1JIlVzSnPN1okJL/Y+9vccyjv94hj9ImWGOEMEjY0CQcgbVuHZyoAwvegk7Vaml
-	 s4Hy6MrMyIrPus5mGkrxXrRnui6y8kst4dkjz/caWUsC63b3xhoQhtfendszm2STIZtS7
-	 W+eOY65S+x0q4DDDzcgpw/zqysQFDwlMWM3mLu/FGAJjmuySOCpJbtEYWUYxtI28agovX
-	 nCQQRqLK2yv6a9NLzxAmHwcGA20UFQ1krASzXfeLOcsp2tcDNM6DUrbXC6yHaVg/hWdWp
-	 trP+39KzpULBrmqkTN6BBHX21m9AP6l+5yOMwWkcrVxPWlkNBa/2xv+f5Nf5TqBcsZQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797684163;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=XUb16mOOCxWsZtgnmbvsIg0ynOsM9AHe/eIVtZcFCIY=;
-	b=MIiesUbBirwHKhF2m59/eshE7kRpqVolh3uKHhtpbUKAXrDlh5zWdyo7u+X2GBtnVMF5
-	 VzDkwxnSbzeWVNpxZi4TMbrojv73DclN7kRFShXNpOQ5ZfBPyysHi7K3QqvwOFi4nG/jk
-	 R9t3lHIhmDCgikPeLGi0VvGb4TIlH8l+RJUhGjzVbRGa9r7DNYKkppSZwaMS1XePN5keB
-	 jiDxUrB4Z1gnWfbyMZyGUniYsh6W5bGmlzEEDJlCU2WWNCkCoZEb8D4N9sIs0wXWLRDBs
-	 qxZaS1CdRhvQgdU6YJ0P9MFQNKXLY49MxbpzQjPM5YpYMprDxcqG5reV6A5fhet9Y5Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hYUb8DcN;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.54
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797690403;
+	b=EwILBXrS9gTIV+gZiU9xjNjEq6Gml1dui0ld1bBkuSMFWm77M4/GmbkPtZRcUlxWQ3T3
+	 wTmB34odT5T3C3nzKsekGQtjQqKALZuOVCWXYxtfi9ouG4QQPV70fm9g+zFIfUu7/2+mR
+	 fQLfkjhFykbEZkXM+cDcusodO/cSyyba+e513E5n9ACBXHL1jbbUs7HZiMzEqdrJbD+ok
+	 xWZszTrD28pSTKOMuSAyDSyIL5huy2LUhowV0E6MORCe6g0tykQOcbFDyp8RJA7qaIuxB
+	 MadmVLYFp3Ud0qbodapcIVU+Sa0C7SKT/qvB0zwn5jYwyoi+qOp2EVFAwyJsIW3CSbA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797690403;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=dspkqYpy8wmCATkWWqGCkc6VYPpNUqhTm/VuTTTILWY=;
+	b=DLYs0o921+vDr6Zx1cPznGwPHVu4FyEKnSBCSHMdCUv9mE/fgnMihUGtKhDZwK04LKOO
+	 kzr9oSuR4cPpurjSx/s1pbetKGp2d+EE8BtNbuhd0tQ8Rl4lJaGWucGXTi8b7oDMpUUaO
+	 YT/v99W4B/zt6w7QfiAWZnn88P/w8wCoNDElG9Tmk7YjAv4kc96aBe98CgiLnZPxXCrxi
+	 6h7F2Bl3k3LcYfxgTo0SxCzNa92d0rIuM5WwHoat17SCPpNupi6JVvGAsBhKexIP7mLS4
+	 GdRW1puPuJQANnipELV9qdxJrd6KrvFhWlo5fGc9WyImnAtzOkFUkiKILBr+uSLmdYg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EYyFw7ws;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.54
+Received: from mail-oa1-f54.google.com (mail-oa1-f54.google.com [209.85.160.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9BDE606A32F;
-	Sat, 19 Dec 2026 12:42:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62E62606A338
+	for <linux-hardening@vger.kernel.org>; Sat, 19 Dec 2026 14:26:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 62E62606A338
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hYUb8DcN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BB9F41F000D9;
-	Sat, 19 Dec 2026 12:42:41 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797684163;
-	bh=XUb16mOOCxWsZtgnmbvsIg0ynOsM9AHe/eIVtZcFCIY=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=hYUb8DcNECC5MMXqiV/62QL+KZr8CjJIWHItKiNwS8l4iL4Oqx8Gz7D0hlVEXTeSJ
-	 Ws6H7ciiaMwrUJw/ZJoD6jDRr5H2d8rOUMAx2JBnipJ1klZcAfy4p6E1GVFfrWuhrn
-	 EQeJB0qiLVBORnIUyah1kz8Nz/iHhLs/QYWJsUHXAZvifIuaiZsL9IDRrwPKH3IT2J
-	 FrT0B9mLyUdsL0g5YX/G+oWesm9eiNH6WZDtVeh1LwXrZra2Hn48PcCVMq0+BoYlk0
-	 qvZZW5nysxyCBkzLZrN5n9o2/YeaFKWDnCG8YC+ErHAC5WKx8EF8BFZ0B5m0jadU+W
-	 h4xoRaRz1YztA==
-Date: Sat, 19 Dec 2026 13:42:39 +0100
-From: Alejandro Colomar <alx+linux-hardening@kernel.org>
-To: Kees Cook <kees@kernel.org>
-Cc: Iurii Trukhin <yuri@trukhin.com>, Andy Whitcroft <apw@canonical.com>, 
-	Joe Perches <joe@perches.com>, Andrew Morton <akpm@linux-foundation.org>, 
-	"Gustavo A. R. Silva" <gustavoars@kernel.org>, linux-hardening@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] checkpatch: add vmalloc() and vzalloc() to alloc with
- multiplies check
-Message-ID: <ayZ6SKEjp3rZH8_9@devuan>
-References: <CAOx7e9K707oLMN94TC=FBBZYKnwACsN-8mDVjsL+N+BBCmWTOA@mail.gmail.com>
- <atXD1bP8NqDfnaoE@debian>
- <CAOx7e9J=HPvJem1fcD6coi=wQeBLUzsGiuAyLWToq0y3aqeh0w@mail.gmail.com>
- <1797502807.108f731726a44d81@kernel.org>
- <ayWU1aq4Bd9K5I50@devuan>
- <1797635978.cc36d8dbe7a19915@kernel.org>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EYyFw7ws
+Received: by mail-oa1-f54.google.com with SMTP id 586e51a60fabf-513bdb69fa2so43206fac.3
+        for <linux-hardening@vger.kernel.org>; Sat, 19 Dec 2026 06:26:43 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797690402; cv=none;
+        d=google.com; s=arc-20260327;
+        b=kWsbOaLoQ5yfxbx5Sjzm/B7nT61WYxlUD9sEOFD4J5gcWCl5jNCAA4VsVq9exC8QAW
+         7mUTttfcdHTH0N4/7K5wJjZVMlYUKskE51vnO/Qpoz0PwJegvzIO0C8C4eRbZFuOTJcj
+         ZmgSUBISdC9LdyGIs3XxIpdbDiFOl5A132HWuBaWC/SdGemaDBMYQIB0fHCxSFtw1hAA
+         LL5m9eyKq6xTmP8rk0KQf9xWukknzDNcezd9mFoQ/d+gIWoK/DKIEcDxH3fNctqrN/Qi
+         X4anXva4T8XWH/8b5DJQKmuom/YDX/2I38XaNO9hwnNppfKtQPgH7fntR9DI9qmbA+Wn
+         CJBA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=dspkqYpy8wmCATkWWqGCkc6VYPpNUqhTm/VuTTTILWY=;
+        fh=ce0BQ4vRHVC44syKOQB3NClDGkETBxHzUz84YYkppCc=;
+        b=cKjN0txXzf9NB+G4LbbHBE2fo4WX6GE0KyP3ST7ae6lZo123PV5gdfjAEPpdxQDhNi
+         6WDn4eNIwUhHB/FzbXusdWIvmzbWjzBt+T5d033+otoU11GuK7FSEE5p2+gcmxzkgU9B
+         YFwOci11LWIXE8kcY5ozjBFtAKCMIFwLyHnZPOyzqa1D20G/x8ZIFvSsOJEcnnezpnvt
+         ++9Vje13prEwgK5mpETdxTElFgkwaYtxvYaWTRFHQl5MBvOAWTRlOF8sqYLmS/O1FiOg
+         wi3anVqNINMm/77myzLcTFDhugZXiWxzxZNH2LZedljYzPkFZEkcefOPWgcrUXU2eMCU
+         BmgA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797690402; x=1798295202; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=dspkqYpy8wmCATkWWqGCkc6VYPpNUqhTm/VuTTTILWY=;
+        b=EYyFw7wsx6OW+ziG5Zu7Np+ZiAGFZN7VkhczDxqD6hmeCf7kR6kvxOtBsZNxegqN0P
+         aC0i747L+5pIIZTbHthAdThCvFQhElnpbqfpdozKGhGCzmvk5Ue58b+B0d7VYTp9x3My
+         LoZfDjZ/vqGfO+V/2Qvr1glLl6E0s7yP7blK+70AP+BYhyKCx5kk7Sn+74EOr073nV7L
+         cLujk9IkFRsUD/D4YJKP1cVnufHQtsuZMUeX7ALiH7ohx5Cvr//rH6CwBNzLmrpyn9cc
+         C/fQQciYtNO7IxT+QZiX9/g69mKbETL6RgMnnRCJ2BJHVImbbIoAd1dvKVQmylU7BvA4
+         vfyQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797690402; x=1798295202;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=dspkqYpy8wmCATkWWqGCkc6VYPpNUqhTm/VuTTTILWY=;
+        b=0S3zX+CLiHrUyvrgMeXgl1iu5ITlUukZRFEuE9LzDvT5B3ZqzBAv4fOYfu1Q/xkIIa
+         7MKvnNb3ryMf3eVSaxUDzysuppDoJ7UHijum42VZNsP2ZG6Km22hV3bfKctefzHjL84U
+         P0Dkb4vl11CLBGtH2Zv9ZI7t9iJHgTFtVBRgR8697SDt6fsPE7WEodtX1lhwSqkIofeC
+         VYRcVTbZOo4bDb/K0hMLDMBI70WCD8rNqVHHf04EGCoDwJv4Maic1g4aLXdt+YXZtILQ
+         eRBnMC/g8TdOs9acO+P3ymmSa4PxwqqFY17JsiA2brL/m3a7jRgp63qZWMiLOm1L9o5j
+         /Cew==
+X-Forwarded-Encrypted: i=1; AL+hErHUbemZZvm0Nzu76W/fOpDnXrbJ7/T2jbX5Ar/kK+tvmPfUSYZKbHTfRo9k8ES682xjIc77sPjRRM9OnAfykv0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFXSZzbr9jvHFfbOeCvUBkRyBDm3Jp6OnokM6Wp3qiq2HAqE//f
+	cnW3tAA4lYOxXTVAKXcyGMpWIC1Hn93Y0lU1l4ADyCLJOyru7MkeRMWkNqoeD48VDxTvOnJoeLB
+	NiycMjVF2lP3SJaNs4dZuk1FXt7pZ0U0=
+X-Gm-Gg: AZFdTZf58nXw/rVNcCkdU1GbqS8HftTWQHWgNW2d58l37pY+XdWB0YR0K1Gyb7vcOwl
+	5msx5FucLmx656LllyWkNbqdNWD4O+AQtREjPWDv0vrbi6zuL8XpAFQYNsHk3VZasBTGq7SlHhw
+	4YSh0zMDfqWJ9sKfQoo/4Rkty89lOBBq4sq9OrlMlqAw06SzN9WWrCFteDHZdl2NoF1wl3s/TEC
+	OYoLiY5qriUM0bFwFLQ09zwF+/N0yd1XymCcwoAjEVOjGNziYes4VfQPPlGJNGbz2zfKpwoEuK3
+	fhNgJxLrxq4lcu0r1v7DGP50o/LZtyA2fU/HEFewUH6OwwAO1uhgJux32QqXStP+fngI1iD3V2e
+	4oGGDBulRy7X4Susp5YI7m1bl5zoC/i5peJkPZfvUexK9Qycqloi+/CEOsqVl
+X-Received: by 2002:a05:6809:20c:20b0:57e:78df:c210 with SMTP id
+ 5614622812f47-585429f24b7mr1014810b6e.29.1797690402145; Sat, 19 Dec 2026
+ 06:26:42 -0800 (PST)
 X-Mailing-List: linux-hardening@vger.kernel.org
 List-Id: <linux-hardening.vger.kernel.org>
 List-Post: <mailto:linux-hardening@vger.kernel.org>
@@ -63,101 +104,90 @@ List-Unsubscribe: <mailto:linux-hardening+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hardening+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="f4z3zi6emorcdkrp"
-Content-Disposition: inline
-In-Reply-To: <1797635978.cc36d8dbe7a19915@kernel.org>
-
-
---f4z3zi6emorcdkrp
-Content-Type: text/plain; protected-headers=v1; charset=utf-8
-Content-Disposition: inline
+References: <cover.1796862702.git.chris@chrisdown.name> <ac6cca360e06ffbe462ea94e26b8acd32bcef4e1.1796862702.git.chris@chrisdown.name>
+In-Reply-To: <ac6cca360e06ffbe462ea94e26b8acd32bcef4e1.1796862702.git.chris@chrisdown.name>
+From: Andrei Vagin <avagin@gmail.com>
+Date: Sat, 19 Dec 2026 06:26:27 -0800
+X-Gm-Features: Aa3M54oF53VOT94qogUKbY8b1PyMaclSa4TflS0HHn0lBwsuB_TVCv24L1K6SAs
+Message-ID: <CANaxB-wLb6LLNz6rhTRVdr6bSVCNX6uxfyzsydOqyQ_MA-jLMA@mail.gmail.com>
+Subject: Re: [PATCH v4 4/4] mm/mseal: add no_mseal_sys_mappings boot parameter
+To: Chris Down <chris@chrisdown.name>
+Cc: Andrew Morton <akpm@linux-foundation.org>, "Liam R. Howlett" <liam@infradead.org>, 
+	Lorenzo Stoakes <ljs@kernel.org>, Jeff Xu <jeffxu@google.com>, David Hildenbrand <david@kernel.org>, 
+	Vlastimil Babka <vbabka@kernel.org>, Jann Horn <jannh@google.com>, Pedro Falcato <pfalcato@suse.de>, 
+	Mike Rapoport <rppt@kernel.org>, Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>, 
+	Kees Cook <kees@kernel.org>, Alexander Mikhalitsyn <alexander@mihalicyn.com>, Shuah Khan <shuah@kernel.org>, 
+	Oleg Nesterov <oleg@redhat.com>, Masami Hiramatsu <mhiramat@kernel.org>, 
+	Peter Zijlstra <peterz@infradead.org>, Jiri Olsa <jolsa@kernel.org>, 
+	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, 
+	Dave Hansen <dave.hansen@linux.intel.com>, "H. Peter Anvin" <hpa@zytor.com>, 
+	Andy Lutomirski <luto@kernel.org>, Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
+	Mark Rutland <mark.rutland@arm.com>, Huacai Chen <chenhuacai@kernel.org>, 
+	WANG Xuerui <kernel@xen0n.name>, Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, 
+	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>, 
+	Heiko Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>, 
+	Alexander Gordeev <agordeev@linux.ibm.com>, Christian Borntraeger <borntraeger@linux.ibm.com>, 
+	Sven Schnelle <svens@linux.ibm.com>, Vincenzo Frascino <vincenzo.frascino@arm.com>, 
+	Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>, 
+	"Serge E. Hallyn" <serge@hallyn.com>, Jonathan Corbet <corbet@lwn.net>, Randy Dunlap <rdunlap@infradead.org>, 
+	linux-mm@kvack.org, linux-hardening@vger.kernel.org, 
+	linux-kselftest@vger.kernel.org, linux-doc@vger.kernel.org, 
+	linux-security-module@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
+	x86@kernel.org, linux-arm-kernel@lists.infradead.org, 
+	loongarch@lists.linux.dev, linux-riscv@lists.infradead.org, 
+	linux-s390@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	kernel-team@meta.com, sashiko-bot@kernel.org, Jiri Olsa <olsajiri@gmail.com>
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
-From: Alejandro Colomar <alx+linux-hardening@kernel.org>
-To: Kees Cook <kees@kernel.org>
-Cc: Iurii Trukhin <yuri@trukhin.com>, Andy Whitcroft <apw@canonical.com>, 
-	Joe Perches <joe@perches.com>, Andrew Morton <akpm@linux-foundation.org>, 
-	"Gustavo A. R. Silva" <gustavoars@kernel.org>, linux-hardening@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] checkpatch: add vmalloc() and vzalloc() to alloc with
- multiplies check
-Message-ID: <ayZ6SKEjp3rZH8_9@devuan>
-References: <CAOx7e9K707oLMN94TC=FBBZYKnwACsN-8mDVjsL+N+BBCmWTOA@mail.gmail.com>
- <atXD1bP8NqDfnaoE@debian>
- <CAOx7e9J=HPvJem1fcD6coi=wQeBLUzsGiuAyLWToq0y3aqeh0w@mail.gmail.com>
- <1797502807.108f731726a44d81@kernel.org>
- <ayWU1aq4Bd9K5I50@devuan>
- <1797635978.cc36d8dbe7a19915@kernel.org>
-MIME-Version: 1.0
-In-Reply-To: <1797635978.cc36d8dbe7a19915@kernel.org>
 
-Hi Kees,
-
-> Date: 2026-12-18 21:07:17-0800
-> From: Kees Cook <kees@kernel.org>
+On Wed, Dec 9, 2026 at 4:33=E2=80=AFPM Chris Down <chris@chrisdown.name> wr=
+ote:
 >
-> On Fri, Dec 18, 2026 at 09:20:50PM +0100, Alejandro Colomar wrote:
-> > Yes, the current kmalloc_objs() uses typeof() internally, but is that
-> > something we really want?
->=20
-> I think so, yes. :)
+> CONFIG_MSEAL_SYSTEM_MAPPINGS seals each process' system mappings, such
+> as the vDSO, when they are created. These are read-only or execute-only
+> mappings which every process trusts, so sealing them means that a memory
+> corruption bug which can pass a bad pointer to mprotect(), mremap() or
+> munmap() can't be used to make them writable, or to move or replace
+> them.
+>
+> However, sealing can only be chosen at build time, and it breaks
+> software which moves or modifies these mappings. This is not ideal,
+> since hosts which want sealing and hosts which run such software then
+> can't share a kernel.
+>
+> For example, at Meta, we build sealing into the kernel for our VM hosts,
+> and we'd like it on as much of the rest of the fleet as possible. The
+> problem is that the rest of the fleet also runs things which it breaks.
+> As one example among many, Reverie (which our deterministic execution
+> tool, Hermit, is built on) patches the vDSO of the processes it traces
+> by injecting an mprotect() [0]. So right now the hosts which want
+> sealing need their own kernel image, and this option is one of the
+> things which forces that.
+>
+> So, to improve this, let's add no_mseal_sys_mappings. That way one
+> kernel can be built with CONFIG_MSEAL_SYSTEM_MAPPINGS=3Dy, keep sealing o=
+n
+> by default, and turn it off only on the hosts which need it. Kernels
+> built without the option are unchanged.
+>
+> Since sealing can now be turned off at boot, MSEAL_SYSTEM_MAPPINGS also
+> no longer needs to depend on !CHECKPOINT_RESTORE. The option is off by
+> default and already documents that it breaks CRIU, so let's drop the
+> dependency. For the same reason, the documentation no longer needs to
+> say that it can't be enabled universally.
 
+If CONFIG_MSEAL_SYSTEM_MAPPINGS=3Dy defaults to enabled at boot (with only
+an opt-out via no_mseal_sys_mappings), major distributions will not be
+able to enable it in their kernels, because they can't break existing
+userspace tools (CRIU, gVisor, UML, rr, etc.).
 
-> You're right that typeof(*p) is more explicit, but
-> what makes these helpers work is that they're easy to use.
+I think you need to add another config option to specify whether sysmap
+sealing is enabled or disabled by default. The default value of this
+option should be 'n'. In that case, we could even change the default for
+CONFIG_MSEAL_SYSTEM_MAPPINGS to y or remove it completely.
 
-The idea is that new code should not use typeof() explicitly either.
-It should use T, where T is the type name of *p.  That would be easy to
-use as well, as it doesn't need much typing, and one knows the type of
-what they're using (or they should).
+no_mseal_sys_mapping should be converted to a boolean option
+mseal_sys_mapping=3D[yn].
 
-> I know you're
-> not a fan of how things aren't as robust as possible,
-
-Apart from the robustness, one useful consequence of explicit types is
-greppability.  With kmalloc_objs(struct foo, ...), you could grep(1) for
-all allocations of a given type with a very simple regex.  That's
-something I found very useful when working with programs that make heavy
-use of threads and events, since you never know where objects came from.
-
-> but changing this
-> just isn't something I think we want the churn for. What we have now is
-> flexible, and I think that quality is more important here.
-
-I kind of agree about the churn.  But for new code, there wouldn't be
-churn.  I propose writing the new code as kmalloc_objs(struct foo, ...),
-while leaving the old code as is.
-
-
-Have a lovely day!
-Alex
-
->=20
-> -Kees
->=20
-> --=20
-> Kees Cook
-
---=20
-<https://www.alejandro-colomar.es>
-
---f4z3zi6emorcdkrp
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQIzBAABCgAdFiEES7Jt9u9GbmlWADAi64mZXMKQwqkFAmsme7gACgkQ64mZXMKQ
-wqla+BAAhSUeFXXzh8Xe5rlRtO4DotlLOUPgg8+cXcNhOA9wTn9DP1GH7QNEp5Fg
-OGhZqLl1M7mcnRie15y7pHpaasJ9T+70jaFK64lKoEzaFEfBytxn6QYA+llo7Z4b
-7+50jmNcC+JIKPDm5C0PkyQy733v7BYzARzv9fmh0jVVHdZjCk5dnQSyVVDCYnL4
-Ui3sN6AM+rmdz49e7gGZ2nW0G7cftBWDWwgQSj5AvLsBqQJXQmmSrQqoTq1PCLWS
-nS8Giur+AD4F6OXzNpJDz9Fuy/TQCnyToum9al9DqZt1DlMNBrZbtrytBT0fzPh6
-I6aH4gb0LO+oj1nvJSEaPjHQEeR02nc6F8OjF7TzGbS6YZwDenLR8dRBLSzaGMb4
-VBZHqMvBTkIj/xSl9MpKoguBXWOD3hqKVUwXBui0NQTQJGpTKzNW3jV2gms//ULT
-IbwwCXAvdlIFBERhfQC+5XwDL1BWmIUIV1AyR2zqJa6llv0jgWMP8u/Oep7hzr9c
-79DFpOLzZ+OsFBLwnO33ninLEhWgt6jmyzrWNqckX68vHD6wjbMikQFmWQN9GMBh
-MKlLJkh3k3edSWTHmuLQHKIWfnCMv12Db/8qIRwVFeuYJOTFQT3AHh6+fB3f+sny
-LxsibmRY7Y9O3xQHJ5xlLPxLYZMm+r3CqbWu5V9ra1EKIRQXqUE=
-=XTE1
------END PGP SIGNATURE-----
-
---f4z3zi6emorcdkrp--
+Thanks,
+Andrei
