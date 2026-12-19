@@ -1,74 +1,75 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797638771;
-	b=bSVbWkxJLBvjEr51yDIV4kDxdccNcyqgR2tGAQyTKZ6NP2ENkhB9WGBwaoZUzkZKVzIj
-	 FMZuOb5OWOX4go8dAhzgUahAMFKeEFQV+U1nQDE2/zKrYCklhXAmFMfrl1xMQKNjEs6lx
-	 KkUdzCKrJhkkgyJcdeYhvl8p5sro6dQkDNEgqCk2a3lBrtuLUhHRuI+qGJ1jWf2EF78b2
-	 Uw3jISMhsP2IDCq3Tusdk074u4gMr2gz/5MZsw5tzYTPpRlIFxqVSxZkkYkjyeetbKIOc
-	 1OSbDwmxWWfbO0N3VOeAft8OsC/AyvlZLvY9dI8zipbE8KscH1rLdC3epQp08zJ3ZAg==
+	t=1797648304;
+	b=Di5KrNSYGsf0+N3nlVVlOOxJs/B9Hhqykhtev+561RrT1uh+KYnfyugxUslb+IIGplnl
+	 dffzrrvyRRfrOkz1FWaNibT2dPrYFNr4MY/c+MBB6ivUAUQQ8EVN0R3Davjlc/+azI6cN
+	 ZAHVzcTshtCrSS/1PAzC4ULMNPLKoyS+4feo5Fjlx3pJHhAyx1tXaBEKWCJKfzGMtrTX+
+	 geuT0J+1kj7uS0Llgwz+uPvyz3sN3gFFRyi2m53G+8gXilPLQceUwy0m0wWfrDdtPDWrC
+	 /1YhIa7VQkuNdyBny8K8WgUBO5ik8BHz5fEcNDZNjipCiXfQiBDXSc6SSI1seQ3NpVQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797638771;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797648304;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=KI/2B1uQ5a4134z0TfmhQQajP92Eo2VNQXFeCYYx/vU=;
-	b=1hmdz9QwXNqU+Ny9j0CBOhiWzMV11cGJN6DBQ5PIuP8CJZZwr7oUMwjdW+QzH3G+0OzB
-	 2rfwkErMjltx/1PW7/NyKGqV/hSc+cPvUHOJV2Jf1LiM678q0PoWLivwu536WJYCsRL/D
-	 BMxCNFCosV25gAOoqJOkA2SAol5w97l27DVDSdLOKJzRrRxZ22C4M2f+HD8C+KuxT7+da
-	 M5IpypwHDEMiZkxrHPFFMwFAfBJhedBYR8cH4OtqF4fl4BrQmm5zuHRgIZpfTT1TeerNg
-	 mQi22NdzRsvrmkgSBV9CuDbZoZkgjtxWggz3a2OqfsZKlhNSmnNpPWr1dReQ1MmH1xw==
+	bh=hJtf2s+gcYMVATU7Q5u04YUpr/oQAZ3UQ2EZnYv+thA=;
+	b=ni2zz+bNyUQL7XtB9PG1kpznpNmbEWHGaT8mYlUjNSisL3Gq4z+mHv+FVKX3SwChxiT1
+	 gHngGT3yLGd4wZrKkhC93cqjNN+EbpyjDeVrP6dHlssauZ5vrT2vmqiJsbA5fFz25SWYj
+	 zjTHae2x4xyASi/8ewTaY27TqdtE0tELZaFpV3PwXY9tGVC3LZvhreAvzsd+OuI1djHJg
+	 VX4jxLfTkB+/R6mpKFugmj2Y3VVZMouP91KApCagghvGaYvEqeKf1pK3iPNIqkbetSxGV
+	 Rm4USxYQmfyZ1iiYWqWRj/x34ucMknrOfihx8W18nYceDw7Z3DOQQO+mOn4A4o+rSaQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LiANH9JI;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b8+nOYTK;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE118606A32D;
-	Sat, 19 Dec 2026 00:06:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 2BDC6606A32E;
+	Sat, 19 Dec 2026 02:45:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LiANH9JI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 17FC41F000D9;
-	Sat, 19 Dec 2026 00:06:04 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b8+nOYTK
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 7CAD61F000D9;
+	Sat, 19 Dec 2026 02:45:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797638770;
-	bh=KI/2B1uQ5a4134z0TfmhQQajP92Eo2VNQXFeCYYx/vU=;
+	s=k20260515; t=1797648304;
+	bh=hJtf2s+gcYMVATU7Q5u04YUpr/oQAZ3UQ2EZnYv+thA=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=LiANH9JInQpMmxEVQ+FkOsTphZWBSzxf+QKtMpGVfyCkcouGayEKrX3VVZl/08Aop
-	 MGTifJkODORG5GgjeO5hggwn59an1QKc/+FQvSgIVaSgsywADa7VEdYZ5wEpnXWtpD
-	 JVMd15rkxMuVXv/X2F52PnFf07WU5e6zOjgvHrhxYZ6TYIzP8h7Jon+dGqOHSgadIy
-	 1CSfkQCk5TmzTbLsRefZ4cEcYVYXiYRVebBfNaA5T/321vBV6s4Ulq0aH535asGdMl
-	 PMATWBA83Bk5lI4NdGLCeRFJH7GHG/yYNejwQ4/UKnPwndF/k71hkjQTs3fhkVBBgU
-	 qtS3+d73CL2Qg==
-Date: Fri, 18 Dec 2026 17:06:02 -0700
-From: Nathan Chancellor <nathan@kernel.org>
-To: Kees Cook <kees@kernel.org>
-Cc: Marco Elver <elver@google.com>, Marc Zyngier <maz@kernel.org>,
-	Oliver Upton <oupton@kernel.org>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Nicolas Schier <nsc@kernel.org>,
-	Mostafa Saleh <smostafa@google.com>,
-	Justin Stitt <justinstitt@google.com>, llvm@lists.linux.dev,
-	linux-hardening@vger.kernel.org, Fuad Tabba <fuad.tabba@linux.dev>,
-	Joey Gouly <joey.gouly@arm.com>,
-	Steffen Eiden <seiden@linux.ibm.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Zenghui Yu <yuzenghui@huawei.com>,
-	Mark Rutland <mark.rutland@arm.com>,
+	b=b8+nOYTKAK/JkzjfhxcEDf3kqRKVgwe7EBs//dhDWxbbxjY3w4+lj112Ovhp4wavZ
+	 cIzzLglcFdFyYa3b9rn2CsLIq+IyeH38wSJb7MRuwXtI1iPfFgu3MI/gBS19S1JAJu
+	 eBhQvgig48inZds3fS3yDJps/u83rHhtQuHUP6mDHx0Eiirs05NHwt5EKgCmuhFmBw
+	 tqX7XOKaS1DMUXfuAkzB2Gx/a/pCN+Hs1eHTNqP+AgKRFvAetGOxqyEN2X0CWdoiMm
+	 iKOOsBcHaFMTdthyU+xQfUfIreccVQPBoHhb4Yz4OWrd7LYzi81JhRLRr6XPEIANxf
+	 ZwqcBPbQBwxWw==
+Date: Sat, 19 Dec 2026 04:45:00 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: keyrings@vger.kernel.org
+Cc: linux-crypto@vger.kernel.org, linux-doc@vger.kernel.org,
+	linux-hardening@vger.kernel.org, linux-integrity@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
+	linux-security-module@vger.kernel.org,
+	Ahmad Fatoum <a.fatoum@pengutronix.de>,
+	Ard Biesheuvel <ardb@kernel.org>, David Gstir <david@sigma-star.at>,
+	David Howells <dhowells@redhat.com>,
+	Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
+	Eric Biggers <ebiggers@kernel.org>,
+	Eric Snowberg <eric.snowberg@oracle.com>,
 	"Gustavo A. R. Silva" <gustavoars@kernel.org>,
-	Andrey Konovalov <andreyknvl@gmail.com>,
-	Andrey Ryabinin <ryabinin.a.a@gmail.com>,
-	linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev,
-	linux-kernel@vger.kernel.org, kasan-dev@googlegroups.com,
-	linux-kbuild@vger.kernel.org
-Subject: Re: [PATCH] ubsan: Allow sanitizers to warn when UBSAN_TRAP is
- enabled
-Message-ID: <20261219000602.GB1622007@ax162>
-References: <20261217110524.2799846-1-kees@kernel.org>
+	Hannes Reinecke <hare@kernel.org>,
+	James Bottomley <James.Bottomley@hansenpartnership.com>,
+	James Morris <jmorris@namei.org>,
+	"Jason A. Donenfeld" <Jason@zx2c4.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>, Jonathan Corbet <corbet@lwn.net>,
+	Kees Cook <kees@kernel.org>, Matthew Garrett <matthewg@nvidia.com>,
+	Mimi Zohar <zohar@linux.ibm.com>, Paul Moore <paul@paul-moore.com>,
+	Peter Huewe <peterhuewe@gmx.de>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Roberto Sassu <roberto.sassu@huawei.com>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Sumit Garg <sumit.garg@kernel.org>
+Subject: Re: [PATCH v5 00/38] KEYS: trusted: Embedded TPMKey policy
+Message-ID: <ayXvrMMxuND785Ti@kernel.org>
+References: <20261217235106.2732079-1-jarkko@kernel.org>
+ <ayVjrI4vl73ewgq8@kernel.org>
 X-Mailing-List: linux-hardening@vger.kernel.org
 List-Id: <linux-hardening.vger.kernel.org>
 List-Post: <mailto:linux-hardening@vger.kernel.org>
@@ -80,79 +81,23 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261217110524.2799846-1-kees@kernel.org>
+In-Reply-To: <ayVjrI4vl73ewgq8@kernel.org>
 
-Hi Kees,
+On Fri, Dec 18, 2026 at 06:47:40PM +0200, Jarkko Sakkinen wrote:
+> On Fri, Dec 18, 2026 at 01:50:28AM +0200, Jarkko Sakkinen wrote:
+> > OVERVIEW
+> > ========
+> > ...
+> 
+> All the Sashiko issues have been fixed and overall things are more
+> polished but nothing really outstanding that would shift the big
+> picture.
 
-On Fri, Dec 18, 2026 at 10:13:01AM -0800, Kees Cook wrote:
-> UBSAN_TRAP applies to every enabled sanitizer. A kernel that wants
-> out-of-bounds array accesses to trap therefore has to either trap on
-> every other sanitizer too, or give up their warnings by disabling them.
-> Bit-shift overflows, for example, are often harmless, but are still
-> worth knowing about.
+I'll split this into two parts: the driver improvements part and the
+integrity part:
 
-I am just curious, is this something that people have actually
-requested? I find the position a little odd but I guess I can see the
-value in being able to treat some sanitizers as errors and others as
-warnings.
+- The driver part will start from v1.
+- The integrity part will hold and continue from v6 after the driver
+  part has been completed.
 
-I wonder if it would be better/more intuitive to add separate trapping
-symbols than ones that downgrade to warning. As it stands, this is sort
-of the equivalent of
-
-  -Wall -Werror -Wno-error=... -Wno-error=...
-
-to default to errors but turn certain diagnostics back into warnings,
-which seems like a riskier/less maintainable scheme vs.
-
-  -Wall -Werror=... -Werror=...
-
-Because then you could just recommend people turn on
-CONFIG_UBSAN_BOUNDS_TRAP than having to turn on CONFIG_UBSAN_TRAP then
-enable all the other WARN options for whatever other sanitizers they
-have enabled. I see it more like the global CONFIG_WERROR vs.
-CONFIG_DRM_WERROR. CONFIG_DRM_I915_WERROR, CONFIG_DRM_AMDGPU_WERROR,
-etc.
-
-If that does not work for some reason, it should probably be called out
-somewhere.
-
-> diff --git a/lib/Kconfig.ubsan b/lib/Kconfig.ubsan
-> index 1ecaae7064d2a..c36bd64d11687 100644
-> --- a/lib/Kconfig.ubsan
-> +++ b/lib/Kconfig.ubsan
-> @@ -35,6 +35,14 @@ config UBSAN_TRAP
->  	  out the details of a UBSAN violation. It makes the kernel log
->  	  output less useful for bug reports.
->  
-> +	  Sanitizers that should only warn can be chosen one by one with
-> +	  their UBSAN_*_WARN options.
-> +
-> +config UBSAN_WARN
-> +	def_bool !UBSAN_TRAP
-> +	help
-> +	  At least one sanitizer warns instead of trapping.
-> +
->  config CC_HAS_UBSAN_BOUNDS_STRICT
->  	def_bool $(cc-option,-fsanitize=bounds-strict)
->  	help
-> @@ -65,6 +73,16 @@ config UBSAN_BOUNDS
->  	  to the {str,mem}*cpy() family of functions (that is addressed
->  	  by CONFIG_FORTIFY_SOURCE).
->  
-> +config UBSAN_BOUNDS_WARN
-> +	bool "Warn about array index overflows instead of trapping"
-> +	depends on UBSAN_BOUNDS && UBSAN_TRAP
-
-All of the WARN symbols depend on UBSAN_TRAP. Placing them under an
-
-  if UBSAN_TRAP
-  ...
-  endif
-
-section would help clean that up, although I do realize that would
-change the order of the items (but maybe that's still okay?)
-
--- 
-Cheers,
-Nathan
+Br, Jarkko
