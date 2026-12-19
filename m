@@ -1,60 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797656838;
-	b=e1IJKwOEdzCEo67A+3nV+3CMUUY8cGNzj+iFJtaD8lPY131DLWw0noMe+uB/3Gbn9d+3
-	 HY73Of+fPIC+6gU6Lz9TiSfP/sDxiYDTL7y1QL1SmEbQqvqq/ktms56N5y4OYu/yKgUlZ
-	 zBGfHeXkBVp9udPK0ApAO5JoPPoFU3oJQwRt85bnFoc6dRBZzt5HNUBYI1Qb3lb1yLnfH
-	 mX6G0RrWT2LXBKzysnAgEALcrBbRD5GPBW+QB3vkM/peOOWg7HUWYSAcOgm+8tQwmmD+D
-	 XPd9bHCB00V6ihkQU5jFirZfzCs7epv1f6EygMzEEedflJDPafvUhzj7xVophG51rZQ==
+	t=1797657384;
+	b=Bwpc0xVj7lu1Hjnj+uFYV5Kvo42bBIQwhvMNCLnT/k/UWMILZiLV5w8WCHoEugadCU2T
+	 7tQnvaUXvBh76TSOR/CDwKMqpfNMRsdFosMMiq317t1V1ybDOtR8c5a4yKSnWJRcA0Jmb
+	 nbUwjGPEcvGCfVG1l/DxBWMghTOzDuYVHKJpXXnpekQoLRvsczhLgOTvN1gPdISJri+YZ
+	 JvkaJx8iFUrY0Ezqt2/JSvbu2jOsfVMa1hGfCv00pE1TQ/KpCol2AcSRXBUztz/IuRXIe
+	 cR1oVJN/mVEC6Obndx1WH/JvL/Bc3mHl1UfzG9EvkqJSCpYWzkiB4HSscfadGe8a6+w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797656838;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797657384;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=dPJ1SnSF9sWJQSwOdxWOBZKoiJZWGXdEcqhUNkSKEJU=;
-	b=Z7fVbRLY248gR2LkRz0EEeLYErZaYsUvwBX1mILVafBXXyK8xWaJlxWbHBUMNDYNqFCm
-	 rJwX4Jh2vJQncsKFR2ic7sLwC8AT/f3iBlWfhV27wED4y6vbcvJxNYrqqrp30JDBKW1mH
-	 4AFIADmM+SWO3tku6+F+FIVNtYZIFYXt0GbZbBcjFR8DCVVdAxnm2U2Kc7piVtl96QzRU
-	 zj07uSwaEMsML1tzi8Ai5xbaM6pR5wjgpyfJhXC1Y4u01Fsd8x5w07deDfosbvl9R5Iww
-	 MtX66XqHbU2/fT0Y/fS/V6/jrXZwH9jyvT9ow+KpegiDnSM+LPNyrxzWKHLEyfJjiSw==
+	bh=U93QqmPxOGUPsnDTWljul46m/ZKGPd8mi92O8VrE2Hw=;
+	b=qUitJxWNh6fGKKgmRuQidyb+Ls+yqkBfWCarl1ziHm9v2BD1rFfXg1wyAt/ghCvunibA
+	 /xZ4KfbD3NDt35UJK8DrGPbQoo2s9L15CIaldIK4Z6hV/EI5hkiJk8hKthLmPdIiNEB/r
+	 v4F39L0SC1DEHbA0b9N6ocN/I6XtLVDDikjdil8lxNZ0Ad5bIWQhpz0kEpwyBZBrSwQJW
+	 p64gwMvPkG1I+Nz+hGoO74+kyYWue41cv31fFceC1GOIumeDVHgFTYuwfpkM0iep0+lP+
+	 hk3dM0jJZNR1YILICRSqupOpDLrWqmV0d3QMVo4YlyBPSy/qByh/tZSZu90cGuITtzg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oA9z8kmj;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N8MR9MVY;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61821606A32F;
-	Sat, 19 Dec 2026 05:07:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D93A4606A32D;
+	Sat, 19 Dec 2026 05:16:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oA9z8kmj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3C6841F000DA;
-	Sat, 19 Dec 2026 05:07:18 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N8MR9MVY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 67F211F000D9;
+	Sat, 19 Dec 2026 05:16:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797656838;
-	bh=dPJ1SnSF9sWJQSwOdxWOBZKoiJZWGXdEcqhUNkSKEJU=;
+	s=k20260515; t=1797657384;
+	bh=U93QqmPxOGUPsnDTWljul46m/ZKGPd8mi92O8VrE2Hw=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=oA9z8kmjdZXtItIMUhb7MrN1B4J3LiPshXPrQ3PBOfGqoUfdNTQBrUqaVGxeGZ4u3
-	 4D5iXUMUyPVmXtqDgiYBg8877mydOHafiDz/B0sIisr2BPQkwufDTey6AgnpNDi2g8
-	 D9dyoZmRFZOnUFAy2hc48x+0Jearv7KaByd6XwBou8qAmuqUm4n9ozXirUt4uTyjk3
-	 b28XTezezwHLQZ3lklCFxRpoeo/uBF2XsSc5etVOoOuiaEr1mDoo/cx2h/7PzXoz6e
-	 EAIXrjPWnlhn/sb66t5pTioRC/BZZTTwkGcI+zv0dNiagnS05zFjW6pSdAeI1s9HNs
-	 /+MzN5facw7Ag==
-Date: Fri, 18 Dec 2026 21:07:17 -0800
+	b=N8MR9MVYpBu/mhW8ExqoAcX0+sOKqH0g9ANJrbRokeRaTfCoqkStiAnvk0F2dGyAL
+	 WD1p3tg9/TqS64gJ1F2Ma+Okx/4rmco4Ff09wicog9e3A7pVkjJl1P2FEtZyP6NBsM
+	 EBM6xxc2SGt9DLSmw9UROL5IifUdYUbvZldDgsdqczsdF75+fdLsHPh29W6fuStF1/
+	 c6w5SUIDCQk1Cfyp7kohiamfEusYHyNEPDFWqqPoYzQAKmsnI3lKa1uNQcLv2CWOko
+	 y90xCwr31b6Ne1g9H/zblao1+xM5ZS5rRFSkzTdSmX/M4zi3NriL4ShEnQPVyuBzYc
+	 1+nTnWV/ubbUw==
+Date: Fri, 18 Dec 2026 21:16:24 -0800
 From: Kees Cook <kees@kernel.org>
-To: Alejandro Colomar <alx+linux-hardening@kernel.org>
-Cc: Iurii Trukhin <yuri@trukhin.com>, Andy Whitcroft <apw@canonical.com>,
-	Joe Perches <joe@perches.com>,
+To: Chris Down <chris@chrisdown.name>
+Cc: Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>,
 	Andrew Morton <akpm@linux-foundation.org>,
-	"Gustavo A. R. Silva" <gustavoars@kernel.org>,
-	linux-hardening@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] checkpatch: add vmalloc() and vzalloc() to alloc with
- multiplies check
-Message-ID: <1797635978.cc36d8dbe7a19915@kernel.org>
-References: <CAOx7e9K707oLMN94TC=FBBZYKnwACsN-8mDVjsL+N+BBCmWTOA@mail.gmail.com>
- <atXD1bP8NqDfnaoE@debian>
- <CAOx7e9J=HPvJem1fcD6coi=wQeBLUzsGiuAyLWToq0y3aqeh0w@mail.gmail.com>
- <1797502807.108f731726a44d81@kernel.org>
- <ayWU1aq4Bd9K5I50@devuan>
+	Hao Li <hao.li@linux.dev>, Christoph Lameter <cl@gentwo.org>,
+	David Rientjes <rientjes@google.com>,
+	Roman Gushchin <roman.gushchin@linux.dev>,
+	Marco Elver <elver@google.com>,
+	GONG Ruiqi <gongruiqi@huaweicloud.com>,
+	Jonathan Corbet <corbet@lwn.net>, linux-mm@kvack.org,
+	linux-hardening@vger.kernel.org, linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org, kernel-team@meta.com,
+	sashiko-bot@kernel.org
+Subject: Re: [PATCH v4 0/6] mm/slab: Support selecting slab hardening
+ features at boot
+Message-ID: <1797516472.c1ceb80ee97ecc9c@kernel.org>
+References: <cover.1796415960.git.chris@chrisdown.name>
 X-Mailing-List: linux-hardening@vger.kernel.org
 List-Id: <linux-hardening.vger.kernel.org>
 List-Post: <mailto:linux-hardening@vger.kernel.org>
@@ -66,19 +68,41 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <ayWU1aq4Bd9K5I50@devuan>
+In-Reply-To: <cover.1796415960.git.chris@chrisdown.name>
 
-On Fri, Dec 18, 2026 at 09:20:50PM +0100, Alejandro Colomar wrote:
-> Yes, the current kmalloc_objs() uses typeof() internally, but is that
-> something we really want?
+On Sun, Dec 06, 2026 at 07:09:13PM -0800, Chris Down wrote:
+> - Replace slab_buckets= and kmalloc_partition= with a single
+>   slab_hardening=, which takes "on" and "off" for everything it
+>   controls, and [no]buckets and [no]partition for each feature (Harry,
+>   Marco).
+> - Always build the buckets code and have CONFIG_SLAB_BUCKETS only set
+>   the default, so that kernels built without it can still enable the
+>   buckets at boot (Vlastimil, Harry). kmem_buckets_create() now returns
+>   NULL instead of ZERO_SIZE_PTR on those kernels when the buckets are
+>   off.
 
-I think so, yes. :) You're right that typeof(*p) is more explicit, but
-what makes these helpers work is that they're easy to use. I know you're
-not a fan of how things aren't as robust as possible, but changing this
-just isn't something I think we want the churn for. What we have now is
-flexible, and I think that quality is more important here.
+Sorry, I said I'd go look at v3, and then didn't. This is even nicer: both
+flags are __ro_after_init, they're only looked at when the caches are made,
+and nothing is added to an allocation. That's all I was after, so there's
+no need for a static branch.
+
+Reviewed-by: Kees Cook <kees@kernel.org>
+
+And with the buckets always built, my kmemdup_nul() ones[1] shouldn't need
+an #ifdef any more.
+
+And a reminder note for myself: my skb bucket series[2] still
+looks at CONFIG_SLAB_BUCKETS, to skip its KUnit tests, and to do
+nothing in kmem_buckets_destroy(). On top of yours, it has to go by
+slab_buckets_enabled and by the NULL instead. I'll fix that up on my end.
+
+Thanks for continuing to work on this; I'm glad to have this all built
+in now.
 
 -Kees
+
+[1] https://lore.kernel.org/all/20260521124026.work.036-kees@kernel.org/
+[2] https://lore.kernel.org/all/20261006092030.got.500-kees@kernel.org/
 
 -- 
 Kees Cook
