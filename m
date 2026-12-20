@@ -1,80 +1,131 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797774916;
-	b=wXdoMy9hJu2fNnV/iuEobeBrLCvDJpxnR32YMcBP6pFVwCHW/QX4aDWh+8+4V4jnzmww
-	 RRRb1vSj3z4krCHml257AZf77D4YokQ4XUH9WM0frqZDnf3vzYgjB3usztwWENpUN68s/
-	 U1nSMW6rZ69qIc8trXH5STxZ8O4mzCQzTw7M28hqlURN5MXFpn6fEnBSYxgpUxr5/xsaL
-	 ypxO2rhxT2ZKtbPOaqJYCKgk11lPJEcFkmmqVcIUrcTou6vDKMuyCWjYNXmaK69pswySX
-	 wgEaSSzfZ3Q8Hhl6NQV9pJc2JhR7nA4oZAjOiTF3Q10wMrinOF/S2ER7AKxNSpxV26Q==
+	t=1797782777;
+	b=uo1Pv6yhckRQaw+4yugDyPRydrHJ1Ra1Pd6UKGA2uHdTGtQtSpzzRcrBHWuX7RcgfPIT
+	 GOo6OliQpWDMICfFhLT/n0Cu8TujkrO+Ua3+ZG3rMa/LiIpecpkPHvqfGVQXbRHvJO0nx
+	 jhbWVkaItzBvFMOXh/UjiwSTUtoxPev3FsPL/GlIh6/IWB0I644dqIvhu9fsF4ly8tR0j
+	 MCZCUhfO6cQjU6f4BpQcDp6OrEWvXhPzlt1qcP06Xf2T5C4/JXHd8oJYQUiDbqtf5FOYf
+	 YSZKmQO/koSE0mwyPxUuTrCFuh44crqvci2CKR21mLgJPiG3dY23TDUfR2wBbC+QwKg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797774916;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=rc6LkCsvWEutRGeRI2NcPyZEW7iUqqqo8x+tzCi/vUE=;
-	b=IwTWHWjztglwMn3Yk0cFIrPb2P0RWclyGP6SeChIZVXr0DvdldJB0A4PaTvHm/UEHnQa
-	 K1J/HYJLPz1FHqW/ckGfWeyYgnTLMP6Hfxy654NL5c1EjrpJ4Wj35I0LtXUYB4JbFtHgA
-	 HA4ZXogK+oJTuoia0jcCx9di6D9XzS0yGI/Vr1NCmKIp66wJBd5W8xCuz8ZCPdfOAD6l9
-	 tHCBj4w8Xq0k4usmAh9CBS5/GtHMqZZUOCzlppdbBsiAnUfBOOEn3PH23G6yA8/X5NZq8
-	 +lylg+VkWIeKnPJE4mczfKLX+4u/8iRrNIzG4ewOiT2FEN5BT/TZT9aTKJ9MehaAszw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797782777;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To:User-Agent;
+	bh=PYjZMC/foKP+FBeM34ABs9aonOhtqNcc5LR3zr0/sVg=;
+	b=K8xB5VOIvVOjjr4+g6uoRj7J8YWC0xl7vb46qmr9M9zbjGOjeUALc36a02mMm3gUZxiE
+	 4Kxpn6f7sUDS/ldevQ/WvHT6Kfm2/E4idCBP9rIMk9flX0u3yVQKh1iX23UXSHeMG+ssm
+	 u1rtnNjcAklHsgMhaHeLZgSQK1TQd9IWyuzRjF4xLLtCnXAzK1WACDS3Ln6nnwGfIkoHB
+	 BNjkdrpyi74+a0TRvL0JjXDCwfYPj5kVxXO5pHxbknv8v5L4qoodWPs5/7nAVBckiI8af
+	 xjBGJVh05B4w7R9H3/fJh0ZNwjxlA/HdLKZ/ZVZNcHwoD2E2rUKLAX5ZBZhRxuQh41A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FiUEb3rg;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=chrisdown.name;
+	spf=pass smtp.mailfrom=chrisdown.name;
+	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=GydHCw82;
+	arc=none smtp.remote-ip=209.85.128.51
+Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id B895E606A31A;
-	Sun, 20 Dec 2026 13:55:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EDD1C606A332
+	for <linux-hardening@vger.kernel.org>; Sun, 20 Dec 2026 16:06:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EDD1C606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FiUEb3rg
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 0A98A1F000D9;
-	Sun, 20 Dec 2026 13:55:16 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797774916;
-	bh=rc6LkCsvWEutRGeRI2NcPyZEW7iUqqqo8x+tzCi/vUE=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=FiUEb3rgMbEdeLthKKCx7QvucWfjBlTA5xaKzwhPL1eK1fdsD8d0Vl6PFQJdYXzkM
-	 IoOkd9iU+kGmk6Fvmx2+a/nnlZRr5OP3RBibg5z5uccGg/doIZGaHkfJHoDxUpHVgI
-	 Lb9NPhixyTPCntxoGxXXi4V7AK4RnUJgGk+Seo9sMAmIQYbSJEQwZ0MWBXf4mMhX+f
-	 22pJaVPAkVIh4hWNKcfdffMiNs7qSoPA8ivGoMwHtOrB8R7gBG38nuf45Xbk3VfzBo
-	 bcU6Z0qR1T4W0bdtaPhAERmLkfsSpUDDm6bgdByQAu0IDubW7nhN4NkknmsLPUPqSm
-	 u5wDf3JBEEpTw==
-Date: Sun, 20 Dec 2026 15:55:12 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: keyrings@vger.kernel.org
-Cc: linux-crypto@vger.kernel.org, linux-hardening@vger.kernel.org,
-	linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linuxppc-dev@lists.ozlabs.org,
-	linux-security-module@vger.kernel.org,
-	Ard Biesheuvel <ardb@kernel.org>,
-	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
-	David Howells <dhowells@redhat.com>,
-	Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
-	Eric Biggers <ebiggers@kernel.org>,
-	Eric Snowberg <eric.snowberg@oracle.com>,
-	"Gustavo A. R. Silva" <gustavoars@kernel.org>,
-	James Bottomley <James.Bottomley@hansenpartnership.com>,
-	James Morris <jmorris@namei.org>,
-	Jasob Gunthorpe <jason.gunthorpe@obsidianresearch.com>,
-	"Jason A. Donenfeld" <Jason@zx2c4.com>,
-	Jason Gunthorpe <jgg@ziepe.ca>, Kees Cook <kees@kernel.org>,
-	Madhavan Srinivasan <maddy@linux.ibm.com>,
-	Michael Ellerman <mpe@ellerman.id.au>,
-	Mimi Zohar <zohar@linux.ibm.com>,
-	Nicholas Piggin <npiggin@gmail.com>,
-	Paul Moore <paul@paul-moore.com>,
-	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
-	Roberto Sassu <roberto.sassu@huawei.com>,
+	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=GydHCw82
+Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bc287e4799so35464485e9.3
+        for <linux-hardening@vger.kernel.org>; Sun, 20 Dec 2026 08:06:16 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=chrisdown.name; s=google; t=1797782775; x=1798387575; darn=vger.kernel.org;
+        h=user-agent:in-reply-to:content-disposition:content-type
+         :mime-version:references:message-id:subject:cc:to:from:date:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=PYjZMC/foKP+FBeM34ABs9aonOhtqNcc5LR3zr0/sVg=;
+        b=GydHCw82YDNi73P8CQ5Vg6M1vuqszKCD1iEVNTDPk1F+CJpTJ0XYq7a67qBTMeoHQH
+         1e3AKNcG/TI2ucqTAUbOZFAdiiD0xRUzM58lByOJHvwwxq+FKIhTHHzJi7vFqgaRCx11
+         rXOBehiayG1IknIMUVR9PZO+qadc9B+8jd7lE=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797782775; x=1798387575;
+        h=user-agent:in-reply-to:content-disposition:content-type
+         :mime-version:references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=PYjZMC/foKP+FBeM34ABs9aonOhtqNcc5LR3zr0/sVg=;
+        b=127eRdKIivOLNOqYlb5aXNyiUwNIacwiVVy3xocmAUAVALbfqKvrjrDyE/OW6kICxa
+         fvS1SQP4m0yT0sACOWUYg6Ep/vk5J1edzIsBXrj91sd0LVPSzVp+hr6LF7jKSVSC8yoh
+         xeyzYN5PBktPKWV8XJIjzK58eOpdEEvpECeLMLP10GH5vfAaaFTKl7i0BF4LA+6FCRGG
+         lXEdZMSqo0SPm9NydiWPbNYTPzpBhkKJx0CNUY0Uzjl7yZV+Nf4nr2p26AoPq6J0SSMN
+         3UNjbzWWz/wRDX6NwLsxqCfU90EK79FyWFCV0u69673R/Yk7vvZjLNdM8KYcbEUgeoai
+         27Bw==
+X-Forwarded-Encrypted: i=1; AL+hErEjVyL6HwKEa4njGQDb7ulFAOm5O8e1HAxUu6VmN6OfaVDKGsHb5pLEYZ4ba4zcJWrGb9rHFOKDxiknlMXbBD8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEDWZEe4ullqW2CaRq9o2Rs+1/+LW2DSquRFIsx7n1n0zC53Vw3
+	Hsp4WPeW0pphEnss73X7wE7dhdgiHCdJXUQJVbwBlqsjZeWN+25Mhhp/jQVgAk12+NY=
+X-Gm-Gg: AZFdTZcitNDeyL/G+4PS+t8+0RsvLHxIZs2wi14PCgr8iFNX4NEj5qufdPU1JCpWY3Z
+	orLOD8fM9+eu/pmk5B9YnbKZFgVSf75eyd/j094QSXWUUyMGjN8ATB6DpUVFHKEMR5UWMXAkjDA
+	celWO/eHTNNQcbpu1I71pM05mEytjIZpvR/VMZpCHlwL+uQZs/bqPUmC+PA6JcB6YdXe1NrAOb4
+	4psrw+XSXLu3VnomcQcqbMmvvKVuT3KObGZYTNSgAjiexjy+ZNsEb9NWwYoc2dvqBrlXy/Fycvq
+	wG9dAOh8k+0IvlxLryh+YLCThl4g5XaihLZ5ynPw53WhgXmE1K7tcVKjhdE5yT+2TTfaYG2dSIF
+	zTf54oc/pEFNZ2p4J/TqnlirS3UB/7qjH6swHupA+Z7uWgsSJxh2/GvKWvvWgTH41sH/0vBdfHC
+	jtNNN513Q0mUuulu2z/2a2tIZXxhsGfY90Ev3CBhN4LCK1Bs7U4kPngkb8GiRsTNxA2uwrtEoBs
+	S0GLBbWneqmOEvwVygnQbM8UHdnVL81kp70F6OOieH3tYgqfIkndLUdD2KuHV68DGzEdhLX17hw
+	Czu+P3L/D6e2y1QuWMuW3L055BFaE0go0Def6ePMeEkrqtIwFCBCt0qoqh4bcDQ9iszIGFK9H2a
+	InqL6U6cVCyMN6gXFUWOcbE4FDFIGd6+Sdm6uk6YXBZJIE8ips728qNAFsWhNFR/Z8GC/LOlL6y
+	xZcFLtreLtIIUDV4rgckn/SEnysEvFrasJLgz1SOoa996crGue4qYmaJpGadUdNEHsgY0nNgxPm
+	iH52uiiOdOBQl/u+3SZ4cCpq3Dw4OfTOb6X/oL8XNF/BE53yDBuwggOE5zXa81LfA==
+X-Received: by 2002:a05:600c:4e91:b0:4bd:bf11:c3cf with SMTP id 5b1f17b1804b1-4bdbf11cab5mr28171825e9.16.1797782774562;
+        Sun, 20 Dec 2026 08:06:14 -0800 (PST)
+Received: from chrisdown.name (82-69-42-66.dsl.in-addr.zen.co.uk. [82.69.42.66])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb1056841sm117593885e9.13.2026.12.20.08.06.11
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 20 Dec 2026 08:06:13 -0800 (PST)
+Date: Sun, 20 Dec 2026 08:06:10 -0800
+From: Chris Down <chris@chrisdown.name>
+To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+Cc: Andrew Morton <akpm@linux-foundation.org>,
+	"Liam R. Howlett" <liam@infradead.org>, Jeff Xu <jeffxu@google.com>,
+	David Hildenbrand <david@kernel.org>,
+	Vlastimil Babka <vbabka@kernel.org>, Jann Horn <jannh@google.com>,
+	Pedro Falcato <pfalcato@suse.de>, Mike Rapoport <rppt@kernel.org>,
+	Suren Baghdasaryan <surenb@google.com>,
+	Michal Hocko <mhocko@suse.com>, Kees Cook <kees@kernel.org>,
+	Andrey Vagin <avagin@gmail.com>,
+	Alexander Mikhalitsyn <alexander@mihalicyn.com>,
+	Shuah Khan <shuah@kernel.org>, Oleg Nesterov <oleg@redhat.com>,
+	Masami Hiramatsu <mhiramat@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>, Jiri Olsa <jolsa@kernel.org>,
+	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	"H. Peter Anvin" <hpa@zytor.com>, Andy Lutomirski <luto@kernel.org>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
+	Huacai Chen <chenhuacai@kernel.org>,
+	WANG Xuerui <kernel@xen0n.name>, Paul Walmsley <pjw@kernel.org>,
+	Palmer Dabbelt <palmer@dabbelt.com>,
+	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Vasily Gorbik <gor@linux.ibm.com>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Sven Schnelle <svens@linux.ibm.com>,
+	Vincenzo Frascino <vincenzo.frascino@arm.com>,
+	Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>,
 	"Serge E. Hallyn" <serge@hallyn.com>,
-	Shrikanth Hegde <sshegde@linux.ibm.com>,
-	Stefan Berger <stefanb@linux.vnet.ibm.com>,
-	Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
-Subject: Re: [PATCH v2 02/25] tpm: vtpm_proxy: Honor O_NONBLOCK on reads
-Message-ID: <ayfeQLbAzidyTY5q@kernel.org>
-References: <20261220023749.2382873-1-jarkko@kernel.org>
- <20261220023749.2382873-3-jarkko@kernel.org>
- <ayezc_NFWte7eKo7@kernel.org>
- <aye0UlSQioaDdTaC@kernel.org>
+	Jonathan Corbet <corbet@lwn.net>,
+	Randy Dunlap <rdunlap@infradead.org>, linux-mm@kvack.org,
+	linux-hardening@vger.kernel.org, linux-kselftest@vger.kernel.org,
+	linux-doc@vger.kernel.org, linux-security-module@vger.kernel.org,
+	linux-trace-kernel@vger.kernel.org, x86@kernel.org,
+	linux-arm-kernel@lists.infradead.org, loongarch@lists.linux.dev,
+	linux-riscv@lists.infradead.org, linux-s390@vger.kernel.org,
+	linux-kernel@vger.kernel.org, kernel-team@meta.com,
+	sashiko-bot@kernel.org, Jiri Olsa <olsajiri@gmail.com>
+Subject: Re: [PATCH v4 0/4] mseal sysmap: Choose system mapping sealing at
+ boot
+Message-ID: <ayf88sLKTwsm7NuD@chrisdown.name>
+References: <cover.1796862702.git.chris@chrisdown.name>
+ <axrTVeU4vOf4hM33@gremlin>
 X-Mailing-List: linux-hardening@vger.kernel.org
 List-Id: <linux-hardening.vger.kernel.org>
 List-Post: <mailto:linux-hardening@vger.kernel.org>
@@ -86,55 +137,23 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <aye0UlSQioaDdTaC@kernel.org>
+In-Reply-To: <axrTVeU4vOf4hM33@gremlin>
+User-Agent: Mutt/2.5 (7c45efdf) (2026-12-19)
 
-On Sun, Dec 20, 2026 at 12:56:22PM +0200, Jarkko Sakkinen wrote:
-> On Sun, Dec 20, 2026 at 12:52:39PM +0200, Jarkko Sakkinen wrote:
-> > On Sun, Dec 20, 2026 at 04:37:25AM +0200, Jarkko Sakkinen wrote:
-> > > From: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
-> > > 
-> > > vtpm_proxy_fops_read() waits for a TPM command even when the emulator
-> > > sets O_NONBLOCK. If two readers wake up for the same command, the
-> > > second can return zero bytes because the first already cleared req_len.
-> > > 
-> > > Check req_len under buf_lock. If no command is available, return
-> > > -EAGAIN for O_NONBLOCK. Otherwise, wait and check req_len again after
-> > > acquiring buf_lock.
-> > > 
-> > > The wait condition and the status callback run without buf_lock. Use
-> > > atomic bit operations for the flags and pair the lockless reads of the
-> > > request and response lengths with WRITE_ONCE().
-> > > 
-> > > Fixes: 6f99612e2500 ("tpm: Proxy driver for supporting multiple emulated TPMs")
-> > > Signed-off-by: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
-> > 
-> > I'll drop the two tpm_vtpm_proxy patches from this series, and
-> > make a dedicated series for it.
-> > 
-> > I have more improvements for it and it is not interesting for
-> > the integrity features.
-> > 
-> > It's main use case is e.g. SoC's in FPGA R&D/preproduction; or
-> > where I've seen it being used.  However, it lacks the main
-> > feature for this use case, which would be boot time deployment,
-> > which it existentially must have.
-> > 
-> > With FPGA given extra slow init and constant triggering have
-> > devastating effect too. It's like if on ASIC we get the init
-> > to 50 ms then on FPGA it will be 1000 ms.
-> 
-> This thought came up after I got "ASIC versions" init from
-> 1000 ms down to 50 ms, which is already much more acceptable.
-> It was quite horrible to work on a RISC-V SoC on FPGA with
-> the current driver few years ago.
+Hi Lorenzo,
 
-So to put other words: I know it can be useful when you need it
-so let's fix it:
+Thanks for the review!
 
-1. Performance and availability stuff that I'm working on now.
-2. Boot-time static executable payload.  We'll see when.
+Lorenzo Stoakes (ARM) writes:
+>Andrew? :) I don't see anything on-list about this, so presumably an off-list
+>request.
 
-Second is a sudoku of options but it can't be as tricky as SGX
-at least. I try a bunch of approaches at one point. 
+Yes, that one was off-list, sorry for the confusion.
 
-Br, Jarkko
+>Can we not just have that change be part of this series?
+
+Sure, I'll put the move back in for v5.
+
+Thanks!
+
+Chris
