@@ -1,131 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797782792;
-	b=I7e2ATLUv1kkX5cqG6pESTCGeE8oOON394NUii5I6WgALX/rt2Tf1RpHlG8p42ZdzDcQ
-	 YC7bhjsO/SllCRknf5Gr+orIKvPgJi5B1FqCDUMysQNPrM8f6/jePq2lI61KU2V11TH5e
-	 5BmTW7EHn8BFz0pMsjVSBdo5mELr7G7rq+/NzBZyvVGbAQwRRSHNcWG3o3V1cTYC+JOEO
-	 VgWivjWuHqvROHQS6bQt+FRp3XCh9ESeeg2opFZ/52yTplOs4rg3gbCUsY1U78Ul7xHRo
-	 AAVzR5TZuTbyOzdLcntWgCTpKtEB/cHIexLTIjzG0gO/hgT/FyEdX1nGNw/YumhATiQ==
+	t=1797786044;
+	b=2xbm30CeOXMWj+oW6bNh8jXU1AbHWREiHOKxJ6zOny3GErPvXmmHvAP+7KQKfcQvC2bH
+	 g1hzic11nVXI0LgO72QNDfaXSARW8Iebv/XWWHzHXnwkFdBp64E3QUEZMmk3bIpOy2Rja
+	 A0FECs7z7riPWvlVvSWp7Yfj8M620pggfUlAQJHh8SkBZimvjb0Zh51AexhOFXmllng4Q
+	 /c19kqO94KrjPdusGIj+A9A+ySaSL4BJRYsXZY5+EUx3Uboz7fGHBkD6u0gIQhZTlnLgJ
+	 ZDCDE0Z2MvIuKuf8+j+kAU/z1/d9reqkAV8vs/jP5+2Hx/Kb6Gux3eLUwyJ79/mjn9w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797782792;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To:User-Agent;
-	bh=MQ4qPm6QKP96+ivZm6BY6c6NEnFJ1Ac/l+N+FDkwCkY=;
-	b=l00G5Rp2BcAmMQNvugLX0sYBNIE7hBnJys7LlePCTbY0VjyXzi6RfwJaPQsCzZc8DDtg
-	 pltOTuWQLhisPUUqdCbs/rdqLPUZDKu2HKJD+KbWIo7kiSfQ1Vi2BAt8zYuoH+OGJcF5h
-	 l+/wwsPjeC5ayu+I6EE/4XKblBGF3t15lHI/CXFZcQD6Yzfqq0+4AT7/bbB/rbOEgpfQc
-	 rSyxtsayOSCYRPERWJZI9bqJhwJA1c8sG7IoGY6ULVGq0/uAvn4bAFtjP62vW51KUGIpU
-	 GjPxSHz4H34yCR3/AtS7+7OymSCVSd87zQJHNXvJpxeD3OR3Pwm51aQKbiygxt6KfPA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797786044;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=9QyaD06uvQWI+ED3rXw/U7O1FruwdAlYHbXV2NUfkxE=;
+	b=hAnFqB8h/AkJvKjMmgNhVeKVvMWltaFLv1AcTop6pv7T3eVnRngtKtEvwzv09qX5K8un
+	 Yu0EnAL2YLg3QtnMCW4L9H2cvupFllsuTj8J9O6JPyNtsPGxFMqCXY95SeXwrSsFlWgxo
+	 QVx+Mq2QoVZYi0s0TtF0A0QSbV5hfh7u91RCZY8EKPsDvVxZT8VoeYx9kmX+X5zYFyiCA
+	 RYnrRq3AW9g4KBcTP+W7r5vtkhLPqJIleUKepd8ZTLMABK9OEOu5u2YG+ghyStdP34a5x
+	 RuGP6PIeRV+hp8J+mq5lDslOYf3SYX0HOUHCWfA8KGZj3CtcCswuvtAV0psZGeA/qzw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chrisdown.name;
-	spf=pass smtp.mailfrom=chrisdown.name;
-	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=eZEhvzse;
-	arc=none smtp.remote-ip=209.85.128.44
-Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Sjmn3Slm;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74DBD606A32F
-	for <linux-hardening@vger.kernel.org>; Sun, 20 Dec 2026 16:06:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 74DBD606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7328C606A31A;
+	Sun, 20 Dec 2026 17:00:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=eZEhvzse
-Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4bd92ae9808so26448975e9.0
-        for <linux-hardening@vger.kernel.org>; Sun, 20 Dec 2026 08:06:32 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chrisdown.name; s=google; t=1797782791; x=1798387591; darn=vger.kernel.org;
-        h=user-agent:in-reply-to:content-disposition:content-type
-         :mime-version:references:message-id:subject:cc:to:from:date:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=MQ4qPm6QKP96+ivZm6BY6c6NEnFJ1Ac/l+N+FDkwCkY=;
-        b=eZEhvzse4VfPQlqaHq32tWFgdE3d9dRoXPibTPzt9qPhTmbOtSAVRwC2BNJDQZ65ge
-         32shf8kHVZg+wck+UKqvXP34NBqlPiAfxch6S1CnfFiaNdQHcFIqT3t6vgiwWrbX4EtO
-         dRFn7UTixRJd4B1x9BUX6uJxN469xbxHZ8mzU=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797782791; x=1798387591;
-        h=user-agent:in-reply-to:content-disposition:content-type
-         :mime-version:references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=MQ4qPm6QKP96+ivZm6BY6c6NEnFJ1Ac/l+N+FDkwCkY=;
-        b=yLTR8B0u9ycXOrBVoJKzbGIHr3iGB3zgH/IkS8AAulf13IrWmzywbqI3HUxENqDIcq
-         mVJ5coPJaE/G2cUrrpdHZT/jFU4cUklodIA0mijGZUVATryakIDKJQx3qoR1oU84+CqE
-         GUyHsernbqwpavCKV/eNGtMEnvw3kw6X/67XpP+tbpsR1Assg36dp6JfHczDBcxPaYW4
-         PRktkpOpP0AUAvtV7bskZtll++fLjYBWdwKXRbURXAmlp89aTwXMwbwAE9MI+c0gvhQk
-         L0LOJ0Mx2bGgrqP0CegsOLj7FppTV+RpAKN+TqgosITx8kLJGUOQBc4C03b5Em8dps2j
-         qZNg==
-X-Forwarded-Encrypted: i=1; AL+hErFxUzoHV88DlPb246MXNKsrlsvjY1pxSr8zp+JCyySjOmknLkTde+CBJ8Ms6cyV5aZaB5MG5vhgjDIpId5qCPo=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHDc2qWmMdnibK6aqEYXc9rTG52Ks1G5D022edadeMgPvheGhK3
-	4emRuuIkYqQ9mwPGoFDmlOsfihdaKLdaa82OWvXmFdAMQmV+WhrPCnSakI46U1l+fws=
-X-Gm-Gg: AZFdTZfJxqx3oCCpLXhg4GAn0oQhvsUyTpSKFljH3W4QyrBm1p6WPGMn0tPEDW3Twwf
-	02xiyZehoYybfO4XsIm9Bg6s13+rW1+VOk3q+XHoaf0iEEmAZsk6vDfwUG5YUuPa8NEE6Gy7DN5
-	8hEJj0+RcVZM9iQrrcNi7MRlcmXCC93gO0+IKkufUdtVK74NBLXOisNi37cKVpU/5+ZhKrpFo6T
-	q3OraVcNl4tQ/X92GjL1HyPSF+ru0hSUyoMtvdyRACvNbmZIJAz2Yv/a6ODoH5G27oaqQ9F/yfo
-	gPsn9i7I+rOP2LEVLR26gioAZ5nTEZvH67COSIRBu9f0z1Hk2TI/gWrhoXSQsq1TiZ8hVKIozHa
-	qID/hNqo10HSEKwSEklHWmfuezvGT5Td5p30ecnFYSwuQqav1rxkbYzVPQ9SRA0DDUU71KIi4BC
-	zhuu2bgDAsvsg8/BlJXtOmdnwaWR/MUxHtLwbipKNcS+rsndJEQUtozVh1zCWQs/C8liknWgGLi
-	v4/ckYeT87K1/atvYszvBsHn8qpIzH5XKr68eC5LwiOcxpZOwDNS49u1kfW0W/qszT8bq/vUWLK
-	56KDJMzgJbgZN5BRiRN9uWB3SLYpBGAFq7GDRp2nalw9sUJKj8Jqh121FrYjER3JhFa/japl0xI
-	y7anPaaoqRSG4HKFbSJCwT4nw/KbgD+xzfqdCjUeht8ns2iXLuxJnC072e0vjY3E0nJ3uQkGicB
-	lPoaacKHa3a6Af8y1udWuoE7y+2kPfn3AscJhn/07IQgNqGbNBVQnTuRvO29sBz6uLzPjBNAu2W
-	XXPaSsawtbob36LmQ/WO4hZ4It4uoybUUT9RZsQ2zY=
-X-Received: by 2002:a05:600c:6290:b0:4bd:8917:2e1f with SMTP id 5b1f17b1804b1-4bdb28c28e4mr82823415e9.22.1797782790704;
-        Sun, 20 Dec 2026 08:06:30 -0800 (PST)
-Received: from chrisdown.name (82-69-42-66.dsl.in-addr.zen.co.uk. [82.69.42.66])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eee1419c5dsm11897858f8f.26.2026.12.20.08.06.28
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 20 Dec 2026 08:06:30 -0800 (PST)
-Date: Sun, 20 Dec 2026 08:06:27 -0800
-From: Chris Down <chris@chrisdown.name>
-To: Andrei Vagin <avagin@gmail.com>
-Cc: Andrew Morton <akpm@linux-foundation.org>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Lorenzo Stoakes <ljs@kernel.org>, Jeff Xu <jeffxu@google.com>,
-	David Hildenbrand <david@kernel.org>,
-	Vlastimil Babka <vbabka@kernel.org>, Jann Horn <jannh@google.com>,
-	Pedro Falcato <pfalcato@suse.de>, Mike Rapoport <rppt@kernel.org>,
-	Suren Baghdasaryan <surenb@google.com>,
-	Michal Hocko <mhocko@suse.com>, Kees Cook <kees@kernel.org>,
-	Alexander Mikhalitsyn <alexander@mihalicyn.com>,
-	Shuah Khan <shuah@kernel.org>, Oleg Nesterov <oleg@redhat.com>,
-	Masami Hiramatsu <mhiramat@kernel.org>,
-	Peter Zijlstra <peterz@infradead.org>, Jiri Olsa <jolsa@kernel.org>,
-	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
-	Borislav Petkov <bp@alien8.de>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	"H. Peter Anvin" <hpa@zytor.com>, Andy Lutomirski <luto@kernel.org>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
-	Huacai Chen <chenhuacai@kernel.org>,
-	WANG Xuerui <kernel@xen0n.name>, Paul Walmsley <pjw@kernel.org>,
-	Palmer Dabbelt <palmer@dabbelt.com>,
-	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
-	Heiko Carstens <hca@linux.ibm.com>,
-	Vasily Gorbik <gor@linux.ibm.com>,
-	Alexander Gordeev <agordeev@linux.ibm.com>,
-	Christian Borntraeger <borntraeger@linux.ibm.com>,
-	Sven Schnelle <svens@linux.ibm.com>,
-	Vincenzo Frascino <vincenzo.frascino@arm.com>,
-	Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Randy Dunlap <rdunlap@infradead.org>, linux-mm@kvack.org,
-	linux-hardening@vger.kernel.org, linux-kselftest@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-security-module@vger.kernel.org,
-	linux-trace-kernel@vger.kernel.org, x86@kernel.org,
-	linux-arm-kernel@lists.infradead.org, loongarch@lists.linux.dev,
-	linux-riscv@lists.infradead.org, linux-s390@vger.kernel.org,
-	linux-kernel@vger.kernel.org, kernel-team@meta.com,
-	sashiko-bot@kernel.org, Jiri Olsa <olsajiri@gmail.com>
-Subject: Re: [PATCH v4 4/4] mm/mseal: add no_mseal_sys_mappings boot parameter
-Message-ID: <ayf9A_FuQW7nn3Lc@chrisdown.name>
-References: <cover.1796862702.git.chris@chrisdown.name>
- <ac6cca360e06ffbe462ea94e26b8acd32bcef4e1.1796862702.git.chris@chrisdown.name>
- <CANaxB-wLb6LLNz6rhTRVdr6bSVCNX6uxfyzsydOqyQ_MA-jLMA@mail.gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Sjmn3Slm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7AE4A1F000D9;
+	Sun, 20 Dec 2026 17:00:42 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797786044;
+	bh=9QyaD06uvQWI+ED3rXw/U7O1FruwdAlYHbXV2NUfkxE=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Sjmn3SlmENjLzV7pMvuFHfJz6V3TbR/k0+/17bwfCToxWSL6iV0NYYT8wijVIsYro
+	 YEsby2MtiIP9dsSB+bxpwU4spjg+W13VHd1UdaxjDL+7+wht2wUYS64/SY0kgW5sVz
+	 WFTQ+iZvd+/XmpSXyEORJvbmDRYelqvTXoYRslEh8Kqfk4yUvfu7EbNsg94B7zN7aV
+	 jl+YZ8fWvUFPpjopQduVjkpoz4QdgBfQktJLakDDj9sFnaiGB3/7G6WWJ+38ZMzAX8
+	 MQiDK4QMruuXuOVBQcvljyaaFvU+tp0hqgriaot+KHvF0cVHg9t/LTsNn0IwsVYa5E
+	 PNsJ9d5X2H+Ww==
+Date: Sun, 20 Dec 2026 18:00:39 +0100
+From: Alejandro Colomar <alx+linux-hardening@kernel.org>
+To: Andy Shevchenko <andriy.shevchenko@intel.com>, 
+	Chris Li <sparse@chrisli.org>, linux-sparse@vger.kernel.org
+Cc: Alejandro Colomar <alx@kernel.org>, Kees Cook <kees@kernel.org>, 
+	linux-hardening@vger.kernel.org, Andy Shevchenko <andy@kernel.org>
+Subject: Re: [PATCH v1 0/2] Simplify implementation of strscpy()
+Message-ID: <aygIZVKzfFvmOlvT@devuan>
+References: <cover.1793712214.git.alx@kernel.org>
+ <auoxn2Pe10D4HPKm@ashevche-desk.local>
+ <auprDNQJl90tLBrQ@devuan>
 X-Mailing-List: linux-hardening@vger.kernel.org
 List-Id: <linux-hardening.vger.kernel.org>
 List-Post: <mailto:linux-hardening@vger.kernel.org>
@@ -135,45 +59,89 @@ List-Unsubscribe: <mailto:linux-hardening+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hardening+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="jwo32vl4wfdgaekn"
 Content-Disposition: inline
-In-Reply-To: <CANaxB-wLb6LLNz6rhTRVdr6bSVCNX6uxfyzsydOqyQ_MA-jLMA@mail.gmail.com>
-User-Agent: Mutt/2.5 (7c45efdf) (2026-12-19)
+In-Reply-To: <auprDNQJl90tLBrQ@devuan>
 
-Hi Andrei,
 
-Andrei Vagin writes:
->If CONFIG_MSEAL_SYSTEM_MAPPINGS=y defaults to enabled at boot (with only
->an opt-out via no_mseal_sys_mappings), major distributions will not be
->able to enable it in their kernels, because they can't break existing
->userspace tools (CRIU, gVisor, UML, rr, etc.).
+--jwo32vl4wfdgaekn
+Content-Type: text/plain; protected-headers=v1; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+From: Alejandro Colomar <alx+linux-hardening@kernel.org>
+To: Andy Shevchenko <andriy.shevchenko@intel.com>, 
+	Chris Li <sparse@chrisli.org>, linux-sparse@vger.kernel.org
+Cc: Alejandro Colomar <alx@kernel.org>, Kees Cook <kees@kernel.org>, 
+	linux-hardening@vger.kernel.org, Andy Shevchenko <andy@kernel.org>
+Subject: Re: [PATCH v1 0/2] Simplify implementation of strscpy()
+Message-ID: <aygIZVKzfFvmOlvT@devuan>
+References: <cover.1793712214.git.alx@kernel.org>
+ <auoxn2Pe10D4HPKm@ashevche-desk.local>
+ <auprDNQJl90tLBrQ@devuan>
+MIME-Version: 1.0
+In-Reply-To: <auprDNQJl90tLBrQ@devuan>
 
-The last paragraph of that commit message (dropping !CHECKPOINT_RESTORE)
-will be gone in v5 per Lorenzo's mail [0].
+Hi Andy,
 
->I think you need to add another config option to specify whether sysmap
->sealing is enabled or disabled by default. The default value of this
->option should be 'n'. In that case, we could even change the default for
->CONFIG_MSEAL_SYSTEM_MAPPINGS to y or remove it completely.
+> Date: 2026-11-04 00:21:44+0100
+> From: Alejandro Colomar <alx+linux-hardening@kernel.org>
 >
->no_mseal_sys_mapping should be converted to a boolean option
->mseal_sys_mapping=[yn].
+> Hi Andy,
+>=20
+> > Date: 2026-11-03 21:10:23+0200
+> > From: Andy Shevchenko <andriy.shevchenko@intel.com>
+> >
+> > On Tue, Nov 03, 2026 at 02:27:08PM +0100, Alejandro Colomar wrote:
+> > >=20
+> > > Here's a simpler implementation of the default arguments in strscpy(9=
+).
+> > > It avoids having to build concatenated names, the ignored '...' in
+> > > __strscpy0, counting arguments, etc.  It's replaced by a quite simple
+> > > macro that takes two arguments, and picks the last non-empty one.
+> > >=20
+> > > It requires a C23 feature, but it's supported as a GNU extension in
+> > > GNU C11 mode, and was implemented a long time ago, so it should be fi=
+ne.
+> >=20
+> > Yes and no.
+> > See 551d44200152 ("default_gfp(): avoid using the "newfangled" __VA_OPT=
+__ trick")
+> > for the details.
+>=20
+> Hmmmm, so sparse is a problem.  DEFARG() cannot be implemented with
+> ##__VA_ARGS__ (I believe), so I think this is frozen until sparse is
+> improved to add support for __VA_OPT__.
 
-That's more or less what v1 had, with mseal_system_mappings= and
-MSEAL_SYSTEM_MAPPINGS_DEFAULT_ON [1]. Lorenzo found the second option too
-complex [2] and asked for the parameter to be negated [3]. An opt-out is
-enough for what we need, so the series has had that since v2.
+I got some good news.  Gabriel Ravier showed me a way to implement this
+without __VA_OPT__(), and in a way that I like even more: accepting the
+'default' keyword.  I'll work on a revised patch.
 
-I agree that the series doesn't get a distro kernel any closer to turning
-sealing on. But for that, sealing has to be allowed with
-CHECKPOINT_RESTORE=y first, which means fixing the map_vdso() unwind, so I
-let's please look at that separately instead of as part of this series.
 
-Thanks!
+Have a lovely night!
+Alex
 
-Chris
+--=20
+<https://www.alejandro-colomar.es>
 
-[0]: https://lore.kernel.org/r/axrjE_5ZiEKI-twA@gremlin
-[1]: https://lore.kernel.org/r/7ff59c2ab6c234ca4d799f862eb7c3f22d671f99.1793094611.git.chris@chrisdown.name
-[2]: https://lore.kernel.org/r/auC7SFhV_qj-agQp@gremlin
-[3]: https://lore.kernel.org/r/auCxjbvY3qPv1sV6@gremlin
+--jwo32vl4wfdgaekn
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAABCgAdFiEES7Jt9u9GbmlWADAi64mZXMKQwqkFAmsoCbcACgkQ64mZXMKQ
+wqm0FQ/+LNenDzX2a8uTHWxASkgxZDkKMgmthEQfcR+Vp1HF7s6Y3vYHqSaI3+Nf
+vanZMhLRHbwv/h+0af4/M85KCRMW+In1YoxMl8nLQwitnvOizatLk1PZqm8SCnst
+hadXXJ4U7nu4ntmAIUApbs/k7y31OmslOOh7o0SLWr0mZAPWJfSRyjdbF4tyZgq0
+kghn/35brVvhQ0L/XAXAOaUx4aUAdJoZjiGI4ow2gCYtBr0nxrNSE/QsWCasJFSz
+Sf1NJp47GedFzyNd4pAb7TGz4WEFXz8M02Z0/+bFt1ar9QCeWrgsRcyQC6HEOu7U
+FUu5Li8Qy4xnGbpEACVc/00pLXwsha06jRtYLUfunagFom845KZxDgdA+RxZGlz7
+uTYC+EGucZKrHB1kmySELalTCflHrF6C39NdWsbnlTfOlQfDDARFWixRSdkVzTfi
+ljD2JNe3FgXt2TeMXcAUFdIoSXki88jKhECek0gL+90DjtJsdH/3mShalRvKFNJp
+tEvtE2SMS9KKeCT5q967ISR2ZLSsukRCg20JBYSOyZMz5puGujK6bvj7S4KFAp67
+vR1uvAnyR/Cr9Zdf3Y90G5BfLLOgfKa7sMlkCrXYMmIQ1qzFCOjSh4AGgCl0fWjd
+fFYUIxvZTr0dhXBbEZEpq9JZsQ3eIsINWFCA3+FV8JznAjl//hI=
+=QnAf
+-----END PGP SIGNATURE-----
+
+--jwo32vl4wfdgaekn--
