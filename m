@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797729067;
-	b=X1+18L3M8FjwXWnDxJTPX3Ij2fFSkIHHYUBSRZJhALqrj7jsH75E+jrrYduwxQw8ApqB
-	 5vQsGIZjBMNQBeG8pBmudtiaDvL2DzZ7bjp9A68oNJeVBq2FrA2pQkjvdLztRFkI8n0IH
-	 PHdGg2GnumqnPScvuztBlf1E0Rs/yXdW6R1pTp2pmUUK+Mq2S27im3CCcIWqpujoGSGyC
-	 6bXx0dybcM64klspqtqOaRwDjH0D3BZ3FrS3VQT8IL9m9Sd5okfr2lyR/61/ikSF9am6t
-	 572RaCQ/6weqWphOYfihgtsNTCti1m061QrVbZqoub0x7QCB1DWTyUPvPARUR2kDObA==
+	t=1797729074;
+	b=O1vw39TYRoSZvfsauxq9YCdnIYLxoM8+JBhQB2FoeMqwhpwOJ9hDQXi/NbS0/n3qaG5c
+	 PsyDjvIFkdp4i3lVh3Eqz1CJLVJhOKgbk70O5badEB+nhFSu/2FUYEMlb+Co3E4NXeCzQ
+	 e8Hb0+Ws03Ul70koCz7iZ//ZP+H3vlQHWxQ8t6BYoEA/V21B2kcz+0X8WQaFQavCDwDNo
+	 UArTG9GQoiL7QFATBgweHf0SqTNP0sSuxQ3jo34WLkf9WrTDh4z2t8zCKHm0fnebx3BHZ
+	 Nka4dK4EgPZ20NlxaLfMZEGm7aW3xOa2Cq8ziLMWXnwyoko96PjpfGKUUxRejq3XyPQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797729067;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797729074;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=TFR6THJI+nWplQ5UFsV4jgFjPta6pdwxETqYBO81po0=;
-	b=kmMY4uYaZAhvViu4XWQopnu9wk8Hcdm58eIzPAhs6Sp2GtMMc7JbY45qStIbPz0xeW7e
-	 7vcneYKgr4C3F0Co3YrFEnn9mpjpl/or8H6JapDyEisfgRqZju3uT1gJszPqhUJiYDDcF
-	 Klw4D5Cs/iAjCttlQ5Gu4nnnImy1VbEiMP3cepm8xdq8xLLMzpcGkTzqImk+rfvuvM1u4
-	 FSJoZFmI9RrDl8t4qaC6foCcXeCqs3aDX759fLy77RsKgglxgndk7LizpnUI9l0DhuqiV
-	 tBR+SLIiBFKSNPFHzJq0sFmGvJf9uI2gqcmskqT0oonmQ7XThMO8rWfYvRZjj7KSojw==
+	bh=jBrDycwvqYvtfrYUo6Yxzl+AsYsUz82wD7zUZhECviY=;
+	b=GA0hdGo5//2ffXUDK2orFcMczJbmZGTmnLLqd6pZE731lY0IeBJnC/SaPjpPhG+8F/8i
+	 A9z4JqPxsuk9pvkleDAXsRiCrMpFyD7h+N56ceMFV3OFcwfavdkIJJ4yn3FFjEoCwsbfb
+	 ap2k+U7K1EZVVChiBcLva1ZlAu7oDh3+5Er1Tu+lei1RXu2wFufOuKh0Wrswdwn/XcYr6
+	 +GtUe0kLweXIjl+EHygdswkzZ06g3JPEzvQD44QIXhRMd3svyC46zGfc2y76YzdQT3Pyo
+	 0Qr9txbVi3gpvwQ/c+5Vq9XsyuNPo5os+Db9Ga5Yja0PUpqaE5Rv4gmOLazDA/CUMPw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HWX0F4zR;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JK4qghb9;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id DFEF1606A332;
-	Sun, 20 Dec 2026 01:11:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 28734606A32F;
+	Sun, 20 Dec 2026 01:11:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HWX0F4zR
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id F22271F000DC;
-	Sun, 20 Dec 2026 01:11:05 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JK4qghb9
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 6CDE31F000DB;
+	Sun, 20 Dec 2026 01:11:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797729066;
-	bh=TFR6THJI+nWplQ5UFsV4jgFjPta6pdwxETqYBO81po0=;
+	s=k20260515; t=1797729074;
+	bh=jBrDycwvqYvtfrYUo6Yxzl+AsYsUz82wD7zUZhECviY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=HWX0F4zR/D6tFIlaS1J3VqsZ2DzvI6WG613/QagWceoyWuheMfvFvQAhHzdlHjLss
-	 nP5oYoHTS2ge4SWhnX234sgjKdGAaLlierFQ5tOzVBONFljotNR+LMhgtJOSHOToHD
-	 I6tXrYyeP1huDaRoEbwMAJep4yzvanYFZmswabdzzur+U65TNJvrE47jFvjUPkhtls
-	 6jee1PnMImaT+MWKvwDmoKo6nUhoizWHNpOpVaPrEzeOY8uONBAKaJ1jUzS7tNSxqu
-	 z0pLfXpEEvKSwM061xiKjWYsMwHB+P8qKgy6j8YUEFGogTmbF0DIGidQghdmfcj8VB
-	 JvHYnr+iK5T9g==
+	b=JK4qghb9aBCfxc7oRtIMGgie31FfScLoPe9srCBjzFY13g7cyLrJyhbz/klAo7FPb
+	 s8QiPLuA9KDdrpyDVinRysEx4UjEqEY/hvzo6Q7cW7O3PodZkJgOvQfOkj9g+Snmpu
+	 I8jMlDWD7aoXPp9zHzAi1U9PWeXkD/17zmmzcK46AFu6nKLOF7A6u2lr+tpi/NKW5L
+	 htfp9BAoiC03zSr0/Q00cnPvp0FVjHdP7aGyp1U7vbjBnVc6uoSXuvzi+YrzE3szGv
+	 nVlUortoQXfdwagc8GCq1xeKq117fLrPMc076Z9o2wTkSVDRJIMMlizktRIxuUGNmX
+	 xqG7qpPBDS2hg==
 From: Jarkko Sakkinen <jarkko@kernel.org>
 To: linux-integrity@vger.kernel.org
 Cc: Jarkko Sakkinen <jarkko@kernel.org>,
@@ -72,9 +72,9 @@ Cc: Jarkko Sakkinen <jarkko@kernel.org>,
 	Shrikanth Hegde <sshegde@linux.ibm.com>,
 	Stefan Berger <stefanb@linux.vnet.ibm.com>,
 	Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
-Subject: [PATCH 05/25] tpm: Validate the primary before returning its handle
-Date: Sun, 20 Dec 2026 03:10:16 +0200
-Message-ID: <20261220011037.1461168-6-jarkko@kernel.org>
+Subject: [PATCH 07/25] tpm: tpm_tis: Avoid redundant TPM_STS reads after waiting for VALID
+Date: Sun, 20 Dec 2026 03:10:18 +0200
+Message-ID: <20261220011037.1461168-8-jarkko@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261220011037.1461168-1-jarkko@kernel.org>
 References: <20261220011037.1461168-1-jarkko@kernel.org>
@@ -91,243 +91,151 @@ Content-Transfer-Encoding: 8bit
 
 From: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
 
-A malformed TPM2_CreatePrimary reply can leave a transient key loaded
-and expose a partially parsed result to the caller.
+After waiting for TPM_STS_VALID, the TIS driver reads TPM_STS again to
+check DATA_EXPECT during command writes or DATA_AVAIL at the end of a
+response.
 
-Check the parameter and coordinate lengths and compare the returned
-Name with the hash of the public area. Publish the handle and point only
-on success. Flush the handle on failure.
+Return the status byte that satisfied the wait and use it for both
+checks. Fold the IRQ wait condition into wait_for_tpm_stat() to keep
+the status byte available on the interrupt path.
 
-Fixes: d2add27cf2b8 ("tpm: Add NULL primary creation")
+The latency decrease is minimal (measurable but irrelevant in practice),
+Unnecessary I/O tapping is overall bad behavior, and bad for stability.
+
 Signed-off-by: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
 ---
- drivers/char/tpm/tpm2-sessions.c | 113 +++++++++++++++++--------------
- 1 file changed, 61 insertions(+), 52 deletions(-)
+ drivers/char/tpm/tpm_tis_core.c | 50 +++++++++++++--------------------
+ 1 file changed, 19 insertions(+), 31 deletions(-)
 
-diff --git a/drivers/char/tpm/tpm2-sessions.c b/drivers/char/tpm/tpm2-sessions.c
-index 9608e545602c..0ac7386e7d42 100644
---- a/drivers/char/tpm/tpm2-sessions.c
-+++ b/drivers/char/tpm/tpm2-sessions.c
-@@ -1110,17 +1110,20 @@ static int tpm2_parse_create_primary(struct tpm_chip *chip, struct tpm_buf *buf,
- {
- 	struct tpm_header *head = (struct tpm_header *)buf->data;
- 	off_t offset_r = TPM_HEADER_SIZE, offset_t;
--	u16 len = TPM_HEADER_SIZE;
- 	u32 total_len = be32_to_cpu(head->length);
-+	u8 resp_name[TPM2_NULL_NAME_SIZE];
- 	u32 val, param_len, keyhandle;
-+	const u8 *ec_x, *ec_y;
-+	u16 len;
+diff --git a/drivers/char/tpm/tpm_tis_core.c b/drivers/char/tpm/tpm_tis_core.c
+index 1751a0cc283a..1eeee9327be3 100644
+--- a/drivers/char/tpm/tpm_tis_core.c
++++ b/drivers/char/tpm/tpm_tis_core.c
+@@ -32,21 +32,6 @@
  
-+	if (tpm_buf_length(buf) < TPM_HEADER_SIZE + 4)
-+		return -EIO;
- 	keyhandle = tpm_buf_read_u32(buf, &offset_r);
--	if (handle)
--		*handle = keyhandle;
--	else
--		tpm2_flush_context(chip, keyhandle);
+ static void tpm_tis_clkrun_enable(struct tpm_chip *chip, bool value);
+ 
+-static bool wait_for_tpm_stat_cond(struct tpm_chip *chip, u8 mask,
+-					bool check_cancel, bool *canceled)
+-{
+-	u8 status = chip->ops->status(chip);
 -
-+	if (total_len < TPM_HEADER_SIZE + 8 || total_len > tpm_buf_length(buf))
-+		goto err_inval;
- 	param_len = tpm_buf_read_u32(buf, &offset_r);
-+	if (param_len > total_len - TPM_HEADER_SIZE - 8)
-+		goto err_inval;
- 	/*
- 	 * param_len doesn't include the header, but all the other
- 	 * lengths and offsets do, so add it to parm len to make
-@@ -1128,140 +1131,146 @@ static int tpm2_parse_create_primary(struct tpm_chip *chip, struct tpm_buf *buf,
- 	 */
- 	param_len += TPM_HEADER_SIZE;
- 
--	if (param_len + 8 > total_len)
--		return -EINVAL;
- 	len = tpm_buf_read_u16(buf, &offset_r);
- 	offset_t = offset_r;
--	if (offset_r + len > tpm_buf_length(buf))
--		return -EINVAL;
--	if (name) {
--		/*
--		 * now we have the public area, compute the name of
--		 * the object
--		 */
--		put_unaligned_be16(TPM_ALG_SHA256, name);
--		sha256(&buf->data[offset_r], len, name + 2);
+-	*canceled = false;
+-	if ((status & mask) == mask)
+-		return true;
+-	if (check_cancel && chip->ops->req_canceled(chip, status)) {
+-		*canceled = true;
+-		return true;
 -	}
-+	offset_r += len;
-+	if (offset_r > param_len || offset_r > tpm_buf_length(buf))
-+		goto err_inval;
-+
-+	put_unaligned_be16(TPM_ALG_SHA256, resp_name);
-+	sha256(&buf->data[offset_t], len, resp_name + 2);
- 
- 	/* validate the public key */
- 	val = tpm_buf_read_u16(buf, &offset_t);
- 
- 	/* key type (must be what we asked for) */
- 	if (val != TPM_ALG_ECC)
--		return -EINVAL;
-+		goto err_inval;
- 	val = tpm_buf_read_u16(buf, &offset_t);
- 
- 	/* name algorithm */
- 	if (val != TPM_ALG_SHA256)
--		return -EINVAL;
-+		goto err_inval;
- 	val = tpm_buf_read_u32(buf, &offset_t);
- 
- 	/* object properties */
- 	if (val != TPM2_OA_NULL_KEY)
--		return -EINVAL;
-+		goto err_inval;
- 
- 	/* auth policy (empty) */
- 	val = tpm_buf_read_u16(buf, &offset_t);
- 	if (val != 0)
--		return -EINVAL;
-+		goto err_inval;
- 
- 	/* symmetric key parameters */
- 	val = tpm_buf_read_u16(buf, &offset_t);
- 	if (val != TPM_ALG_AES)
--		return -EINVAL;
-+		goto err_inval;
- 
- 	/* symmetric key length */
- 	val = tpm_buf_read_u16(buf, &offset_t);
- 	if (val != AES_KEY_BITS)
--		return -EINVAL;
-+		goto err_inval;
- 
- 	/* symmetric encryption scheme */
- 	val = tpm_buf_read_u16(buf, &offset_t);
- 	if (val != TPM_ALG_CFB)
--		return -EINVAL;
-+		goto err_inval;
- 
- 	/* signing scheme */
- 	val = tpm_buf_read_u16(buf, &offset_t);
- 	if (val != TPM_ALG_NULL)
--		return -EINVAL;
-+		goto err_inval;
- 
- 	/* ECC Curve */
- 	val = tpm_buf_read_u16(buf, &offset_t);
- 	if (val != TPM2_ECC_NIST_P256)
--		return -EINVAL;
-+		goto err_inval;
- 
- 	/* KDF Scheme */
- 	val = tpm_buf_read_u16(buf, &offset_t);
- 	if (val != TPM_ALG_NULL)
--		return -EINVAL;
-+		goto err_inval;
- 
- 	/* extract public key (x and y points) */
- 	val = tpm_buf_read_u16(buf, &offset_t);
--	if (val != EC_PT_SZ)
--		return -EINVAL;
--	memcpy(chip->null_ec_key_x, &buf->data[offset_t], val);
-+	if (val != EC_PT_SZ || offset_t + val > offset_r)
-+		goto err_inval;
-+	ec_x = &buf->data[offset_t];
- 	offset_t += val;
- 	val = tpm_buf_read_u16(buf, &offset_t);
--	if (val != EC_PT_SZ)
--		return -EINVAL;
--	memcpy(chip->null_ec_key_y, &buf->data[offset_t], val);
-+	if (val != EC_PT_SZ || offset_t + val > offset_r)
-+		goto err_inval;
-+	ec_y = &buf->data[offset_t];
- 	offset_t += val;
- 
--	/* original length of the whole TPM2B */
--	offset_r += len;
+-	return false;
+-}
 -
- 	/* should have exactly consumed the TPM2B public structure */
- 	if (offset_t != offset_r)
--		return -EINVAL;
--	if (offset_r > param_len)
--		return -EINVAL;
-+		goto err_inval;
+ static u8 tpm_tis_filter_sts_mask(u8 int_mask, u8 sts_mask)
+ {
+ 	if (!(int_mask & TPM_INTF_STS_VALID_INT))
+@@ -69,14 +54,13 @@ static int wait_for_tpm_stat(struct tpm_chip *chip, u8 mask,
+ 	DEFINE_WAIT_FUNC(wait, woken_wake_function);
+ 	unsigned long stop;
+ 	u8 status;
+-	bool canceled = false;
+ 	u8 sts_mask;
+ 	int ret = 0;
  
- 	/* creation data (skip) */
- 	len = tpm_buf_read_u16(buf, &offset_r);
- 	offset_r += len;
- 	if (offset_r > param_len)
--		return -EINVAL;
-+		goto err_inval;
+ 	/* check current status */
+ 	status = chip->ops->status(chip);
+ 	if ((status & mask) == mask)
+-		return 0;
++		return status;
  
- 	/* creation digest (must be sha256) */
- 	len = tpm_buf_read_u16(buf, &offset_r);
- 	offset_r += len;
- 	if (len != SHA256_DIGEST_SIZE || offset_r > param_len)
--		return -EINVAL;
-+		goto err_inval;
+ 	sts_mask = mask & (TPM_STS_VALID | TPM_STS_DATA_AVAIL |
+ 			   TPM_STS_COMMAND_READY);
+@@ -89,9 +73,13 @@ static int wait_for_tpm_stat(struct tpm_chip *chip, u8 mask,
+ 		ret = -ETIME;
+ 		add_wait_queue(queue, &wait);
+ again:
+-		if (wait_for_tpm_stat_cond(chip, sts_mask, check_cancel,
+-					   &canceled)) {
+-			ret = canceled ? -ECANCELED : 0;
++		status = chip->ops->status(chip);
++		if ((status & sts_mask) == sts_mask) {
++			ret = 0;
++			goto out;
++		}
++		if (check_cancel && chip->ops->req_canceled(chip, status)) {
++			ret = -ECANCELED;
+ 			goto out;
+ 		}
  
- 	/* TPMT_TK_CREATION follows */
- 	/* tag, must be TPM_ST_CREATION (0x8021) */
- 	val = tpm_buf_read_u16(buf, &offset_r);
- 	if (val != TPM2_ST_CREATION || offset_r > param_len)
--		return -EINVAL;
-+		goto err_inval;
+@@ -118,13 +106,13 @@ static int wait_for_tpm_stat(struct tpm_chip *chip, u8 mask,
  
- 	/* hierarchy */
- 	val = tpm_buf_read_u32(buf, &offset_r);
- 	if (val != hierarchy || offset_r > param_len)
--		return -EINVAL;
-+		goto err_inval;
- 
- 	/* the ticket digest HMAC (might not be sha256) */
- 	len = tpm_buf_read_u16(buf, &offset_r);
- 	offset_r += len;
- 	if (offset_r > param_len)
--		return -EINVAL;
-+		goto err_inval;
- 
- 	/*
- 	 * finally we have the name, which is a sha256 digest plus a 2
- 	 * byte algorithm type
- 	 */
- 	len = tpm_buf_read_u16(buf, &offset_r);
--	if (offset_r + len != param_len + 8)
--		return -EINVAL;
--	if (len != SHA256_DIGEST_SIZE + 2)
--		return -EINVAL;
-+	if (offset_r + len != param_len + 8 || len != sizeof(resp_name))
-+		goto err_inval;
- 
--	if (memcmp(chip->null_key_name, &buf->data[offset_r],
--		   SHA256_DIGEST_SIZE + 2) != 0) {
-+	if (memcmp(resp_name, &buf->data[offset_r], sizeof(resp_name)) != 0) {
-+		dev_err(&chip->dev, "primary key name comparison failed\n");
-+		goto err_inval;
-+	}
-+
-+	if (name == chip->null_key_name) {
-+		memcpy(chip->null_ec_key_x, ec_x, EC_PT_SZ);
-+		memcpy(chip->null_ec_key_y, ec_y, EC_PT_SZ);
-+	} else if (memcmp(chip->null_key_name, resp_name, sizeof(resp_name)) != 0) {
- 		dev_err(&chip->dev, "NULL Seed name comparison failed\n");
--		return -EINVAL;
-+		goto err_inval;
+ 	mask &= ~sts_mask;
+ 	if (!mask) /* all done */
+-		return 0;
++		return status;
+ 	/* process status changes without irq support */
+ 	do {
+ 		usleep_range(priv->timeout_min, priv->timeout_max);
+ 		status = chip->ops->status(chip);
+ 		if ((status & mask) == mask)
+-			return 0;
++			return status;
+ 	} while (time_before(jiffies, stop));
+ 	return -ETIME;
+ }
+@@ -382,12 +370,12 @@ static int tpm_tis_try_recv(struct tpm_chip *chip, u8 *buf, size_t count)
+ 		goto out;
  	}
  
-+	if (name)
-+		memcpy(name, resp_name, sizeof(resp_name));
-+
-+	if (handle)
-+		*handle = keyhandle;
-+	else
-+		tpm2_flush_context(chip, keyhandle);
-+
- 	return 0;
-+
-+err_inval:
-+	tpm2_flush_context(chip, keyhandle);
-+	return -EINVAL;
- }
+-	if (wait_for_tpm_stat(chip, TPM_STS_VALID, chip->timeout_c,
+-				&priv->int_queue, false) < 0) {
++	status = wait_for_tpm_stat(chip, TPM_STS_VALID, chip->timeout_c,
++				   &priv->int_queue, false);
++	if (status < 0) {
+ 		size = -ETIME;
+ 		goto out;
+ 	}
+-	status = tpm_tis_status(chip);
+ 	if (status & TPM_STS_DATA_AVAIL) {
+ 		dev_err(&chip->dev, "Error left over data\n");
+ 		size = -EIO;
+@@ -470,15 +458,15 @@ static int tpm_tis_send_data(struct tpm_chip *chip, const u8 *buf, size_t len)
  
- /**
+ 		count += burstcnt;
+ 
+-		if (wait_for_tpm_stat(chip, TPM_STS_VALID, chip->timeout_c,
+-					&priv->int_queue, false) < 0) {
++		status = wait_for_tpm_stat(chip, TPM_STS_VALID, chip->timeout_c,
++					   &priv->int_queue, false);
++		if (status < 0) {
+ 			if (test_bit(TPM_TIS_STATUS_VALID_RETRY, &priv->flags))
+ 				rc = -EAGAIN;
+ 			else
+ 				rc = -ETIME;
+ 			goto out_err;
+ 		}
+-		status = tpm_tis_status(chip);
+ 		if (!itpm && (status & TPM_STS_DATA_EXPECT) == 0) {
+ 			rc = -EIO;
+ 			dev_err(&chip->dev, "TPM_STS_DATA_EXPECT should be set. sts = 0x%08x\n",
+@@ -492,15 +480,15 @@ static int tpm_tis_send_data(struct tpm_chip *chip, const u8 *buf, size_t len)
+ 	if (rc < 0)
+ 		goto out_err;
+ 
+-	if (wait_for_tpm_stat(chip, TPM_STS_VALID, chip->timeout_c,
+-				&priv->int_queue, false) < 0) {
++	status = wait_for_tpm_stat(chip, TPM_STS_VALID, chip->timeout_c,
++				   &priv->int_queue, false);
++	if (status < 0) {
+ 		if (test_bit(TPM_TIS_STATUS_VALID_RETRY, &priv->flags))
+ 			rc = -EAGAIN;
+ 		else
+ 			rc = -ETIME;
+ 		goto out_err;
+ 	}
+-	status = tpm_tis_status(chip);
+ 	if (!itpm && (status & TPM_STS_DATA_EXPECT) != 0) {
+ 		rc = -EIO;
+ 		dev_err(&chip->dev, "TPM_STS_DATA_EXPECT should be unset. sts = 0x%08x\n",
 -- 
 2.47.3
 
