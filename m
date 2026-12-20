@@ -1,131 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797787658;
-	b=wojyEDpdf0J48iEHVA2hWEZ+/fh448cIVGBCfoK3CNMBkOYIzhq/mPx5F88FbO9cfM6v
-	 aL7qSImFWuZeX0GVn4RCIEXEo6S3TTKOd8GcaO1SSrymf4HX9zcJj+Wm7ytmj3zIWAu8G
-	 812d2WL2P/6ILeR1qqtNGNfyegRSzkZQRFrBycNFXCJSF1HMgP6Q39xQz/aj3HXNFngAD
-	 LnwXe1tK1+ypGBegIV8pU6WEkW3GQ6X4u52dKhVqvY6kTn9HdOzbegJQhq7n5fEtp3Gb7
-	 lGPT3kWljLzt0WckWWpS1D5TvaW4iDMLueH14nViFX84B1wfwmy4XLyHd95p+q+akXg==
+	t=1797804182;
+	b=08KvcoK2WMD0bzhoSe29W9tVZJDiPiykU9//vjsSaXten3ZCviW5YJU/qnFE3+YlLvas
+	 NdWWbge10Xjderxn+uKH5zRMp+atrzqt/CkGhdZn3bZslYB/Q9YJPY6kQrh8yNJukfq1V
+	 w2mchhnY6HbW+dOERbtO9SJX/+OIbKjT4fhKsfJUaHvUTbjATUhCctzhJcKrVa0h0lewO
+	 UsR8uF5tHIkEe09tgpFQmRT74RU39BHh8hpvyu2g36SizOqNzMLZCGL5Ta+/k6rPlyPJN
+	 rlS1uMJtpIewJ+Y+BwPj7uRuYH0XVer9ZsDxHejalRXlYZkI9WoFompd4UdYSs4Bf2g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797787658;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To:User-Agent;
-	bh=nNvM5s2koW/XwS8QAsQaiaedgVEBFa+NmvawiUXzdNE=;
-	b=ik4vTyq+Vt22qfrogq3GGXnP432zx9hgr4usEj3VId2VIAPPQlHMCuE9KJteJjNuyaNX
-	 QOhnuUsRd/hgnUFir1SGPP4yxUvfoNJ70jhBGSGIyjBe6TfaQKpEpuYaIIVHvTyXwJpmH
-	 hhQjAC4csnGHNRF7Z5wVgU+jieQ4GG7d5YB626jdY1oC3ia8P/+r5igh3oP2J484DhZfj
-	 zExeBOXvWcEQ0Z5L8aawa9eBT/l/fMD9UyffaC35cbxjZmQ0KkBtiPLDGNhpDQ0Li++s+
-	 Ac6qZFzQXCEm/FedrkcIlphgpscG1ghNw4nY61Zyf6dXFaN7RqERZVQLHabDaKlAu5w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797804182;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:X-Mailer:
+	 Alx-In-Reply-To:MIME-Version:Content-Type:Content-Disposition;
+	bh=OeXn7319S2xt+VlZfjsEaRPo8faXdQVLqnDJ5Sau7Pk=;
+	b=FPAIUZSbVsS+06y/krqnCqIFo98/zYlfIiohn47qdl9/MpowYKijxDEwWd9IAQrQ0LC6
+	 qdWj42QTbqtgE5zPV2UNi3ssSnSROhDsZ9GUgkNYXirvQvz60s7u/eKIFTZOcGHarZSDv
+	 gulVb6aM55txJvc1694Aq3qpxS8Kd8u1PglFy9FFyYG3HNoVEs+MU+dx8uTj5QymWZJjq
+	 sF9j4CAKTZOwLZD0ggfaWpkumbIlWW3KcWpP/GUz+pM7VHvJI6QZXyU4687XyTLpMxuIV
+	 qYpzX+T7MGMYmqWctp63G2OxhPVwnTpm3LhRalZI49mRRAvkYggVpORnLlxdQnI2UTQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chrisdown.name;
-	spf=pass smtp.mailfrom=chrisdown.name;
-	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=jxrYsQ91;
-	arc=none smtp.remote-ip=209.85.221.43
-Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com [209.85.221.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H0R18qZ0;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74CCB606A686
-	for <linux-hardening@vger.kernel.org>; Sun, 20 Dec 2026 17:27:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 74CCB606A686
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17BD3606A31A
+	for <linux-hardening@vger.kernel.org>; Sun, 20 Dec 2026 22:03:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=jxrYsQ91
-Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-4ed488691d9so1545903f8f.1
-        for <linux-hardening@vger.kernel.org>; Sun, 20 Dec 2026 09:27:37 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chrisdown.name; s=google; t=1797787656; x=1798392456; darn=vger.kernel.org;
-        h=user-agent:in-reply-to:content-disposition:content-type
-         :mime-version:references:message-id:subject:cc:to:from:date:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=nNvM5s2koW/XwS8QAsQaiaedgVEBFa+NmvawiUXzdNE=;
-        b=jxrYsQ91kaAK+4s96vMHzuyrKfDoHJY+0tQC33dqsJcQKAhFgWudJFlEMJFWkn1WfM
-         jA0j6gaaiTly0kthU4H+zMF/TWh+pgn82n+Q2dUjlZ0ka1clf4TjuMbdhsrj94Ms3w5c
-         Kg+DD9UhJ95MmyK9XK9MxMUwOWWMHHyG+Ui60=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797787656; x=1798392456;
-        h=user-agent:in-reply-to:content-disposition:content-type
-         :mime-version:references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=nNvM5s2koW/XwS8QAsQaiaedgVEBFa+NmvawiUXzdNE=;
-        b=ZOwhgkWbPRfa3ce3mQ6gDuFIp1eWG2ouZ1tgD1KwERdZZgZzeopOpxZ7r6rxBRs4Al
-         USyIk6+SIUukS4BM7RtS7XY4joyw+q9SnHoZE2L4+orHpDT6tMMLQhPxrdoL6cYm5AyR
-         CwuwprEaCTXeMbmOAB0j1RGje7TV+dJpvDAUVnjN6yG+ycIZaWJ2VVdUlv6VkXMcadKS
-         O1WdvykQXIjCtMUTBdGJr/ZPjN2rPUBDngtgnmdwEKIkXopcSll1NKNo7x6wv0kGIfKK
-         rQqdDaPgbYfjkywC9dnum0WVJ7P2dbCzxpIenNwd7z6GMJL4Y2j82fRGHazTW2VmXvVj
-         UDuQ==
-X-Forwarded-Encrypted: i=1; AL+hErGbop71ST5ipZb7y7Yw4sbvv/g9qQdgE5TBYFw8+Y3pfGyDn8wh7g+y4JZLwAIBMyQtTFyNpVP4Yz0R2W4XeU0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG6+Hicu+pbB/IaEYhtFdBrwrXzZIL6bOozLP6UEOeJMzQJNAhD
-	V4RPAdSllSQLdzNKlbOfV91bVNuLixmJIffG/F2LCoeyJmynIdsaLmcfr8bIX5kiMNo=
-X-Gm-Gg: AZFdTZcBFbwy9ptbJnDsOQONCC7cSRUjMk01SByp467jkpSPdQyQ62lu7II16roADOJ
-	BvKYkQ0sPo60pw9CcOPJEIpUQsgd1bLERRIwmBYrMyHtP+sERJ8YvVwzSBgM4p6+hwFHIqQWvOl
-	wV8V74vLajASlaxAvrro5YlwjLn6S79veMASQh20mJwtmwT68xnoh3e4Y+/9fIrxImaEMWjLyX2
-	VQ2sn5p7a6w8bmD7JuDansMvB0dccjRadXDKAIhNs+xy7opLmLyqME+jdb1tJet/xn05CZqpokl
-	LIpDQMAPYpa+Fll46tGrhxx9IOSgzMrmp0e8jWvuJKZzQsQURIZfsX1Nf4GcMIsuWkbnhGhoR9h
-	f2bj3+XE6Npc6ePCWviELTTHEA4EvL53D2nS62PnUffO58zZDnkajaeMUtWwnjgNOTsbnrpx+0g
-	uz2ABSOp0kIsFQNe4X0K8nAW2aOXSWN490eG1TgEpgntu5VuZcshaq0a9nVWhIPdisd8Vvv9NSr
-	9PCxgRSPj399ltD5pSI4Wgvq4QVbK5GhzepILMP4ufC80+Lp8y7rJdjSqqpCXNn/YzcWjfRp4NA
-	lKPQyiVCXsrbktv9WgUreqXax+93dY3QGQUpNVij/cGeT4mtyzMeZ+jSLnDoT6X/ouhY2X9bXlg
-	05lAqU7hkTnzSnSS7MIrqttean14B2TjJBb8lCJconpUAetEIrhLzon9g7mWbvMdmfMWUsK/p7A
-	eg7TXFkYG6jt2NE2opMFc/oMwkExiEayZhjWOHibLbGLy8SexpHPynIxD7ZHY70odgzQh060cgj
-	wX7K1ULo1mM1VT+678FUG0yF4RPwb2RL7PEIZ+ybh4=
-X-Received: by 2002:a05:6000:2c0e:b0:4ec:f2d8:3bf2 with SMTP id ffacd0b85a97d-4eee4b00a98mr8840972f8f.55.1797787655800;
-        Sun, 20 Dec 2026 09:27:35 -0800 (PST)
-Received: from chrisdown.name (82-69-42-66.dsl.in-addr.zen.co.uk. [82.69.42.66])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eee19e04e1sm11474756f8f.34.2026.12.20.09.27.33
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 20 Dec 2026 09:27:35 -0800 (PST)
-Date: Sun, 20 Dec 2026 09:27:32 -0800
-From: Chris Down <chris@chrisdown.name>
-To: Andrew Morton <akpm@linux-foundation.org>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Lorenzo Stoakes <ljs@kernel.org>
-Cc: Jeff Xu <jeffxu@google.com>, David Hildenbrand <david@kernel.org>,
-	Vlastimil Babka <vbabka@kernel.org>, Jann Horn <jannh@google.com>,
-	Pedro Falcato <pfalcato@suse.de>, Mike Rapoport <rppt@kernel.org>,
-	Suren Baghdasaryan <surenb@google.com>,
-	Michal Hocko <mhocko@suse.com>, Kees Cook <kees@kernel.org>,
-	Andrey Vagin <avagin@gmail.com>,
-	Alexander Mikhalitsyn <alexander@mihalicyn.com>,
-	Shuah Khan <shuah@kernel.org>, Oleg Nesterov <oleg@redhat.com>,
-	Masami Hiramatsu <mhiramat@kernel.org>,
-	Peter Zijlstra <peterz@infradead.org>, Jiri Olsa <jolsa@kernel.org>,
-	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
-	Borislav Petkov <bp@alien8.de>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	"H. Peter Anvin" <hpa@zytor.com>, Andy Lutomirski <luto@kernel.org>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
-	Huacai Chen <chenhuacai@kernel.org>,
-	WANG Xuerui <kernel@xen0n.name>, Paul Walmsley <pjw@kernel.org>,
-	Palmer Dabbelt <palmer@dabbelt.com>,
-	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
-	Heiko Carstens <hca@linux.ibm.com>,
-	Vasily Gorbik <gor@linux.ibm.com>,
-	Alexander Gordeev <agordeev@linux.ibm.com>,
-	Christian Borntraeger <borntraeger@linux.ibm.com>,
-	Sven Schnelle <svens@linux.ibm.com>,
-	Vincenzo Frascino <vincenzo.frascino@arm.com>,
-	Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Randy Dunlap <rdunlap@infradead.org>, linux-mm@kvack.org,
-	linux-hardening@vger.kernel.org, linux-kselftest@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-security-module@vger.kernel.org,
-	linux-trace-kernel@vger.kernel.org, x86@kernel.org,
-	linux-arm-kernel@lists.infradead.org, loongarch@lists.linux.dev,
-	linux-riscv@lists.infradead.org, linux-s390@vger.kernel.org,
-	linux-kernel@vger.kernel.org, kernel-team@meta.com,
-	sashiko-bot@kernel.org, Jiri Olsa <olsajiri@gmail.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Mark Brown <broonie@kernel.org>
-Subject: [PATCH v5 5/5] mm/mseal: add no_mseal_sys_mappings boot parameter
-Message-ID: <fd0e3f2774741f89b5a06b7d6e077a45a0686804.1797787473.git.chris@chrisdown.name>
-References: <cover.1797787473.git.chris@chrisdown.name>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H0R18qZ0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C12891F000D9;
+	Sun, 20 Dec 2026 22:03:00 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797804181;
+	bh=OeXn7319S2xt+VlZfjsEaRPo8faXdQVLqnDJ5Sau7Pk=;
+	h=Date:From:To:Cc:Subject;
+	b=H0R18qZ07TlnGPW8twNyfkrCn0ZppsvENKf6q7nduloEBE6P+vJKMzldG6vpPya6V
+	 PSflghDuHCfhxVBHXEm1QxoYZmaVITiSNTtaPe8wOKXH4usxb9J9wSLxwPy7SIJxQ8
+	 yUCnSVvATwGcNE5E1HOP78Z0ITGfUSO+rVPMQc/0A1ITXDXkMjJqMLC9MEPqQSRigu
+	 00ukXqYqX76uTgXdmFslWjg5ScgaILzlfnYctehj0g26hUPGx4OxXoF25LN9uDevsj
+	 A/hIk4pihFlGgBBBkinrXsfpvVYepuXNRjv4Wir5b2r2wUDEpuoMG4Aw8FBe+3iD5N
+	 T7MWhZQkubkTw==
+Date: Sun, 20 Dec 2026 23:02:59 +0100
+From: Alejandro Colomar <alx@kernel.org>
+To: linux-hardening@vger.kernel.org
+Cc: Andy Shevchenko <andy@kernel.org>, Alejandro Colomar <alx@kernel.org>
+Subject: [PATCH v2 0/2] Simplify implementation of strscpy()
+Message-ID: <cover.1797803692.git.alx@kernel.org>
+X-Mailer: git-send-email 2.55.0
+Alx-In-Reply-To: <cover.1793712214.git.alx@kernel.org>
 X-Mailing-List: linux-hardening@vger.kernel.org
 List-Id: <linux-hardening.vger.kernel.org>
 List-Post: <mailto:linux-hardening@vger.kernel.org>
@@ -135,147 +56,275 @@ List-Unsubscribe: <mailto:linux-hardening+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hardening+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="fwuytdvxs7smipab"
 Content-Disposition: inline
-In-Reply-To: <cover.1797787473.git.chris@chrisdown.name>
-User-Agent: Mutt/2.5 (7c45efdf) (2026-12-19)
 
-CONFIG_MSEAL_SYSTEM_MAPPINGS seals each process' system mappings, such
-as the vDSO, when they are created. These are read-only or execute-only
-mappings which every process trusts, so sealing them means that a memory
-corruption bug which can pass a bad pointer to mprotect(), mremap() or
-munmap() can't be used to make them writable, or to move or replace
-them.
 
-However, sealing can only be chosen at build time, and it breaks
-software which moves or modifies these mappings. This is not ideal,
-since hosts which want sealing and hosts which run such software then
-can't share a kernel.
+--fwuytdvxs7smipab
+Content-Type: text/plain; protected-headers=v1; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+From: Alejandro Colomar <alx@kernel.org>
+To: linux-hardening@vger.kernel.org
+Cc: Andy Shevchenko <andy@kernel.org>, Alejandro Colomar <alx@kernel.org>
+Subject: [PATCH v2 0/2] Simplify implementation of strscpy()
+Message-ID: <cover.1797803692.git.alx@kernel.org>
+MIME-Version: 1.0
 
-For example, at Meta, we build sealing into the kernel for our VM hosts,
-and we'd like it on as much of the rest of the fleet as possible. The
-problem is that the rest of the fleet also runs things which it breaks.
-As one example among many, Reverie (which our deterministic execution
-tool, Hermit, is built on) patches the vDSO of the processes it traces
-by injecting an mprotect() [0]. So right now the hosts which want
-sealing need their own kernel image, and this option is one of the
-things which forces that.
+Hi!
 
-So, to improve this, let's add no_mseal_sys_mappings. That way one
-kernel can be built with CONFIG_MSEAL_SYSTEM_MAPPINGS=y, keep sealing on
-by default, and turn it off only on the hosts which need it. Kernels
-built without the option are unchanged.
+Here's a simpler implementation of the default arguments in strscpy(9).
+It avoids having to build concatenated names, the ignored '...' in
+__strscpy0, counting arguments, etc.  It's replaced by a quite simple
+macro that takes two arguments, and picks the last non-empty one.
 
-Link: https://docs.rs/reverie-core/latest/reverie/vdso/index.html [0]
-Reviewed-by: Jeff Xu <jeffxu@google.com>
-Signed-off-by: Chris Down <chris@chrisdown.name>
----
- Documentation/admin-guide/kernel-parameters.txt |  7 +++++++
- Documentation/userspace-api/mseal.rst           |  3 ++-
- mm/Kconfig                                      |  5 +++++
- mm/mseal.c                                      | 12 ++++++++++++
- mm/vma.h                                        |  5 ++++-
- 5 files changed, 30 insertions(+), 2 deletions(-)
+The DEFARG() macro used for this is itself using concatenated names, but
+the API is more obvious, and the implementation of strscpy() remains
+more readable.  Also, if sparse(1) adds support for __VA_OPT__() in the
+future, DEFARG() could be significantly simplified.
 
-diff --git a/Documentation/admin-guide/kernel-parameters.txt b/Documentation/admin-guide/kernel-parameters.txt
-index 4a5450f01d40..aaa6e638a22b 100644
---- a/Documentation/admin-guide/kernel-parameters.txt
-+++ b/Documentation/admin-guide/kernel-parameters.txt
-@@ -4606,6 +4606,13 @@ Kernel parameters
- 
- 	nomodule	Disable module load
- 
-+	no_mseal_sys_mappings
-+			[KNL,EARLY] With CONFIG_MSEAL_SYSTEM_MAPPINGS, don't
-+			seal system mappings such as the vDSO. Sealing them
-+			breaks software which moves, unmaps or modifies them,
-+			such as UML, gVisor and rr.
-+			See Documentation/userspace-api/mseal.rst.
-+
- 	nonmi_ipi	[X86] Disable using NMI IPIs during panic/reboot to
- 			shutdown the other cpus.  Instead use the REBOOT_VECTOR
- 			irq.
-diff --git a/Documentation/userspace-api/mseal.rst b/Documentation/userspace-api/mseal.rst
-index c039d782f9f5..c5c624212ae6 100644
---- a/Documentation/userspace-api/mseal.rst
-+++ b/Documentation/userspace-api/mseal.rst
-@@ -142,7 +142,8 @@ Use cases
- 
-   If supported by an architecture (CONFIG_ARCH_SUPPORTS_MSEAL_SYSTEM_MAPPINGS),
-   the CONFIG_MSEAL_SYSTEM_MAPPINGS seals all system mappings of this
--  architecture.
-+  architecture. The ``no_mseal_sys_mappings`` kernel command line parameter
-+  turns this off.
- 
-   WARNING: This feature breaks programs which rely on relocating
-   or unmapping system mappings. Known broken software at the time
-diff --git a/mm/Kconfig b/mm/Kconfig
-index 09b0c26a05eb..2902f0f8fc1d 100644
---- a/mm/Kconfig
-+++ b/mm/Kconfig
-@@ -1365,9 +1365,14 @@ config MSEAL_SYSTEM_MAPPINGS
- 	  of writing includes CHECKPOINT_RESTORE, UML, gVisor, rr. Therefore
- 	  this config can't be enabled universally.
- 
-+	  With this configuration option set, the feature can be disabled
-+	  with the no_mseal_sys_mappings boot parameter.
-+
- 	  For complete descriptions of memory sealing, please see
- 	  Documentation/userspace-api/mseal.rst
- 
-+	  If unsure, say N.
-+
- config HAVE_ARCH_USERFAULTFD_WP
- 	bool
- 	depends on 64BIT
-diff --git a/mm/mseal.c b/mm/mseal.c
-index 7a8ac66dc215..271b44e628c5 100644
---- a/mm/mseal.c
-+++ b/mm/mseal.c
-@@ -7,6 +7,7 @@
-  *  Author: Jeff Xu <jeffxu@chromium.org>
-  */
- 
-+#include <linux/init.h>
- #include <linux/mempolicy.h>
- #include <linux/minmax.h>
- #include <linux/mman.h>
-@@ -16,6 +17,17 @@
- #include <linux/sched.h>
- #include "internal.h"
- 
-+#ifdef CONFIG_MSEAL_SYSTEM_MAPPINGS
-+bool mseal_system_mappings_disabled __ro_after_init;
-+
-+static int __init early_no_mseal_sys_mappings(char *buf)
-+{
-+	mseal_system_mappings_disabled = true;
-+	return 0;
-+}
-+early_param("no_mseal_sys_mappings", early_no_mseal_sys_mappings);
-+#endif
-+
- static bool range_contains_unmapped(unsigned long start, unsigned long end)
- {
- 	VMA_ITERATOR(vmi, current->mm, start);
-diff --git a/mm/vma.h b/mm/vma.h
-index 8ed50a9813a7..8f289f0815f8 100644
---- a/mm/vma.h
-+++ b/mm/vma.h
-@@ -799,9 +799,12 @@ static inline bool vma_is_sealed(struct vm_area_struct *vma)
- }
- #endif
- 
-+extern bool mseal_system_mappings_disabled;
-+
- static inline bool mseal_system_mappings(void)
- {
--	return IS_ENABLED(CONFIG_MSEAL_SYSTEM_MAPPINGS);
-+	return IS_ENABLED(CONFIG_MSEAL_SYSTEM_MAPPINGS) &&
-+	       !mseal_system_mappings_disabled;
- }
- 
- #if defined(CONFIG_STACK_GROWSUP)
--- 
-2.56.1
 
+Have a lovely night!
+Alex
+
+
+Changes in v2
+~~~~~~~~~~~~~
+
+-  [1/2]
+   -  Reimplement without __VA_OPT__().
+
+
+See the range-diff below.
+
+v1: <https://lore.kernel.org/linux-hardening/cover.1793712214.git.alx@kerne=
+l.org/>
+
+
+Testing
+~~~~~~~
+
+(I've indented the output, to better see the commands.)
+
+$ git clean -dffx
+$ git log --oneline --graph v7.4-rc1^..defarg2=20
+	* 2e46dec95bee (HEAD -> defarg, tag: defarg2) string: Simplify strscpy[_pa=
+d]()
+	* 8fe8d29579d3 args: Add DEFARG() to implement macro default arguments
+	* 6628e7d4c6b2 (tag: v7.4-rc1, master) Linux 7.4-rc1
+$ cp ../kunitconfig .kunitconfig
+$ cat .kunitconfig
+	CONFIG_KUNIT=3Dy
+	CONFIG_STRING_KUNIT_TEST=3Dy
+$ mkdir -p ~/tmp/defarg2
+$ export TMPDIR=3D$HOME/tmp/defarg2/
+$ ./tools/testing/kunit/kunit.py run "string"
+	[22:25:48] Configuring KUnit Kernel ...
+	Generating .config ...
+	Populating config with:
+	$ make ARCH=3Dum O=3D.kunit olddefconfig
+	[22:25:52] Building KUnit Kernel ...
+	Populating config with:
+	$ make ARCH=3Dum O=3D.kunit olddefconfig
+	Building with:
+	$ make all compile_commands.json scripts_gdb ARCH=3Dum O=3D.kunit --jobs=
+=3D24
+	[22:26:08] Starting KUnit Kernel (1/1)...
+	[22:26:08] =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+	Running tests with:
+	$ .kunit/linux kunit.filter_glob=3Dstring kunit.enable=3D1 mem=3D1G consol=
+e=3Dtty kunit_shutdown=3Dhalt
+	[22:26:08] =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D strin=
+g (28 subtests) =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+	[22:26:08] [PASSED] string_test_memset16
+	[22:26:08] [PASSED] string_test_memset32
+	[22:26:08] [PASSED] string_test_memset64
+	[22:26:08] [PASSED] string_test_strlen
+	[22:26:08] [PASSED] string_test_strnlen
+	[22:26:08] [PASSED] string_test_strchr
+	[22:26:08] [PASSED] string_test_strnchr
+	[22:26:08] [PASSED] string_test_strrchr
+	[22:26:08] [PASSED] string_test_strspn
+	[22:26:08] [PASSED] string_test_strcmp
+	[22:26:08] [PASSED] string_test_strcmp_long_strings
+	[22:26:08] [PASSED] string_test_strncmp
+	[22:26:08] [PASSED] string_test_strncmp_long_strings
+	[22:26:08] [PASSED] string_test_strcasecmp
+	[22:26:08] [PASSED] string_test_strcasecmp_long_strings
+	[22:26:08] [PASSED] string_test_strncasecmp
+	[22:26:08] [PASSED] string_test_strncasecmp_long_strings
+	[22:26:08] [PASSED] string_test_strscpy
+	[22:26:08] [PASSED] string_test_strcat
+	[22:26:08] [PASSED] string_test_strncat
+	[22:26:08] [PASSED] string_test_strlcat
+	[22:26:08] [PASSED] string_test_strtomem
+	[22:26:08] [PASSED] string_test_memtostr
+	[22:26:08] [PASSED] string_test_strends
+	[22:26:08] [SKIPPED] string_bench_strlen (not enabled)
+	[22:26:08] [SKIPPED] string_bench_strnlen (not enabled)
+	[22:26:08] [SKIPPED] string_bench_strchr (not enabled)
+	[22:26:08] [SKIPPED] string_bench_strrchr (not enabled)
+	[22:26:08] =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+ [PASSED] string =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D
+	[22:26:08] =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+	[22:26:08] Testing complete. Ran 28 tests: passed: 24, skipped: 4
+	[22:26:08] Elapsed time: 20.432s total, 3.856s configuring, 16.407s buildi=
+ng, 0.123s running
+
+$ make allmodconfig
+	  HOSTCC  scripts/basic/fixdep
+	  HOSTCC  scripts/kconfig/conf.o
+	  HOSTCC  scripts/kconfig/confdata.o
+	  HOSTCC  scripts/kconfig/expr.o
+	  LEX     scripts/kconfig/lexer.lex.c
+	  YACC    scripts/kconfig/parser.tab.[ch]
+	  HOSTCC  scripts/kconfig/lexer.lex.o
+	  HOSTCC  scripts/kconfig/menu.o
+	  HOSTCC  scripts/kconfig/parser.tab.o
+	  HOSTCC  scripts/kconfig/preprocess.o
+	  HOSTCC  scripts/kconfig/symbol.o
+	  HOSTCC  scripts/kconfig/util.o
+	  HOSTLD  scripts/kconfig/conf
+	#
+	# configuration written to .config
+	#
+$ time make -j24 | ts -s
+	00:00:00   GEN     arch/x86/include/generated/asm/orc_hash.h
+	00:00:00   UPD     arch/x86/include/generated/uapi/asm/bpf_perf_event.h
+	00:00:00   UPD     arch/x86/include/generated/uapi/asm/errno.h
+=2E..
+	00:20:49   LD [M]  net/qrtr/qrtr-tun.ko
+	00:20:49   LD [M]  net/qrtr/qrtr-mhi.ko
+	00:20:49   LD [M]  virt/lib/irqbypass.ko
+
+	real	20m49.178s
+	user	430m58.835s
+	sys	23m51.339s
+
+
+Alejandro Colomar (2):
+  args: Add DEFARG() to implement macro default arguments
+  string: Simplify strscpy[_pad]()
+
+ include/linux/args.h   | 14 ++++++++++++++
+ include/linux/string.h | 22 ++++------------------
+ 2 files changed, 18 insertions(+), 18 deletions(-)
+
+Range-diff against v1:
+1:  be1057524eb2 ! 1:  8fe8d29579d3 args: Add DEFARG() to implement macro d=
+efault arguments
+    @@ Metadata
+      ## Commit message ##
+         args: Add DEFARG() to implement macro default arguments
+    =20
+    -    It needs __VA_OPT__, which is a C23 feature, but it's provided by =
+GCC
+    -    and Clang in GNU-C mode as an extension even without C23.  __VA_OP=
+T__
+    -    was implemented in GCC 9 and Clang 6, I think, so it should be wid=
+ely
+    -    available.
+    +    This could be implemented in a simpler way with __VA_OPT__() --it =
+avoids
+    +    COUNT_ARGS(), CONCATENATE(), and PP_ARG_2()--:
+    =20
+    -    Here's a small example program showing how this works:
+    +            // DEFARG - default argument
+    +            #define DEFARG(def, arg)    DEFARG_(def, arg)
+    +            #define __DEFARG(def, ...)  ARG_1(__VA_ARGS__ __VA_OPT__(,=
+) def)
+    =20
+    -            alx@devuan:~/tmp$ cat d.c
+    -            #define D__(x, ...)  (x)
+    -            #define D_(x, ...)   D__(__VA_ARGS__ __VA_OPT__(,) x)
+    -            #define D(a, b)      D_(a, b)
+    -            D(1, 2)
+    -            D(1, )
+    -            D(, 2)
+    -            D(,)
+    -            alx@devuan:~/tmp$ gcc -E -Wall -Wextra d.c | grep '^[^#]'
+    -            (2)
+    -            (1)
+    -            (2)
+    -            ()
+    +            // PP_ARG_1 - first argument
+    +            #define PP_ARG_1(...)       __PP_ARG_1(__VA_ARGS__)
+    +            #define __PP_ARG_1(a, ...)  a
+    +
+    +    However, sparse(1) doesn't support __VA_OPT__() yet.
+    =20
+         Signed-off-by: Alejandro Colomar <alx@kernel.org>
+    =20
+      ## include/linux/args.h ##
+     @@
+    - #ifndef _LINUX_ARGS_H
+    - #define _LINUX_ARGS_H
+    + #define __CONCAT(a, b) a ## b
+    + #define CONCATENATE(a, b) __CONCAT(a, b)
+     =20
+    -+/* Expand to 'arg' if non-empty, or to 'def' if 'arg' is empty.  */
+    -+#define ___DEFARG(x, ...)   (x)
+    -+#define __DEFARG(def, ...)  ___DEFARG(__VA_ARGS__ __VA_OPT__(,) def)
+    -+#define DEFARG(def, arg)    __DEFARG(def, arg)
+    ++/* PP_ARG_1 - first argument */
+    ++#define PP_ARG_1(...)          __PP_ARG_1(__VA_ARGS__)
+    ++#define __PP_ARG_1(a, ...)     a
+     +
+    - /*
+    -  * How do these macros work?
+    -  *
+    ++/* PP_ARG_2 - second argument */
+    ++#define PP_ARG_2(...)          __PP_ARG_2(__VA_ARGS__)
+    ++#define __PP_ARG_2(a, b, ...)  b
+    ++
+    ++/* DEFARG - default argument */
+    ++#define DEFARG(def, arg)    CONCATENATE(PP_ARG_, __DEFARG_SELECT(arg)=
+)(def, arg)
+    ++#define __DEFARG_SELECT(x)  CONCATENATE(__DEFARG_SELECT_, COUNT_ARGS(=
+x))
+    ++#define __DEFARG_SELECT_0   1
+    ++#define __DEFARG_SELECT_1   2
+    ++
+    + #endif	/* _LINUX_ARGS_H */
+2:  31096484d9be ! 2:  2e46dec95bee string: Simplify strscpy[_pad]()
+    @@ Metadata
+      ## Commit message ##
+         string: Simplify strscpy[_pad]()
+    =20
+    -    Remove the need for intermediate macros and COUNT_ARGS().
+    +    Remove the need for intermediate macros, implementing with DEFARG(=
+).
+    =20
+         Signed-off-by: Alejandro Colomar <alx@kernel.org>
+    =20
+--=20
+2.55.0
+
+
+--fwuytdvxs7smipab
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAABCgAdFiEES7Jt9u9GbmlWADAi64mZXMKQwqkFAmsoUIwACgkQ64mZXMKQ
+wqlwww//eO6Qru2Bdva041BiOG8/bx9AuZiXJgugYVbyd7v7M743IBJ1fjGjfbdS
+i3dR2/8Ltu6zsWCq56gThN2z0eabXuD7PMJdCxYrH2O8pmZIpi3ntjJ9SJpza4n8
+jcZxBKbS7z/g6BRqdGX7PzzeRjO77hAX9cMnGzw93VwGxpRvlpSqm0vZ1THzn+gq
+LnxxmL1qojgUJHLPSnChsmRWz6vCuSRAfbSMeQBmJNGwjT/4aAzZaaDZcul+D5FH
+xafxSZOektf6ssaOMqXjHij1MS0PPzidgSBPrpHPSqvAASCYKmoN6U0gRrEOXAGc
+3YsJ7P22AISTZcxFtnNH0XgevprEJWgQO4wxE2qgzRtKsmJO1+JdFeNXeOfvItK8
+wgfoam/3Oz0wBpzfPpWegV/0FcJD1vihX2+/oJCkTqrTz9D4op8efSOnE/Feenst
+sVX023KzXWFTIYNBkbS/kV981LC3lIKL7CNxPn0F2ZhDbdcyeRfmF80VYTB29H2v
+lK/SABev0gZeM/umIZ3jE/JKFkvrtpI61RWYxCT8yBpJUgOXxGNJ5DHfrrE9vKjK
+FjhhUgPIdpksdt8i38IhKih219qVjBEifT0xQVuV/dnTmNxWzNodM6TV8GJtObF9
+j+QrQsimwFghm7dCo6/rAN0QbwvYgNDGbuRo+xZEOjmq1KaV/zc=
+=hFir
+-----END PGP SIGNATURE-----
+
+--fwuytdvxs7smipab--
