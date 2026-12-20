@@ -1,73 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797761306;
-	b=m4pqzPAfudBFqBnd0YdCmKD2ohA/WTKSvX0zD6AwBIXIooOOG4YGPKHHv+kk7pzazq7i
-	 EKyumXDkgAV5tBNMArd2v+ozemhcnE680NTt1Wi6efmjayCDNpInhln0Yt8LFnjXm59sB
-	 5IKRqDRS7IfX2adr2d0pntZ+4gKfJ0+0ol+A358jlwcWewidruBfCGCl9u/zm13SaIKrV
-	 +rPnCk0/kOSD/9Psp8gFtM3+IImRhHCmUwQUXxQ/3OXqoMNYUgDxX61WGVr+LZwpdrT+X
-	 qL64sQUebhSAPzOuhj6dNH0ljFUnqe2mtE+YqGybkZIoB/TFlb9Q7DfTk0jR3Np/djQ==
+	t=1797763959;
+	b=Y0xYRIqPWloLpf4+V00EMhF+ZVeYJA7FAKcWVD/N0end/ax6v54MmF66EwjIpQSXADBK
+	 pTfHKQKZRGQYKa2CvQUF9WctRLGM/64BeYhdQh8UEgtDb1dGjtiT+M5uZV/P09Y36oRMw
+	 qVtIliObk1yREC62Uq3qsUSsbz9tGIeJDLdXGdDqDvFZLDXk/pVJFwrjrvAntFLnAqWt7
+	 +Itk8b4NYdrharRMwywoYdLC3ACYC7A/m6Z9iqen4bfKnpCizSP/gvE/TTxtmQ0X9GUyj
+	 mNE+H7dNYPVWmxYvqBhgyiMRUEAQi+xc2Ann/Fn+2FoUlm9n0wVeoNQweunJPJgNWHA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797761306;
-	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=TMOx4BkP47SZWwFKFRyMz2TgPWzLbn3tT4ylW6LxSuQ=;
-	b=jG5MHKZcYGXi1VRUcixtBaBPaylTSrDAZpKgifJ91VJf2RB1nZRgv2jHyDsDtKJNx0b6
-	 uH4OqZdIaArk1X04YmsaDTkWhhwMabwCywpoNvqr1bqqEKxnbNBE3wnSFA9iAN3bliBgX
-	 cgtrGhYnTcX9iohJWXsjaLkZOB5+80zrFsFtSQ3fv9XrEz+k7Ltt9L3rE/CbJ1+uZ7Cmo
-	 GE7cYwYhNb66ROWslZdaFwyi0YbMe/IuOt7S3J5gnG71I/Ftva8JV3bQTNm0+xMTsFWUu
-	 xz//5pm/Ll76NnRIddJufJ0KtVhTurCODb0Jj5bPMIb3eFhrzrX+v0LhnxHzFfcs0Sg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797763959;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=eRCYnJQUdFnEvPaUNQNQwqnSEtkPjOQ2zBUL/WorWnI=;
+	b=k5EvAg1x0rAz9XlUlvjgZMjsfc+bgGk110bgeVG4qLnuZGAVYVVlDnIJBJ1WGsm44hTP
+	 pa7uj8T9jYgfiQdNDf33LknmezG3ZWLhxXOXQOZgnTQ/ZBaBE+dqpCIO8jguUXpyE7Ssp
+	 ED8riX/bG0h3wwK3g0WNEiYxUBBrOOptBNPEvJWjbU7JvvEfudXceiCyvZ6SZ+02diVek
+	 W7HoN4P24T5dhGrKK/kLXPjT71qtG45vty57+gLpXcPvXP7zyZn84ZgCiOSrwKM9FIJ3E
+	 IpEzLsDqkivcfVhKWN9rR/Jz/mhWYTKsd5BD25AHPVhs37F2QvaiRVYwohTSUjsbuDA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KfiFBIRU;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VVjeEifr;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 939D9606A332
-	for <linux-hardening@vger.kernel.org>; Sun, 20 Dec 2026 10:08:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 92E31606A31A;
+	Sun, 20 Dec 2026 10:52:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KfiFBIRU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9F5321F000DB;
-	Sun, 20 Dec 2026 10:08:25 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VVjeEifr
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id C69B81F000D9;
+	Sun, 20 Dec 2026 10:52:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797761306;
-	bh=TMOx4BkP47SZWwFKFRyMz2TgPWzLbn3tT4ylW6LxSuQ=;
-	h=Date:From:To:Cc:In-Reply-To:References:Subject;
-	b=KfiFBIRUuPunsQHqap/tDXV6VYw4Uloh0KOTUZsKAPKGzdLz5r89h9juGNcdc8r2I
-	 AcUKj8ialQjDQWvrwDT+fhyZp+wnUVe2DNop9O+68ccD+xfkLqeeCs61yBp8SlaQCT
-	 CYG9ybiKWTvOSzDwmfnGH8ZapouvlE5ItG+Wn4oQwT6vRpUjqdJH0l8UUZLcd7St1L
-	 lHR8/WFM3hlieJ//gHAZhIgmZtHPbNs/MV7qNhpDybzCftgIjAgxth73drm/l/HiIA
-	 +UwSr5O1KkaLmarqPhKWolFd0jYzVLOEYS/fpmiFMzn9LozJK3yDETYWouY8ECeAdO
-	 Rq+fo4MaiIxhg==
-Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
-	by mailfauth.ams.internal (Postfix) with ESMTP id D74F01980047;
-	Sun, 20 Dec 2026 05:08:23 -0500 (EST)
-Received: from ams-imap-11 ([10.64.2.31])
-  by ams-compute-02.internal (MEProxy); Sun, 20 Dec 2026 05:08:23 -0500
-X-ME-Sender: <xms:Fakna5Ntv0Y80eCbBaVGn1-HLNCb4ZsqvZUGL89r-WcrfyJ8NWSPuA>
-    <xme:Fakna2yNBnVQtnGIQItBWqHVJI49r7MdKAIezlg75ExUoNM9KwV92rsiotZfyoZKS
-    5dc1QB3MTd-xJChO95V9Y-0pq_IIqyH_TV-ATgKtEP9Y3r1bvderoNq>
-X-ME-Proxy-Cause: dmFkZTFs2QFj4D7Wlzu0VRSaS9uYnIhUaJK3ru+Qt0lBTDtaK6iSSFKGfCyKSFWPtggPx+
-    aSJAUpM2WU6e2MZDuUp/ij7zbJuLGRKS9AVXG1ceTSnbpO7CEWY0r8Rl4OhLdl5skFjSuQ
-    GWlEMNcDozRfjD2PhWgmW0f9854MQl+dgZtEXwQmoQcIx6Nwaa/EjkjTXJ1ztG1eRXUfOc
-    1ePSKJRn22tIxA0CHl51RsmH3Cx1RIsyH8JLuSS0v/bunoYcZgP5YQ6imcCM+3Z2W6k9wH
-    Imv53TS7+01uD3JPRre/y5+7xZw7+lshhRinGP+QWTePJHCPAIWkVpjnF9qjetxVTLVfm6
-    TzvSY0Qwdr81JNLshIoeR+zHGj3MrNfAyacl8JzasTITkLw044AFbxPEcYFXM8QkV/sfn1
-    ZSm3UqapEsRKsfI+b1UBph3IZqhxzKvhBny0nLb2ZAPLdQ/s3t7WPnyy2G7tdPO2+VT7oK
-    FQgrNhWKTXKRf/RE0Ls6O2ot6We0sJRzpsqxFb4hDrqDWPOoLl47aTy77uUKsYvMPrCa95
-    BObmFV8tOgolweBfh21VDVAd6qR2DlMS27NsfTvCZ/YXqqlyU3D2BONYh34O1O6d7oAvSv
-    zPE3ykiIHdUxwpzrl9BY9okPu9z/6M9yGNz13Re7Vct0zupUrtMvp26EZRvA
-X-ME-Proxy: <xmx:F6kna_yO3XsKk6gdcnoc-D_rJLxLPIi-T_J7VtWiSlXj9JKni7exng>
-    <xmx:F6kna_dZjuZcdzARcon5dJISS80qyevqAEPOUb0NiCzrf0h2XX7PNA>
-    <xmx:F6kna076nrofABKK-nrUxnO2tW2bCFdUHojNpMor8Ih6cjK8yIR8Vg>
-    <xmx:F6kna0It8xC1D1EfNnKVLSBZC8F-6_TTFtYrgxrnZdVO20nFHXyOOQ>
-    <xmx:F6kna8zUWZ6iB5BKJXar7wBl6jq-l74cKMYfS92ytxVm8d1AX1rnpNyM>
-Feedback-ID: ice86485a:Fastmail
-Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id 8A536F80093; Sun, 20 Dec 2026 05:08:21 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	s=k20260515; t=1797763959;
+	bh=eRCYnJQUdFnEvPaUNQNQwqnSEtkPjOQ2zBUL/WorWnI=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=VVjeEifrSvzYxr1lY8GIbAPqK+xHNliFRzr5lrdUxHtKwB9qLf+93jnbSZ+6KoZSw
+	 yc9j9/hwwJceaclpG2I7CAgfteOEyA59x5DiwanRBZKNWwv81gbzgOboiprcSrKXoK
+	 7DXpLRcSPSsStas/AiCr29AcdUETUl5F6UfQGzbM7ozCq1+XavWiJx+t9NFMCNyLSL
+	 zv0mNGVvqwexZVt4QaIwqdEKwoQ9+AONRBsQMLNOvDpfmLNxLRXHHLPCy6/OiAe69x
+	 lQlzAUsH9TCbh/mrR9hEwyqduC2xKgruddSe+uJjPkv9IuLPHqrknGsuDoHDi2uuEU
+	 w4Mj6AQrcWpIQ==
+Date: Sun, 20 Dec 2026 12:52:35 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: keyrings@vger.kernel.org
+Cc: linux-crypto@vger.kernel.org, linux-hardening@vger.kernel.org,
+	linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linuxppc-dev@lists.ozlabs.org,
+	linux-security-module@vger.kernel.org,
+	Ard Biesheuvel <ardb@kernel.org>,
+	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
+	David Howells <dhowells@redhat.com>,
+	Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
+	Eric Biggers <ebiggers@kernel.org>,
+	Eric Snowberg <eric.snowberg@oracle.com>,
+	"Gustavo A. R. Silva" <gustavoars@kernel.org>,
+	James Bottomley <James.Bottomley@hansenpartnership.com>,
+	James Morris <jmorris@namei.org>,
+	Jasob Gunthorpe <jason.gunthorpe@obsidianresearch.com>,
+	"Jason A. Donenfeld" <Jason@zx2c4.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>, Kees Cook <kees@kernel.org>,
+	Madhavan Srinivasan <maddy@linux.ibm.com>,
+	Michael Ellerman <mpe@ellerman.id.au>,
+	Mimi Zohar <zohar@linux.ibm.com>,
+	Nicholas Piggin <npiggin@gmail.com>,
+	Paul Moore <paul@paul-moore.com>,
+	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
+	Roberto Sassu <roberto.sassu@huawei.com>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Shrikanth Hegde <sshegde@linux.ibm.com>,
+	Stefan Berger <stefanb@linux.vnet.ibm.com>,
+	Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
+Subject: Re: [PATCH v2 02/25] tpm: vtpm_proxy: Honor O_NONBLOCK on reads
+Message-ID: <ayezc_NFWte7eKo7@kernel.org>
+References: <20261220023749.2382873-1-jarkko@kernel.org>
+ <20261220023749.2382873-3-jarkko@kernel.org>
 X-Mailing-List: linux-hardening@vger.kernel.org
 List-Id: <linux-hardening.vger.kernel.org>
 List-Post: <mailto:linux-hardening@vger.kernel.org>
@@ -77,53 +82,46 @@ List-Unsubscribe: <mailto:linux-hardening+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hardening+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: ASbeg1xjMyEN
-Date: Sun, 20 Dec 2026 11:08:00 +0100
-From: "Ard Biesheuvel" <ardb@kernel.org>
-To: "Haruki Maekawa" <mahaerukakiwa@gmail.com>
-Cc: "Ilias Apalodimas" <ilias.apalodimas@linaro.org>,
- linux-efi@vger.kernel.org, "Nathan Chancellor" <nathan@kernel.org>,
- "Kees Cook" <kees@kernel.org>, linux-hardening@vger.kernel.org,
- "Nick Desaulniers" <ndesaulniers@google.com>,
- "Bill Wendling" <morbo@google.com>, "Justin Stitt" <justinstitt@google.com>,
- llvm@lists.linux.dev
-Message-Id: <d9f537ba-a11f-40c5-bd39-a1ce9294a684@app.fastmail.com>
-In-Reply-To: <20261220093205.29219-1-mahaerukakiwa@gmail.com>
-References: <20261220093205.29219-1-mahaerukakiwa@gmail.com>
-Subject: Re: [PATCH] efi/libstub: Mark the hex digit table as nonstring
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261220023749.2382873-3-jarkko@kernel.org>
 
+On Sun, Dec 20, 2026 at 04:37:25AM +0200, Jarkko Sakkinen wrote:
+> From: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
+> 
+> vtpm_proxy_fops_read() waits for a TPM command even when the emulator
+> sets O_NONBLOCK. If two readers wake up for the same command, the
+> second can return zero bytes because the first already cleared req_len.
+> 
+> Check req_len under buf_lock. If no command is available, return
+> -EAGAIN for O_NONBLOCK. Otherwise, wait and check req_len again after
+> acquiring buf_lock.
+> 
+> The wait condition and the status callback run without buf_lock. Use
+> atomic bit operations for the flags and pair the lockless reads of the
+> request and response lengths with WRITE_ONCE().
+> 
+> Fixes: 6f99612e2500 ("tpm: Proxy driver for supporting multiple emulated TPMs")
+> Signed-off-by: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
 
+I'll drop the two tpm_vtpm_proxy patches from this series, and
+make a dedicated series for it.
 
-On Sun, 20 Dec 2026, at 10:32, Haruki Maekawa wrote:
-> digits[] is a lookup table of exactly 16 characters that is only ever
-> indexed, never used as a C string, so it is deliberately not
-> NUL-terminated. With -Wunterminated-string-initialization enabled
-> (GCC 15+, Clang 21+), GCC reports:
->
->   drivers/firmware/efi/libstub/vsprintf.c:117:32: warning: 
-> initializer-string for array of 'char' truncates NUL terminator but 
-> destination lacks 'nonstring' attribute (17 chars into 16 available) 
-> [-Wunterminated-string-initialization]
->
-> Annotate the array with __nonstring to document this and silence the
-> warning. No functional change.
->
-> This addresses one of the remaining warnings tracked by KSPP #385 ahead
-> of enabling -Wunterminated-string-initialization kernel-wide.
->
-> The change and this changelog were drafted with an AI coding assistant
-> (Claude Opus 5.5) and reviewed by the submitter. Compiled the affected
-> object with GCC 16.2 using allmodconfig for arm64, x86_64 and arm; no
-> Clang kernel build was performed.
->
-> Link: https://github.com/KSPP/linux/issues/376
-> Link: https://github.com/KSPP/linux/issues/385
-> Signed-off-by: Haruki Maekawa <mahaerukakiwa@gmail.com>
-> ---
->  drivers/firmware/efi/libstub/vsprintf.c | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
->
+I have more improvements for it and it is not interesting for
+the integrity features.
 
-Queued up in efi/next, thanks.
+It's main use case is e.g. SoC's in FPGA R&D/preproduction; or
+where I've seen it being used.  However, it lacks the main
+feature for this use case, which would be boot time deployment,
+which it existentially must have.
+
+With FPGA given extra slow init and constant triggering have
+devastating effect too. It's like if on ASIC we get the init
+to 50 ms then on FPGA it will be 1000 ms.
+
+Performance comes first but boot ime use case will need to
+be addressed because it actually has a niche but important
+user segement in CPU/SoC/silicon R&D, which it right now
+just serves extremely badly.
+
+Br, Jarkko
