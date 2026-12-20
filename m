@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797729078;
-	b=4XG8ccILW68Q4Thpop6S3w8KZn2u94m0R0woKJhDw4vVv7jHueSzkRlkelJ9lz1YosCL
-	 ZBytBxSIhua70xICbpgr11ragpOwW6yZ5TcwlmoGC0qwxG+hmcyCasdBfdpacRKAhhD8/
-	 Yt3Vdacyszz/zlPH5k45WPCDQOA33OTJX7kRXZxJlkDyh2NPDwoY7OV/HCN9WNveGOwhA
-	 9+hrBz1Bi4XC9wAETlZ5zYuykllk0m/AgVBj7sGtXGFhyRnB/Ts8J81FiB5U9YdANdvN9
-	 qby+uVhXwic2zxFW6RoakbVQtFs3lXzxGVbHUMTnYb0Y63a0d1RDB/JIm393n+SiPDg==
+	t=1797729089;
+	b=AytLNoxgctHMK5igmh6xk6EhRygCCybz0GXofVoKC0Y2hgLfWf3M3J9wesoQoKNKAfJs
+	 HOsPdEbCpHc4a255HI6ISf0rof4oOpKxW9hCZPGpQ6kLlAoRbIDO0TuoES+lVbdKpT0hF
+	 2iA/foIXK/uVRkn6UhDn/jkJkQtP5N3waN1ulp/MV6HoydSPzhjaM6Dpg0fhg1ctOB/t9
+	 9cMD49PRAAGqGHwPEJmR09y/9fAODUk9IjvWmfEGeYJj2dxW/zAmcqr4Ef85w6jnampe3
+	 +5m9kB8HUxkv1uoNS7WkUwsPBmNaS/VCRrvRQ+WZ4EpQRJ4Sp8+1WMhBT0Ef+mF+UDw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797729078;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797729089;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=1LU4IPLcnVzDe9orQpJ15BeWlbifqVX4hSvkZtq5I8s=;
-	b=IyC+PH/lH+FGYZIyFELlVS4cv5prTzHLlkksRs05SINYOf9ileQ5RDhExa9aEdQosxN+
-	 dNma5OFH9H3+1LV/+qWHsoCydj8GWJXYgCzAiCTqkXgNPBbeQNXOPYBJ8fHYu4I/ECLIO
-	 D+KoNVzcATBO+VcVoFU72wqNBvJHKKhiOQz2Xy7ga7IU6FiMYD2ldbxVOsMKcUrOaJ/4g
-	 EanWeD64xM5gLb2ND9n/b5Ssc5wsRr31mydhqQvKjzfNcZht/12vc3NWcJz2gmd6VB39S
-	 nxyfHt4KPWzvbTNvpROvOK/HmMXbWO/1aeQqc8fHd/xyD0rftUCUS+Q3tIpIruR/ldA==
+	bh=cz+BlZ1WgQbv5GBB1/JX4ptoMknxv7JdkfNALzgvCeA=;
+	b=5Ub2KHD0iRYFYyHk0Lv8fSzTbtjIF2c9GkxKQTICIOeTU2lWnGBGMj1rhyPRqTojC2JS
+	 VblUrIDAyZFlloqfXNzT1Azmw7DDB4qVFpGIJAjwdc00DzK1KnL0uzce7moH9KVVyCJJs
+	 LTe2fdlduZiHItLOkjDFeka+h0GUzIutUWO9jcrqWmdg4RBC/uJsmeEjYcM/zBNqhW/OB
+	 Ldc0f4fqUTSsZMoKMR/w8K1AeqmzW9hezzV3vd1i1exfTKRDMVlQbIOe6JCUf6STdJYBq
+	 kiM3761XLgpQ1L3JC4BWc+tXoqXseWXxT0/fq4tlsfwh7pruUhS0HJLiRNQhVwHzSEQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MxncKrCS;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hIpYGGVU;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 2E4C8606A334;
-	Sun, 20 Dec 2026 01:11:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 4BDDB606A333;
+	Sun, 20 Dec 2026 01:11:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MxncKrCS
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 32D801F000DD;
-	Sun, 20 Dec 2026 01:11:17 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hIpYGGVU
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 5C2211F000D9;
+	Sun, 20 Dec 2026 01:11:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797729077;
-	bh=1LU4IPLcnVzDe9orQpJ15BeWlbifqVX4hSvkZtq5I8s=;
+	s=k20260515; t=1797729088;
+	bh=cz+BlZ1WgQbv5GBB1/JX4ptoMknxv7JdkfNALzgvCeA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=MxncKrCSYchdfML45siZbIjQg9AuAAcr9dwmxUuENtr3jEM4xa2LORrbcQ75XW4yI
-	 3kC3xyIEYH+kf2M0ZWE0JKsvaIGnZULfqqQf+yzvbLVjtrtIBziTBWSEw5qjPzQO20
-	 4eGFQZjDdNBxHuhEMmwthImAnMvOuFFO65beDHjhS14rdWmbpcMta0og+kbQZADP85
-	 fw/MACylS0LNWsGlNLbdILp56bK19ptnypNR572bhHY/U/mPW8oIXsBZIuU4GuVPSh
-	 8jlbDkGUKzmxL/IaRrkpjNgZz/l3ncfqv1fCFvXH9StY6Ly1ONC9B03IlUfEMzVIK3
-	 t5ZMmGAjLksHQ==
+	b=hIpYGGVUUX+cxeshdX1GOlgKuBC2csPFGIa7ZNbRGGd9hQo6iYR8Pnc850NpoRaGc
+	 7sAocj9WPSU0TXgnDUSTFflVXu4sS01O8j6iPMHtW2l/PWVIpa2LyO5udsn760XnF+
+	 QwAQZGTLEOs11ZAlzHV48Ak3jolEkE+juQ+14zcRc7k2JTS0jRIcDMuGuBIFdDFN5N
+	 Tip1aQTwGvcLYyjuZmEzhU0ngryzBNpLWWTLh/70cPMxviNbYrcUEQx6WzKBfocFmV
+	 FgLDALGjVnNUxTvTWQeZu7UE9WnpU3fO2lCnO/TOUcloWQ9Lvu22B2CzWHNEQykU2d
+	 6pAfG+Uucxn4w==
 From: Jarkko Sakkinen <jarkko@kernel.org>
 To: linux-integrity@vger.kernel.org
 Cc: Jarkko Sakkinen <jarkko@kernel.org>,
@@ -71,11 +71,10 @@ Cc: Jarkko Sakkinen <jarkko@kernel.org>,
 	"Serge E. Hallyn" <serge@hallyn.com>,
 	Shrikanth Hegde <sshegde@linux.ibm.com>,
 	Stefan Berger <stefanb@linux.vnet.ibm.com>,
-	Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>,
-	Jonathan McDowell <noodles@meta.com>
-Subject: [PATCH 08/25] tpm: tpm_tis: Defer the relinquish settling period
-Date: Sun, 20 Dec 2026 03:10:19 +0200
-Message-ID: <20261220011037.1461168-9-jarkko@kernel.org>
+	Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
+Subject: [PATCH 11/25] tpm: Reparent /dev/tpmrmX to chip->dev
+Date: Sun, 20 Dec 2026 03:10:22 +0200
+Message-ID: <20261220011037.1461168-12-jarkko@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261220011037.1461168-1-jarkko@kernel.org>
 References: <20261220011037.1461168-1-jarkko@kernel.org>
@@ -92,58 +91,163 @@ Content-Transfer-Encoding: 8bit
 
 From: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
 
-Record the relinquish time and settle only when requesting a locality
-again. This removes the unnecessary wait latency from the process.
+An open /dev/tpmrmX file retains the device, given the class device
+pinning.
 
-Cc: Jason Gunthorpe <jgg@ziepe.ca>
-Cc: Jonathan McDowell <noodles@meta.com>
-Cc: linux-integrity@vger.kernel.org
+Pin chip->cdevs to chip->dev directly, and tweak the life-cycle:
+
+1. tpm_chip_register(): call device_register().
+2. tpm_chip_unregister(): call device_unregister().
+
 Signed-off-by: Jarkko Sakkinen <jarkko.sakkinen@opinsys.fi>
 ---
- drivers/char/tpm/tpm_tis_core.c | 10 +++++++++-
- drivers/char/tpm/tpm_tis_core.h |  1 +
- 2 files changed, 10 insertions(+), 1 deletion(-)
+ drivers/char/tpm/tpm-chip.c   | 23 +++++++++++--
+ drivers/char/tpm/tpm.h        |  2 --
+ drivers/char/tpm/tpm2-space.c | 65 -----------------------------------
+ include/linux/tpm.h           |  1 -
+ 4 files changed, 20 insertions(+), 71 deletions(-)
 
-diff --git a/drivers/char/tpm/tpm_tis_core.c b/drivers/char/tpm/tpm_tis_core.c
-index 1eeee9327be3..e0abe352e8f1 100644
---- a/drivers/char/tpm/tpm_tis_core.c
-+++ b/drivers/char/tpm/tpm_tis_core.c
-@@ -167,7 +167,7 @@ static int __tpm_tis_relinquish_locality(struct tpm_tis_data *priv, int l)
- 	tpm_tis_write8(priv, TPM_ACCESS(l), TPM_ACCESS_ACTIVE_LOCALITY);
+diff --git a/drivers/char/tpm/tpm-chip.c b/drivers/char/tpm/tpm-chip.c
+index b5cc885c10a3..1a8a5d9034c7 100644
+--- a/drivers/char/tpm/tpm-chip.c
++++ b/drivers/char/tpm/tpm-chip.c
+@@ -375,9 +375,24 @@ static int tpm_add_char_device(struct tpm_chip *chip)
+ 	}
  
- 	if (test_bit(TPM_TIS_SETTLE_AFTER_RELINQUISH, &priv->flags))
--		tpm_msleep(TPM_TIMEOUT);
-+		priv->relinquish_time = ktime_get();
- 
- 	return 0;
- }
-@@ -191,6 +191,14 @@ static int __tpm_tis_request_locality(struct tpm_chip *chip, int l)
- 	unsigned long stop, timeout;
- 	long rc;
- 
-+	if (priv->relinquish_time) {
-+		s64 remaining = TPM_TIMEOUT * USEC_PER_MSEC;
+ 	if (chip->flags & TPM_CHIP_FLAG_TPM2 && !tpm_is_firmware_upgrade(chip)) {
+-		rc = tpm_devs_add(chip);
++		dev_t devt = MKDEV(MAJOR(tpm_devt), chip->dev_num + TPM_NUM_DEVICES);
++		struct device *dev;
 +
-+		remaining -= ktime_us_delta(ktime_get(), priv->relinquish_time);
-+		if (remaining > TPM_TIMEOUT_RANGE_US)
-+			usleep_range(remaining - TPM_TIMEOUT_RANGE_US, remaining);
++		cdev_init(&chip->cdevs, &tpmrm_fops);
++		chip->cdevs.owner = THIS_MODULE;
++		cdev_set_parent(&chip->cdevs, &chip->dev.kobj);
++
++		rc = cdev_add(&chip->cdevs, devt, 1);
+ 		if (rc)
+ 			goto err_del_cdev;
++
++		dev = device_create(&tpmrm_class, chip->dev.parent, devt, NULL,
++				    "tpmrm%d", chip->dev_num);
++		if (IS_ERR(dev)) {
++			rc = PTR_ERR(dev);
++			cdev_del(&chip->cdevs);
++			goto err_del_cdev;
++		}
+ 	}
+ 
+ 	/* Make the chip available. */
+@@ -634,8 +649,10 @@ void tpm_chip_unregister(struct tpm_chip *chip)
+ 	if (tpm_is_hwrng_enabled(chip))
+ 		hwrng_unregister(&chip->hwrng);
+ 	tpm_bios_log_teardown(chip);
+-	if (chip->flags & TPM_CHIP_FLAG_TPM2 && !tpm_is_firmware_upgrade(chip))
+-		tpm_devs_remove(chip);
++	if (chip->flags & TPM_CHIP_FLAG_TPM2 && !tpm_is_firmware_upgrade(chip)) {
++		device_destroy(&tpmrm_class, chip->cdevs.dev);
++		cdev_del(&chip->cdevs);
 +	}
-+
- 	if (check_locality(chip, l))
- 		return l;
+ 	tpm_del_char_device(chip);
+ }
+ EXPORT_SYMBOL_GPL(tpm_chip_unregister);
+diff --git a/drivers/char/tpm/tpm.h b/drivers/char/tpm/tpm.h
+index 6bc996fe42ca..c0361801566c 100644
+--- a/drivers/char/tpm/tpm.h
++++ b/drivers/char/tpm/tpm.h
+@@ -131,8 +131,6 @@ int tpm2_prepare_space(struct tpm_chip *chip, const struct tpm_space *space,
+ 		       u8 *cmd, size_t cmdsiz);
+ int tpm2_commit_space(struct tpm_chip *chip, struct tpm_space *space, void *buf,
+ 		      size_t *bufsiz);
+-int tpm_devs_add(struct tpm_chip *chip);
+-void tpm_devs_remove(struct tpm_chip *chip);
+ int tpm2_save_context(struct tpm_chip *chip, u32 handle, u8 *buf,
+ 		      unsigned int buf_size, unsigned int *offset);
+ int tpm2_load_context(struct tpm_chip *chip, const u8 *buf,
+diff --git a/drivers/char/tpm/tpm2-space.c b/drivers/char/tpm/tpm2-space.c
+index d52bfc480a8a..61abe8d6011b 100644
+--- a/drivers/char/tpm/tpm2-space.c
++++ b/drivers/char/tpm/tpm2-space.c
+@@ -535,68 +535,3 @@ int tpm2_commit_space(struct tpm_chip *chip, struct tpm_space *space,
+ 	dev_err(&chip->dev, "%s: error %d\n", __func__, rc);
+ 	return rc;
+ }
+-
+-/*
+- * Put the reference to the main device.
+- */
+-static void tpm_devs_release(struct device *dev)
+-{
+-	struct tpm_chip *chip = container_of(dev, struct tpm_chip, devs);
+-
+-	/* release the master device reference */
+-	put_device(&chip->dev);
+-}
+-
+-/*
+- * Remove the device file for exposed TPM spaces and release the device
+- * reference. This may also release the reference to the master device.
+- */
+-void tpm_devs_remove(struct tpm_chip *chip)
+-{
+-	cdev_device_del(&chip->cdevs, &chip->devs);
+-	put_device(&chip->devs);
+-}
+-
+-/*
+- * Add a device file to expose TPM spaces. Also take a reference to the
+- * main device.
+- */
+-int tpm_devs_add(struct tpm_chip *chip)
+-{
+-	int rc;
+-
+-	device_initialize(&chip->devs);
+-	chip->devs.parent = chip->dev.parent;
+-	chip->devs.class = &tpmrm_class;
+-
+-	/*
+-	 * Get extra reference on main device to hold on behalf of devs.
+-	 * This holds the chip structure while cdevs is in use. The
+-	 * corresponding put is in the tpm_devs_release.
+-	 */
+-	get_device(&chip->dev);
+-	chip->devs.release = tpm_devs_release;
+-	chip->devs.devt = MKDEV(MAJOR(tpm_devt), chip->dev_num + TPM_NUM_DEVICES);
+-	cdev_init(&chip->cdevs, &tpmrm_fops);
+-	chip->cdevs.owner = THIS_MODULE;
+-
+-	rc = dev_set_name(&chip->devs, "tpmrm%d", chip->dev_num);
+-	if (rc)
+-		goto err_put_devs;
+-
+-	rc = cdev_device_add(&chip->cdevs, &chip->devs);
+-	if (rc) {
+-		dev_err(&chip->devs,
+-			"unable to cdev_device_add() %s, major %d, minor %d, err=%d\n",
+-			dev_name(&chip->devs), MAJOR(chip->devs.devt),
+-			MINOR(chip->devs.devt), rc);
+-		goto err_put_devs;
+-	}
+-
+-	return 0;
+-
+-err_put_devs:
+-	put_device(&chip->devs);
+-
+-	return rc;
+-}
+diff --git a/include/linux/tpm.h b/include/linux/tpm.h
+index be042af1135d..f272ca7b174a 100644
+--- a/include/linux/tpm.h
++++ b/include/linux/tpm.h
+@@ -107,7 +107,6 @@ struct tpm_chip_seqops {
  
-diff --git a/drivers/char/tpm/tpm_tis_core.h b/drivers/char/tpm/tpm_tis_core.h
-index 741130056876..8612f4d85bf1 100644
---- a/drivers/char/tpm/tpm_tis_core.h
-+++ b/drivers/char/tpm/tpm_tis_core.h
-@@ -35,6 +35,7 @@ struct tpm_tis_data {
- 	struct tpm_chip *chip;
- 	u32 did_vid;
- 	struct mutex locality_count_mutex;
-+	ktime_t relinquish_time;
- 	unsigned int locality_count;
- 	int locality;
- 	int irq;
+ struct tpm_chip {
+ 	struct device dev;
+-	struct device devs;
+ 	struct cdev cdev;
+ 	struct cdev cdevs;
+ 
 -- 
 2.47.3
 
