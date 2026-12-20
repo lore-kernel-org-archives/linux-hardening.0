@@ -1,52 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.152
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797804187;
-	b=F51twNKcTQo6UM5czmrWtYOo6dvL5ptXiUuHfx5PNkcXIDXru3+hD0QIUTSM2PnYtdWy
-	 2J5WWqPH31vw/LtA4/KH+PSkiQZiSDRwSdgxxEbzFx7qt61F8MgnmdnvfA+gkfJiXyy0d
-	 +gGUvWpM+odw7q2tT5niL8Li/IozJPJAPzWgqdkWBlADTZv/d/7j0q3l1qcb7DE34gdKt
-	 IBbJwUqyaxxGP3xUwKPWOzgDkdsSIhhbq9iGQ1OhAnk8py666Qu88pL06HpD9Rin3gXDr
-	 gavca7+K403d50bWrf7nRViyjkp9fakYqwbYSO2kTnmcK0KZPIwW1Xi0gdc2mvC+A5w==
+	t=1797805009;
+	b=ElNSCQmNeNbHayx8ZnNmY7/Y7JbfizjraS1a58E8O3Q3/hmuotZflhJjpHHqSZ2Tf1CT
+	 nu5XOCeXPOUjG3USAH5lNZoRPFfkj3EkAv4ybdn4p8zWNNlp8pOgKrv7grlrZjVoSpDuN
+	 zszVmIWltyOIVYapfMIYvtTZsBaSbkt2ZTtLSOO0ZEeL2kbAZDVhFhaBYLmX/pMIe0lT7
+	 VUZ37dJEGhuOlre2Fsv02hJt3cV5VV2S2rwdSPuquQ1+Wlw3u+0JrgyEKT1s6UjAwpIl5
+	 kbnI1QigdpQ3abS1aXZY0B8t4iPk+c3edQoT1uLmIWWhqOEaeliMVn2Jwq9h8aoOqdQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797804187;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:X-Mailer:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=WuDoMBXD60wdskzEScfiJw6NM7surS8piXaYcUe1zyQ=;
-	b=Bx+8acKE/5cCnAaeHJ88KFn1tFkW8sPH4C/YX+QTQrtc/uTYD3zJ8i4QigkJbTNPB5xV
-	 MbOsBu5RlfT18sIIPrbaBDCKcNlgSFa/L5PEzb6Kwb8I8sNaVo5Vvk8WB9hZbhKFqL1xi
-	 cdC3cv973h4XeDLMRzquN/jKiIMFzg4HeusZ7QjInygv1odtAAYVCrXlFYQ41uxs9t5zX
-	 zovap0/JYPdYqQjhYrtuT1meKcW7/bwR6wXRBonCW7GxpZov2SdTrFeP48wyJkf20yWc+
-	 AIWL8gML/OMgzw+V94oCSxJWb8ab6/xGd4Nl8Xzz5xa2ESddXQ+poBA7wh599vrPciw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797805009;
+	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-MBO-RS-META:X-MBO-RS-ID;
+	bh=wKCnBArGTzvkJiOU/2YbNrLsXrUqp96aQFOcQRBJU3Y=;
+	b=Wr+FkJDy7bBy+air6B/I5zZF1kXCTnuQtr7Ki2d3Ac4BZ/wYvXiuzm5/XIlWUEfAa/i0
+	 lq58dlXzGgS47oZsdzwaeTz3sE1TilDHWG/Xqg/mL+t2CuxLy4X1O8tkxyTmDRjMpo+ar
+	 Un+7P6+5OvkTQtkSTzZ4/3LjbrdQYXbsg3RuQ2wb12Zs/08ilYGYwmaN2CXQZ8rayOLMa
+	 Nwax+rHGAy6KqpY57/jHRoX/lS/wkWxYORyUUZ6clZTmkfkiZ8sI5hFVn3fTY/HgeYdaA
+	 s0GK2knGH04p7nvLrIxbr1nPoKBSqHd8OvSFil8IXZlPRfuRFSBaagyI0QnGAlxR19w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BO4aBkyC;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=mailbox.org;
+	spf=pass smtp.mailfrom=mailbox.org;
+	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=DcyrAYkt;
+	arc=none smtp.remote-ip=80.241.56.152
+Received: from mout-p-102.mailbox.org (mout-p-102.mailbox.org [80.241.56.152])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6D04606A31A
-	for <linux-hardening@vger.kernel.org>; Sun, 20 Dec 2026 22:03:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B713606A31A;
+	Sun, 20 Dec 2026 22:16:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1B713606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BO4aBkyC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BDF971F000D9;
-	Sun, 20 Dec 2026 22:03:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797804187;
-	bh=WuDoMBXD60wdskzEScfiJw6NM7surS8piXaYcUe1zyQ=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=BO4aBkyCDtYOXuJj+0a781aBx362HrAkw3RGjZZ6nbuxeEajHQ1nSE2emae+KC6+D
-	 EQz+H/M54IfYBdW2GXNcx6+exMARE+nK8b+RuE2lw6z9y9RWQ2e1TzsePGropq4Wps
-	 Vli9xFjWlPxp+2wkLMbUsIYj0fdkkcq5PBvE8aXohe608xzG9lQBVpkxpktWRzGQ/V
-	 YcZSS89gl6GQ/3p4TsBrHpGLyyoZTcuj/8BBgLhdkByxFQ+A2wd103xhOiGb7IVaiA
-	 SpV95OYK5/RupxQHN0IEcVM7hvoYCYkdaK8auImoWD1L0JL/GI+PN/KPjVq/8TAV2H
-	 3iktwnYay/vaA==
-Date: Sun, 20 Dec 2026 23:03:05 +0100
-From: Alejandro Colomar <alx@kernel.org>
-To: linux-hardening@vger.kernel.org
-Cc: Andy Shevchenko <andy@kernel.org>, Alejandro Colomar <alx@kernel.org>
-Subject: [PATCH v2 2/2] string: Simplify strscpy[_pad]()
-Message-ID: <2e46dec95bee33c27d025bbaba2ad693b7723c65.1797803692.git.alx@kernel.org>
-X-Mailer: git-send-email 2.55.0
-References: <cover.1797803692.git.alx@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=DcyrAYkt
+Received: from smtp1.mailbox.org (smtp1.mailbox.org [IPv6:2001:67c:2050:b231:465::1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-p-102.mailbox.org (Postfix) with ESMTPS id 4jswj82W3JzKs5l;
+	Sun, 20 Dec 2026 23:16:44 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
+	t=1797805004;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=wKCnBArGTzvkJiOU/2YbNrLsXrUqp96aQFOcQRBJU3Y=;
+	b=DcyrAYktqbMNljVXuBFsn5NHMDUQXYAIYU0aanixjij3wXBcyBU/RXRsxEOyBtrW+eS9FW
+	XwoQqc0OAzJ4/hUOC2oNe8ukPVcpJwLOiNHRvk02bcvE2Dkt1pJdWFou/q6dhOMdPBYwxX
+	568AtSjdNLpP3V1jKYU5+bm1QAtpUAydjPvcRygOpCSm5i9nNjZtV6DONI1ECX7AJbNkaO
+	pGpehMWBKpRjQI+j7783v/VUJTkXZyCBwpZhAzEAHTOlTbCL4R+A2Kx0z2mHX9j84kly/I
+	1lVwvesccUp06Q7JlnQvaSKGZrB5dDFxlz5XHyyWK9uLD61vHsu7RG2PtyZ9AA==
+Message-ID: <70ea925f-2f64-44c9-81ec-5847253b6148@mailbox.org>
+Date: Sun, 20 Dec 2026 23:16:42 +0100
 X-Mailing-List: linux-hardening@vger.kernel.org
 List-Id: <linux-hardening.vger.kernel.org>
 List-Post: <mailto:linux-hardening@vger.kernel.org>
@@ -56,104 +62,79 @@ List-Unsubscribe: <mailto:linux-hardening+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hardening+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="lxqp3bzfnuqc6rge"
-Content-Disposition: inline
-In-Reply-To: <cover.1797803692.git.alx@kernel.org>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] kunit/fortify: Fix the known sizes test on big-endian
+To: Kees Cook <kees@kernel.org>
+Cc: Christophe Leroy <chleroy@kernel.org>, linuxppc-dev@lists.ozlabs.org,
+ linux-hardening@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261217103148.2607681-1-kees@kernel.org>
+Content-Language: en-US, de-DE
+From: Erhard Furtner <erhard_f@mailbox.org>
+In-Reply-To: <20261217103148.2607681-1-kees@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-MBO-RS-META: ajsayd53prd6wn41bgkfcupz9ihic38r
+X-MBO-RS-ID: 1822070f042cbf00bcd
 
+On 12/18/26 19:14, Kees Cook wrote:
+> fortify_test_known_sizes() always fails on big-endian with GCC 10 and
+> later, because __compiletime_strlen(stack) is SIZE_MAX instead of 5.
+> There, GCC finds a byte of an initialized array at compile time only if
+> fewer than 64 bytes follow it, so __builtin_constant_p() is false for
+> the first byte of this 80-byte array. Fortify still checks strings in
+> such arrays at run time.
+> 
+> Reduce the array to 64 bytes, the largest size that works.
+> 
+> Tested under QEMU on 32-bit PowerPC with GCC 14.2 and on s390 with
+> GCC 13.3: the test fails without this change, and passes with it.
+> 
+> Diagnosed and fixed with an LLM's help.
+> 
+> Reported-by: Erhard Furtner <erhard_f@mailbox.org>
+> Closes: https://lore.kernel.org/all/f45fd960-335c-4761-9590-ff8eccb62e9a@mailbox.org/
+> Fixes: 416cf1f4d91bf ("kunit/fortify: Expand testing of __compiletime_strlen()")
+> Signed-off-by: Kees Cook <kees@kernel.org>
+> ---
+> For whoever wants to look at GCC's side, this is enough:
+> 
+>    void g(int, unsigned long);
+>    void f(void)
+>    {
+> 	char s[65] = "Test!";
+> 	g(__builtin_constant_p(s[0]), __builtin_strlen(s));
+>    }
+> 
+> At -O2, the first argument is 0 on big-endian, and 1 on little-endian or
+> with s[64]. vn_reference_lookup_3() only encodes 64 bytes of the string.
+> 
+>   lib/tests/fortify_kunit.c | 6 +++++-
+>   1 file changed, 5 insertions(+), 1 deletion(-)
+> 
+> diff --git a/lib/tests/fortify_kunit.c b/lib/tests/fortify_kunit.c
+> index 413cdbf3dc0da..c9a9a08f79844 100644
+> --- a/lib/tests/fortify_kunit.c
+> +++ b/lib/tests/fortify_kunit.c
+> @@ -84,7 +84,11 @@ void fortify_add_kunit_error(int write)
+>   
+>   static void fortify_test_known_sizes(struct kunit *test)
+>   {
+> -	char stack[80] = "Test!";
+> +	/*
+> +	 * On big-endian, GCC 10 and later can't find the string's length
+> +	 * at compile time if the array is larger than 64 bytes.
+> +	 */
+> +	char stack[64] = "Test!";
+>   
+>   	KUNIT_EXPECT_FALSE(test, __is_constexpr(__builtin_strlen(stack)));
+>   	KUNIT_EXPECT_EQ(test, __compiletime_strlen(stack), 5);
+> 
+> base-commit: db76e4b3b62c3466ba829ce49da26324be6ae1f2
 
---lxqp3bzfnuqc6rge
-Content-Type: text/plain; protected-headers=v1; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-From: Alejandro Colomar <alx@kernel.org>
-To: linux-hardening@vger.kernel.org
-Cc: Andy Shevchenko <andy@kernel.org>, Alejandro Colomar <alx@kernel.org>
-Subject: [PATCH v2 2/2] string: Simplify strscpy[_pad]()
-Message-ID: <2e46dec95bee33c27d025bbaba2ad693b7723c65.1797803692.git.alx@kernel.org>
-References: <cover.1797803692.git.alx@kernel.org>
-MIME-Version: 1.0
-In-Reply-To: <cover.1797803692.git.alx@kernel.org>
+Patch applied on top of v7.4 fixes the issue on my G4 (Gentoo Linux, GCC 
+16.2). Thanks!
 
-Remove the need for intermediate macros, implementing with DEFARG().
+The issue does not show up when the kernel is built with CLANG 23.1.
 
-Signed-off-by: Alejandro Colomar <alx@kernel.org>
----
- include/linux/string.h | 22 ++++------------------
- 1 file changed, 4 insertions(+), 18 deletions(-)
-
-diff --git a/include/linux/string.h b/include/linux/string.h
-index 6cb5cdd01158..b17c7b9d8bc9 100644
---- a/include/linux/string.h
-+++ b/include/linux/string.h
-@@ -69,22 +69,6 @@ extern char * strcpy(char *,const char *);
- #endif
- ssize_t sized_strscpy(char *, const char *, size_t);
-=20
--/*
-- * The 2 argument style can only be used when dst is an array with a
-- * known size.
-- */
--#define __strscpy0(dst, src, ...)	\
--	sized_strscpy(dst, src, sizeof(dst) + __must_be_array(dst) +	\
--				__must_be_cstr(dst) + __must_be_cstr(src))
--#define __strscpy1(dst, src, size)	\
--	sized_strscpy(dst, src, size + __must_be_cstr(dst) + __must_be_cstr(src))
--
--#define __strscpy_pad0(dst, src, ...)	\
--	sized_strscpy_pad(dst, src, sizeof(dst) + __must_be_array(dst) +	\
--				    __must_be_cstr(dst) + __must_be_cstr(src))
--#define __strscpy_pad1(dst, src, size)	\
--	sized_strscpy_pad(dst, src, size + __must_be_cstr(dst) + __must_be_cstr(s=
-rc))
--
- /**
-  * strscpy - Copy a C-string into a sized buffer
-  * @dst: Where to copy the string to
-@@ -108,7 +92,8 @@ ssize_t sized_strscpy(char *, const char *, size_t);
-  * truncated.
-  */
- #define strscpy(dst, src, ...)	\
--	CONCATENATE(__strscpy, COUNT_ARGS(__VA_ARGS__))(dst, src, __VA_ARGS__)
-+	sized_strscpy(dst, src, DEFARG(sizeof(dst) + __must_be_array(dst), __VA_A=
-RGS__) + \
-+				__must_be_cstr(dst) + __must_be_cstr(src))
-=20
- #define sized_strscpy_pad(dest, src, count)	({			\
- 	char *__dst =3D (dest);						\
-@@ -143,7 +128,8 @@ ssize_t sized_strscpy(char *, const char *, size_t);
-  * * -E2BIG if count is 0 or @src was truncated.
-  */
- #define strscpy_pad(dst, src, ...)	\
--	CONCATENATE(__strscpy_pad, COUNT_ARGS(__VA_ARGS__))(dst, src, __VA_ARGS__)
-+	sized_strscpy_pad(dst, src, DEFARG(sizeof(dst) + __must_be_array(dst), __=
-VA_ARGS__) + \
-+				__must_be_cstr(dst) + __must_be_cstr(src))
-=20
- #ifndef __HAVE_ARCH_STRCAT
- extern char * strcat(char *, const char *);
---=20
-2.55.0
-
-
---lxqp3bzfnuqc6rge
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQIzBAABCgAdFiEES7Jt9u9GbmlWADAi64mZXMKQwqkFAmsoUJgACgkQ64mZXMKQ
-wqmuWQ//U9cpDWg7oL36ObKKw0c9oAFcu01nqLdEBDW9VyXvrN4E0qzYPHWCbGcf
-PnE7UKkR4zWwMlqZWDANh4/4x2E1n5n9yb9PVAM77w24Hqhqnjqm/dotuoJVsbn4
-oQFw031A1y3PGCdNrI2B1YlE3UpDLE35+/nGiGKk6RWNgSz5dtw0zKgfDKNSFA5C
-G3q71IF37XJ8JzPS2t0X6vd5SGsBbj+S3g71ViG2ay3vY6y8D7kKTKB6pVX2GRzQ
-193utjUfZtygLl/sc5XXxxlCYjQYMEhho2UEYQcRbadF3+jDDfz0EcqdQq4NBhtZ
-SxdZVDlJOe0CFvnBA8HwFziJNOJEBwag5e7VI9y3dx/5TFOVD9Vr2AfzSM5+NVen
-Bjw8y1lf0WbqxB0CzhTYDQbNmxq4rfIUgLFVzekW9LpHJaVnvWeSadSe9Ghh1fSL
-lBC5H7uJX//egDrdquneFa0gjitl9+7PCs/reJkuIKl7nWYTKzuHLy54PDEv0BBt
-+lxDbYz2jv8c34sQJpshPdVt5LWEOgwtLzfUNDKyjzSMhbu5Ot3AGM+BXco1vO6A
-GOdfVW/VXpil4MuOrompjHjmc546DJ2W0nqEOGYAFRgXps9LCy8Jy1WKoaaDBcHZ
-ZuhoRTWH58ps3i2Kg3DCPuaTpvYNwaeIZGjxB7Pyz6yENDkpwfA=
-=/HLk
------END PGP SIGNATURE-----
-
---lxqp3bzfnuqc6rge--
+Regards,
+Erhard
