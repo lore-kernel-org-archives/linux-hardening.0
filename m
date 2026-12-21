@@ -1,58 +1,114 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797859908;
-	b=oee854Ld9SSBDhYs3h50+5u8zmmNKmHhsTEs2oZC4n3nxG+3HXmatd04NCnVqNYmXSu0
-	 LTBbrpJwrPryqmSrC75mVQQ2f5zd6naY4y4Ymg+rmZQux9N88vThLmLlMb5nZpAo/yO1T
-	 ssFbPnZWxZqYw3TpeZ6jGLidGHd+c2jWBvtXkDKiZOWIUqj3wt+qJ28Cudjb3d9JiujJK
-	 tKcDZzNxJdZ4+HaH69YWSOs846HXq7fW6pFbkKgZ7txSi7XT4jgYXh6Em05sKbOKZc1NF
-	 Xvyhnu4bMjRn9nq421VpXMFPasM5mG+/8G4SQBZr992D6Wrg9B1+wsElYpThWFXKKdw==
+	t=1797861074;
+	b=5fvYMuE/g199dR+G8Ug6IwfSrcJLfKoGSABN7a76eOy5zPRevW9KaJ2GwpNto2d9dBJJ
+	 gci9jfRWJmcWp+svbgBIOAi6KdHJSURscocjnTQaZsobfGvPB5WxywNrkpXMAdMchTaV7
+	 kuFLDcA70ETg4nsfXpJD7TG02XzYfQRok+83oHf5G9Kyt8iyuZsk3j/vVAN8G84WGh6yR
+	 mQ4vja43x1L2r1/CdXNKP+9EK6aSiY+0jxDfNUa7CXuONaB8+/5yj1x3hv4ekYQb1HIBY
+	 lTIbmbQlkvgAT2RaY7VrY8DAytvWXO4ctR4lbRvR7OLnkidezLbvWeum6pWQmGqi28w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797859908;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=++RWRT+wKeO36hlXx6SoEiOnK01XWSuksRisLxrFyM8=;
-	b=eqf7qJvsemLqWpS2/pT6GWW+jHeVJYy7Y+dKXzy+fWLqQGWkz4RQJmpKwPC4mReHk9w8
-	 SPnMNWObgFsHUJrTVd7Z2lZ4qMeWir28EX4n9LiDVFzvatgAMo23uL25BGBh0dgRwa6uS
-	 2AI6A/28jUHmsvmAduY1rzWBRVPAUlKYvUsJRQ3Uztx3mDhO6SMl8iom9vfeYJ4ScsCbN
-	 0hOX4VyVlJnd0WqMoh77zoDTYPTXHLj2+2+O66DNRf5BK9QoyJR6EKIvg6EoUL366j46t
-	 izs3HAw6pEiqaCFu8jfU0KknNA1a8a/Trdnc1sB4rQd6Rabiz7POtKb12ZpugGntDCA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797861074;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=4e3Gx3yZzqOcZNoDLlNZmtgmJel5Ao0V3kBqXk52TPA=;
+	b=wptUufxlS182K870NEsvUA86QNdtvfNKhJza7BKQMglRaC4NthVu0OwJhF7auGT+1Pr/
+	 A9RKBbFQJAjNWqFDlFDgMYnYwkn8PfHFQYCSOVHRROmkl6OgGBYUCpYkyyRoPE6zWM1ar
+	 KmBmVYW0XQlVusa1MH2IkER2AWv9WJcPmEKo3ng3TUGupY2SoACwcAP3J6GFm795/Kq34
+	 LAvBCDAKNWg14rjBYgSKCC9bRRF0KFqbo3h8j8URRGA9oa3pTjSeXKBZoRB1CXrX6cUpG
+	 tv4AYvf1IZULmbyfvm5gpJAVEDFusnApmRILHbSVG/qVuCSEzbwnXpiFEMESGl02nVw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="gY5l/OLU";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xp06NSQk;
+	arc=none smtp.remote-ip=209.85.214.180
+Received: from mail-pl1-f180.google.com (mail-pl1-f180.google.com [209.85.214.180])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B90BD606A31A
-	for <linux-hardening@vger.kernel.org>; Mon, 21 Dec 2026 13:31:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0353606A31A
+	for <linux-hardening@vger.kernel.org>; Mon, 21 Dec 2026 13:51:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E0353606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gY5l/OLU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6351F1F000D9;
-	Mon, 21 Dec 2026 13:31:47 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797859908;
-	bh=++RWRT+wKeO36hlXx6SoEiOnK01XWSuksRisLxrFyM8=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=gY5l/OLUSlp3GmsUXuRllaV0lkPvlN9a8caPthoyfTKBXAbQvxyP7ZX/4rVThWTjW
-	 AHcW5pkUqtSLlMwUXzsd5GY64uPePQTn5f76N2TpptThe52vejWwof1YgOgo8cyOqz
-	 Za9G5ebTJ7JErboPiFmxoCg3IthWiUKhjkX3CBfRuis6StRcvBL5Ay4up1HJ5PqQbQ
-	 Jqz8LQSzoVsAPBewGRNIypluXTY0bAoplZpIWLku51J0e5x1ax8ZN05JjL3leeT9Jw
-	 WEzgveOU3/7scGk83cEOpNaMqi11E5BacoDe5zFmI8Ar6mwrbtaFuNcBcHDpsINf13
-	 2IIYD0XhGAPpA==
-Date: Mon, 21 Dec 2026 14:31:44 +0100
-From: Alejandro Colomar <alx+linux-hardening@kernel.org>
-To: Andy Shevchenko <andriy.shevchenko@intel.com>
-Cc: Andy Shevchenko <andy.shevchenko@gmail.com>, 
-	Alejandro Colomar <alx@kernel.org>, linux-hardening@vger.kernel.org, 
-	Andy Shevchenko <andy@kernel.org>
-Subject: Re: [PATCH v2 1/2] args: Add DEFARG() to implement macro default
- arguments
-Message-ID: <aykgRXtrgOT0g96P@devuan>
-References: <cover.1797803692.git.alx@kernel.org>
- <8fe8d29579d30ef8b89cf0be786d7f49caebd043.1797803692.git.alx@kernel.org>
- <CAHp75VfZV1ex6bJtnp=1303ODS8hGThwAQzvU5KE+rzL4fm-Jw@mail.gmail.com>
- <aykMDSywMUEWEkZu@devuan>
- <aykbiRzLG6PVe7vi@ashevche-desk.local>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xp06NSQk
+Received: by mail-pl1-f180.google.com with SMTP id d9443c01a7336-2f715bcb8fcso8132325ad.0
+        for <linux-hardening@vger.kernel.org>; Mon, 21 Dec 2026 05:51:13 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797861073; x=1798465873; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=4e3Gx3yZzqOcZNoDLlNZmtgmJel5Ao0V3kBqXk52TPA=;
+        b=xp06NSQkODmKczYWue9+54ceSPIRCUa+Dd89V+HQqr/2ljlANPDjYBDYKYQ0q7vUUc
+         klKOzRGUuqjA7Cs0ngtW1I8VFoWw9mJxsRXHHD4xZ40KvSe7sgjicWQ/PQZYjwn0Vd0f
+         iyusk2afvxkgcu4dZsBcGzUlVGjwPO3j8OFazLf51UWzjauJBIXA/ACJU+JMucVya8d8
+         iHJ3dcABPupdWWfj1RG8pLMkOh+UMWgTvqsmXclbQcn/LV735zfgHgZEkqmHN5dkjlW+
+         njkwr0NZ5C5N/AIkqa99K2jR6kQ+6se09YE4nfGWzk9vs9cqwEhwWDLa+GsT/yx7fzIK
+         UGqg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797861073; x=1798465873;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=4e3Gx3yZzqOcZNoDLlNZmtgmJel5Ao0V3kBqXk52TPA=;
+        b=pkdHvP9cgrcBpR4tD7elYhOyAF5gZAMDrIOE44zxkafwadMDmJd3Z1WtEtE2loHM9m
+         T4jYOkEjR/HpfnjAEKvBn9BQ7jnuonGnm6dCMRn41mebshbWhEPfotjUQr4de6C0Xzxu
+         I0Qj+PabQnv3hrgW2EiBwZzK9FXBUe6wyixwiRVZVKuZHoMxtPNgsmLbedvxzuelWf9U
+         Y3O+0rMWiOcMfeo4f1mfJWGHPNcQN9Y0Uoirbn1KqRFQSez6uQwN7bD9KQlqY4LfvTkn
+         O1dgZs1tbgqHmaL0qNmT1l1GmBpgsI4PNvfQyeXvun0fnOdB4l04qiaGInsagzD+Y3u7
+         g2gw==
+X-Forwarded-Encrypted: i=1; AL+hErHGG5cGOnaVQlKxMdbAQTPd4GXGmv4/eiIoNVQ9OzeHUO6WfstO49GobMlv+7F+GoO+RlEdsOOQv25aO/rM7iA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFYIigLM7e5Sh6eIpuF2gyoWLPeRpE79NAhzRFgJvniwAtytbFK
+	rs+kF/A6SmW3N0fLkRp8M2i7JYgCDuhtTcUoZXcvUnToRTMccPcR/4qMox65Sf2gYQCW+w==
+X-Gm-Gg: AZFdTZdR3SGeOx3oXaNovIGJBDIu6GB9PVPNowYcjbBQZ+VE6+0riTxxWpI+Ngk7XKt
+	m5m1wxk7s+5byR46Fu5wJ+QiZdCaZY+QastzXFB1n53PrhcZGsfzK6oFBD0C8UHU5hDyr12SG01
+	Suo7zqeshtsPUWtp5SM65A1pv3sDtKN/fBdVzUBFi5StYuSejR3icCgWdlIbv4ikofZfPMC/ry2
+	ORk1l+ZWnNZVJsd8BfdLbNnvPQlmQexQk8QrlYRgq86GpOXRXiEjO7NkAyOWqE9gzZli2hUgYPN
+	CkgbpX3O4r4kw5CRlTjNtNCSmGaMw+QUSmKo9T+5Nfz2vkRzsQTYuwhPLW/gMlMVTLQ1GKs88Ux
+	ODMzSK0GwwXzMJ1FFT8BmOgevFmj1WhK+8iesNR7EIzTrCWN1BHb+XJ9657AE9jmmcQJdF5p96O
+	HinWLlvT235jDpOKg6tZieiB7YS1yKbiJHNv/rmB30YUvA8ZtqoJso6mkmi4z8eoj2R6y+sff/J
+	P93yHu6rM94HYGFToFuDVBWVGRkL0EzqrnckgjIXA+qJHDsXZl8uyWOQTe+MnTY56FfuV2JE4SK
+	z9l9ANYmbySmPhpxHT+JD7ZMMsT4Xu826VroRD88nOrxF2sjWkB6o248R3WpIC0vv/GVKWF+pns
+	7d4k16KvkPGowbTC1HN/Ul4ps1qv8LVxAmExUuM1i6y3EMkq6cJS8407Zr0RMvHsHGCWHzzfU7C
+	FRJHRlZBX38ErIpIpCHscO7bEkap9wu2wX9A==
+X-Received: by 2002:a17:903:3888:b0:2ed:e35b:7ef with SMTP id d9443c01a7336-2f58ccae237mr57647955ad.29.1797861073153;
+        Mon, 21 Dec 2026 05:51:13 -0800 (PST)
+Received: from MSI ([182.253.151.235])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a212449sm46403945ad.25.2026.12.21.05.51.07
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 21 Dec 2026 05:51:12 -0800 (PST)
+From: Elvand Lie <elvandlie@gmail.com>
+To: Peter Zijlstra <peterz@infradead.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Arnaldo Carvalho de Melo <acme@kernel.org>,
+	Namhyung Kim <namhyung@kernel.org>,
+	Kees Cook <kees@kernel.org>,
+	Paul Moore <paul@paul-moore.com>
+Cc: Jann Horn <jannh@google.com>,
+	Marco Elver <elver@google.com>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Ian Rogers <irogers@google.com>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	James Clark <james.clark@linaro.org>,
+	Shuah Khan <shuah@kernel.org>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	linux-perf-users@vger.kernel.org,
+	linux-hardening@vger.kernel.org,
+	linux-security-module@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Elvand Lie <elvandlie@gmail.com>
+Subject: [RFC PATCH 0/2] perf/core: Require PTRACE_MODE_ATTACH for stack/regs sampling
+Date: Mon, 21 Dec 2026 20:50:59 +0700
+Message-ID: <20261221135102.1770-1-elvandlie@gmail.com>
+X-Mailer: git-send-email 2.50.0.windows.1
 X-Mailing-List: linux-hardening@vger.kernel.org
 List-Id: <linux-hardening.vger.kernel.org>
 List-Post: <mailto:linux-hardening@vger.kernel.org>
@@ -62,284 +118,38 @@ List-Unsubscribe: <mailto:linux-hardening+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hardening+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="ckmxisey55ex6td7"
-Content-Disposition: inline
-In-Reply-To: <aykbiRzLG6PVe7vi@ashevche-desk.local>
+Content-Transfer-Encoding: 8bit
+
+Hello,
+
+While auditing perf_event_open() against Yama, I found that under default kernel.perf_event_paranoid=2 and kernel.yama.ptrace_scope=1, an unprivileged same-UID process blocked from ptrace, /proc/<pid>/mem, and process_vm_readv() can still dump up to ~64 KiB of a sibling process's live user stack and its CPU/SIMD registers via PERF_SAMPLE_STACK_USER, PERF_SAMPLE_REGS_USER, or PERF_SAMPLE_REGS_INTR. This happens because perf_check_permission() only checks PTRACE_MODE_READ_REALCREDS unless attr->sigtrap is set (commit 9d7a6c95f62b), and Yama only restricts PTRACE_MODE_ATTACH.
+
+I noticed this gap was already raised in KSPP/linux#117 and mentioned by Jann Horn on-list in January 2025 without a patch proposed yet, so I put together a small RFC fix and kselftest. Patch 1 upgrades perf_check_permission() to PTRACE_MODE_ATTACH_REALCREDS for those three sample types (and updates perf-security.rst), while leaving self-profiling, descendants, PR_SET_PTRACER, basic/callchain profiling, and CAP_PERFMON unchanged; patch 2 adds a kselftest covering Yama scopes 0-2 and CAP_PERFMON.
+
+I am sending this as an RFC without a Fixes: tag because unprivileged DWARF unwinding (such as perf record --call-graph dwarf -p <pid>) and register sampling on non-descendants under yama.ptrace_scope >= 1 will now return -EACCES, and confined SELinux/AppArmor/Smack domains without CAP_PERFMON will need attach permission. Happy to rework it based on your feedback, for instance adding a tools/perf error hint for yama.ptrace_scope or gating it differently if you prefer.
+
+Tested on x86_64 (commit 64d0b2eb8742) in QEMU/KVM with GCC 12.2 (W=1 clean, checkpatch --strict clean): in a local reproducer, unpatched leaks the sibling stack canary, and the new kselftest fails 2/6 across 3/3 runs; patched returns -EACCES and passes 6/6 across 3/3 runs (non-x86, Clang, runtime MAC policies, and the full userspace perf suite were not tested). Per Documentation/process/generated-content.rst, AI coding assistants (Antigravity, with Claude Opus review) assisted with auditing perf_check_permission(), drafting the patches and test, and running the QEMU tests.
+
+Link: https://github.com/KSPP/linux/issues/117
+
+Thanks,
+Elvand Lie
+
+Elvand Lie (2):
+  perf/core: Require PTRACE_MODE_ATTACH for user stack and register
+    sampling
+  selftests/perf_events: Add ptrace access test for stack/regs sampling
+
+ Documentation/admin-guide/perf-security.rst   |   8 +
+ kernel/events/core.c                          |  12 +
+ .../testing/selftests/perf_events/.gitignore  |   1 +
+ tools/testing/selftests/perf_events/Makefile  |   2 +-
+ .../selftests/perf_events/ptrace_access.c     | 509 ++++++++++++++++++
+ 5 files changed, 531 insertions(+), 1 deletion(-)
+ create mode 100644 tools/testing/selftests/perf_events/ptrace_access.c
 
 
---ckmxisey55ex6td7
-Content-Type: text/plain; protected-headers=v1; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-From: Alejandro Colomar <alx+linux-hardening@kernel.org>
-To: Andy Shevchenko <andriy.shevchenko@intel.com>
-Cc: Andy Shevchenko <andy.shevchenko@gmail.com>, 
-	Alejandro Colomar <alx@kernel.org>, linux-hardening@vger.kernel.org, 
-	Andy Shevchenko <andy@kernel.org>
-Subject: Re: [PATCH v2 1/2] args: Add DEFARG() to implement macro default
- arguments
-Message-ID: <aykgRXtrgOT0g96P@devuan>
-References: <cover.1797803692.git.alx@kernel.org>
- <8fe8d29579d30ef8b89cf0be786d7f49caebd043.1797803692.git.alx@kernel.org>
- <CAHp75VfZV1ex6bJtnp=1303ODS8hGThwAQzvU5KE+rzL4fm-Jw@mail.gmail.com>
- <aykMDSywMUEWEkZu@devuan>
- <aykbiRzLG6PVe7vi@ashevche-desk.local>
-MIME-Version: 1.0
-In-Reply-To: <aykbiRzLG6PVe7vi@ashevche-desk.local>
+base-commit: 64d0b2eb8742862beb59c400a33fafcf924f1165
+-- 
+2.43.0
 
-Hi Andy,
-
-> Date: 2026-12-21 14:28:57+0200
-> From: Andy Shevchenko <andriy.shevchenko@intel.com>
->
-> On Mon, Dec 21, 2026 at 12:45:06PM +0100, Alejandro Colomar wrote:
-> > > Date: 2026-12-21 12:34:23+0200
-> > > From: Andy Shevchenko <andy.shevchenko@gmail.com>
-> > > On Mon, Dec 21, 2026 at 12:03=E2=80=AFAM Alejandro Colomar <alx@kerne=
-l.org> wrote:
-> > > >
-> > > > This could be implemented in a simpler way with __VA_OPT__() --it a=
-voids
-> > > > COUNT_ARGS(), CONCATENATE(), and PP_ARG_2()--:
-> > > >
-> > > >         // DEFARG - default argument
-> > > >         #define DEFARG(def, arg)    DEFARG_(def, arg)
-> > > >         #define __DEFARG(def, ...)  ARG_1(__VA_ARGS__ __VA_OPT__(,)=
- def)
-> > > >
-> > > >         // PP_ARG_1 - first argument
-> > > >         #define PP_ARG_1(...)       __PP_ARG_1(__VA_ARGS__)
-> > > >         #define __PP_ARG_1(a, ...)  a
-> > > >
-> > > > However, sparse(1) doesn't support __VA_OPT__() yet.
-> > >=20
-> > > The commit message misses "why?". What do we gain with this exercise?
-> >=20
-> > The subject mentions it's for implementing macro default arguments.
-> >=20
-> > I guess I can expand the commit message to say it allows simplifying the
-> > implementation of strscpy(9) and friends, which currently hardcode this.
->=20
-> What about the rest?
-
-These others can be simplified too (not tested):
-
-	diff --git i/include/crypto/acompress.h w/include/crypto/acompress.h
-	index 5d5358dfab73..04468804d91d 100644
-	--- i/include/crypto/acompress.h
-	+++ w/include/crypto/acompress.h
-	@@ -263,13 +263,8 @@ static inline struct acomp_req *acomp_request_alloc_e=
-xtra_noprof(
-			acomp_request_set_tfm(req, tfm);
-		return req;
-	 }
-	-#define acomp_request_alloc_noprof(tfm, ...) \
-	-       CONCATENATE(acomp_request_alloc_noprof_, COUNT_ARGS(__VA_ARGS__))(=
- \
-	-               tfm, ##__VA_ARGS__)
-	-#define acomp_request_alloc_noprof_0(tfm) \
-	-       acomp_request_alloc_noprof_1(tfm, GFP_KERNEL)
-	-#define acomp_request_alloc_noprof_1(tfm, gfp) \
-	-       acomp_request_alloc_extra_noprof(tfm, 0, gfp)
-	+#define acomp_request_alloc_noprof(tfm, gfp...) \
-	+       acomp_request_alloc_extra_noprof(tfm, 0, DEFARG(GFP_KERNEL, gfp)
-	 #define acomp_request_alloc(...)       alloc_hooks(acomp_request_alloc_no=
-prof(__VA_ARGS__))
-	=20
-	 /**
-	diff --git i/include/linux/cleanup.h w/include/linux/cleanup.h
-	index 1fb8058b897d..6c78349a9aa5 100644
-	--- i/include/linux/cleanup.h
-	+++ w/include/linux/cleanup.h
-	@@ -407,10 +407,8 @@ static __maybe_unused const bool class_##_name##_is_c=
-onditional =3D _is_cond
-	 /*
-	  * Default binary condition; success on 'true'.
-	  */
-	-#define DEFINE_GUARD_COND_3(_name, _ext, _lock) \
-	-       DEFINE_GUARD_COND_4(_name, _ext, _lock, _RET)
-	-
-	-#define DEFINE_GUARD_COND(X...) CONCATENATE(DEFINE_GUARD_COND_, COUNT_ARG=
-S(X))(X)
-	+#define DEFINE_GUARD_COND(_name, _ext, _lock, _cond...) \
-	+       DEFINE_GUARD_COND_4(_name, _ext, _lock, DEFARG(_RET, _cond))
-	=20
-	 #define guard(_name) \
-		CLASS(_name, __UNIQUE_ID(guard))
-	@@ -574,9 +572,7 @@ __DEFINE_LOCK_GUARD_0(_name, _lock)
-		static __always_inline int class_##_name##_ext##_lock_err(class_##_name##=
-_t *_T) \
-		{ return class_##_name##_lock_err(_T); }
-	=20
-	-#define DEFINE_LOCK_GUARD_1_COND_3(_name, _ext, _lock) \
-	-       DEFINE_LOCK_GUARD_1_COND_4(_name, _ext, _lock, _RET)
-	-
-	-#define DEFINE_LOCK_GUARD_1_COND(X...) CONCATENATE(DEFINE_LOCK_GUARD_1_CO=
-ND_, COUNT_ARGS(X))(X)
-	+#define DEFINE_LOCK_GUARD_1_COND(_name, _ext, _lock, _cond...) \
-	+       DEFINE_LOCK_GUARD_1_COND_4(_name, _ext, _lock, DEFARG(_RET, _cond))
-	=20
-	 #endif /* _LINUX_CLEANUP_H */
-	diff --git i/include/net/libeth/xdp.h w/include/net/libeth/xdp.h
-	index 898723ab62e8..f02fd206aaf1 100644
-	--- i/include/net/libeth/xdp.h
-	+++ w/include/net/libeth/xdp.h
-	@@ -61,32 +61,19 @@ static_assert(offsetof(struct libeth_xdp_buff, desc) =
-=3D=3D
-	 static_assert(IS_ALIGNED(sizeof(struct xdp_buff_xsk),
-				 __alignof(struct libeth_xdp_buff)));
-	=20
-	-/**
-	- * __LIBETH_XDP_ONSTACK_BUFF - declare a &libeth_xdp_buff on the stack
-	- * @name: name of the variable to declare
-	- * @...: sizeof() of the driver-private data
-	- */
-	-#define __LIBETH_XDP_ONSTACK_BUFF(name, ...)                             =
-    \
-	-       ___LIBETH_XDP_ONSTACK_BUFF(name, ##__VA_ARGS__)
-	 /**
-	  * LIBETH_XDP_ONSTACK_BUFF - declare a &libeth_xdp_buff on the stack
-	  * @name: name of the variable to declare
-	  * @...: type or variable name of the driver-private data
-	  */
-	 #define LIBETH_XDP_ONSTACK_BUFF(name, ...)                               =
-    \
-	-       __LIBETH_XDP_ONSTACK_BUFF(name, __libeth_xdp_priv_sz(__VA_ARGS__))
-	+       __LIBETH_XDP_ONSTACK_BUFF(name, sizeof(DEFARG(struct{}, __VA_ARGS_=
-_)))
-	=20
-	-#define ___LIBETH_XDP_ONSTACK_BUFF(name, ...)                            =
-    \
-	+#define __LIBETH_XDP_ONSTACK_BUFF(name, sz)                              =
-    \
-		__DEFINE_FLEX(struct libeth_xdp_buff, name, priv,                     \
-	-                     LIBETH_XDP_PRIV_SZ(__VA_ARGS__ + 0),                =
-    \
-	+                     LIBETH_XDP_PRIV_SZ(sz),                             =
-    \
-			      __uninitialized);                                       \
-	-       LIBETH_XDP_ASSERT_PRIV_SZ(__VA_ARGS__ + 0)
-	-
-	-#define __libeth_xdp_priv_sz(...)                                        =
-    \
-	-       CONCATENATE(__libeth_xdp_psz, COUNT_ARGS(__VA_ARGS__))(__VA_ARGS__)
-	-
-	-#define __libeth_xdp_psz0(...)
-	-#define __libeth_xdp_psz1(...)         sizeof(__VA_ARGS__)
-	+       LIBETH_XDP_ASSERT_PRIV_SZ(sz)
-	=20
-	 #define LIBETH_XDP_PRIV_SZ(sz)                                           =
-    \
-		(ALIGN(sz, __alignof(struct libeth_xdp_buff)) / sizeof(long))
-
-The remaining ones can't be simplified, as they have more than one
-parameter with default arguments.
-
-> ...
->=20
-> > > > +/* PP_ARG_1 - first argument */
-> > > > +#define PP_ARG_1(...)          __PP_ARG_1(__VA_ARGS__)
-> > > > +#define __PP_ARG_1(a, ...)     a
-> > > > +
-> > > > +/* PP_ARG_2 - second argument */
-> > > > +#define PP_ARG_2(...)          __PP_ARG_2(__VA_ARGS__)
-> > > > +#define __PP_ARG_2(a, b, ...)  b
-> > > > +
-> > > > +/* DEFARG - default argument */
-> > > > +#define DEFARG(def, arg)    CONCATENATE(PP_ARG_, __DEFARG_SELECT(a=
-rg))(def, arg)
-> > > > +#define __DEFARG_SELECT(x)  CONCATENATE(__DEFARG_SELECT_, COUNT_AR=
-GS(x))
-> > > > +#define __DEFARG_SELECT_0   1
-> > > > +#define __DEFARG_SELECT_1   2
-> > >=20
-> > > No way. It's a non-scalable solution. Too much code to just make
-> > > *some* of the APIs be happy. Note, we have some calls that want up to
-> > > 15 arguments (or close to that number). This only changes something to
-> > > the functions up to 3 arguments.
-> >=20
-> > DEFARG() works fine for functions with more arguments, as long as
-> > there's only one default argument:
-> >=20
-> > #define func_with_many_args(a,b,c,d,e,f,g,h,i,j,k,l, m...) \
-> >       __func_with_many_args(a,b,c,d,e,f,g,h,i,j,k,l, DEFARG(42, m))
-> >=20
-> > These are the majority of functions with default arguments (it's usually
-> > just one size argument that can be omitted).
->=20
-> So, then add the summary to the commit message.
-
-Ok.
-
->=20
-> ...
->=20
-> Also, where are the test cases, please?
-
-I was relying on the existence of strscpy(9)'s test cases, since they
-implicitly test this feature.  I could write specific tests, though.
-Where should I add them?  I see tests for COUNT_ARGS() in
-<drivers/gpu/drm/xe/tests/xe_args_test.c>, but that doesn't feel the
-appropriate place for them.
-
-> ...
->=20
->=20
-> > > I think __VA_OPT__ is not such a bad
-> > > approach,
-> >=20
-> > Also, the variant implemented with __VA_OPT__() works in the same way:
-> > It only decides on one specific argument.
-> >=20
-> > You could decide on various arguments, but then you need empty commas at
-> > call site:
-> >=20
-> > #define func_with_many_args(a,b,c,d,e,f,g,h,i,j,k, l,            m...) \
-> >       __func_with_many_args(a,b,c,d,e,f,g,h,i,j,k, DEFARG(7, l), DEFARG=
-(42, m))
-> >=20
-> > and call as:
-> >=20
-> > 	__func_with_many_args(a,b,c,d,e,f,g,h,i,j,k,)
-> >=20
-> > This is something NAKd by Linus (and Kees, IIRC).
->=20
-> Hmm... Any pointers to those discussions?
-
-There's <https://lore.kernel.org/linux-hardening/CAHk-=3DwgYBrhvo2NAG_Ja-0o=
-vPf=3DxO20Gcopv9Yrr1u=3DQVxECZw@mail.gmail.com/>,
-which already mentions an older discussion with Linus.
-I don't remember where I first discussed this with Linus.
-
-And here's where Kees said he dislikes empty arguments:
-<https://github.com/shadow-maint/shadow/pull/1410#issuecomment-3968422512>
-
-
-Cheers,
-Alex
-
---=20
-<https://www.alejandro-colomar.es>
-
---ckmxisey55ex6td7
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQIzBAABCgAdFiEES7Jt9u9GbmlWADAi64mZXMKQwqkFAmspKjoACgkQ64mZXMKQ
-wqlJAQ/+P7WSD23ttdPCo3FFoOqM/RBDm051kreqsHsNleyQ71f6YBP1ENRTi2NN
-dePqIfSItVrW7SbpCdkX+C9Q5xx2+GwxnhDvGE/3Vtu56s9z0jdjl/3pzJiAdbo2
-K2ZLbo0ZPNZc7FaVg2a4dIc0yMJx6KunIMqqtJFibsS0J15GK5x8zYyGVVu/S96Y
-7Gd29MNYxPmocx89G2pk6w1ozEgudJdpBgNO6efKP2RrHM+NqHsPKUHrVlvaQpVG
-IVRIALiDDlp8tt6pmJw6s4bRciCLgfFLD0H59Pmb8y55DaviDO0OYReEtWcP3hbG
-3zeX3GRtJk4uXE13kpQouoe97Qdvw5jevsVs5ZTz4y4GsguJ/pdu6k5O/yMbRV7G
-DVVTaeXWT/YDduwII/ThkrxqFBBqk4GZy/RwpVNP8ywJhUKEhHfP0ksxyZO6bWYM
-oKLi6IpEyFHGscV8q22QuITb15/qKCXsGOE+spL1KhN1YchKU/x9r3Jq3xe7pYsf
-1CpmqZsOrG/OY4bL7khEX0GLQd83Bcssn8BcS00f9KGw4dhaz9UCK/XAi5eorL6U
-8JWArasqOXM6OXCHBhV5LjAfbt0YyMp/kG0us9NQy1P4nKlaobNriOPz+444ihQh
-0YVG11TsWPdcTT1lpOQUVM3riKZIUb4dU58jFyCEKVZrLaTLCrY=
-=8/cI
------END PGP SIGNATURE-----
-
---ckmxisey55ex6td7--
