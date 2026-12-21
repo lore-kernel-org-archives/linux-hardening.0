@@ -1,96 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797877025;
-	b=KnzRmBUPSc6dh8YlnPfwFeCX7mlb9JRDMGIfV6NDuY6DPuRlLeGX3tJU/pIFai/SDnyw
-	 pzwaFUwRb7kYUr41ZewrqDfdQf8L7siA7ALTP2oZznJ8DdbOFNzmjrkJVdiQaeq9GMHYu
-	 B1at2jMU697DD48/xKiFU9b0XWZEBUvjsf+qYj1TJ/dRqo1F8k3ZKG791mGbYMFJ89piG
-	 pS9A0xaZaHI1JEFmGCxf8PgTwDQVr9QSKgnHucP2rjVq3RX8LlthxjrUKCMDi1ZtTuJPI
-	 PPIBjLx3iCA0x95jMFIJIk4rbA38YgyMX0GCW5Z2wZY0+vfJsu1t+IM/WknbGfnL8Og==
+	t=1797877450;
+	b=alSZ0hwLWQyNwoQFTYY04gaASuSOc3sGywmbvk2LMEAmu9AIhNJEz4gBD2rWufz4zvJY
+	 R3m9qe2Lao38laSxzEgpQ5LRLO4qYiBtRj4UhD2FXdPopKaJb/exkSrvd99YGhImJ2DE9
+	 ClyWt5dTLhi1azlCXJIs42mtPpODeO2zIZzOoBsy+oN2XIj/jzDdKheYmq6lPI+xsmdlR
+	 C+nzws8MK4YgMVKecI2e17y5XCxSnnBr2l7F615vmcTMWht4vABoH2BMVFJUjEf42XkiZ
+	 rl1xxSC16cAa66/V5S+MsLrTeTfkM5AU3034eNH3496nB++3chGN5rjCsy1AqcuelfA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797877025;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=2hSz4zXPgrb3+uYRb91Zg9RJgU0kpBc28eMuHaPSVtk=;
-	b=BbU0yWtJoZ/7mBqLKCeY0mq2h40QhBJ+3TJQpUiz52NZj/w5smkZreAs+Ls/IaIfOCas
-	 tZKvwDCpKNDcfgQm4GRM4ziVcwsdLbQls8rPcp7W2RFPBOZA+J9Oya9nXQzKlYw0FpdMx
-	 MWSPQrfyJxa0yeWbFYmKVfZuVeluf2EmJr8mhWLl1K7yiN7iKp9mootB7AWdOL880ZEKZ
-	 4ULrT/iG9lItZfj7hENVUxVJPBuTkGAsK2vN9FgqZup79/463UJgT/fYyJM1SagZfy0T9
-	 L7gi0jERm0Drp9WNfR5YiH8pzO07CUqqTOo8tLXxhs6YjoqSU7SrrHbdSYHad5Ngq6Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797877450;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=U2M1grJzpbuwpQUwmRwreHK/4UaCWiKiuiidncdz4Hs=;
+	b=dITaeuBJ2Gdf4CNpk2rlvZ1ZcbWYk7pjf94URmMcfmy1/HcAOB0Gu45Mbb/H1cDkcwmt
+	 rxQFNVly54R/suBnwy6vD6rfm4OxjqbYZ/6CbPrUEagTV8PnsstgrskgQKL6h9cDNZ4oh
+	 Iqrbyg9lms1t0g0ZU0tZ90mLdUBkJ4JV911ika9AqLkQNWdLhY6G7i+8RSDEr9evkRlfi
+	 Y2Py08xFqU3FbkVekopLmaQ5upAvaKiLoe/mIj3D0mUB8ynuccL0KCBTLOYg6v1AmJPgQ
+	 qUgCgkrClICnHiK14CCvCwKsA9NnSp16W/KDjQnkMlQHt4A6gyPFfiBnh123ib+CV5A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="Ex/Kiigc";
-	arc=none smtp.remote-ip=209.85.128.54
-Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LhtYhwFL;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F357606EB32
-	for <linux-hardening@vger.kernel.org>; Mon, 21 Dec 2026 18:17:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9F357606EB32
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63988606B848;
+	Mon, 21 Dec 2026 18:24:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ex/Kiigc
-Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4a1fbd52ab6so617435e9.0
-        for <linux-hardening@vger.kernel.org>; Mon, 21 Dec 2026 10:17:04 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797877023; x=1798481823; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=2hSz4zXPgrb3+uYRb91Zg9RJgU0kpBc28eMuHaPSVtk=;
-        b=Ex/KiigcrluR1CAbO0xhHnPMmQQAnsDB54ReUu83KJVBQT+K1HzF89fH4QZYVANPpo
-         ORGKWsY5/l77qqyO9Z5nh014pPoCM8K4zdjwJLeVgk5IjuF8b4SQ7YbqxjSSFL9gTgdX
-         ZC5gBKvoqWNOTPjpTFi6BAjPkcf5BGcuIYF+c1WPS63rHorro8ZqpHU8jMkHVEhJPpLB
-         99hv8C7hqR/89wznSJIoCBHBp4COyS773Oj9zG9DVWD8ZaiaKXOPfbfAOho03qg8qXI5
-         5fcPdBR7HAa40fzcsWUOFgOw7FHLWFxa3pM7kyIT3g07VNcYgID7JlowgjM5WLRluoSh
-         F8Wg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797877023; x=1798481823;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=2hSz4zXPgrb3+uYRb91Zg9RJgU0kpBc28eMuHaPSVtk=;
-        b=VoFx/SYqhy+JlkDOnIOmP8x+VVyevCDmF0mUW0a8wAf/Ag1OXDobzi2+Ok3CkJL/vX
-         9j8x9wxVDnWfrgLoB9wmRJNwMeE4Q+OYLjY6k3SzDWI2eVJf97a93PmwscrfCid7IeD2
-         wLQuejJV56DMM7dRkr2by5fSkiJdRe8rikB2ZUJEWGUssdW37y2uOkT5RA3LMvgpGfSc
-         KSwUPoavD25ypuVkzwKxr5yde6UUfjScoMoCbTofjueaG4IX4MShnarRFY2IBfFXva31
-         CwGE6YnJUMj+BCp062Cggq+YlWe4yecxq6deiDaUn8QwAK7zn5hgHxYlJTTAA4QHbuTv
-         uU+w==
-X-Forwarded-Encrypted: i=1; AL+hErG4AwPK/0T17YSdf7UoW9yyW8PRv+igoBXXdaiOG8oVUsdTGm+JFmuP88MTNqgjiQO52UAd8+nHu2cqO2zrSWc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHO9fMD00S/rcI7wge6vtcDx5pMfs1UpqZTocGEJJ9nAc2pc97S
-	H+mVchsgWBm3TmaJL5ChZdhODq2kU4BIFmaFgjqmRODjLexKH0e3cL7o
-X-Gm-Gg: AZFdTZfqO4AMJVWBUXHpOK59CDuCoxk6hxkMx/nUPGpgEHtfeK5x8T3h74vWnTVejdP
-	3x4Madw/8F+hV+ztQER4IJnieYWQGvjsA6742gk31ttOFyRK6cLa2k8EqxRchRYZ4Rt8ILYruIO
-	Yg9/uSRmmz8NQ16djat4vEWsapnjEfSFJVhQlztaROca0Kj9a7agfTNEZBfn7IJ9P2y+AXt+zTy
-	xYWJ4Z/SVNU2en0cs3OpgMwxS94N9fv+UEzwsz2rtcz3bGV1HXpfBWULKGRrAkHxf+pNT2xHcPN
-	yZ2snDt4QGqJf5rTEd3H4K8uv+xNWHuAR2kIgLVqhNJKPeWKqxdjXeAISIRlIdcV0kiCGnfRXSf
-	0FO3HyEKptYpWmeiBi0SMdZrNT3qQZLNlU1pQhX71rmAzrQU2TKFPM3N53V5OIBP9D3rf6if+Qn
-	ugQ11bH1UhGjpshHs9Mw2HoSUcAklpBTqpybI0UzKWMvOA7aCwgiliFoELOQqTyd5dWXv+pTK+5
-	Et98NMHeIjE+uHzsPx+KYioUYRvPz/+r2bQagKnXE/b8N17KVqEwPp+jCuRo7e3eFhQEpzySIth
-	N6P2BdH8CYqfx3phL5eJVcQHPsZLwKRHBB5QN8bqRlwb7veYw8vKKddRd28aL+a8hWz4w13A4R+
-	Yghkr6STzfHY4BXOH8JfLioLonE/K1umi5Rok9ZAxPI5yGz4gPt84MOCuZEtpSIjyWiBvqOCDYf
-	ykUgZde8M/tG8J2ivaXaM7HNPP8QzG7VhBnF/MeediudGJR785Z6/qloxbkI42YbH/IF3MK69R0
-	A==
-X-Received: by 2002:a05:600c:83c8:b0:4bc:2d6b:66d2 with SMTP id 5b1f17b1804b1-4bdb28a92d4mr136806955e9.11.1797877022636;
-        Mon, 21 Dec 2026 10:17:02 -0800 (PST)
-Received: from wael-Vivobook-ASUSLaptop-M1502IA-M1502IA.. ([2c0f:f3a0:124:8b99:8be:3e39:3fff:83d2])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb101d0a1sm221762075e9.5.2026.12.21.10.17.01
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 10:17:02 -0800 (PST)
-From: Wael Hechmi <waelhechmi100@gmail.com>
-To: parthiban.veerasooran@microchip.com,
-	christian.gromm@microchip.com
-Cc: linux-kernel@vger.kernel.org,
-	linux-hardening@vger.kernel.org,
-	Wael Hechmi <waelhechmi100@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH] most: configfs: reject link names that do not fit in mdev_link->name
-Date: Mon, 21 Dec 2026 19:16:53 +0100
-Message-Id: <20261221181653.12103-1-waelhechmi100@gmail.com>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LhtYhwFL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2C1AF1F000D9;
+	Mon, 21 Dec 2026 18:23:54 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797877450;
+	bh=U2M1grJzpbuwpQUwmRwreHK/4UaCWiKiuiidncdz4Hs=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=LhtYhwFLj8VRmeAmSClS0jDuLerfkWsSLzNo7zwPGT8s4BKRQK1W7OSbqhC82eMxv
+	 2iA9POO0o7L+Dky1dJuDOAay2SdNqdWIzTIYDlYBRNZNIbSuS4GeijyS3/MwWuBez0
+	 j+oz/geDfNVT0gZNlbG1n1ihKlefMzoS9Wx2vcS231RJneVRDDoCknZqniAI6u6rGu
+	 G8N57uMPm6UWuI5t1OUS8wxqJdvyeDqgcaJFWvTmHu4F1yOvToW8tRw5s11siPxTi8
+	 Sh80tM2f+pL50PHoYEkPPxHJ7oWvq1bUwTjfU706HYv9/8qH4OyhZmQ4DIQCfJUTPI
+	 TEGXw45vtIrHA==
+Message-ID: <804bdf23-8156-4d31-a32a-7ef1ef641ed8@kernel.org>
+Date: Mon, 21 Dec 2026 19:23:51 +0100
 X-Mailing-List: linux-hardening@vger.kernel.org
 List-Id: <linux-hardening.vger.kernel.org>
 List-Post: <mailto:linux-hardening@vger.kernel.org>
@@ -100,98 +51,106 @@ List-Unsubscribe: <mailto:linux-hardening+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hardening+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v5 0/5] mseal sysmap: Choose system mapping sealing at
+ boot
+To: Chris Down <chris@chrisdown.name>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ "Liam R. Howlett" <liam@infradead.org>, Lorenzo Stoakes <ljs@kernel.org>
+Cc: Jeff Xu <jeffxu@google.com>, Vlastimil Babka <vbabka@kernel.org>,
+ Jann Horn <jannh@google.com>, Pedro Falcato <pfalcato@suse.de>,
+ Mike Rapoport <rppt@kernel.org>, Suren Baghdasaryan <surenb@google.com>,
+ Michal Hocko <mhocko@suse.com>, Kees Cook <kees@kernel.org>,
+ Andrey Vagin <avagin@gmail.com>,
+ Alexander Mikhalitsyn <alexander@mihalicyn.com>,
+ Shuah Khan <shuah@kernel.org>, Oleg Nesterov <oleg@redhat.com>,
+ Masami Hiramatsu <mhiramat@kernel.org>, Peter Zijlstra
+ <peterz@infradead.org>, Jiri Olsa <jolsa@kernel.org>,
+ Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+ Borislav Petkov <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>,
+ "H. Peter Anvin" <hpa@zytor.com>, Andy Lutomirski <luto@kernel.org>,
+ Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>,
+ Mark Rutland <mark.rutland@arm.com>, Huacai Chen <chenhuacai@kernel.org>,
+ WANG Xuerui <kernel@xen0n.name>, Paul Walmsley <pjw@kernel.org>,
+ Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>,
+ Alexandre Ghiti <alex@ghiti.fr>, Heiko Carstens <hca@linux.ibm.com>,
+ Vasily Gorbik <gor@linux.ibm.com>, Alexander Gordeev
+ <agordeev@linux.ibm.com>, Christian Borntraeger <borntraeger@linux.ibm.com>,
+ Sven Schnelle <svens@linux.ibm.com>,
+ Vincenzo Frascino <vincenzo.frascino@arm.com>,
+ Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>,
+ "Serge E. Hallyn" <serge@hallyn.com>, Jonathan Corbet <corbet@lwn.net>,
+ Randy Dunlap <rdunlap@infradead.org>, linux-mm@kvack.org,
+ linux-hardening@vger.kernel.org, linux-kselftest@vger.kernel.org,
+ linux-doc@vger.kernel.org, linux-security-module@vger.kernel.org,
+ linux-trace-kernel@vger.kernel.org, x86@kernel.org,
+ linux-arm-kernel@lists.infradead.org, loongarch@lists.linux.dev,
+ linux-riscv@lists.infradead.org, linux-s390@vger.kernel.org,
+ linux-kernel@vger.kernel.org, kernel-team@meta.com, sashiko-bot@kernel.org,
+ Jiri Olsa <olsajiri@gmail.com>, Steven Rostedt <rostedt@goodmis.org>,
+ Mark Brown <broonie@kernel.org>
+References: <cover.1797787473.git.chris@chrisdown.name>
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=david@kernel.org; keydata=
+ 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
+ qIws/H2t
+In-Reply-To: <cover.1797787473.git.chris@chrisdown.name>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-most_common_make_item() and most_snd_grp_make_item() copy the configfs
-item name into the fixed 80-byte mdev_link->name buffer with strcpy().
-The name comes straight from mkdir(2) and may be up to NAME_MAX (255)
-characters long, and its length is never checked. Any name of 80
-characters or more therefore overflows the buffer and corrupts the
-following fields of struct mdev_link (device, channel, comp, ...).
+On 12/20/26 18:27, Chris Down wrote:
+> System mapping sealing is currently a build time choice. Hosts which
+> want it and hosts which need to move or unmap these mappings therefore
+> need separate kernels, which is not ideal. Let's allow the administrator
+> to choose at boot time.
 
-With CONFIG_FORTIFY_SOURCE=y the overflow is caught at runtime and the
-mkdir() call ends in a kernel BUG:
+Let's continue this after the holiday season. Please resend then.
 
-  # mkdir /sys/kernel/config/most_cdev/$(printf 'c%.0s' $(seq 80))
-  strcpy: detected buffer overflow: 81 byte write of buffer size 80
-  kernel BUG at lib/string_helpers.c:1044!
-  Oops: invalid opcode: 0000 [#1]
-  Call Trace:
-   __fortify_panic+0xd/0xf
-   most_common_make_item+0xe1/0xfc
-   configfs_mkdir+0x126/0x264
-   vfs_mkdir+0x73/0xb3
-   filename_mkdirat+0x76/0xb2
-   __x64_sys_mkdir+0x26/0x36
-   do_syscall_64+0x6d/0x1ab
+https://lore.kernel.org/linux-mm/20261220110132.7237-1-david@kernel.org/T/#u
 
-Reject names that do not fit with -ENAMETOOLONG before allocating
-anything, and use strscpy() for the copy so the destination stays
-bounded.
-
-The other strcpy() calls in this file copy either short string literals
-or input that has already been validated against a fixed list of
-values, so they are left unchanged.
-
-This bug was found and the fix was written with the help of an AI
-coding assistant (Claude, by Anthropic), while reviewing the remaining
-strcpy() users listed in KSPP issue #88. The assistant reproduced the
-overflow under QEMU on x86_64 with a minimal kernel
-(CONFIG_MOST_CDEV=y, CONFIG_FORTIFY_SOURCE=y) before and after the
-change. I reviewed the change and re-ran the same reproducer myself:
-without the patch, mkdir with an 80-character name triggers the BUG
-above; with it, mkdir fails cleanly with -ENAMETOOLONG and shorter
-names still work. The most_snd_grp_make_item() path is only
-compile-tested.
-
-Fixes: 2bfde348879a ("staging: most: add new file configfs.c")
-Cc: stable@vger.kernel.org
-Signed-off-by: Wael Hechmi <waelhechmi100@gmail.com>
----
- drivers/most/configfs.c | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/most/configfs.c b/drivers/most/configfs.c
-index 8f5158d95..45012f285 100644
---- a/drivers/most/configfs.c
-+++ b/drivers/most/configfs.c
-@@ -426,6 +426,9 @@ static struct config_item *most_common_make_item(struct config_group *group,
- 	struct mdev_link *mdev_link;
- 	struct most_common *mc = to_most_common(group->cg_subsys);
- 
-+	if (strlen(name) >= MAX_STRING_SIZE)
-+		return ERR_PTR(-ENAMETOOLONG);
-+
- 	mdev_link = kzalloc_obj(*mdev_link);
- 	if (!mdev_link)
- 		return ERR_PTR(-ENOMEM);
-@@ -443,7 +446,7 @@ static struct config_item *most_common_make_item(struct config_group *group,
- 		strcpy(mdev_link->comp, "net");
- 	else if (!strcmp(group->cg_item.ci_namebuf, "most_video"))
- 		strcpy(mdev_link->comp, "video");
--	strcpy(mdev_link->name, name);
-+	strscpy(mdev_link->name, name);
- 	return &mdev_link->item;
- }
- 
-@@ -526,13 +529,16 @@ static struct config_item *most_snd_grp_make_item(struct config_group *group,
- {
- 	struct mdev_link *mdev_link;
- 
-+	if (strlen(name) >= MAX_STRING_SIZE)
-+		return ERR_PTR(-ENAMETOOLONG);
-+
- 	mdev_link = kzalloc_obj(*mdev_link);
- 	if (!mdev_link)
- 		return ERR_PTR(-ENOMEM);
- 
- 	config_item_init_type_name(&mdev_link->item, name, &mdev_link_type);
- 	mdev_link->create_link = false;
--	strcpy(mdev_link->name, name);
-+	strscpy(mdev_link->name, name);
- 	strcpy(mdev_link->comp, "sound");
- 	return &mdev_link->item;
- }
 -- 
-2.34.1
+Cheers,
 
+David
