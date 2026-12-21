@@ -1,85 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797861080;
-	b=R13lFkj5NqVWHe/RI0WZpmsqeuUauBY7tM4NuYyMwwwTuPORtPEDJIElpYBe6BG2xCiN
-	 iHsxnxtOkC4FreJHEzw1AUqslxF9WFWpz1cE4hOT2bp5UY2Re/48vekSFsBxOiZBtb4zO
-	 1NJilbY2EDB0AkoVaztQcCvjrVfQ9/hvieNWpOlbtEW5vm+/7bsIi3aBOV1xTGcxrgYGe
-	 WdUBjGlvsPnvY7+fIMEDnmfntHAeSauqurezW8in65rVkLSdb3Tdz2qcoJ2N7y2G7ckpH
-	 7bxusEY3SKeOUloeRW02RxK4p3BlbYbiQJtGTC2Ok4FckxeGogFEr/yT/Pa0dL34Law==
+	t=1797861087;
+	b=Jr6UqCbDppjRe7tI71ps9aJFZMnmkoZUnDkQlYwA5IsHG68l3gS/Nw3n9otf+WFylD2k
+	 2/iyKKPfziiy7+sdqmrcCMt0JPSF5nymaiV+7lcexdmvHmpPdBTr4Yif6dc4bDKTEVlua
+	 dEvjfojWTY1xCkJ/gEVGaUqV1UyFKo8UJR4p4+0wIw0oQ0BqhDta7IvVIbYGJu14YZ9iz
+	 tcyVCQfhP29q2lI4lcCeGYk3xGQLm9eTxch9E9PKfPW/BcY/Aeo3dL8tA+txGb9h8eB/e
+	 0tXalXidgFWAaMgtDNBVmSHXp2JF58Ktgs5IC7cGKpvBzmBKCFBpwuTTtwArJmuECAg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797861080;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797861087;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=FCc9GtN9JApPR6rxJNlLRLZkUhr34n8jzqvkLcIZWJQ=;
-	b=K6BnTVubwosQn96amWwxZj4s8JbAnY5//CqpkghxevttRltpyaOoltVdvjtvVU/nz265
-	 bze1QOR1u9yV3FYlT3ALyjlfm3LLyCw3XokKSa43jt6gJRvVcmfgqpreQq4pjtGdakLCw
-	 /+pGwfUZkosWCPEdasd9kfcLjcjOMJrE9zIiS01zm9vvs4w2VZXf4KL+r7VAUSllvzV5h
-	 PAm+yvIFGO5LtVCrtoIcsBxlz+bmmLTM5ax7JfRxjGbzc0w+YBh2SMgCC2WhJKbmlBoFc
-	 kzEvra3oiclBJ2tpsCFKGFOcG2P1RTZP94kAaepNtLtyxkz8pI8O2l2qdlRJvpBuUcg==
+	bh=B6gb4LTHKuBPkG2fiIWx1sQqOO59i5FDE1hnP+kUwdY=;
+	b=JLHCUn1Z+pcVyQXOhCX8lDzRY/jzw0ey8BSgsL8rw4sFsoyOEjgbobx5c+Mggel5m4rk
+	 YHwqxMNVKtoet0vh/b7bhN5Pk3/5mexrkGF5JcVRGNAKd+AgF++5sL1e3gn2q7bSZFf2O
+	 O8DIb4u3v5/OL9hBMJsVqHOTehHagi1Ds7QN3Ev9k+jTDrwC0OLXf1s6YU5vVu146qx7N
+	 +1GWPBfC7MPaD6O9HUu4g/uqbKkRGub3WJDLjeqyAdBUvVmHePCPGAwvAS63IDFVhPXvi
+	 6FTG1sEyoxjxJhnXHS5s8Y1ml4Ikl7p3v4SQnauxqDaw3X0RxpqlwUXxMIgUaVa5tlQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0kIc7bb1;
-	arc=none smtp.remote-ip=209.85.214.179
-Received: from mail-pl1-f179.google.com (mail-pl1-f179.google.com [209.85.214.179])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Jb4SOeKV;
+	arc=none smtp.remote-ip=209.85.214.177
+Received: from mail-pl1-f177.google.com (mail-pl1-f177.google.com [209.85.214.177])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43E9F606A336
-	for <linux-hardening@vger.kernel.org>; Mon, 21 Dec 2026 13:51:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 43E9F606A336
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B48E606A333
+	for <linux-hardening@vger.kernel.org>; Mon, 21 Dec 2026 13:51:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8B48E606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0kIc7bb1
-Received: by mail-pl1-f179.google.com with SMTP id d9443c01a7336-2f715e64388so7086935ad.0
-        for <linux-hardening@vger.kernel.org>; Mon, 21 Dec 2026 05:51:20 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Jb4SOeKV
+Received: by mail-pl1-f177.google.com with SMTP id d9443c01a7336-2f5a03b2257so10971995ad.2
+        for <linux-hardening@vger.kernel.org>; Mon, 21 Dec 2026 05:51:26 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797861079; x=1798465879; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797861086; x=1798465886; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=FCc9GtN9JApPR6rxJNlLRLZkUhr34n8jzqvkLcIZWJQ=;
-        b=0kIc7bb13GlvsFMabp4GZINc8BBlBWvRj6hpZS2tGwc/cMej92SefVTFRk/mQhvFAw
-         CxBRdV08NfioFdBPVjXiDqWUmEsqMXWS6e7K4Wv5uQHoAMBMU4UTj9Kmjt3aFoHa4r3S
-         2SScE0WPzyWc06IvAmHujYkYClHb+17n4VDTI1ekUrLfO4rOdxH25kjIpspjdO+VfHcH
-         4/geyXGM87YelIoJ9rTiMIN5YeO5a0g1tzhJx5IG3C0y+jJlPXLjdqqkG1qaQLwgpeNV
-         T87W/HXO64HzvqYa1uG17N2PNLrz3mEv703uspmAPoiLWnDGGAnujnEdi15QRoXmG2Wz
-         zMOQ==
+        bh=B6gb4LTHKuBPkG2fiIWx1sQqOO59i5FDE1hnP+kUwdY=;
+        b=Jb4SOeKVs9zcZPVpALPN7ivgg8incqKq31rYFVKMtuC+U3T4DH102QH1Qrq7qp0bw+
+         Zr5iyju0Xmzfhma1GMhPyxzYIuRwl/Hjb/hEBdYxEfPPoJixUylb25Ag8+pvd+kQaD2+
+         GfGPK/SBLbE7MfsxgyPKaJArxKt2HJ6iVCHMlbaxdTKWSg8CazN4XuETr5JobN4ggdtP
+         FtXjnRhJxf41pt4OkW33/BcrsYna/RL46Ux49eYnHAjc5yBVAOgNk4wiVZnLjqXVw78K
+         Ndiv+hL2JzFTOLSbhfomRNC8x7W8zGmMJteB27aehDTLlxhcopIJrRlu6AJ7rXLrVKZa
+         fHyA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797861079; x=1798465879;
+        d=1e100.net; s=20260707; t=1797861086; x=1798465886;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=FCc9GtN9JApPR6rxJNlLRLZkUhr34n8jzqvkLcIZWJQ=;
-        b=Kd3LBMzoImnpR3geHS+f8sD7f+7mm3uR9Cx87wD6CnddFHWulMW+HILBDQLgo60BV8
-         uGrCAVZcKN/dfpcZZkioGxIHYxHQv9eGfiITHtFUxyByCB8acrjjjSUfBagYiVcU2RBG
-         gL7+iKypqtHr1p/NmaAr/Ny/uX4fZeqrwLCPuIOx3nyaIQRbHDQbZ0DKwpn9CRZ92m52
-         uAiQSkOWJdcUEKlhlevDj0hfXey54mqAvNQIw4X6BS5qWsAS/eUM6GnnCP60rjZPKHgm
-         MWQxl9KNuC0rAir8uSY/KhmnlFlsORkHbcuxs97UXdp4T287zDC9Jl1mn7lHI79wd4NJ
-         N8cQ==
-X-Forwarded-Encrypted: i=1; AL+hErGN06Dj51ZthQ0kcBlEmy3WIYsxTN0ywyzbLfgZ2CEXLIQQwYpu7SSKqtxE9781uEPtsPrOe9kc6mBAxEYbqAs=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEX55TBq1zdmJEQPAJYdWUbhTmu7fYmwPphPDx6ZIzC43K/3gZF
-	bJvwuQcRBgzfmW7Sz6HgnUG3tEWcbZDK9YxcA3gQL2IYcm7+QZOuR/Mb
-X-Gm-Gg: AZFdTZdt8rURbS0W9lzVrMQ9gkoIp/gdKVwnck0ec0VzOwfJ/gGuncz1VrIyqb3FrKj
-	TCV0uesqFLbegWK2TMbQ9o1mnDbSaPTTMZXyk0Jynaq9DfmRab157Uh2Rb1KcTIaOCJTAB6YZ3w
-	6LP2R0K8KuVlBUNU2EB2lukC//VfPKPalwX+J05tViJNFeOuzLuiNvP7+K89v0tVJp1zMgEYYlh
-	u/y4hZ41XEWwn2GcLmR3oZ1rh39o9ncvlaxxaoXPT79wix7B0+DfmlRyoPOn6Psif6Aj/YV5i3m
-	o7ef1QRjeefa99JafR3De78l+lFgoofcseoImgCCJ1x38tpqzNcK2GnWsvBqh08y2ypel76OI1a
-	mllpesjdh7MYOzfzhgc3hpcIiQcc8PYDG3XDCw9hQMEH729tGmwXoz9ubXm9STeF5Ve+FN2i+r7
-	c4yLVtUFeEXRgMX+ghm4Y3M0jy94u82fu7qJKoQWjHnyPKb1bi98/yD2I8ILo7TxFsUirmp5FJc
-	oGYMvSwJ0mK/NRjKdp5UyE5EBPGD+vKG/WLunc0xTjzZbJrS0wrr7QiJSWXzg6CASsTrXb5UWV4
-	yEf3QD8+LKCF2kHsWmFRAuhIAOCevv0AXeC3liv1otmqGEhaqVrtOnm37SniCeKKGn1hLTc2s77
-	qaHLEBmPKNEOfZ3Ah68OFehDN2oWv7tqoIW3/ekYXDzFx0lmrRnEw7VxBU8V9LTc/F8Uo+IWaZ7
-	FA5YNTDlOcoqWhIIgBgr9pPg7NwNsbcDbu7Q==
-X-Received: by 2002:a17:903:98f:b0:2f5:34d5:54f3 with SMTP id d9443c01a7336-2f590d44603mr60173135ad.16.1797861079456;
-        Mon, 21 Dec 2026 05:51:19 -0800 (PST)
+        bh=B6gb4LTHKuBPkG2fiIWx1sQqOO59i5FDE1hnP+kUwdY=;
+        b=pO8lllwnSg3QFyRqxx91wtB69p0fCxRAKCSuTOWXPS5uOgmiI/CiRS18VuYJ4f4r4T
+         mgjEhpMkDZHS9xstfXi+nKySF87eCN//Xrt9IEQzKgdAg+eLWHS/425s25shLOFLGTdO
+         iNOGVT7rpBkG67qko2G4WF/mlMZfJ/BXv+MFDs7t2fpF0UcK+jz/RW4SBvCS06qWu069
+         EfOHDfH00NqnFFGAnmawUJUaYroERL/rbffiQamCd5iIEW89+8Qiy8lcISsdWDKLu1Pj
+         cOhYJWjCu/tpSl+lkDfk3q4i6zsA4vGG6u+EAjaLGRW+3QMw1ULomAqHpIOLTCQMGMT9
+         0X2A==
+X-Forwarded-Encrypted: i=1; AL+hErH3h06cmFJp0ebk3EwgRD+QwEGYZPPw5zmMhrYaYlFH1VVjEesJDXJ7IK2fLCo81GWPuyfSZIflljwqF3A4gDc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHq421jrvfdcR2BfoLu9AVx+Hgq3dbKc1/VW4FfpexyP0x4Q4k/
+	/Z9c9ut6tqY7E0G5Y/WCvXpYeHP9XYML+kTH9yiwqKDF1gTXMULl84ET
+X-Gm-Gg: AZFdTZfIWcCQwaggU92b4whfExX0ipvJ4kBxdgYH30813CL5ByoZvboIKLo5SIEfez4
+	cKcPqYwOXkErZI74HkQAOmg3rVnQOi6/P84kMUaTXJdi50of+xkfOGmnJX9UQPI+cniy09id/WJ
+	yqvuNyEF8MXlHffEewgJIp554Qev5uP1vpb1mlA9iiNW/sH+/1f8iNAb0RNUZXhnj7OcDyl6xjF
+	I07nBiMHTCCLwoHwaP6i6ZL9LU7gK9m2J6avJmkUWdHAtFeieDG4RyiZaGtTfRLlQ6zN0HXxkbM
+	WMN/NXI8VAjHN6OK6gnEOxzObtCjk/UUQziT6AZmscp958HxtsdnrnyscxW5QFl1Qauyz2vHcTV
+	O5l55qj4MbFIRXkBOj7VfwYHHYVIiYSYkr6Pj1Mu2BzNZJvnUNM2rsM7Y2I8aJptYssO67ErTEm
+	z2+4LXTrhbsO1hv6xBS4oPz8TeYvcu4dqqqKkNZCaL9KWO0nsGgdNpOjqxwLuxEBmzQBoi7WEtM
+	vVZ9iY1gKsGAB9rm2uk98PdUQGzDMN9H8D7DfCqS5giXgCODUdyyDTG3CCCHO7WIRXshtJYri2A
+	R0H7BWKIjHu6AEUvr21Gk8LxSCP0ZWhB/GUFKkgcC73Xnti7ywimBq7g7jaPgjtu7m7G4aB5o5F
+	99FgRY75c15piCHuJUU/1q+vlEEnegSfKgdFs9Lw0JXO9dGfea+tV2IDsMDGwTDk3j7DeSohTgV
+	ZnKWrmmyfiWAasZorVIo0lOlIvF1XLd1eIAQ==
+X-Received: by 2002:a17:903:3c4f:b0:2ed:118e:7faa with SMTP id d9443c01a7336-2f58cff7f64mr57961785ad.37.1797861085850;
+        Mon, 21 Dec 2026 05:51:25 -0800 (PST)
 Received: from MSI ([182.253.151.235])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a212449sm46403945ad.25.2026.12.21.05.51.13
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a212449sm46403945ad.25.2026.12.21.05.51.20
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 05:51:19 -0800 (PST)
+        Mon, 21 Dec 2026 05:51:25 -0800 (PST)
 From: Elvand Lie <elvandlie@gmail.com>
 To: Peter Zijlstra <peterz@infradead.org>,
 	Ingo Molnar <mingo@redhat.com>,
@@ -106,9 +106,9 @@ Cc: Jann Horn <jannh@google.com>,
 	linux-doc@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Elvand Lie <elvandlie@gmail.com>
-Subject: [RFC PATCH 1/2] perf/core: Require PTRACE_MODE_ATTACH for user stack and register sampling
-Date: Mon, 21 Dec 2026 20:51:00 +0700
-Message-ID: <20261221135102.1770-2-elvandlie@gmail.com>
+Subject: [RFC PATCH 2/2] selftests/perf_events: Add ptrace access test for stack/regs sampling
+Date: Mon, 21 Dec 2026 20:51:01 +0700
+Message-ID: <20261221135102.1770-3-elvandlie@gmail.com>
 X-Mailer: git-send-email 2.50.0.windows.1
 In-Reply-To: <20261221135102.1770-1-elvandlie@gmail.com>
 References: <20261221135102.1770-1-elvandlie@gmail.com>
@@ -123,88 +123,564 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-When perf_event_open() targets another task without CAP_PERFMON,
-perf_check_permission() checks PTRACE_MODE_READ_REALCREDS unless
-attr->sigtrap is set. However, PERF_SAMPLE_STACK_USER copies up to
-~64 KiB of the target's live user stack into the caller's ring buffer,
-and PERF_SAMPLE_REGS_USER / PERF_SAMPLE_REGS_INTR expose its
-general-purpose and SIMD registers. Because Yama only enforces
-ptrace_scope on PTRACE_MODE_ATTACH (and SELinux, AppArmor, and Smack
-likewise distinguish READ from ATTACH), an unprivileged same-UID
-process under default kernel.perf_event_paranoid=2 and
-kernel.yama.ptrace_scope=1 can bypass Yama and read a sibling
-process's stack memory and registers even though ptrace(PTRACE_ATTACH),
-/proc/<pid>/mem, and process_vm_readv() are blocked.
+Add a kselftest verifying that perf_event_open() enforces
+PTRACE_MODE_ATTACH when sampling user stack memory or registers
+(PERF_SAMPLE_STACK_USER, PERF_SAMPLE_REGS_USER, PERF_SAMPLE_REGS_INTR)
+on another task.
 
-Upgrade ptrace_mode to PTRACE_MODE_ATTACH_REALCREDS in
-perf_check_permission() when attr->sample_type includes
-PERF_SAMPLE_STACK_USER, PERF_SAMPLE_REGS_USER, or
-PERF_SAMPLE_REGS_INTR, and document this in
-Documentation/admin-guide/perf-security.rst.
-
-Self-profiling, descendants and PR_SET_PTRACER under ptrace_scope=1,
-basic counter/IP profiling and frame-pointer callchains
-(PERF_SAMPLE_CALLCHAIN), and CAP_PERFMON profilers (which already allow
-CPU-wide sampling without CAP_SYS_PTRACE) continue to work unchanged.
-Unprivileged DWARF unwinding (e.g. perf record --call-graph dwarf
--p <pid>) or register sampling on non-descendants under
-yama.ptrace_scope >= 1 will now return -EACCES, matching gdb -p and
-process_vm_readv(), and confined SELinux, AppArmor, or Smack domains
-without CAP_PERFMON will be checked against attach permissions.
+The test covers Yama ptrace_scope=1 (sibling stack/register sampling
+denied with -EACCES while IP|TID, frame-pointer callchains,
+PR_SET_PTRACER, and descendant profiling remain allowed), scope=0
+(sibling allowed), and scope=2 (self-profiling and CAP_PERFMON-only
+callers without CAP_SYS_PTRACE remain allowed while unprivileged
+parent-to-child stack/register sampling is denied).
 
 AI coding assistants (Antigravity, with Claude Opus review) assisted
-with auditing perf_check_permission(), drafting this patch, and writing
-this changelog.
+with drafting this selftest.
 
-Link: https://github.com/KSPP/linux/issues/117
 Signed-off-by: Elvand Lie <elvandlie@gmail.com>
 ---
- Documentation/admin-guide/perf-security.rst |  8 ++++++++
- kernel/events/core.c                        | 12 ++++++++++++
- 2 files changed, 20 insertions(+)
+ .../testing/selftests/perf_events/.gitignore  |   1 +
+ tools/testing/selftests/perf_events/Makefile  |   2 +-
+ .../selftests/perf_events/ptrace_access.c     | 509 ++++++++++++++++++
+ 3 files changed, 511 insertions(+), 1 deletion(-)
+ create mode 100644 tools/testing/selftests/perf_events/ptrace_access.c
 
-diff --git a/Documentation/admin-guide/perf-security.rst b/Documentation/admin-guide/perf-security.rst
-index 34aa33432..f85a4c6cf 100644
---- a/Documentation/admin-guide/perf-security.rst
-+++ b/Documentation/admin-guide/perf-security.rst
-@@ -93,6 +93,14 @@ CAP_SYS_PTRACE capability is not required and CAP_PERFMON is enough to
- be provided for processes to make performance monitoring and observability
- operations.
+diff --git a/tools/testing/selftests/perf_events/.gitignore b/tools/testing/selftests/perf_events/.gitignore
+index 4931b3b6b..65bf96555 100644
+--- a/tools/testing/selftests/perf_events/.gitignore
++++ b/tools/testing/selftests/perf_events/.gitignore
+@@ -3,3 +3,4 @@ sigtrap_threads
+ remove_on_exec
+ watermark_signal
+ mmap
++ptrace_access
+diff --git a/tools/testing/selftests/perf_events/Makefile b/tools/testing/selftests/perf_events/Makefile
+index 2e5d85770..e6fc5e740 100644
+--- a/tools/testing/selftests/perf_events/Makefile
++++ b/tools/testing/selftests/perf_events/Makefile
+@@ -2,5 +2,5 @@
+ CFLAGS += -Wl,-no-as-needed -Wall $(KHDR_INCLUDES)
+ LDFLAGS += -lpthread
  
-+When targeting another task without CAP_PERFMON, events that sample its
-+user-space stack or registers (``PERF_SAMPLE_STACK_USER``,
-+``PERF_SAMPLE_REGS_USER``, ``PERF_SAMPLE_REGS_INTR``) require
-+``PTRACE_MODE_ATTACH_REALCREDS``, allowing LSMs such as Yama to restrict
-+cross-process memory and register inspection. Events with
-+``perf_event_attr::sigtrap`` also require ``PTRACE_MODE_ATTACH_REALCREDS``
-+unless both CAP_PERFMON and CAP_KILL are held.
+-TEST_GEN_PROGS := sigtrap_threads remove_on_exec watermark_signal mmap
++TEST_GEN_PROGS := sigtrap_threads remove_on_exec watermark_signal mmap ptrace_access
+ include ../lib.mk
+diff --git a/tools/testing/selftests/perf_events/ptrace_access.c b/tools/testing/selftests/perf_events/ptrace_access.c
+new file mode 100644
+index 000000000..118d376ec
+--- /dev/null
++++ b/tools/testing/selftests/perf_events/ptrace_access.c
+@@ -0,0 +1,509 @@
++// SPDX-License-Identifier: GPL-2.0
++/*
++ * Test that perf_event_open() enforces PTRACE_MODE_ATTACH for sample types
++ * that expose user stack memory or registers (PERF_SAMPLE_STACK_USER,
++ * PERF_SAMPLE_REGS_USER, PERF_SAMPLE_REGS_INTR), while preserving
++ * PTRACE_MODE_READ for basic profiling / frame-pointer callchains and
++ * preserving CAP_PERFMON access.
++ */
 +
- Other capabilities being granted to unprivileged processes can
- effectively enable capturing of additional data required for later
- performance analysis of monitored processes or a system. For example,
-diff --git a/kernel/events/core.c b/kernel/events/core.c
-index 466f76ba5..2a3874cae 100644
---- a/kernel/events/core.c
-+++ b/kernel/events/core.c
-@@ -14112,6 +14112,18 @@ perf_check_permission(struct perf_event_attr *attr, struct task_struct *task)
- 		ptrace_mode = PTRACE_MODE_ATTACH_REALCREDS;
- 	}
- 
-+	if (attr->sample_type & (PERF_SAMPLE_STACK_USER |
-+				 PERF_SAMPLE_REGS_USER |
-+				 PERF_SAMPLE_REGS_INTR)) {
-+		/*
-+		 * Sampling user stack memory or registers exposes target
-+		 * process memory and execution state, matching interfaces
-+		 * such as /proc/pid/mem and process_vm_readv() that require
-+		 * PTRACE_MODE_ATTACH when CAP_PERFMON is not held.
-+		 */
-+		ptrace_mode = PTRACE_MODE_ATTACH_REALCREDS;
++#define _GNU_SOURCE
++
++#include <errno.h>
++#include <fcntl.h>
++#include <grp.h>
++#include <linux/capability.h>
++#include <linux/perf_event.h>
++#include <linux/prctl.h>
++#include <signal.h>
++#include <stdbool.h>
++#include <stdint.h>
++#include <stdio.h>
++#include <stdlib.h>
++#include <string.h>
++#include <sys/prctl.h>
++#include <sys/ptrace.h>
++#include <sys/syscall.h>
++#include <sys/wait.h>
++#include <unistd.h>
++
++#include "kselftest_harness.h"
++
++#define YAMA_SCOPE_PATH		"/proc/sys/kernel/yama/ptrace_scope"
++#define PERF_PARANOID_PATH	"/proc/sys/kernel/perf_event_paranoid"
++#define UNPRIV_UID		65534
++
++enum {
++	FAIL_STACK_USER		= 1 << 0,
++	FAIL_REGS_USER		= 1 << 1,
++	FAIL_REGS_INTR		= 1 << 2,
++	FAIL_IP_TID_CTRL	= 1 << 3,
++	FAIL_CALLCHAIN_CTRL	= 1 << 4,
++	FAIL_SELF_SAMPLE	= 1 << 5,
++	FAIL_PTRACE_SANITY	= 1 << 6,
++};
++
++struct sample_caps {
++	bool stack_user;
++	bool regs_user;
++	bool regs_intr;
++};
++
++static int sys_perf_event_open(struct perf_event_attr *attr, pid_t pid,
++			       int cpu, int group_fd, unsigned long flags)
++{
++	return syscall(__NR_perf_event_open, attr, pid, cpu, group_fd, flags);
++}
++
++static int read_sysctl_int(const char *path, int *val)
++{
++	char buf[32];
++	ssize_t n;
++	int fd;
++
++	fd = open(path, O_RDONLY);
++	if (fd < 0)
++		return -errno;
++
++	n = read(fd, buf, sizeof(buf) - 1);
++	close(fd);
++	if (n <= 0)
++		return -EIO;
++
++	buf[n] = '\0';
++	*val = atoi(buf);
++	return 0;
++}
++
++static int write_sysctl_int(const char *path, int val)
++{
++	char buf[32];
++	ssize_t n;
++	int fd, len;
++
++	fd = open(path, O_WRONLY);
++	if (fd < 0)
++		return -errno;
++
++	len = snprintf(buf, sizeof(buf), "%d\n", val);
++	n = write(fd, buf, len);
++	close(fd);
++	return n == len ? 0 : -EIO;
++}
++
++static bool current_has_cap(int cap)
++{
++	struct __user_cap_header_struct hdr = {
++		.version = _LINUX_CAPABILITY_VERSION_3,
++		.pid = 0,
++	};
++	struct __user_cap_data_struct data[2] = {};
++
++	if (syscall(__NR_capget, &hdr, data) < 0)
++		return false;
++
++	return (data[CAP_TO_INDEX(cap)].permitted & CAP_TO_MASK(cap)) != 0;
++}
++
++static int open_sample_event(pid_t pid, __u64 sample_type)
++{
++	struct perf_event_attr attr = {
++		.type			= PERF_TYPE_SOFTWARE,
++		.size			= sizeof(attr),
++		.config			= PERF_COUNT_SW_TASK_CLOCK,
++		.sample_period		= 100000,
++		.sample_type		= sample_type,
++		.exclude_kernel		= 1,
++		.exclude_hv		= 1,
++		.exclude_callchain_kernel = 1,
++		.disabled		= 1,
++	};
++
++	if (sample_type & PERF_SAMPLE_STACK_USER)
++		attr.sample_stack_user = 64;
++	if (sample_type & PERF_SAMPLE_REGS_USER)
++		attr.sample_regs_user = 1ULL;
++	if (sample_type & PERF_SAMPLE_REGS_INTR)
++		attr.sample_regs_intr = 1ULL;
++
++	return sys_perf_event_open(&attr, pid, -1, -1, 0);
++}
++
++static bool probe_self_sample(__u64 sample_type)
++{
++	int fd = open_sample_event(0, sample_type);
++
++	if (fd >= 0) {
++		close(fd);
++		return true;
++	}
++	return false;
++}
++
++static int drop_privileges(bool keep_perfmon)
++{
++	if (keep_perfmon && prctl(PR_SET_KEEPCAPS, 1, 0, 0, 0) < 0)
++		return -1;
++
++	if (setgroups(0, NULL) < 0)
++		return -1;
++	if (setresgid(UNPRIV_UID, UNPRIV_UID, UNPRIV_UID) < 0)
++		return -1;
++	if (setresuid(UNPRIV_UID, UNPRIV_UID, UNPRIV_UID) < 0)
++		return -1;
++
++	if (keep_perfmon) {
++		struct __user_cap_header_struct hdr = {
++			.version = _LINUX_CAPABILITY_VERSION_3,
++			.pid = 0,
++		};
++		struct __user_cap_data_struct data[2] = {};
++
++		data[CAP_TO_INDEX(CAP_PERFMON)].effective =
++			CAP_TO_MASK(CAP_PERFMON);
++		data[CAP_TO_INDEX(CAP_PERFMON)].permitted =
++			CAP_TO_MASK(CAP_PERFMON);
++		if (syscall(__NR_capset, &hdr, data) < 0)
++			return -1;
 +	}
 +
- 	/*
- 	 * Preserve ptrace permission check for backwards compatibility. The
- 	 * ptrace check also includes checks that the current task and other
++	if (prctl(PR_SET_DUMPABLE, 1, 0, 0, 0) < 0)
++		return -1;
++
++	return 0;
++}
++
++static bool check_event(pid_t target, __u64 sample_type, bool expect_ok,
++			const char *label)
++{
++	int fd;
++
++	errno = 0;
++	fd = open_sample_event(target, sample_type);
++	if (expect_ok) {
++		if (fd < 0) {
++			fprintf(stderr, "# %s: expected success, got errno=%d\n",
++				label, errno);
++			return false;
++		}
++		close(fd);
++		return true;
++	}
++
++	if (fd >= 0) {
++		close(fd);
++		fprintf(stderr, "# %s: expected -EACCES, got fd=%d\n",
++			label, fd);
++		return false;
++	}
++	if (errno != EACCES) {
++		fprintf(stderr, "# %s: expected EACCES, got errno=%d\n",
++			label, errno);
++		return false;
++	}
++	return true;
++}
++
++static int check_target_events(pid_t target, const struct sample_caps *caps,
++			       bool expect_sensitive_ok)
++{
++	int failures = 0;
++
++	if (caps->stack_user &&
++	    !check_event(target, PERF_SAMPLE_STACK_USER, expect_sensitive_ok,
++			 "PERF_SAMPLE_STACK_USER"))
++		failures |= FAIL_STACK_USER;
++
++	if (caps->regs_user &&
++	    !check_event(target, PERF_SAMPLE_REGS_USER, expect_sensitive_ok,
++			 "PERF_SAMPLE_REGS_USER"))
++		failures |= FAIL_REGS_USER;
++
++	if (caps->regs_intr &&
++	    !check_event(target, PERF_SAMPLE_REGS_INTR, expect_sensitive_ok,
++			 "PERF_SAMPLE_REGS_INTR"))
++		failures |= FAIL_REGS_INTR;
++
++	/* Basic profiling and frame-pointer callchains remain allowed. */
++	if (!check_event(target, PERF_SAMPLE_IP | PERF_SAMPLE_TID, true,
++			 "PERF_SAMPLE_IP|TID"))
++		failures |= FAIL_IP_TID_CTRL;
++
++	if (!check_event(target, PERF_SAMPLE_CALLCHAIN, true,
++			 "PERF_SAMPLE_CALLCHAIN"))
++		failures |= FAIL_CALLCHAIN_CTRL;
++
++	return failures;
++}
++
++FIXTURE(perf_yama) {
++	int orig_scope;
++	bool scope_saved;
++	bool has_cap_perfmon;
++	struct sample_caps caps;
++};
++
++FIXTURE_SETUP(perf_yama)
++{
++	int paranoid = 0;
++
++	self->scope_saved = false;
++	signal(SIGPIPE, SIG_IGN);
++
++	if (read_sysctl_int(YAMA_SCOPE_PATH, &self->orig_scope) < 0)
++		SKIP(return, "Yama LSM not enabled");
++
++	if (self->orig_scope >= 3)
++		SKIP(return, "yama.ptrace_scope is locked at %d",
++		     self->orig_scope);
++
++	if (read_sysctl_int(PERF_PARANOID_PATH, &paranoid) == 0 && paranoid > 2)
++		SKIP(return, "perf_event_paranoid=%d disallows unprivileged perf",
++		     paranoid);
++
++	if (geteuid() != 0)
++		SKIP(return, "requires root to configure yama.ptrace_scope");
++
++	self->scope_saved = true;
++	self->has_cap_perfmon = current_has_cap(CAP_PERFMON);
++	self->caps.stack_user = probe_self_sample(PERF_SAMPLE_STACK_USER);
++	self->caps.regs_user = probe_self_sample(PERF_SAMPLE_REGS_USER);
++	self->caps.regs_intr = probe_self_sample(PERF_SAMPLE_REGS_INTR);
++
++	if (!self->caps.stack_user && !self->caps.regs_user &&
++	    !self->caps.regs_intr)
++		SKIP(return, "no stack/register perf sampling supported");
++}
++
++FIXTURE_TEARDOWN(perf_yama)
++{
++	if (self->scope_saved)
++		write_sysctl_int(YAMA_SCOPE_PATH, self->orig_scope);
++}
++
++static int run_sibling_test(const struct sample_caps *caps,
++			    bool set_ptracer, bool keep_perfmon,
++			    bool expect_sensitive_ok)
++{
++	int v2p[2] = { -1, -1 }, p2v[2] = { -1, -1 };
++	int status = 0, ret = 0;
++	pid_t victim = -1, reader = -1;
++	char c = 'R';
++
++	if (pipe(v2p) < 0)
++		return 100;
++	if (pipe(p2v) < 0) {
++		ret = 101;
++		goto out_pipes;
++	}
++
++	victim = fork();
++	if (victim < 0) {
++		ret = 102;
++		goto out_pipes;
++	}
++
++	if (victim == 0) {
++		pid_t allowed_pid = 0;
++
++		close(v2p[0]);
++		close(p2v[1]);
++		if (drop_privileges(false) < 0)
++			_exit(110);
++		if (set_ptracer) {
++			if (read(p2v[0], &allowed_pid, sizeof(allowed_pid)) !=
++			    sizeof(allowed_pid))
++				_exit(111);
++			if (prctl(PR_SET_PTRACER, allowed_pid, 0, 0, 0) < 0)
++				_exit(112);
++		}
++		if (write(v2p[1], &c, 1) != 1)
++			_exit(113);
++		pause();
++		_exit(0);
++	}
++
++	close(v2p[1]);
++	v2p[1] = -1;
++	close(p2v[0]);
++	p2v[0] = -1;
++
++	if (!set_ptracer) {
++		if (read(v2p[0], &c, 1) != 1) {
++			ret = 103;
++			goto out_kill_victim;
++		}
++	}
++
++	reader = fork();
++	if (reader < 0) {
++		ret = 104;
++		goto out_kill_victim;
++	}
++
++	if (reader == 0) {
++		int failures = 0;
++
++		close(p2v[1]);
++		if (set_ptracer) {
++			if (read(v2p[0], &c, 1) != 1)
++				_exit(120);
++		}
++		close(v2p[0]);
++
++		if (drop_privileges(keep_perfmon) < 0)
++			_exit(121);
++
++		/* Verify CAP_PERFMON-only reader genuinely lacks ptrace. */
++		if (keep_perfmon) {
++			errno = 0;
++			if (ptrace(PTRACE_ATTACH, victim, NULL, NULL) == 0) {
++				waitpid(victim, NULL, 0);
++				ptrace(PTRACE_DETACH, victim, NULL, NULL);
++				failures |= FAIL_PTRACE_SANITY;
++			} else if (errno != EPERM) {
++				fprintf(stderr,
++					"# ptrace sanity: expected EPERM, got errno=%d\n",
++					errno);
++				failures |= FAIL_PTRACE_SANITY;
++			}
++		}
++
++		failures |= check_target_events(victim, caps,
++						expect_sensitive_ok);
++		_exit(failures);
++	}
++
++	if (set_ptracer) {
++		if (write(p2v[1], &reader, sizeof(reader)) != sizeof(reader)) {
++			kill(reader, SIGKILL);
++			waitpid(reader, NULL, 0);
++			ret = 105;
++			goto out_kill_victim;
++		}
++	}
++
++	close(p2v[1]);
++	p2v[1] = -1;
++	close(v2p[0]);
++	v2p[0] = -1;
++
++	waitpid(reader, &status, 0);
++	ret = WIFEXITED(status) ? WEXITSTATUS(status) : 106;
++
++out_kill_victim:
++	kill(victim, SIGKILL);
++	waitpid(victim, NULL, 0);
++out_pipes:
++	if (v2p[0] >= 0)
++		close(v2p[0]);
++	if (v2p[1] >= 0)
++		close(v2p[1]);
++	if (p2v[0] >= 0)
++		close(p2v[0]);
++	if (p2v[1] >= 0)
++		close(p2v[1]);
++	return ret;
++}
++
++TEST_F(perf_yama, sibling_scope_1_denied)
++{
++	ASSERT_EQ(0, write_sysctl_int(YAMA_SCOPE_PATH, 1));
++	EXPECT_EQ(0, run_sibling_test(&self->caps, false, false, false));
++}
++
++TEST_F(perf_yama, sibling_scope_1_pr_set_ptracer)
++{
++	ASSERT_EQ(0, write_sysctl_int(YAMA_SCOPE_PATH, 1));
++	EXPECT_EQ(0, run_sibling_test(&self->caps, true, false, true));
++}
++
++TEST_F(perf_yama, sibling_scope_0_allowed)
++{
++	ASSERT_EQ(0, write_sysctl_int(YAMA_SCOPE_PATH, 0));
++	EXPECT_EQ(0, run_sibling_test(&self->caps, false, false, true));
++}
++
++TEST_F(perf_yama, cap_perfmon_scope_2_allowed)
++{
++	if (!self->has_cap_perfmon)
++		SKIP(return, "CAP_PERFMON not available in permitted set");
++
++	ASSERT_EQ(0, write_sysctl_int(YAMA_SCOPE_PATH, 2));
++	EXPECT_EQ(0, run_sibling_test(&self->caps, false, true, true));
++}
++
++static int run_descendant_test(const struct sample_caps *caps,
++			       bool expect_child_ok)
++{
++	int status = 0;
++	pid_t parent;
++
++	parent = fork();
++	if (parent < 0)
++		return 100;
++
++	if (parent == 0) {
++		int pfd[2], failures = 0;
++		pid_t child;
++		char c = 'R';
++
++		if (drop_privileges(false) < 0)
++			_exit(110);
++
++		if (pipe(pfd) < 0)
++			_exit(111);
++
++		child = fork();
++		if (child < 0) {
++			close(pfd[0]);
++			close(pfd[1]);
++			_exit(112);
++		}
++
++		if (child == 0) {
++			close(pfd[0]);
++			if (write(pfd[1], &c, 1) != 1)
++				_exit(113);
++			pause();
++			_exit(0);
++		}
++
++		close(pfd[1]);
++		if (read(pfd[0], &c, 1) != 1) {
++			close(pfd[0]);
++			kill(child, SIGKILL);
++			waitpid(child, NULL, 0);
++			_exit(114);
++		}
++		close(pfd[0]);
++
++		/* Self-profiling must always be allowed. */
++		if (check_target_events(0, caps, true) != 0)
++			failures |= FAIL_SELF_SAMPLE;
++
++		/* Descendant checks. */
++		failures |= check_target_events(child, caps, expect_child_ok);
++
++		kill(child, SIGKILL);
++		waitpid(child, NULL, 0);
++		_exit(failures);
++	}
++
++	waitpid(parent, &status, 0);
++	return WIFEXITED(status) ? WEXITSTATUS(status) : 106;
++}
++
++TEST_F(perf_yama, descendant_scope_1_allowed)
++{
++	ASSERT_EQ(0, write_sysctl_int(YAMA_SCOPE_PATH, 1));
++	EXPECT_EQ(0, run_descendant_test(&self->caps, true));
++}
++
++TEST_F(perf_yama, scope_2_self_allowed_descendant_denied)
++{
++	ASSERT_EQ(0, write_sysctl_int(YAMA_SCOPE_PATH, 2));
++	EXPECT_EQ(0, run_descendant_test(&self->caps, false));
++}
++
++TEST_HARNESS_MAIN
 -- 
 2.43.0
 
