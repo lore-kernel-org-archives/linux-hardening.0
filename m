@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1797871083;
-	b=NM1dvjD94FtfDklFGJpmWqfpUY9L9QHPH6O6eBsi/1cvwhtTNkbYRUvKP8owgq8FAQsk
-	 zevvnVD/KbX7JmELElBVc328X0RZhqYK7NaU8TvXNC+/a1PGqbjzTChOWoOeogwZZfj7q
-	 bUedAyKAn+HAOiMIBTfSoEv0AQJKLLGJHRFB4ZUKKdizGLGuj5dXLnLoLR5CqyGOPrY8w
-	 PYHmgaHWsYsOj+D+bMs7HrNX0Gf7CFikqX4BBXlWLB8LZE3fJYVN8jrYOreakZP8FZAhm
-	 QtcxbBn4jgefmna+i77ADcDvYnaTbYD78P8At1hGc5PoeHKtQBehBQ1AVkjIa0f4Jpw==
+	b=bu/x3UnQIdWnV54lcnmBHDeJHd/c6OUxRB/hAsYWbVoQV1uKSYIGBlv161N00AIR7g82
+	 TnbiTMQkyfPYQYanKU6a7EaxiYuAITJSSnl09El0FUNg00aStABCkcKUU7AJtVTC/86pX
+	 2UGfmN4CaRZ9y+g/iTnROc00xspVSLmSRrUNv3l6/Fpep1o/oxs4Q0RH98Om3m9t0QUEh
+	 /S0R3LLSwoKai6MYagXsi5NQ13z1aVq+/RZBbFTEIlSkfiI+A5XrHebt2+ijWgIHqewv0
+	 GYjzQn+D046H01lSx1jCNAk42HbcXZVojjUVz/knnf+Nei5p3M5biqK7ZjsyvMPBLaA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797871083;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=SEv+akXMLkhV7Lel1CTaGFllBsWxeFC5E7A8qpFsIgk=;
-	b=RHn1HeJN/egc6oh8E+TXWpH6DSiV3c/zDKoHpCVbeo+CMlPp6V5NcM6U99peAShQbQGZ
-	 4YHT/KMs/XNIe1e4N1bhy8YhFiubn8X7F/oi8B2nAswv2cAsj2afIB0KXmEkORsjD76cY
-	 CvWul+juB0joSSOMjHhujtn4yKedC55IYBqkgV7OqfSbfODY5f+oC8UKo+AMB0zSe1Su6
-	 UqSptX/D9dJH8ocgnr8Thei4LtQo57WZQgz2TzjnFNdQ/8EwXpynVPaVRjPma0REISBjJ
-	 wV9gZO/UegVMGgDckSo1gWGcsonRvm+KvQaSAtZFEIDFH9g2lRXWRac3pvFSLS9yXhg==
+	bh=I22kOXH/zAfDBRBOQc64tMQp8AxO7XhjE+qTIsI6SeM=;
+	b=u96gnoFgR15XWWgnO9XUvzzejk1AKYXspUxMR5MnbuMMxW28zXK20s8Cll3JXKfp8+VD
+	 NRpMiJ63b6dz5MhrdtadyTzQ1H/wHhTP9tFFtP5FQ3Vt1onqZ4k2YFU1H62D2RrtCVVsc
+	 o0y5oKAHeGlsM+5mtKJD2T/AsLU4PK1WI+5ZR5KVPr6LPIYNIsv1pxeeZR8lLoOcDByX6
+	 0GF8G9qKkRvx9B5uUShWrq/4IQfgOWWuRb1DdCEcfgcR02TwSN8jkUpq1AKJ52o2ITBQK
+	 jYOQoieRkrFo7MBUlDRbAfX90Wo00N4DEtaeVzcoybkh5XwBpYs+lf2v9BxT0lO7gZA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hsQBrRa+;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="VWBIy/NA";
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2D41606A6AA;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA867606A6AB;
 	Mon, 21 Dec 2026 16:38:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hsQBrRa+
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VWBIy/NA
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1797871083;
-	b=Ah1uzzWtwEcXk+mKR5FXgLzsgBznB13afGArbyX18A5vM+kAk7x+Noz12WV+cNr5iICE
-	 wb9+u2/Z4JWlxESWqGLfVvoug1DedobPOn8fufD3ge8+2qSzUFO52j8emE0dPmJdKo47S
-	 8ZgyRIvZIP+6B9SP7Zh/li6KVpVD04ODbGRPx2FsXT/klMDcPNMvYBTWEckyBHx1ot+IJ
-	 8WmAi/XL+4GnrhdCpkc6+lJ/GVx4cVo+Uph2CchqOTGoJgYfVPPTY2pkfdkRwirFmxIyU
-	 F71/Po/AVPg31w3UZ1SuxmubyA62pj16nKZtXcBH8vUinBMdnZ8ayCxF3sm/cjkObhw==
+	b=3ukilng+rl89yGhratptvsHIQzw/o5Vn+Y/rTvOb2bzd6jsc99eJlME09hBTKy9ApVFw
+	 589x3sqW47KBxGDuiJf3MTPbRrQUwE4X4yZJMAPwaVSFe4KJECit1K6MLnCp342SQDz0C
+	 Z/L79Io+rqHscU7SLlY5QTUH85618Om0+SiY3HThHxrrkbKVZR0u5nr8aLUgvGFtF9+V1
+	 wZfHnxxyq5QntGgpNM+VfbGxdo6xLjwoLMjCvoTJpGyk90pHdsXuXmbdpoAs4vhG8OkUY
+	 zTi5AQSMuk/yjFvJKv981A6hhwGYV3DDYz8ab2xwLJpMedSYqoe7COg7v7yfSg1I7DA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1797871083;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=SEv+akXMLkhV7Lel1CTaGFllBsWxeFC5E7A8qpFsIgk=;
-	b=NwfpxLbCbDnG+LpnJ3RFitqwiGdCU7etWL8D/FgdqGYUwrKhvhCJdJWw0H6v2MyH7M/7
-	 3OxmX/6/hobWUVI+m3zvYamflknoZe62+UzIpzkr2Qj7ciSJRYj9xuETDT8I7A6RUJRne
-	 7UYK9MyUC/14obuWFLHKJOyxfTLPaForwQ1ZsWp85mSL4z16nkbMNidPyo0ZtaSUzb2J6
-	 TwnzgDvgNyapFzB63wtVitgSJnF5NJYXFOBN+TKEXb3Q6NAN+uRnXchIMGIf/Na9/Hcnr
-	 ptl2yJlzyl7/b4u8lwQxDz8UsUpNjROInozT0bqaQUIzlYcTTnIK7H+3pz0pQ6tKQEw==
+	bh=I22kOXH/zAfDBRBOQc64tMQp8AxO7XhjE+qTIsI6SeM=;
+	b=Ng39ITeKg/uver7FQA5ypNRhXxzp6h+sYXwbzvJVnVmVs31wA2XqEIpVaTzknRxyj8bW
+	 pzuKXOWlLpjJgWW/+ptcuJVRjtbFRd+/kJCNB0wXjbbhq9ijbKi7VGOKUQI/KRvf9oUWh
+	 nubPreLOO1FJXuoQaaf8WyDSB5ZWpdljAtIDAPqJP1cvYvYlyAHTqJ46j6zVRvi3d/kDV
+	 HOJK7VrpI12QGO0DnrZW4oNZ763tTXoEbwVsWJJBfuf/W2ZWM+0MlC0Yu1wED8V0cOdM2
+	 Dn8tRX39nS6xCXbnPIow7QiaWLLfjcbMD+05E2rICKIJ1XTp36xbyYmtQ6HPNT6VPdQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id D8CB21F000DA;
+	by smtp.kernel.org (Postfix) with ESMTPS id E85EA1F008B4;
 	Mon, 21 Dec 2026 16:38:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797871083;
-	bh=SEv+akXMLkhV7Lel1CTaGFllBsWxeFC5E7A8qpFsIgk=;
+	bh=I22kOXH/zAfDBRBOQc64tMQp8AxO7XhjE+qTIsI6SeM=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=hsQBrRa+H5d2/qQpXh0JWrmDwueyyPqjlVs9nm9s5o/R0HhmpuK2+NBtpi2Czb1iY
-	 h+MZmIj7Xcuc/t+gkqOd0qf2k7N4Y2dz1XV4kuRom/QxaIbMGoM326okeozSvgUIV/
-	 6gEKRPAhKzpFSpjraGwB+8htrdHlrSSzE0GyvYuQPf2PRttzCLnmIYG5yOaL9MoUhd
-	 wcjC6RZiEesYGwC1dIWP6lQ52sP9iBC5U+5ljPaWm6pxxtGkdU4hujSEztraryOhUA
-	 u4DDmlW2RrBGgtYb+gRlPeb6vYyCzY3skyW1dP8cvvU9MKyBaY820nY/x3VltFAr/D
-	 jimf/Xw595liA==
+	b=VWBIy/NAkI3WK1vPzQuh9WCGyJl/Wwe+AVxYBMnwynkJ4xiSJQTWdDcoE7sv6/77W
+	 iTJAfUMWN6BHDz1BpVtGsUHUycWdoAM2U3oe5TZnlBg/H4tCbKbuTXS1qpyZbgHir2
+	 mjo10nxtWMdRnqMO6v/vj/qG0gL1ASxN0jgMmMFkL5GZKySlzQwNYmwIUVjxm8lfEq
+	 4rfgPnWLqDngKGDSIgOqebsDfBtM3fabF2HXcTN63hIKqbbXJKkt/BdC9JO0Uf2y/K
+	 AG4skmG/wdkbtBl0pr84dI9O5iW8WsTO8OW8xQ/Mj/c3JqhUktm8agWXdsUZbW5C2j
+	 WdPJvV4OuS7Cw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 40E1A56357;
+	by lkml.kernel.org (Postfix) with ESMTP id 76EC35635B;
 	Mon, 21 Dec 2026 16:38:01 +0000 (UTC)
 From: Alex Ainscow via B4 Relay <devnull+aainscow.uk.ibm.com@kernel.org>
-Date: Mon, 21 Dec 2026 16:35:03 +0000
-Subject: [PATCH v2 05/30] libceph: read from the primary of a tier, a pool
- with tiers or a dedup pool
+Date: Mon, 21 Dec 2026 16:35:04 +0000
+Subject: [PATCH v2 06/30] libceph: define SERVER_OCTOPUS through
+ SERVER_UMBRELLA feature bits
 X-Mailing-List: linux-hardening@vger.kernel.org
 List-Id: <linux-hardening.vger.kernel.org>
 List-Post: <mailto:linux-hardening@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:linux-hardening+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261221-libceph-ec-direct-reads-pool-migration-v2-5-4de0cb4bf3e1@uk.ibm.com>
+Message-Id: <20261221-libceph-ec-direct-reads-pool-migration-v2-6-4de0cb4bf3e1@uk.ibm.com>
 References: <20261221-libceph-ec-direct-reads-pool-migration-v2-0-4de0cb4bf3e1@uk.ibm.com>
 In-Reply-To: <20261221-libceph-ec-direct-reads-pool-migration-v2-0-4de0cb4bf3e1@uk.ibm.com>
 To: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>, 
@@ -96,11 +96,11 @@ Cc: Jeff Layton <jlayton@kernel.org>, Kees Cook <kees@kernel.org>,
  linux-kernel@vger.kernel.org, linux-hardening@vger.kernel.org, 
  Alex Ainscow <aainscow@uk.ibm.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797871076; l=2281;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797871076; l=3128;
  i=aainscow@uk.ibm.com; s=20261119; h=from:subject:message-id;
- bh=19WgeLFodBm690JXcx6iAgz7zpswYadXTO8Cds8UNAU=;
- b=XLLFNNMQJtY3QoYHg4dmzKmUdQG02dBhiUWyzJmYGnZVFrbfNY/qidKe2SdTykkPhBrUC09nh
- xzzMEgLrbM1A1Jcw/KJYOWXvXfVmv0H4pzS7p5JXZEEVmroO3mT+93W
+ bh=MtAbXjZKT916UtQzP9+pUnx5yUO6Rquk/OyPv5XA2BI=;
+ b=3gYHq9pzfnhlslNjNRqwSGW3Ui+JgbkJGrn5jg5qZRvnEol/S6GFlbJjkMyM5/TW6L1cMSjB8
+ 0NgxxnjbaXGD81u2Equcqv8Z4HIOnlotT6C/U/Uz0kIa/3uUlpVhi9M
 X-Developer-Key: i=aainscow@uk.ibm.com; a=ed25519;
  pk=VlrkYHn/ahAgYEx7wjI3JQeBO/6/uCw4k8oYcEnn6dE=
 X-Endpoint-Received: by B4 Relay for aainscow@uk.ibm.com/20261119 with
@@ -111,59 +111,72 @@ Content-Transfer-Encoding: 7bit
 
 From: Alex Ainscow <aainscow@uk.ibm.com>
 
-A pool that is a cache tier, has tiers or has a dedup tier relies on its
-reads going to the primary, which applies the overlay and redirect
-logic.  A read that a replica or a shard answers goes without that
-logic and could return the wrong data.  With read_from_replica=balance
-or localize libceph sent reads to a replica all the same.
+Mirror ceph.git: add the server feature bits from Octopus through
+Umbrella and retire the old meanings of bits 31, 50, 52, 53 and 54, as
+ceph.git did.  None of these bits is advertised yet.
 
-This is a data integrity guard, not support for such pools: cache
-tiering and dedup are not supported with reads from replicas or shards,
-so those reads are turned off for them.  Clear
-CEPH_OSD_FLAG_BALANCE_READS and CEPH_OSD_FLAG_LOCALIZE_READS in
-calc_target() when the pool a request is sent to doesn't allow reads
-from non-primaries, as Objecter does since ceph commit 52c64257587
-("osdc: Clear balanced and localized read flags for tiered and dedup
-pools in _calc_target"), or when libceph couldn't read its dedup tier.
+Written with the help of Claude Code, an AI coding assistant.
 
-Found and fixed with the help of Claude Code, an AI coding assistant.
-
-Fixes: 117d96a04f00 ("libceph: support for balanced and localized reads")
 Tested-by: Xiubo Li <xiubo.li@clyso.com>
 Signed-off-by: Alex Ainscow <aainscow@uk.ibm.com>
 ---
- net/ceph/osd_client.c | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+ include/linux/ceph/ceph_features.h | 17 ++++++++++++-----
+ 1 file changed, 12 insertions(+), 5 deletions(-)
 
-diff --git a/net/ceph/osd_client.c b/net/ceph/osd_client.c
-index a5f003a2dfa2..234bde5c667e 100644
---- a/net/ceph/osd_client.c
-+++ b/net/ceph/osd_client.c
-@@ -1609,6 +1609,12 @@ static int pick_closest_replica(struct ceph_osd_client *osdc,
- 	return best_i;
- }
+diff --git a/include/linux/ceph/ceph_features.h b/include/linux/ceph/ceph_features.h
+index 1e4dce93a8a1..69b655543b8a 100644
+--- a/include/linux/ceph/ceph_features.h
++++ b/include/linux/ceph/ceph_features.h
+@@ -92,6 +92,7 @@ DEFINE_CEPH_FEATURE_RETIRED(14, 1, OMAP, HAMMER, JEWEL)
+ DEFINE_CEPH_FEATURE(14, 2, SERVER_KRAKEN)
+ DEFINE_CEPH_FEATURE(15, 1, MONENC)
+ DEFINE_CEPH_FEATURE_RETIRED(16, 1, QUERY_T, JEWEL, LUMINOUS)
++DEFINE_CEPH_FEATURE(16, 3, SERVER_OCTOPUS)
  
-+/* pg_pool_t::allows_nonprimary_reads() */
-+static bool allows_nonprimary_reads(const struct ceph_pg_pool_info *pi)
-+{
-+	return pi->tier_of < 0 && !pi->has_tiers && !pi->dedup_tier;
-+}
-+
- enum calc_target_result {
- 	CALC_TARGET_NO_ACTION = 0,
- 	CALC_TARGET_NEED_RESEND,
-@@ -1685,6 +1691,11 @@ static enum calc_target_result calc_target(struct ceph_osd_client *osdc,
- 			force_resend = true;
- 	}
+ DEFINE_CEPH_FEATURE_RETIRED(17, 1, INDEP_PG_MAP, JEWEL, LUMINOUS)
  
-+	/* a tier, a pool with tiers and a dedup pool need the primary */
-+	if (!allows_nonprimary_reads(pi))
-+		t->flags &= ~(CEPH_OSD_FLAG_BALANCE_READS |
-+			      CEPH_OSD_FLAG_LOCALIZE_READS);
-+
- 	__ceph_object_locator_to_pg(pi, &t->target_oid, &t->target_oloc, &pgid);
- 	last_pgid.pool = pgid.pool;
- 	last_pgid.seed = ceph_stable_mod(pgid.seed, t->pg_num, t->pg_num_mask);
+@@ -99,6 +100,7 @@ DEFINE_CEPH_FEATURE(18, 1, CRUSH_TUNABLES)
+ DEFINE_CEPH_FEATURE_RETIRED(19, 1, CHUNKY_SCRUB, JEWEL, LUMINOUS)
+ 
+ DEFINE_CEPH_FEATURE_RETIRED(20, 1, MON_NULLROUTE, JEWEL, LUMINOUS)
++DEFINE_CEPH_FEATURE(20, 3, SERVER_PACIFIC)
+ 
+ DEFINE_CEPH_FEATURE_RETIRED(21, 1, MON_GV, HAMMER, JEWEL)
+ DEFINE_CEPH_FEATURE(21, 2, SERVER_LUMINOUS)
+@@ -118,10 +120,12 @@ DEFINE_CEPH_FEATURE_RETIRED(28, 1, OSD_HBMSGS, HAMMER, JEWEL)
+ DEFINE_CEPH_FEATURE(28, 2, SERVER_MIMIC)
+ DEFINE_CEPH_FEATURE(29, 1, MDSENC)
+ DEFINE_CEPH_FEATURE(30, 1, OSDHASHPSPOOL)
+-DEFINE_CEPH_FEATURE(31, 1, MON_SINGLE_PAXOS)  // deprecate me
++DEFINE_CEPH_FEATURE_RETIRED(31, 1, MON_SINGLE_PAXOS, NAUTILUS, PACIFIC)
++DEFINE_CEPH_FEATURE(31, 3, SERVER_REEF)
+ DEFINE_CEPH_FEATURE_RETIRED(32, 1, OSD_SNAPMAPPER, JEWEL, LUMINOUS)
+ 
+ DEFINE_CEPH_FEATURE_RETIRED(33, 1, MON_SCRUB, JEWEL, LUMINOUS)
++DEFINE_CEPH_FEATURE(33, 3, SERVER_QUINCY)
+ 
+ DEFINE_CEPH_FEATURE_RETIRED(34, 1, OSD_PACKED_RECOVERY, JEWEL, LUMINOUS)
+ 
+@@ -148,12 +152,15 @@ DEFINE_CEPH_FEATURE(47, 1, MDS_QUOTA)
+ DEFINE_CEPH_FEATURE(48, 1, CRUSH_V4)
+ DEFINE_CEPH_FEATURE_RETIRED(49, 1, OSD_MIN_SIZE_RECOVERY, JEWEL, LUMINOUS)
+ DEFINE_CEPH_FEATURE_RETIRED(49, 1, OSD_PROXY_FEATURES, JEWEL, LUMINOUS) // overlap
++DEFINE_CEPH_FEATURE(49, 2, SERVER_SQUID)
+ 
+-DEFINE_CEPH_FEATURE(50, 1, MON_METADATA)
++DEFINE_CEPH_FEATURE_RETIRED(50, 1, MON_METADATA, MIMIC, OCTOPUS)
++DEFINE_CEPH_FEATURE(50, 2, SERVER_TENTACLE)
+ DEFINE_CEPH_FEATURE(51, 1, OSD_BITWISE_HOBJ_SORT)
+-DEFINE_CEPH_FEATURE(52, 1, OSD_PROXY_WRITE_FEATURES)
+-DEFINE_CEPH_FEATURE(53, 1, ERASURE_CODE_PLUGINS_V3)
+-DEFINE_CEPH_FEATURE(54, 1, OSD_HITSET_GMT)
++DEFINE_CEPH_FEATURE_RETIRED(52, 1, OSD_PROXY_WRITE_FEATURES, MIMIC, OCTOPUS)
++DEFINE_CEPH_FEATURE(52, 2, SERVER_UMBRELLA)
++DEFINE_CEPH_FEATURE_RETIRED(53, 1, ERASURE_CODE_PLUGINS_V3, MIMIC, OCTOPUS)
++DEFINE_CEPH_FEATURE_RETIRED(54, 1, OSD_HITSET_GMT, MIMIC, OCTOPUS)
+ DEFINE_CEPH_FEATURE(55, 1, HAMMER_0_94_4)
+ DEFINE_CEPH_FEATURE(56, 1, NEW_OSDOP_ENCODING)
+ DEFINE_CEPH_FEATURE(57, 1, MON_STATEFUL_SUB)
 
 -- 
 Git-155)
