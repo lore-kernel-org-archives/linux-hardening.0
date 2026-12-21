@@ -1,101 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.201.33
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.43
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797883004;
-	b=OeStCBp9LnNnH5mZbHm6r/EKLvcBxEW3QN8t5wYfMRWEBpMLw1uMIJAkzLooBtX9E/Pl
-	 diDCrmOUt/q/hj/EeWStC8fRDyyunlElfMp71RbCslGYD/ZNk8y3+KWdxsEZsykcBx8hr
-	 24uz6b8UOCj4w6Aki7fr5q4ktYnqM8O7KJb88azDpYIrhNnLBVJr5ok0q0ogmf7qBaUrY
-	 iaMblaSOcByt3bJlksDnhvXfiKxJLu5Sqds/5VFqhpCjccGs5sLEFfgFv9Q1KawkZfcdN
-	 vqnK1U4TdTr7LJB/AB56lj33VpnIB03GbGOykC1ZYnJcOlvyzlJD18g6X+bgOYAcypw==
+	t=1797887014;
+	b=jfPHcADns7hbw16PVZs5VWi6f6570ad6gt3MRm/WUtm/GXf8Cs7je2vuigCrhJcyLNI9
+	 NM+g/lkSqPygFm3NXm4CIxJQVvWTtFuucOdt6I1toFdqTG9MhIfZvjSr3/LGo0pcMRs88
+	 abcfDqnE+/XzkWNfMD6t5Uq6rya9WQQALOx6Rg7oy7KpT6xIb/lrx0T2znXEcVDPLl+1k
+	 6P+bAMmw4nXq2x18YJPZbYAehtwsQEqbuX35wEdaGYjVbiHT3oJW5oCfobI7Qc4d5/WdD
+	 uySvsYKWONMUcDK0HJ7rY8SKU4BzxcTdfqDcIRj7pHUH36hNhfsI27iGWDjHmTLVYtQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797883004;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 Received:Received:Message-ID:Date:MIME-Version:User-Agent:Subject:
-	 Content-Language:To:CC:References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-EOPAttributedMessage:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=C/d8kNVKjSuLykI1+DDOGK6mX3I5OBKxsFT72dHw/eA=;
-	b=ZU4XvyZxyBXlA0fU+eHj656g2JWeORp9R7CQbKbsuqseiE65x93B2xWdC4SV8gXYbRgY
-	 OXoXlt1KCXjudm8CnEd4IqWIDxwyCqVVaG/qZOLw2SDSB3hC72mVqMPE+Y86sa4OotqLs
-	 41JQ3OqgP6IUVBPZhq2BJ/J/FpHkOqjm67iPx9h23IihygqQCdRv0ZLIHVyzYaUtDQPcy
-	 wXGdkupICbUizYSdrAyVzoVRTfLrLo3B4OesOcX676tbzEgsYZ9X5fPh4qPyze4sMEXrE
-	 hZgQCpccEevAXYIWpNb4mcCdEoUoUJ1RdqMrxmEIHjivS4k0m/Coul2lVeDiLxWaNXQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797887014;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=yuzIRbOi17hiiXNmz52sinWAXzaI57oklMIPCW4AgRo=;
+	b=kx8NtD/Azh1aymYWW+cBWcJz+rUYbucAXrR0TkExCM3a7YrJQjazZbL8sxXR9BDUu60G
+	 aHuZ8PlYci00YVQP1+VbvrMqGDvsmrCg1+mwBTp7ezcKIAh1ms+DH5AqdsPb2IwiNWYL5
+	 EU1uW8ESkZnzxwamBRshtHM8hKwFAEJWTjwNaNjsMRzkhAGvDOXeBQc1fvOOVwYWRlsnT
+	 NeaL/rvl7EHKcODzMnXVpvJ6kFAsl44V3b9DIUv0ULngEKoeVYokzn9WfnfChfeMERkbI
+	 uDDCZLHBGVfcX51p0vBtnmqvPlE48ENLHId3GydFXsy7DZtiIn+PsD/mWKSfABuOR+g==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amd.com;
-	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=QdDcDEjB;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.201.33
-Received: from PH7PR06CU001.outbound.protection.outlook.com (mail-westus3azon11010033.outbound.protection.outlook.com [52.101.201.33])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Fh7Ip8Cb;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.43
+Received: from mail-ua1-f43.google.com (mail-ua1-f43.google.com [209.85.222.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2357606A330;
-	Mon, 21 Dec 2026 19:56:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B2357606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9E0A606A31A
+	for <linux-hardening@vger.kernel.org>; Mon, 21 Dec 2026 21:03:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A9E0A606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=QdDcDEjB
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=FyFxTAwqSbq3rCe7bOdqazkKJqpz0pXgbqFssTP+AwYqDJ1c9Ynj/9HRG5VsulWizP31HoHemoBrslr3Gzt3VMKksNqD7zOWOn225LLdc7V1OrDyhm5Kq+9IrpgZ3JRjmT8ARLZhIvVNXLrFvZOGg9xBt2mXagwf8jGBhy1mK1sxp5SbsZgCb+C++1espozYC0lSfLen/PfeZtN/0hX3MFaFhczpbIZef5qcEMEOs91YrZSdgzv7tbX5FbHEkmyYQ8QEflUCnmh64fUyHfjQagVJGZvoLwul0nLZcqGVYJ2e1EXLXqOaKcYZxtT72AI8yC1yTwaAaO8B4hB95pQWYA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=C/d8kNVKjSuLykI1+DDOGK6mX3I5OBKxsFT72dHw/eA=;
- b=ix9Aw0pR66eMk6VeXnezClgawlKT+YyeEQJ/3NO3GYwL7BfGE6rw21G2V0BP31M0k7x0dq3I6unmqRRV25aVvEZd0FqylmLbefKCdhxA3Wj8CamIooFmzgqrVal/Li3F9GGiZ1iTvgTW60kNkNiOv5rE3K6D/oTq6SAuomUEwjoVVjTcT21L676z9jvj5DYQ4vnKUsiXmJ74TFRQ4uHSyEd4meLA6WmAdGn+KAUgT/j3FwcshHGs7B24z2iPcBgvOcce/TmFbLblMWXRFG6KjGehW2SUxU/52Oui+/1o+l/5yBQnOjp8TK/qj+zM6p5VRsoi2gmBYPpTy8tR9mEAdA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 165.204.84.17) smtp.rcpttodomain=163.com smtp.mailfrom=amd.com; dmarc=pass
- (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
- dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=C/d8kNVKjSuLykI1+DDOGK6mX3I5OBKxsFT72dHw/eA=;
- b=QdDcDEjBZTa/iQCCGW1uY5jfdUaj17YuiZwbBNUAtXw2GmKiPkhLSmD/Mq7qHSYjF06gYk0c0Al3aTmzHY47ETddsCAlYcYb9OOdDwtwDCRFOAvWnmmZnKi6uoM8SitD+FEV9FKqcnvH9l7oV/aT+j2fkpzNPc4Vkv0qqGA0JZQ=
-Received: from MW4PR04CA0334.namprd04.prod.outlook.com (2603:10b6:303:8a::9)
- by MW4PR12MB6756.namprd12.prod.outlook.com (2603:10b6:303:1e9::7) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.9; Mon, 21 Dec
- 2026 19:56:34 +0000
-Received: from CO1PEPF00018864.namprd03.prod.outlook.com
- (2603:10b6:303:8a:cafe::8e) by MW4PR04CA0334.outlook.office365.com
- (2603:10b6:303:8a::9) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Mon,
- 21 Dec 2026 19:56:34 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=amd.com;
-Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
- 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
- client-ip=165.204.84.17; helo=satlexmb10.amd.com; pr=C
-Received: from satlexmb10.amd.com (165.204.84.17) by
- CO1PEPF00018864.mail.protection.outlook.com (10.167.249.152) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.731.6 via Frontend Transport; Mon, 21 Dec 2026 19:56:34 +0000
-Received: from SATLEXMB12.amd.com (10.181.35.171) by satlexmb10.amd.com
- (10.181.42.219) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Mon, 21 Dec
- 2026 13:56:33 -0600
-Received: from Satlexmb09.amd.com (10.181.42.218) by SATLEXMB12.amd.com
- (10.181.35.171) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Mon, 21 Dec
- 2026 11:56:33 -0800
-Received: from [172.19.71.207] (10.180.168.240) by Satlexmb09.amd.com
- (10.181.42.218) with Microsoft SMTP Server id 15.2.2562.57 via Frontend
- Transport; Mon, 21 Dec 2026 13:56:32 -0600
-Message-ID: <b43c180d-5512-b26e-63f6-d8a82c4b0472@amd.com>
-Date: Mon, 21 Dec 2026 11:56:27 -0800
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Fh7Ip8Cb
+Received: by mail-ua1-f43.google.com with SMTP id a1e0cc1a2514c-9a19d36d2caso15041241.0
+        for <linux-hardening@vger.kernel.org>; Mon, 21 Dec 2026 13:03:33 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797887012; cv=none;
+        d=google.com; s=arc-20260327;
+        b=Vp+PuKpxDNmRuo+lfWUPxgExAFkQZ6B5S7Mqqo8UdeXAYoam60HlXGrphO/whddPVP
+         UntkHWy5dWode8XIJ8KZtsXqnkXdfb6zgQMA8yqSCQj2bx0apvY99bU/+J/DLhSESPVF
+         wX/DUtk0rKthzWB9y0qxdvKSPY7tLpeTxYN9JG5APulL2LzoV6tUvHlio0ZOroeCS5Nm
+         K9fg99Akgtizx7azcMl4x141CJ8HhWy/82tyd8KUeW2DAM8B0iGjcy5eKynjte1L+VzC
+         iGVZooYUITDFffD3SZMxdikCHibfeOx9sjDAEWEi9IA0CwIA0IeBXS6Kw9w5KUd8pa1x
+         F5lw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=yuzIRbOi17hiiXNmz52sinWAXzaI57oklMIPCW4AgRo=;
+        fh=xu+8lKfhkinmCtQm4R4hMRbcRD7pPUs0fjNNaZzptYo=;
+        b=CvYtntaC+TEKCPuHoE0BJOCcuHTf+7+UbqQ0cWAgolhRaLkkaKT0s7HF9l2oS/eASe
+         rdVd0M5u8fL6ujQdIFHOpWFblhYCy409fb6YQJ8Xs33LXS0ClEEGHaJHfWLgJh7usvx0
+         43mokws/jMGggCo4rRcK2ev2GhM9fgeWGcsRqCdTDGPteKMZsQWklbk33fHRO1SV3ty/
+         dmTB8sj4S0F6NS4Yrat+JLCrGcv43GRimHKsf39dDTDXEuPSW85Xb2ihkLziiLB0SxMW
+         B3PNkZX4+P0Z08lDuze2quR3ZKnoWivj4jk9m26y9s/Kh98KMVjwyFPUhkLe8uedRkxe
+         EHKg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797887012; x=1798491812; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=yuzIRbOi17hiiXNmz52sinWAXzaI57oklMIPCW4AgRo=;
+        b=Fh7Ip8CbprlNrJAjux4x7pQbDpog+QOBngIXa7RP1nC3/LkC4yDn+h9DZ78Ez1S/Ti
+         scYF/dMt8537i4NCqCb0/GbcCZmXz1mR28MdxN+LGdqqjkCsTW2jsQtdxRiOYQrmXvB6
+         jC0nPCi8UWiMq0mzSaGs9JaooLP//3DsVj/56p+AOy0HpVr6fvbNT0h4o1t7QuWiqGMl
+         yx507I9t9FLeurJkWC04nSWgbmOX0LzB8WlXQIurLsxraQ03t8cF03J52qoSbeFOoL9I
+         DmgealTOkotFMz7UYlD7G5PdfXuJcbRJR8dlQPLjxUm7WumIfBHC2F+XkFQM6EgEHmZS
+         62cQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797887012; x=1798491812;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=yuzIRbOi17hiiXNmz52sinWAXzaI57oklMIPCW4AgRo=;
+        b=GIWhmk73EOOtKu/++cCmPNt9Rbgz8UQSX1OL7vCAg1FDAMiAPue6BGswnI0hgqsALz
+         zUgwe2Wj5egGO/8Rp+J3+uhxWM7lXg0oy464nrDqQyw1zBxRlVJ5Po09e6Q+pGobuuKu
+         DguryaW38SkfgBTKhEGWP0IORd7348ORxPYevMkajezqGpYLMhfizSz5ligU6NKQHKoL
+         8JHSQCV+e+0alAHC1gzT0ecoNN5eKfl4b67yptmkCqvT07M9Y33QvHBR+PoKs5IlSmN3
+         djORme+gOQ+slHbOt37NXatWodu6r66aNSXzg5WTmG+mtkrGNw5YwqYD5fU+B+LiEUlo
+         nzPA==
+X-Forwarded-Encrypted: i=1; AL+hErH7AM0lj+16HfzO9BPa1zMAQ/PI06Buxd1yqczKypwxzE+sm7dpMM59tOARyD6UYrwzLW6h4qaQQ3OzZ2wlG5E=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGtubvmAVvM11qqS9EFLRi/OJtdBbuyhGZShgnm9x+MVhmJQICi
+	DrzpHkSRi9Ijk96J4Ab3LTSUIZyERA2+/thfBBycAuDeinJokJpkc2QNODvI4WIQTY3g4Fpjl8V
+	XXLHFBZUAneVz6GXpsEiLVyyCbEchor5EvYe/BPqp
+X-Gm-Gg: AZFdTZeJdS3A+ctihZy2/pG94yYc/L5fbmW+dZcQ075VTHGW11AfNYocb9lx/K4MR32
+	YEr2QWzwOpiX0bAchDU+G2R58yjiKnWSsFIv7d5yLYQ0qP6N5lkWVsHLFXEy533sNYEO4WC2WAU
+	eS4anmhjQopGfH44Z2ZzRcG1hjE0OVB3NhWkhzkXZcpnOIMDlzKWux6w2RXCUYpqk9e2ERT7O/U
+	HJmo+SxiVpb7/ENXh9Bxg5AuqO/t/Fnc+XZ9cngoxpu3ByH9MdlxXliyMLtYoyHD2Fs6wHEw7DA
+	fo5ypAUFrsnTAbcBSK7+37hw9ZrSduwN2mdlsl3t9/DTUwkNgXLpMRr8ohCRXk3pkk8Lg6ecsZY
+	LvpjkTa+DJpF9blquAecAnOqtctlxvN0I9/H7I5ZBhpyfhx9F0BPlzdlqIIZYHkchdAcxeU8P8y
+	Ik7dwLqHmRehyiUeRAqKrObXcPkSmHGTRw8dCu
+X-Received: by 2002:a05:6122:3d04:b0:5f1:9e8e:f117 with SMTP id
+ 71dfb90a1353d-5f1d89440c8mr2918676e0c.9.1797887011735; Mon, 21 Dec 2026
+ 13:03:31 -0800 (PST)
 X-Mailing-List: linux-hardening@vger.kernel.org
 List-Id: <linux-hardening.vger.kernel.org>
 List-Post: <mailto:linux-hardening@vger.kernel.org>
@@ -105,263 +105,381 @@ List-Unsubscribe: <mailto:linux-hardening+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hardening+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:91.0) Gecko/20100101
- Thunderbird/91.11.0
-Subject: Re: [PATCH v2] accel/amdxdna: Fix GEM lookup use-after-free in
- aie2_config_cu()
-Content-Language: en-US
-To: Ziyue Luo <yyymoon3@163.com>, <mamin506@gmail.com>, <ogabbay@kernel.org>,
-	<kees@kernel.org>
-CC: <gustavoars@kernel.org>, <dri-devel@lists.freedesktop.org>,
-	<linux-kernel@vger.kernel.org>, <linux-hardening@vger.kernel.org>,
-	<stable@vger.kernel.org>
-References: <20261219041644.2148-1-yyymoon3@163.com>
-From: Lizhi Hou <lizhi.hou@amd.com>
-In-Reply-To: <20261219041644.2148-1-yyymoon3@163.com>
-Content-Type: text/plain; charset="UTF-8"; format=flowed
-Content-Transfer-Encoding: 7bit
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CO1PEPF00018864:EE_|MW4PR12MB6756:EE_
-X-MS-Office365-Filtering-Correlation-Id: 36fffbc4-b132-4bf1-b402-08df5f9c83ea
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|1800799024|36860700016|23010399003|82310400026|22082099003|18002099003|10067099003|261026140227099003|261021121427099003|261022075727099003|261009223027099003|261022105027099003|261102123227099003|261021123027099003|261026121527099003|261028144727099003|6133799003|56012099006|5023799004|11063799006;
-X-Microsoft-Antispam-Message-Info:
-	8MNOrEPVDQA5m5jVxGZP+7YZrlPA2N5f7rsWXuPCopm63LauYSx0NodPwQrs15N2GEQYMIx/qLiZZe+tb1KoKF3PDcsHwhGIpIFjR+0VcMhkx11rbRNr1lXv9ty0aav6X+sgfy4kR483Urq3LH/f5MwatsMcjTD/TIkQppYZQcHuOR/wvkp3mYB0NV/LZdpUwCg5RKxmNSScZptnAgVFASmwDLRpvSgcH9JoJqJgDeW5c2tElK+7zj5+J7rrKEWogiAShTSFcNgqJT/7Ed60E5/Yj+DVHjRGVriXC63zUYrjASKzxg+iGyebDXiTzeVilro2Br63EOn5eUd/ySOTYIoyz/wTefzRskvcBprrI2Qw3e0+rzHKvV3TWx59tT1fyaCqDuZDboL+FHMlF4EGzzLm9IB2RsAFjOgywBy+XEARuIxUf89FCivnwrr6POIKflr3ezbgbrSAA+vEkozTaB2DXTxY9molySYcEfRFg/0YfZErj88mpvcGvTlMnLghV/fWIuDVk1EWXkdcH9Ssde+RgTZoclYxetLWBKJkh+7GKrgzQI2H2jYpbrVWWpvubm4PADbPAemhljzw1MjgRywo9YKabcoa54N9dB2aicfc36sNvYvkt019a2R2Hl2I2cT8GcQNPFFw0vvIV7JQsoKY7mhjcVp16cKc0PPKRS/1JxgCa2GG/R0heZ1xYgN2Pn7NHn3R6IBRu8p/N9gBXg==
-X-Forefront-Antispam-Report:
-	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb10.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(376014)(1800799024)(36860700016)(23010399003)(82310400026)(22082099003)(18002099003)(10067099003)(261026140227099003)(261021121427099003)(261022075727099003)(261009223027099003)(261022105027099003)(261102123227099003)(261021123027099003)(261026121527099003)(261028144727099003)(6133799003)(56012099006)(5023799004)(11063799006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	VxsSWWs3hDtje10tHwhPX66sfFZ6MatYxkztOI8nrMi2rrtH0LOrLHF5fC4OuoQrruL526M4KU5L+QaIrUh+nSHlo1Y7fqtr5BVEfFlsr6hLeK0/ldzwoZwYl5Jd5sAy8eAwJXkOVtfLX4GcPSDkCAtxWTdAs3s2gPvkPkVkM9VmgJ49BNbgM8fZA/vPTO1dtfmG4e0Z0JYbgftttJ20NtoloOdbFjA8i6jLgWESQ74uPxI6qwSia/FOPJd2EgdE1OPOaX2h/1bqm4z7V+GSAZLlcIncFyB5aag8GIAkxvNImlPEM+RNMne6pOIQvTpJDbaPg1UExIqLsJ+dYvrXjhq0JZ7Tqqo98BaFloQIC0w2eBIqSoh90keeM+LDAMb1dVtAZ7+aNpLhlQ9rRzGfCVmPoJbyj1Md909Yq1QYSrNxS2W36Mx1A1/YMFwQyiPt
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 21 Dec 2026 19:56:34.1263
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 36fffbc4-b132-4bf1-b402-08df5f9c83ea
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb10.amd.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	CO1PEPF00018864.namprd03.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: MW4PR12MB6756
+References: <20261219013417.3965790-1-kees@kernel.org>
+In-Reply-To: <20261219013417.3965790-1-kees@kernel.org>
+From: Justin Stitt <justinstitt@google.com>
+Date: Mon, 21 Dec 2026 13:03:20 -0800
+X-Gm-Features: Aa3M54pPM5XiDXUrfAor8tTPhMYJrdI0b4LhOUSOBU2WiLVjcELhp-ymtREwMog
+Message-ID: <CAFhGd8pxc0-T1_g52x+wY+B5tUkCCpEkyJ2o4kubimGJtb=fOA@mail.gmail.com>
+Subject: Re: [PATCH v2] ubsan: Allow individual sanitizers to trap
+To: Kees Cook <kees@kernel.org>
+Cc: Nathan Chancellor <nathan@kernel.org>, Catalin Marinas <catalin.marinas@arm.com>, 
+	Will Deacon <will@kernel.org>, Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, 
+	Borislav Petkov <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org, 
+	Arnd Bergmann <arnd@arndb.de>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+	Andrew Morton <akpm@linux-foundation.org>, Nicolas Schier <nsc@kernel.org>, 
+	Marco Elver <elver@google.com>, llvm@lists.linux.dev, linux-hardening@vger.kernel.org, 
+	Mark Rutland <mark.rutland@arm.com>, "H. Peter Anvin" <hpa@zytor.com>, 
+	Andrey Konovalov <andreyknvl@gmail.com>, Andrey Ryabinin <ryabinin.a.a@gmail.com>, 
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
+	kasan-dev@googlegroups.com, linux-kbuild@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
+Hi,
 
-On 12/18/26 20:16, Ziyue Luo wrote:
-> aie2_hwctx_cu_config() saves the raw userspace CU configuration
-> (containing GEM handles cu->cu_bo) in hwctx->cus. Later, aie2_config_cu()
-> resolves each handle via drm_gem_object_lookup(hwctx->client->filp,
-> cu->cu_bo).
+On Fri, Dec 18, 2026 at 8:56=E2=80=AFPM Kees Cook <kees@kernel.org> wrote:
 >
-> While the initial call from aie2_hwctx_cu_config() runs synchronously
-> inside DRM_IOCTL_AMDXDNA_CONFIG_HWCTX, aie2_config_cu() is also invoked
-> asynchronously via aie2_hwctx_restart() from the DRM scheduler timeout
-> worker (aie2_sched_job_timedout()) and from device resume
-> (aie2_hw_resume() -> aie2_hwctx_resume()), both while holding
-> xdna->dev_lock.
+> Enabling sanitizers for a given workload tends to be a progressive
+> effort across each kind of misbehavior, and have different coverage
+> properties. In particular, I'd like to have bounds checks trap without
+> losing the warnings about shifts, but the only choices are to trap on
+> shifts too, or not to enforce neither.
 >
-> When userspace closes the DRM file concurrently, drm_file_free() calls
-> drm_gem_release() before dev->driver->postclose (amdxdna_drm_close()).
-> drm_gem_release() walks file->object_idr, drops GEM references, and
-> calls idr_destroy(&file->object_idr) without holding file->table_lock,
-> and amdxdna_drm_close() then blocks waiting for xdna->dev_lock. As a
-> result, aie2_config_cu() can call drm_gem_object_lookup() on a
-> client->filp whose object_idr is concurrently being destroyed or has
-> already been destroyed, causing a use-after-free.
+> Add UBSAN_BOUNDS_TRAP, UBSAN_SHIFT_TRAP, UBSAN_DIV_ZERO_TRAP,
+> UBSAN_BOOL_TRAP, and UBSAN_ENUM_TRAP, which each make one sanitizer trap
+> while the others keep warning:
 >
-> Validate the CU configuration and resolve each CU BO's device address
-> synchronously in aie2_hwctx_cu_config() using amdxdna_gem_get_obj(),
-> store only the resolved device addresses and CU functions in an internal
-> struct amdxdna_hwctx_cus, and use them directly in aie2_config_cu()
-> without accessing client->filp.
+>         # CONFIG_UBSAN_TRAP is not set
+>         CONFIG_UBSAN_BOUNDS=3Dy
+>         CONFIG_UBSAN_BOUNDS_TRAP=3Dy
+>         CONFIG_UBSAN_SHIFT=3Dy
 >
-> Fixes: aac243092b70 ("accel/amdxdna: Add command execution")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Ziyue Luo <yyymoon3@163.com>
+> UBSAN_TRAP=3Dy still means that everything traps, and hides the new
+> options, as WERROR hides DRM_WERROR. Like UBSAN_TRAP, they are
+> unavailable with COMPILE_TEST, so allmodconfig is built as before. They
+> need -fsanitize-trap=3D, which means Clang, or GCC 13 or later.
+>
+> The other sanitizers get no such option: UBSAN_UNREACHABLE already
+> panics, UBSAN_ALIGNMENT is deliberately kept from trapping, and
+> UBSAN_INTEGER_WRAP is still marked BROKEN.
+>
+> Have the new options and UBSAN_TRAP select a hidden UBSAN_ANY_TRAP,
+> which enables the decoding of Clang's traps on x86 and arm64. Enable the
+> trap-only UBSAN_LOCAL_BOUNDS with UBSAN_BOUNDS_TRAP too, teach LKDTM
+> about that option, and keep debug.config from trapping.
+>
+> Tested in QEMU on x86_64 and arm64, with Clang 23 and GCC 16, using
+> lib/test_ubsan.c, LKDTM's ARRAY_BOUNDS, FAM_BOUNDS, and PTR_BOUNDS, and
+> a module that trips one sanitizer at a time. Each option makes only its
+> own sanitizer trap. (Only Clang emitted an enum check, and
+> UBSAN_DIV_ZERO needs GCC.) With UBSAN_TRAP=3Dy, vmlinux is unchanged apar=
+t
+> from LKDTM.
+>
+> Written with an LLM's help.
+>
+> Suggested-by: Nathan Chancellor <nathan@kernel.org>
+> Link: https://lore.kernel.org/all/20261219000602.GB1622007@ax162/
+> Signed-off-by: Kees Cook <kees@kernel.org>
+
+Reviewed-by: Justin Stitt <justinstitt@google.com>
+
 > ---
 > v2:
-> - Move the MAX_NUM_CUS check before struct_size() in aie2_hwctx_cu_config()
->    and remove the now-redundant MAX_NUM_CUS check in aie2_config_cu().
->    (Lizhi Hou)
+> - Give each sanitizer an option to trap, instead of one to warn despite
+>   UBSAN_TRAP (Nathan Chancellor)
+> - Say who wants this (me), and why :)
+> v1: https://lore.kernel.org/all/20261217110524.2799846-1-kees@kernel.org/
 >
-> Note: This issue was identified during an AI-assisted static code audit.
-> The full call chains and preconditions (including drm_file_free() calling
-> drm_gem_release() without file->table_lock before postclose,
-> amdxdna_drm_close() blocking on xdna->dev_lock held by
-> aie2_sched_job_timedout() and aie2_hw_resume(), and AMDXDNA_BO_DEV
-> backing heaps remaining held by client->dev_heap_xa until after
-> amdxdna_hwctx_remove_all()) were manually traced and verified against
-> drm-misc-fixes and drm-misc-next. Compile-tested on x86_64 with W=1 and
-> checked with Sparse (C=2); no hardware runtime testing was performed.
+>  arch/arm64/kernel/debug-monitors.c |  2 +-
+>  arch/arm64/kernel/traps.c          |  2 +-
+>  arch/x86/kernel/traps.c            |  2 +-
+>  drivers/misc/lkdtm/bugs.c          | 24 ++++++-----
+>  include/linux/ubsan.h              |  2 +-
+>  kernel/configs/debug.config        |  4 ++
+>  lib/Kconfig.ubsan                  | 67 +++++++++++++++++++++++++++++-
+>  lib/ubsan.c                        |  2 +-
+>  scripts/Makefile.ubsan             |  7 ++++
+>  9 files changed, 95 insertions(+), 17 deletions(-)
 >
->   drivers/accel/amdxdna/aie2_ctx.c     | 42 ++++++++++++++++++++++++----
->   drivers/accel/amdxdna/aie2_message.c | 34 ++++------------------
->   drivers/accel/amdxdna/amdxdna_ctx.h  | 12 +++++++-
->   3 files changed, 52 insertions(+), 36 deletions(-)
+> diff --git a/arch/arm64/kernel/debug-monitors.c b/arch/arm64/kernel/debug=
+-monitors.c
+> index e271fbac5f827..e6fe7ee6645ed 100644
+> --- a/arch/arm64/kernel/debug-monitors.c
+> +++ b/arch/arm64/kernel/debug-monitors.c
+> @@ -219,7 +219,7 @@ static int call_el1_break_hook(struct pt_regs *regs, =
+unsigned long esr)
+>                 (esr_brk_comment(esr) & ~KASAN_BRK_MASK) =3D=3D KASAN_BRK=
+_IMM)
+>                 return kasan_brk_handler(regs, esr);
 >
-> diff --git a/drivers/accel/amdxdna/aie2_ctx.c b/drivers/accel/amdxdna/aie2_ctx.c
-> index 9c6b7353c..84bf9bff9 100644
-> --- a/drivers/accel/amdxdna/aie2_ctx.c
-> +++ b/drivers/accel/amdxdna/aie2_ctx.c
-> @@ -931,7 +931,8 @@ static int aie2_hwctx_cu_config(struct amdxdna_hwctx *hwctx, void *buf, u32 size
->   {
->   	struct amdxdna_hwctx_param_config_cu *config = buf;
->   	struct amdxdna_dev *xdna = hwctx->client->xdna;
-> -	u32 total_size;
-> +	struct amdxdna_hwctx_cus *cus;
-> +	u32 total_size, i;
->   	int ret;
->   
->   	XDNA_DBG(xdna, "Config %d CU to %s", config->num_cus, hwctx->name);
-> @@ -948,19 +949,47 @@ static int aie2_hwctx_cu_config(struct amdxdna_hwctx *hwctx, void *buf, u32 size
->   		return -EINVAL;
->   	}
->   
-> +	if (config->num_cus > MAX_NUM_CUS) {
-> +		XDNA_DBG(xdna, "Exceed maximum CU %d", MAX_NUM_CUS);
-> +		return -EINVAL;
-> +	}
+> -       if (IS_ENABLED(CONFIG_UBSAN_TRAP) && esr_is_ubsan_brk(esr))
+> +       if (IS_ENABLED(CONFIG_UBSAN_ANY_TRAP) && esr_is_ubsan_brk(esr))
+>                 return ubsan_brk_handler(regs, esr);
+>
+>         if (IS_ENABLED(CONFIG_KGDB)) {
+> diff --git a/arch/arm64/kernel/traps.c b/arch/arm64/kernel/traps.c
+> index d6391ab20db38..05519f75606ee 100644
+> --- a/arch/arm64/kernel/traps.c
+> +++ b/arch/arm64/kernel/traps.c
+> @@ -1096,7 +1096,7 @@ int kasan_brk_handler(struct pt_regs *regs, unsigne=
+d long esr)
+>  }
+>  #endif
+>
+> -#ifdef CONFIG_UBSAN_TRAP
+> +#ifdef CONFIG_UBSAN_ANY_TRAP
+>  int ubsan_brk_handler(struct pt_regs *regs, unsigned long esr)
+>  {
+>         die(report_ubsan_failure(esr & UBSAN_BRK_MASK), regs, esr);
+> diff --git a/arch/x86/kernel/traps.c b/arch/x86/kernel/traps.c
+> index 30aa8369957e9..c25e04b71bcba 100644
+> --- a/arch/x86/kernel/traps.c
+> +++ b/arch/x86/kernel/traps.c
+> @@ -448,7 +448,7 @@ noinstr bool handle_bug(struct pt_regs *regs)
+>                 break;
+>
+>         case BUG_UD1_UBSAN:
+> -               if (IS_ENABLED(CONFIG_UBSAN_TRAP)) {
+> +               if (IS_ENABLED(CONFIG_UBSAN_ANY_TRAP)) {
+>                         pr_crit("%s at %pS\n",
+>                                 report_ubsan_failure(ud_imm),
+>                                 (void *)regs->ip);
+> diff --git a/drivers/misc/lkdtm/bugs.c b/drivers/misc/lkdtm/bugs.c
+> index 7c799fef89a89..fc0d162dda1f8 100644
+> --- a/drivers/misc/lkdtm/bugs.c
+> +++ b/drivers/misc/lkdtm/bugs.c
+> @@ -414,6 +414,17 @@ static void lkdtm_OVERFLOW_UNSIGNED(void)
+>         ignored =3D value;
+>  }
+>
+> +static void pr_expected_bounds_config(void)
+> +{
+> +       if (!IS_ENABLED(CONFIG_UBSAN_BOUNDS))
+> +               pr_expected_config(CONFIG_UBSAN_BOUNDS);
+> +       else if (IS_ENABLED(CONFIG_UBSAN_TRAP) ||
+> +                !IS_ENABLED(CONFIG_CC_HAS_SANITIZE_TRAP))
+> +               pr_expected_config(CONFIG_UBSAN_TRAP);
+> +       else
+> +               pr_expected_config(CONFIG_UBSAN_BOUNDS_TRAP);
+> +}
 > +
->   	total_size = struct_size(config, cu_configs, config->num_cus);
->   	if (total_size > size) {
->   		XDNA_ERR(xdna, "CU config larger than size");
->   		return -EINVAL;
->   	}
->   
-> -	hwctx->cus = kmemdup(config, total_size, GFP_KERNEL);
-> -	if (!hwctx->cus)
-> +	cus = kzalloc_flex(*cus, cfgs, config->num_cus);
-> +	if (!cus)
->   		return -ENOMEM;
->   
-> +	cus->num_cus = config->num_cus;
-> +	for (i = 0; i < config->num_cus; i++) {
-> +		struct amdxdna_cu_config *cu = &config->cu_configs[i];
-> +		struct amdxdna_gem_obj *abo;
+>  /* Intentionally using unannotated flex array definition. */
+>  struct array_bounds_flex_array {
+>         int one;
+> @@ -460,10 +471,7 @@ static void lkdtm_ARRAY_BOUNDS(void)
+>         kfree(not_checked);
+>         kfree(checked);
+>         pr_err("FAIL: survived array bounds overflow!\n");
+> -       if (IS_ENABLED(CONFIG_UBSAN_BOUNDS))
+> -               pr_expected_config(CONFIG_UBSAN_TRAP);
+> -       else
+> -               pr_expected_config(CONFIG_UBSAN_BOUNDS);
+> +       pr_expected_bounds_config();
+>  }
+>
+>  struct lkdtm_cb_fam {
+> @@ -502,10 +510,8 @@ static void lkdtm_FAM_BOUNDS(void)
+>         if (!IS_ENABLED(CONFIG_CC_HAS_COUNTED_BY))
+>                 pr_warn("This is expected since this %s was built with a =
+compiler that does not support __counted_by\n",
+>                         lkdtm_kernel_info);
+> -       else if (IS_ENABLED(CONFIG_UBSAN_BOUNDS))
+> -               pr_expected_config(CONFIG_UBSAN_TRAP);
+>         else
+> -               pr_expected_config(CONFIG_UBSAN_BOUNDS);
+> +               pr_expected_bounds_config();
+>  }
+>
+>  struct lkdtm_extra {
+> @@ -577,10 +583,8 @@ static void lkdtm_PTR_BOUNDS(void)
+>         if (!IS_ENABLED(CONFIG_CC_HAS_COUNTED_BY_PTR))
+>                 pr_warn("This is expected since this %s was built with a =
+compiler that does not support __counted_by_ptr\n",
+>                         lkdtm_kernel_info);
+> -       else if (IS_ENABLED(CONFIG_UBSAN_BOUNDS))
+> -               pr_expected_config(CONFIG_UBSAN_TRAP);
+>         else
+> -               pr_expected_config(CONFIG_UBSAN_BOUNDS);
+> +               pr_expected_bounds_config();
+>  }
+>
+>  static void lkdtm_CORRUPT_LIST_ADD(void)
+> diff --git a/include/linux/ubsan.h b/include/linux/ubsan.h
+> index 3ab8d38aedb8d..e0c787b226930 100644
+> --- a/include/linux/ubsan.h
+> +++ b/include/linux/ubsan.h
+> @@ -2,7 +2,7 @@
+>  #ifndef _LINUX_UBSAN_H
+>  #define _LINUX_UBSAN_H
+>
+> -#if defined(CONFIG_UBSAN_TRAP) || defined(CONFIG_UBSAN_KVM_EL2)
+> +#if defined(CONFIG_UBSAN_ANY_TRAP) || defined(CONFIG_UBSAN_KVM_EL2)
+>  const char *report_ubsan_failure(u32 check_type);
+>  #else
+>  static inline const char *report_ubsan_failure(u32 check_type)
+> diff --git a/kernel/configs/debug.config b/kernel/configs/debug.config
+> index ac878669c1936..7ec68d2cfefed 100644
+> --- a/kernel/configs/debug.config
+> +++ b/kernel/configs/debug.config
+> @@ -27,7 +27,11 @@ CONFIG_SECTION_MISMATCH_WARN_ONLY=3Dy
+>  # Generic Kernel Debugging Instruments
+>  #
+>  # CONFIG_UBSAN_ALIGNMENT is not set
+> +# CONFIG_UBSAN_BOOL_TRAP is not set
+> +# CONFIG_UBSAN_BOUNDS_TRAP is not set
+>  # CONFIG_UBSAN_DIV_ZERO is not set
+> +# CONFIG_UBSAN_ENUM_TRAP is not set
+> +# CONFIG_UBSAN_SHIFT_TRAP is not set
+>  # CONFIG_UBSAN_TRAP is not set
+>  CONFIG_DEBUG_FS=3Dy
+>  CONFIG_DEBUG_FS_ALLOW_ALL=3Dy
+> diff --git a/lib/Kconfig.ubsan b/lib/Kconfig.ubsan
+> index 1ecaae7064d2a..d20084927943e 100644
+> --- a/lib/Kconfig.ubsan
+> +++ b/lib/Kconfig.ubsan
+> @@ -13,9 +13,16 @@ menuconfig UBSAN
+>
+>  if UBSAN
+>
+> +config UBSAN_ANY_TRAP
+> +       bool
+> +       help
+> +         Selected by UBSAN_TRAP and by the options that make a single
+> +         Sanitizer trap, to build the code that reports which one failed=
+.
 > +
-> +		if (XDNA_MBZ_DBG(xdna, cu->pad, sizeof(cu->pad))) {
-> +			ret = -EINVAL;
-> +			goto free_cus;
-> +		}
+>  config UBSAN_TRAP
+>         bool "Abort on Sanitizer warnings (smaller kernel but less verbos=
+e)"
+>         depends on !COMPILE_TEST
+> +       select UBSAN_ANY_TRAP
+>         help
+>           Building kernels with Sanitizer features enabled tends to grow
+>           the kernel size by around 5%, due to adding all the debugging
+> @@ -35,6 +42,16 @@ config UBSAN_TRAP
+>           out the details of a UBSAN violation. It makes the kernel log
+>           output less useful for bug reports.
+>
+> +         This option makes every enabled Sanitizer trap. To have only so=
+me
+> +         of them trap, say N here and enable their own options, such as
+> +         UBSAN_BOUNDS_TRAP. Those need Clang, or GCC 13 or later.
 > +
-> +		abo = amdxdna_gem_get_obj(hwctx->client, cu->cu_bo, AMDXDNA_BO_DEV);
-> +		if (!abo) {
-> +			XDNA_DBG(xdna, "Invalid CU BO handle %d", cu->cu_bo);
-> +			ret = -EINVAL;
-> +			goto free_cus;
-> +		}
+> +config CC_HAS_SANITIZE_TRAP
+> +       def_bool $(cc-option,-fsanitize-trap=3Dundefined)
+> +       help
+> +         The -fsanitize-trap=3D option chooses which Sanitizers trap. GC=
+C
+> +         before version 13 can only make all of them trap, or none.
 > +
-> +		cus->cfgs[i].dev_addr = amdxdna_gem_dev_addr(abo);
-> +		cus->cfgs[i].func = cu->cu_func;
-> +		amdxdna_gem_put_obj(abo);
-> +	}
+>  config CC_HAS_UBSAN_BOUNDS_STRICT
+>         def_bool $(cc-option,-fsanitize=3Dbounds-strict)
+>         help
+> @@ -78,13 +95,14 @@ config UBSAN_ARRAY_BOUNDS
+>           the correct options in Makefile.ubsan.
+>
+>  config UBSAN_LOCAL_BOUNDS
+> -       def_bool UBSAN_ARRAY_BOUNDS && UBSAN_TRAP
+> +       def_bool UBSAN_ARRAY_BOUNDS && (UBSAN_TRAP || UBSAN_BOUNDS_TRAP)
+>         help
+>           This option enables Clang's -fsanitize=3Dlocal-bounds which tra=
+ps
+>           when an access through a pointer that is derived from an object
+>           of a statically-known size, where an added offset (which may no=
+t
+>           be known statically) is out-of-bounds. Since this option is
+> -         trap-only, it depends on CONFIG_UBSAN_TRAP.
+> +         trap-only, it depends on CONFIG_UBSAN_TRAP or
+> +         CONFIG_UBSAN_BOUNDS_TRAP.
+>
+>  config UBSAN_SHIFT
+>         bool "Perform checking for bit-shift overflows"
+> @@ -160,6 +178,51 @@ config UBSAN_ALIGNMENT
+>           Enabling this option on architectures that support unaligned
+>           accesses may produce a lot of false positives.
+>
+> +if CC_HAS_SANITIZE_TRAP && !UBSAN_TRAP && !COMPILE_TEST
 > +
-> +	hwctx->cus = cus;
->   	ret = amdxdna_pm_resume_get(xdna);
->   	if (ret)
-> -		goto free_cus;
-> +		goto clear_cus;
->   
->   	ret = aie2_config_cu(hwctx, aie2_config_cu_resp_handler);
->   	if (ret) {
-> @@ -974,9 +1003,10 @@ static int aie2_hwctx_cu_config(struct amdxdna_hwctx *hwctx, void *buf, u32 size
->   
->   pm_suspend_put:
->   	amdxdna_pm_suspend_put(xdna);
-> -free_cus:
-> -	kfree(hwctx->cus);
-> +clear_cus:
->   	hwctx->cus = NULL;
-> +free_cus:
-> +	kfree(cus);
->   	return ret;
->   }
->   
-> diff --git a/drivers/accel/amdxdna/aie2_message.c b/drivers/accel/amdxdna/aie2_message.c
-> index 56b919b35..5dc2140d6 100644
-> --- a/drivers/accel/amdxdna/aie2_message.c
-> +++ b/drivers/accel/amdxdna/aie2_message.c
-> @@ -498,9 +498,7 @@ int aie2_config_cu(struct amdxdna_hwctx *hwctx,
->   	u32 shift = xdna->dev_info->dev_mem_buf_shift;
->   	struct config_cu_req req = { 0 };
->   	struct xdna_mailbox_msg msg;
-> -	struct drm_gem_object *gobj;
-> -	struct amdxdna_gem_obj *abo;
-> -	int i;
-> +	u32 i;
->   
->   	if (!chann)
->   		return -ENODEV;
-> @@ -508,36 +506,14 @@ int aie2_config_cu(struct amdxdna_hwctx *hwctx,
->   	if (!hwctx->cus)
->   		return 0;
->   
-> -	if (hwctx->cus->num_cus > MAX_NUM_CUS) {
-> -		XDNA_DBG(xdna, "Exceed maximum CU %d", MAX_NUM_CUS);
-> -		return -EINVAL;
-> -	}
-> -
->   	for (i = 0; i < hwctx->cus->num_cus; i++) {
-> -		struct amdxdna_cu_config *cu = &hwctx->cus->cu_configs[i];
-> -
-> -		if (XDNA_MBZ_DBG(xdna, cu->pad, sizeof(cu->pad)))
-> -			return -EINVAL;
-> -
-> -		gobj = drm_gem_object_lookup(hwctx->client->filp, cu->cu_bo);
-> -		if (!gobj) {
-> -			XDNA_ERR(xdna, "Lookup GEM object failed");
-> -			return -EINVAL;
-> -		}
-> -		abo = to_xdna_obj(gobj);
-> -
-> -		if (abo->type != AMDXDNA_BO_DEV) {
-> -			drm_gem_object_put(gobj);
-> -			XDNA_ERR(xdna, "Invalid BO type");
-> -			return -EINVAL;
-> -		}
-> +		struct amdxdna_cu_cfg *cu = &hwctx->cus->cfgs[i];
->   
->   		req.cfgs[i] = FIELD_PREP(AIE2_MSG_CFG_CU_PDI_ADDR,
-> -					 amdxdna_gem_dev_addr(abo) >> shift);
-> -		req.cfgs[i] |= FIELD_PREP(AIE2_MSG_CFG_CU_FUNC, cu->cu_func);
-> +					 cu->dev_addr >> shift);
-> +		req.cfgs[i] |= FIELD_PREP(AIE2_MSG_CFG_CU_FUNC, cu->func);
->   		XDNA_DBG(xdna, "CU %d full addr 0x%llx, cfg 0x%x", i,
-> -			 amdxdna_gem_dev_addr(abo), req.cfgs[i]);
-> -		drm_gem_object_put(gobj);
-> +			 cu->dev_addr, req.cfgs[i]);
->   	}
->   	req.num_cus = hwctx->cus->num_cus;
->   
-> diff --git a/drivers/accel/amdxdna/amdxdna_ctx.h b/drivers/accel/amdxdna/amdxdna_ctx.h
-> index 6e78bab8a..0ae1d9693 100644
-> --- a/drivers/accel/amdxdna/amdxdna_ctx.h
-> +++ b/drivers/accel/amdxdna/amdxdna_ctx.h
-> @@ -92,6 +92,16 @@ struct amdxdna_cmd {
->   
->   #define INVALID_CU_IDX		(~0U)
->   
-> +struct amdxdna_cu_cfg {
-> +	u64				dev_addr;
-> +	u8				func;
-> +};
+> +config UBSAN_BOUNDS_TRAP
+> +       bool "Abort on out of bounds array indexes"
+> +       depends on UBSAN_BOUNDS
+> +       select UBSAN_ANY_TRAP
+> +       help
+> +         Trap on an out of bounds array index, instead of warning and th=
+en
+> +         performing the access. With Clang, this also enables
+> +         UBSAN_LOCAL_BOUNDS. See UBSAN_TRAP for the trade-offs.
 > +
-> +struct amdxdna_hwctx_cus {
-> +	u32				num_cus;
-> +	struct amdxdna_cu_cfg		cfgs[] __counted_by(num_cus);
-> +};
+> +config UBSAN_SHIFT_TRAP
+> +       bool "Abort on bit-shift overflows"
+> +       depends on UBSAN_SHIFT
+> +       select UBSAN_ANY_TRAP
+> +       help
+> +         Trap on a bit-shift overflow, instead of warning. See UBSAN_TRA=
+P
+> +         for the trade-offs.
 > +
->   struct amdxdna_hwctx {
->   	struct amdxdna_client		*client;
->   	struct amdxdna_hwctx_priv	*priv;
-> @@ -112,7 +122,7 @@ struct amdxdna_hwctx {
->   	u32				last_attached_heap;
->   
->   	struct amdxdna_qos_info		     qos;
-> -	struct amdxdna_hwctx_param_config_cu *cus;
-> +	struct amdxdna_hwctx_cus	*cus;
-Reviewed-by: Lizhi Hou <lizhi.hou@amd.com>
->   	u32				syncobj_hdl;
->   
->   	atomic64_t			job_submit_cnt;
+> +config UBSAN_DIV_ZERO_TRAP
+> +       bool "Abort on integer divide-by-zero"
+> +       depends on UBSAN_DIV_ZERO
+> +       select UBSAN_ANY_TRAP
+> +       help
+> +         Trap on an integer division by zero, instead of warning. See
+> +         UBSAN_TRAP for the trade-offs.
+> +
+> +config UBSAN_BOOL_TRAP
+> +       bool "Abort on non-boolean values used as boolean"
+> +       depends on UBSAN_BOOL
+> +       select UBSAN_ANY_TRAP
+> +       help
+> +         Trap on loading a boolean that is neither 0 nor 1, instead of
+> +         warning. See UBSAN_TRAP for the trade-offs.
+> +
+> +config UBSAN_ENUM_TRAP
+> +       bool "Abort on out of bounds enum values"
+> +       depends on UBSAN_ENUM
+> +       select UBSAN_ANY_TRAP
+> +       help
+> +         Trap on loading a value outside the range of its enum, instead =
+of
+> +         warning. See UBSAN_TRAP for the trade-offs.
+> +
+> +endif  # if CC_HAS_SANITIZE_TRAP && !UBSAN_TRAP && !COMPILE_TEST
+> +
+>  config TEST_UBSAN
+>         tristate "Module for testing for undefined behavior detection"
+>         depends on m
+> diff --git a/lib/ubsan.c b/lib/ubsan.c
+> index 456e3dd8f4ea8..05bbc0ad795dc 100644
+> --- a/lib/ubsan.c
+> +++ b/lib/ubsan.c
+> @@ -19,7 +19,7 @@
+>
+>  #include "ubsan.h"
+>
+> -#if defined(CONFIG_UBSAN_TRAP) || defined(CONFIG_UBSAN_KVM_EL2)
+> +#if defined(CONFIG_UBSAN_ANY_TRAP) || defined(CONFIG_UBSAN_KVM_EL2)
+>  /*
+>   * Only include matches for UBSAN checks that are actually compiled in.
+>   * The mappings of struct SanitizerKind (the -fsanitize=3Dxxx args) to
+> diff --git a/scripts/Makefile.ubsan b/scripts/Makefile.ubsan
+> index 734a102e6b561..de8cdd69920ac 100644
+> --- a/scripts/Makefile.ubsan
+> +++ b/scripts/Makefile.ubsan
+> @@ -15,6 +15,13 @@ ubsan-cflags-$(CONFIG_UBSAN_BOOL)            +=3D -fsa=
+nitize=3Dbool
+>  ubsan-cflags-$(CONFIG_UBSAN_ENUM)              +=3D -fsanitize=3Denum
+>  ubsan-cflags-$(CONFIG_UBSAN_TRAP)              +=3D $(CFLAGS_UBSAN_TRAP)
+>
+> +# Without UBSAN_TRAP, each sanitizer can be made to trap on its own.
+> +ubsan-cflags-$(CONFIG_UBSAN_BOUNDS_TRAP)       +=3D -fsanitize-trap=3Dbo=
+unds
+> +ubsan-cflags-$(CONFIG_UBSAN_SHIFT_TRAP)                +=3D -fsanitize-t=
+rap=3Dshift
+> +ubsan-cflags-$(CONFIG_UBSAN_DIV_ZERO_TRAP)     +=3D -fsanitize-trap=3Din=
+teger-divide-by-zero
+> +ubsan-cflags-$(CONFIG_UBSAN_BOOL_TRAP)         +=3D -fsanitize-trap=3Dbo=
+ol
+> +ubsan-cflags-$(CONFIG_UBSAN_ENUM_TRAP)         +=3D -fsanitize-trap=3Den=
+um
+> +
+>  export CFLAGS_UBSAN :=3D $(ubsan-cflags-y)
+>
+>  ubsan-integer-wrap-cflags-$(CONFIG_UBSAN_INTEGER_WRAP)     +=3D  \
+>
+> base-commit: f9a8dc781b306222ea9e46d9128d067befdded7b
+
+Thanks
+Justin
