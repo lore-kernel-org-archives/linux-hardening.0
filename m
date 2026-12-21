@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1797871091;
-	b=BPfoYSse7MZ/oS/bRxGdGcVbMqBWYsY7S0jTrKVmuE7B9PJPMFSQ1alaZvFpz2k2pWDl
-	 iQCCv0paBo2THdUtxF/FIS6237y6vmc0K65Uny6FFzi2JXSpy7DFQ0YbzVYnU9aimZQnb
-	 ezi8M+wr2Qn2bFI7FYSk0LWvhQ19sKS8ztv0gUoVBdjUq6qc9OhVK9YpkSfFF/HI0OSAn
-	 YcdDR9i8MqaTcvOjVLby+hvpDgyG27b6Y3HJHovStFsCwiCPw7XSNNmzMcb7L2bKKw1wg
-	 HRbiDW2Bz8E+ye6HrSboXawdZSCVH1SGueh21UJNpqBm05QtK5d6kMKCZ8tEnvdhsAw==
+	b=nZ5Ozk/cFb6DBA9VmHn9q2904MNh5KkWf+2MUbucgsBL7gYwMEQuMrmW2OQtfRkgzOl1
+	 8YtQYFDaOzJDpZ7GKnS3s4CqL8N5S+obMaazR5brtANhJt32r6WiOBkfLCBCr0z6b7RCn
+	 c5LzIFr+wvAmKdh6RaOOWgZt4v1o4ZdhxJOOOawmsCXCYOmp770fS9C8817Cc+5+VQYoL
+	 ARn+bF7Ip+2LHH/iyQE57Xycxg12yGp0vkAmHQesQ7cRhVr61RIWdK+jDsE1yAolmx1w5
+	 PEKxXdpkkCAAj63Ld6z9ul4vo6gmWLRaN6GnuijO3oITGhV3s7blHm5hqIOEHlb5NWQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797871091;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=GQ8XLKgwfI1X/DsO1/Se4TcdMHM8mK7l+jZNeDOnLIU=;
-	b=nsEvR3u6bZWGYXMGiXCfYztfhkoUe41ckOVZMkV6439AcK1Ag+Mnr/MX6ejh3GGqDIbf
-	 NIzdFNCQFrMxFeOHDXXJ7j3HFFNzIWlrKmdth6ljGx7j0+oG92XPwGKBJgaWANMe/MpXG
-	 RYeU5qhTLZ25C4grD84Tyl4NsdZTVUeOfL6qwzAUfuuGPCoOzBE1KYBKtQedZgOoUJj8A
-	 5wWpCrR0IEZWhkkTlQ3FO6qneUMMCQJMwpXhZ69didqEWbBQ4S0nBMsngyPvt2tD5V9a3
-	 tI36lmH7DIGOHrm+mN+dpnDhbxaj/yTClt0ltgyyLioOPCWjYY0j2Z5qU9y0WwrkmvA==
+	bh=7qNHPBtyaOuxUihu4S6bNalfvmnikD8U4TCN2XRKAtY=;
+	b=ZRoox8ZUo0ElD85EISxkadzx1jRweUQugM7Gmcs/qUS6rnDb6EF78qpBZWa7Q/AcwsTw
+	 1kGuEGQDZCs3Q4Sb6F2lZj3vFQ4cvaQzhl9y13LfbtJTDz+2YYoIde96RN9m7Cjg7P47g
+	 aJSDNWJVu/1RLXH5TdkmUpa0L6zncSLOHOcewxdta+mINGa+o9ZXzBtkgSi4AhddnMXce
+	 enWetoF3Vzt3vLFpNsOx5NUptNojWY7b6TZvj7AoYw4Vu+iaBfsipOZ4sPGZM+h963puX
+	 BpHmUcMhr0VNvgkpGuWK4x8u55wF0cNUwnAol3i7WGW8tpVxRf5GRPeBn//08rzX9sA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="HyA/P4rI";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SlsjLKvv;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1CD2A60A6F5B;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79C0060A6F6A;
 	Mon, 21 Dec 2026 16:38:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HyA/P4rI
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SlsjLKvv
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1797871091;
-	b=0IW4SRZzB2Iv4yjVec1vdOeHXwq4dyc6MXX2g7VK89k+GVMp+HV/0cyT43/XugIB2d14
-	 aGkydq/4YGP5fFF4+fw4wS3vXF6NIXOonYcQJQ3IvFC05HeBWigBwmdyfoCXg97kg6oH8
-	 ZRdrKp1Pz75DreqvXCqbUvpI7Aj36s4lXqrtK+UTYF0EAkWDuIMv65AU3pBBf5wTmjKoE
-	 HADzVSM3hspOBd6dFXF5CAvaa8i8Q5WZFZVnmuKesG4E8cYgTxOg9BfXfSKdXWqfVeWFT
-	 DEr3MAIi6FrsbjXRzxO88Q4UlyTE+PW4lLqBNdKwKuQ/OWiCttSSWoZqrYRTeWtOfQA==
+	b=Eaz8Ge8qxrdA9lxEYmPubMLKiKgNbjSnKDdMiJmGYkgSJU/86WYN//PIpLNI7x4LpIeP
+	 QeBQofHopNjDFM7J7Myd4dKu38NxEq/7xd1VYC3wvGDJQ6ijF1rEjhFrgeJNezrM7eepd
+	 S/JqgHCkUBC1XOsoHuyWKBW9QKMliICrJnz96w+3wS/wLSG8iyzWillJwA5vXkZ5KEqRe
+	 1b3UYCwyPuwWcTicF2Opg1hRr4Ls8qQb5BJExHNEvzyHLSMNBYKPNBwLy7pMNUrrYgZRI
+	 hXW+4+/t0PPosklYsplA/bc+PVND5o0vK1jn6R4c/TlG+OSvpGwtg+KMBCZVc0VHmkQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1797871091;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=GQ8XLKgwfI1X/DsO1/Se4TcdMHM8mK7l+jZNeDOnLIU=;
-	b=I/RUWl6YqzETawG83OGG3c5XJBUVIo4bAS6BbDxOuoSsqmKOwL5K+yv9Kb4U1QDuk03s
-	 VLpfhYS7G56nFRMzheubgzzMJCGR2zvbaUcUN4N/YHvtnFJLqxtjrzx1hSIpOsMCee9ji
-	 mMiFtD2HjQ9+c8YXacBYG/6ds4GBs9rRgREIxvtu0/a0+LLiQ+jOEfTc2F8QOYkpNLTIG
-	 3MqIBgynIc2MzctoPNrT7k00CRQMYWYPGWMWAH2ofrUyQzYYrZ6qyy6ZY5EdczpYkItVd
-	 JfMdRDFsGgurArLpyY+garsBcfEOTCOvcnfCVTyVXDye459gQt5JwAoa5pdXu8WgxcQ==
+	bh=7qNHPBtyaOuxUihu4S6bNalfvmnikD8U4TCN2XRKAtY=;
+	b=n09EGmVI7Uhg8nKXZUOo6GOzCBcizh6CQm74nzhLQKIfVyPDC4ZHBNYIUxB0PQJIZB5e
+	 +iIiEu71f5Yce8HoLsmgby7JUbLunOlusP0U7Jz7e9zllWSwQy87+YMKo7vDe68fqb+2j
+	 FEQcHDgEvbmc8I3RhxKY/JPvHOS620TOCTU9H4Q+bI+fFatTWI3PIrcjdyuM2CteETWdr
+	 5TnUKAgBvEeUWgfurw/9GuLzJcrwxVe97qpZH5x8lSTStNrAWkEZ97uZKi+ZKMytiSZyp
+	 h/LJ9TEQwn7CFXGSwmLmr1llnJsfi4tZfP94sl0DlpVbwNV7NsKTHAW5jrWmtK00QBw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 1032E1F00AEF;
-	Mon, 21 Dec 2026 16:38:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797871090;
-	bh=GQ8XLKgwfI1X/DsO1/Se4TcdMHM8mK7l+jZNeDOnLIU=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=HyA/P4rIWePbCwpZS6AOpxnW9jknThTs7vKQ9DbcQXrQ5gyQJUMDPhblI6qlmqxUo
-	 uAQ5h5P4est/7pocZXdNC+COgPwBiYah8dDuNfb+G4m56OOGDPtq5AnQPO37pe2Xg7
-	 jS0FpB8QfhcXUTTyd2pCf8mzmUsN9oOyaz1ljLWZlEj4WWNsKUmT/alHoQqbVDkHH7
-	 Rk8tp5RPxqMbPZGCFDG9nXHesPivMI7yYCFmLmjrR1K4Ik72hAx1RBODBrbvCFCNY8
-	 Q4XthN4hL23f0YNA8lJ8NMzaJQgMD1qe+u1J+lbVbSEBHt2xRREA4ZFXjlAz7vyJJ1
-	 AE8mYbn2fNFfw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 75FA356399;
+	by smtp.kernel.org (Postfix) with ESMTPS id 160181F000DE;
 	Mon, 21 Dec 2026 16:38:05 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797871091;
+	bh=7qNHPBtyaOuxUihu4S6bNalfvmnikD8U4TCN2XRKAtY=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=SlsjLKvv88/Z/onVSOYHWblvGHqz3sa0u/tteRwiIldyo6Z0rnak0Uahp+aJVGhXF
+	 A4ceSCytBEAlGBsyrvaPuFVZmIrBCwwmQIKyv9aJ/UO7rEEOpcXe5KgsQ4uahUmwst
+	 qodUjips8QP0AiNNV0xAkwynrZXS51hcCdNpZGCwDcUtKwEHX7GGMZBUn/4xqXUwYm
+	 pJZFlPdQzayVdIxGrrHmfHk7fpj/nJoWNjWrtORq3pwzrQVEj6o824PHs57skso9u0
+	 CCzw+yQNbGilNCUMk1MARt3chTSJIILLwXWpaRcCyTo1h4uUvtrR111i4pCH8Bs6UQ
+	 WzP+7I3F8BRtA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 8DBDB5638A;
+	Mon, 21 Dec 2026 16:38:04 +0000 (UTC)
 From: Alex Ainscow via B4 Relay <devnull+aainscow.uk.ibm.com@kernel.org>
-Date: Mon, 21 Dec 2026 16:35:22 +0000
-Subject: [PATCH v2 24/30] libceph: stop attempting EC split reads against
- pre-V2 OSDs
+Date: Mon, 21 Dec 2026 16:35:18 +0000
+Subject: [PATCH v2 20/30] libceph: support one-shot requests to a given
+ shard
 X-Mailing-List: linux-hardening@vger.kernel.org
 List-Id: <linux-hardening.vger.kernel.org>
 List-Post: <mailto:linux-hardening@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:linux-hardening+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261221-libceph-ec-direct-reads-pool-migration-v2-24-4de0cb4bf3e1@uk.ibm.com>
+Message-Id: <20261221-libceph-ec-direct-reads-pool-migration-v2-20-4de0cb4bf3e1@uk.ibm.com>
 References: <20261221-libceph-ec-direct-reads-pool-migration-v2-0-4de0cb4bf3e1@uk.ibm.com>
 In-Reply-To: <20261221-libceph-ec-direct-reads-pool-migration-v2-0-4de0cb4bf3e1@uk.ibm.com>
 To: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>, 
@@ -96,11 +96,11 @@ Cc: Jeff Layton <jlayton@kernel.org>, Kees Cook <kees@kernel.org>,
  linux-kernel@vger.kernel.org, linux-hardening@vger.kernel.org, 
  Alex Ainscow <aainscow@uk.ibm.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797871077; l=4000;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797871077; l=6630;
  i=aainscow@uk.ibm.com; s=20261119; h=from:subject:message-id;
- bh=42XJtKGwhiihCgq7+VsZYzZmHwwI4LhY4A2aonQb+zs=;
- b=sVx9w2EIfC75pzAWSrp/R+NLxRYMKpOZb9v71rYLJxEDbJEwinpDmeolsfu4qLoAuOEZosmqf
- +lTVhG+cvouCHo3EyqYZKeY9hZy8ItfUeNY9syjmmDlv8Waz9LdzT6g
+ bh=dsYY+zO1F/IGFiFvgD81c4INSu09PB7u0+iYHdOSYrg=;
+ b=5p7fKbTVplN0wNETUNtmn3agF2lglUpseKJeEMs7p3loRQfuRPCqdP6T6bRahxCDM0C3coWUi
+ MZsc0NRp6pVCxrWvnCc4uldIiQIAfiuVSHsLSZbsJX9HlMvJWYguG9m
 X-Developer-Key: i=aainscow@uk.ibm.com; a=ed25519;
  pk=VlrkYHn/ahAgYEx7wjI3JQeBO/6/uCw4k8oYcEnn6dE=
 X-Endpoint-Received: by B4 Relay for aainscow@uk.ibm.com/20261119 with
@@ -111,92 +111,167 @@ Content-Transfer-Encoding: 7bit
 
 From: Alex Ainscow <aainscow@uk.ibm.com>
 
-An OSD from before GET_INTERNAL_VERSIONS_V2 fails a split read's version
-op with -EOPNOTSUPP, and the read then falls back to the primary.
-Without a latch every later split read re-attempts V2 and pays that
-extra round trip, which matters when read_from_replica=balance is set
-cluster-wide and the client is upgraded ahead of the OSDs.
+The sub-reads of an EC split read each go to a given shard and must not
+be retried elsewhere: if the shard has no OSD, its PG changes or its OSD
+fails the read with -EAGAIN, the split read gives up and reads from the
+primary instead.  Let CEPH_OSD_FLAG_FORCE_OSD send a request to shard
+r_t.ec_forced_shard, and CEPH_OSD_FLAG_FAIL_ON_EAGAIN complete it with
+-EAGAIN in those cases rather than retry it, as Objecter does.  Such a
+request keeps CEPH_OSD_FLAG_EC_DIRECT_READ when its PG changes.
 
-Latch ec_split_v2_unsupported globally on the first -EOPNOTSUPP and send
-later split reads straight to the primary.  The latch is deliberately
-not cleared on new osdmap epochs: it lasts as long as the client
-instance, so a new mount, or an rbd map once every image that shared the
-client is unmapped, re-probes after a cluster upgrade, which is far
-simpler than per-epoch re-probing and good enough.  Single-chunk direct
-reads (no version op) are unaffected.
+A read that is planned for one shard is good only where it was planned:
+r_t.ec_forced_osd and r_t.ec_forced_pool name the OSD and the pool that
+the shard was chosen in, and calc_target() leaves the request homeless,
+to fail with -EAGAIN, unless that OSD still has that shard in that
+pool.  A redirect fails it with -EAGAIN as well.  For the redirect of a
+pool migration that is what Objecter does, and the migration watermark
+is left alone: the primary's redirect of the retry moves it.  Other
+redirects, which Objecter follows, don't reach such a read: tiers allow
+no reads from shards.
 
 Written with the help of Claude Code, an AI coding assistant.
 
 Tested-by: Xiubo Li <xiubo.li@clyso.com>
 Signed-off-by: Alex Ainscow <aainscow@uk.ibm.com>
 ---
- include/linux/ceph/osd_client.h |  1 +
- net/ceph/osd_client.c           | 19 ++++++++++++++++++-
- 2 files changed, 19 insertions(+), 1 deletion(-)
+ include/linux/ceph/osd_client.h |  3 +++
+ net/ceph/osd_client.c           | 56 ++++++++++++++++++++++++++++++++++++++---
+ 2 files changed, 56 insertions(+), 3 deletions(-)
 
 diff --git a/include/linux/ceph/osd_client.h b/include/linux/ceph/osd_client.h
-index 26df7cdf0c32..39340c41e401 100644
+index 58f58d122ff2..07af094228a0 100644
 --- a/include/linux/ceph/osd_client.h
 +++ b/include/linux/ceph/osd_client.h
-@@ -443,6 +443,7 @@ struct ceph_osd_client {
- 	struct rb_root         map_checks;
- 	struct rb_root         linger_map_checks;
- 	struct rb_root         migration_wms; /* PG -> migration watermark */
-+	bool                   ec_split_v2_unsupported; /* an OSD lacks V2 */
- 	atomic_t               num_requests;
- 	atomic_t               num_homeless;
- 	int                    abort_err;
+@@ -236,6 +236,9 @@ struct ceph_osd_request_target {
+ 	bool used_replica;
+ 	u64 ec_read_off;                   /* the read of a 1-op request */
+ 	u64 ec_read_len;                   /* ditto */
++	int ec_forced_shard;               /* for CEPH_OSD_FLAG_FORCE_OSD */
++	int ec_forced_osd;                 /* ditto: the OSD it was on */
++	s64 ec_forced_pool;                /* ditto: the pool it was in */
+ 	bool paused;
+ 	bool ask_source;                   /* see calc_migration_target() */
+ 
 diff --git a/net/ceph/osd_client.c b/net/ceph/osd_client.c
-index a4b9521633dd..eca6cc76968e 100644
+index d3128928fbca..33bc16bdade1 100644
 --- a/net/ceph/osd_client.c
 +++ b/net/ceph/osd_client.c
-@@ -3700,7 +3700,7 @@ static void ec_split_finish(struct ceph_ec_split *sp)
- 	bool sparse = sp->subs[0].req->r_ops[0].op == CEPH_OSD_OP_SPARSE_READ;
- 	struct ec_split_map map = {};
- 	int i, ok = 0, enoent = 0, abort_err;
--	bool done, absent, resend;
-+	bool done, absent, resend, opnotsupp = false;
+@@ -468,6 +468,9 @@ static void target_copy(struct ceph_osd_request_target *dest,
+ 	dest->used_replica = src->used_replica;
+ 	dest->ec_read_off = src->ec_read_off;
+ 	dest->ec_read_len = src->ec_read_len;
++	dest->ec_forced_shard = src->ec_forced_shard;
++	dest->ec_forced_osd = src->ec_forced_osd;
++	dest->ec_forced_pool = src->ec_forced_pool;
+ 	dest->paused = src->paused;
+ 	dest->ask_source = src->ask_source;
  
- 	for (i = 0; i < sp->num_subs; i++) {
- 		struct ceph_osd_request *sreq = sp->subs[i].req;
-@@ -3709,6 +3709,8 @@ static void ec_split_finish(struct ceph_ec_split *sp)
- 		     __func__, req, i, sp->subs[i].shard, sreq->r_result,
- 		     sreq->r_ops[0].rval, sreq->r_ops[1].rval,
- 		     sreq->r_ops[0].outdata_len);
-+		if (sreq->r_ops[1].rval == -EOPNOTSUPP)
-+			opnotsupp = true;
- 		if (sreq->r_result >= 0 && !sreq->r_ops[0].rval &&
- 		    !sreq->r_ops[1].rval)
- 			ok++;
-@@ -3716,6 +3718,18 @@ static void ec_split_finish(struct ceph_ec_split *sp)
- 			enoent++;
+@@ -1905,7 +1908,8 @@ static enum calc_target_result calc_target(struct ceph_osd_client *osdc,
+ 	ceph_pg_to_up_acting_osds(osdc->osdmap, pi, &pgid, &up, &acting);
+ 	/* OSDs drop direct and replica reads sent in an earlier interval */
+ 	if ((any_change || t->used_replica ||
+-	     (t->flags & CEPH_OSD_FLAG_EC_DIRECT_READ)) &&
++	     (t->flags & (CEPH_OSD_FLAG_EC_DIRECT_READ |
++			  CEPH_OSD_FLAG_FORCE_OSD))) &&
+ 	    ceph_is_new_interval(&t->acting,
+ 				 &acting,
+ 				 &t->up,
+@@ -1967,7 +1971,8 @@ static enum calc_target_result calc_target(struct ceph_osd_client *osdc,
+ 		t->peering_crush = pi->peering_crush; /* struct */
+ 
+ 		/* a direct read whose PG changed goes to the primary */
+-		if (t->flags & CEPH_OSD_FLAG_EC_DIRECT_READ)
++		if ((t->flags & CEPH_OSD_FLAG_EC_DIRECT_READ) &&
++		    !(t->flags & CEPH_OSD_FLAG_FORCE_OSD))
+ 			t->flags &= ~(CEPH_OSD_FLAG_BALANCE_READS |
+ 				      CEPH_OSD_FLAG_LOCALIZE_READS |
+ 				      CEPH_OSD_FLAG_EC_DIRECT_READ);
+@@ -1986,6 +1991,24 @@ static enum calc_target_result calc_target(struct ceph_osd_client *osdc,
+ 			}
+ 			t->osd = acting.osds[pos];
+ 			t->used_replica = t->osd != acting.primary;
++		} else if (t->flags & CEPH_OSD_FLAG_FORCE_OSD) {
++			int shard = t->ec_forced_shard;
++
++			/*
++			 * That shard only, and only where the read was
++			 * planned for it, as in Objecter: homeless, to
++			 * be failed with -EAGAIN, if the object is in
++			 * another pool by now or the shard is on
++			 * another OSD.
++			 */
++			if (pi->id == t->ec_forced_pool &&
++			    shard < acting.size &&
++			    acting.osds[shard] == t->ec_forced_osd)
++				t->osd = acting.osds[shard];
++			else
++				t->osd = CEPH_HOMELESS_OSD;
++			t->spgid.shard = shard;
++			t->used_replica = true;
+ 		} else {
+ 			int shard = ec_direct_read_shard(t, pi, &acting);
+ 
+@@ -2827,6 +2850,9 @@ static void __submit_request(struct ceph_osd_request *req, bool wrlocked)
+ 		}
+ 	} else if (!osd_homeless(osd)) {
+ 		need_send = true;
++	} else if (req->r_flags & CEPH_OSD_FLAG_FAIL_ON_EAGAIN) {
++		dout("req %p fail_on_eagain homeless\n", req);
++		err = -EAGAIN;
+ 	} else {
+ 		maybe_request_map(osdc);
+ 	}
+@@ -4431,6 +4457,20 @@ static void handle_reply(struct ceph_osd *osd, struct ceph_msg *msg)
+ 		WARN_ON(1); /* MOSDOpReply v4 is assumed */
  	}
  
-+	/*
-+	 * An OSD from before GET_INTERNAL_VERSIONS_V2.  Latch it for this
-+	 * client instance and send later split reads to the primary.  The
-+	 * latch is not cleared: after a cluster upgrade, a new instance (a
-+	 * new mount, or an rbd map once every image that shared the client
-+	 * is unmapped) probes again.
-+	 */
-+	if (opnotsupp && !READ_ONCE(osdc->ec_split_v2_unsupported)) {
-+		WRITE_ONCE(osdc->ec_split_v2_unsupported, true);
-+		pr_notice("OSDs don't support get-internal-versions-v2, EC split reads go to the primary for the lifetime of this client instance\n");
++	if ((req->r_flags & CEPH_OSD_FLAG_FAIL_ON_EAGAIN) &&
++	    (m.redirect.migration_wm || !ceph_oloc_empty(&m.redirect.oloc))) {
++		/*
++		 * A read that was planned for one shard isn't sent
++		 * anywhere else: it fails with -EAGAIN, as in Objecter.
++		 * The watermark of a pool migration is left alone, the
++		 * primary's redirect of the retry moves it on.
++		 */
++		dout("req %p tid %llu redirect, fail_on_eagain\n", req,
++		     req->r_tid);
++		complete_request(req, -EAGAIN);
++		goto out_unlock_session;
 +	}
 +
- 	done = ok == sp->num_subs && ec_split_versions_match(sp);
- 	/* extents that can't be merged send the read to the primary too */
- 	if (done && sparse && ec_split_merge_extents(sp, &map))
-@@ -3954,6 +3968,9 @@ static bool plan_ec_split_read(struct ceph_osd_request *req,
- 	if (plan->first == last)
- 		return false;	/* a direct read of one chunk */
+ 	if (m.redirect.migration_wm) {
+ 		struct ceph_pg pgid = m.pgid; /* struct */
+ 		struct migration_wm *mw;
+@@ -4474,7 +4514,8 @@ static void handle_reply(struct ceph_osd *osd, struct ceph_msg *msg)
+ 		goto out_unlock_osdc;
+ 	}
  
-+	if (READ_ONCE(osdc->ec_split_v2_unsupported))
-+		return false;	/* an OSD lacks GET_INTERNAL_VERSIONS_V2 */
-+
- 	plan->count = min_t(u64, plan->k, last - plan->first + 1);
- 	zone = ec_read_zone(osdc, t, pi, &t->acting);
- 	for (i = 0; i < plan->count; i++) {
+-	if (m.result == -EAGAIN) {
++	if (m.result == -EAGAIN &&
++	    !(req->r_flags & CEPH_OSD_FLAG_FAIL_ON_EAGAIN)) {
+ 		dout("req %p tid %llu EAGAIN\n", req, req->r_tid);
+ 		unlink_request(osd, req);
+ 		mutex_unlock(&osd->lock);
+@@ -4664,10 +4705,19 @@ static void scan_requests(struct ceph_osd *osd,
+ 			fallthrough;
+ 		case CALC_TARGET_NEED_RESEND:
+ 			cancel_map_check(req);
++			if (req->r_flags & CEPH_OSD_FLAG_FAIL_ON_EAGAIN) {
++				complete_request(req, -EAGAIN);
++				break;
++			}
+ 			unlink_request(osd, req);
+ 			insert_request(need_resend, req);
+ 			break;
+ 		case CALC_TARGET_POOL_DNE:
++			if (req->r_flags & CEPH_OSD_FLAG_FAIL_ON_EAGAIN) {
++				cancel_map_check(req);
++				complete_request(req, -EAGAIN);
++				break;
++			}
+ 			check_pool_dne(req);
+ 			break;
+ 		}
 
 -- 
 Git-155)
