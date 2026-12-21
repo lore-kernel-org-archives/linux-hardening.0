@@ -1,49 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797817312;
-	b=rwHPbeZFspihspM/tekd9nWQ5tmIpcja28/ZxydEbaUcV50LdB2zf8zzK7k/fsOaDDfC
-	 24zl8W3qf1xEh4dvq8xdKke+44eGS+YVKvUuM158Mh9wSopvkbUGp5fQ8TYxmwSQXTFeE
-	 FRfw/Ks774l7neDLZ0t4rF1f+h+wdQ94vC6h66tJaKZaY3SUs0+vM5yyq2LWL9M+xvOhQ
-	 NdFCececvYQD/FxN6D3xQ36wO5o8Qvj5DwK1m5c6PwCI0Cmacz+jR3BQusPIntf42bR3d
-	 bywjKeJPUl6aNKs7o/8z1nkzZYleZbcdOqvFQYw65lrDrro0ed6CNKvAPW8yUWUKDKA==
+	t=1797835924;
+	b=g4zKFj0S1IK25Og6R1AtWB6+A8dmLd7XOpYhRtC/lxgT0/SP6KFGTDiHueEXIBhN4q7n
+	 s41RyxuabtQBY7+2E4Na2yVhKhpLIb+npMiuTlJ0VyxU/sV8m+2P0cElhMjQHYHwuDqLU
+	 yqwceO9arOd9lPGUae/+3SDylOJ+CmYfHgdUrujFsYPNeDhcmFCWuCmP3uHRxzVvkiF+9
+	 kXJAGYSIIZlT4FaCJFpdW/SycVo1lwN+VJmjMRnAuQCn+JsfPsmUzpu7SDd+JtYXoLvBT
+	 Aki2nDpPLawRWXoyCmZoje4hohLwxUBKkhQ3r9kZVp6xMktrmi2VZ8TwANDS1ZxiEIw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797817312;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=TfpJ960dZBxqVOEF5SC1n9eM+tMfXd8aqlFGKCMJUCo=;
-	b=CC1M04G6dm/zPd/tQk0Bt/BVCYmd7GzvcSg/s2h3vbOnSpAFZAdBDaodOpg0U27RQD29
-	 NFC9Mgh+Fngk/X1OqJgR39FftRuy+FTez1K51I9+OckBnL9YoWDIHqZZvAFAsL+FIcbDF
-	 6ssgVBEpUH61rkM0JpAOkMNtGiNCPsLc2kzO7DN4Ouz9Vk7fFdpn5bzpoDtVzZZcehzGM
-	 Q4lCiflYDWL/clrJpaZDueR8ZFYyWUHxJJd1NpnX8EvXABYHPCMzub63/efZx2hjblc2H
-	 dJ3X9owhef7tKOSSmnNVvtttIVAB5w6/ptetit3W0Wt5pn9Lzy8lZyoj+36ipBF2sHA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797835924;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=9BhLMfdKx3wnuG3iKI7SwUuKkHfIvozmqz6Y/Wt6pqg=;
+	b=PD7yyiNyjSpMSDNNHzkoU6wAx+zNF/ZnF+QKUeH0qvlPZzv4X/q9iI5BCzZLQZLIzejh
+	 MQPORInxblSvLGR721ebo+DMXFHROdjTA9uBJ3sCKtVaExpfWAZ2qnNbA27AVbVE+JeK7
+	 6CbvcpjbmenCrBlGqTfKfWxXND7O+I7U8A9LOCATXu6kN37ezs7BcjUioLYRxVCgg+rdu
+	 +Gtp7u9ej+jdHxuhXN3fjY1pLa11IfJogfCCFZSBWU3jAF7zZpcTiQe0ehDNH83buP8T5
+	 ZMLRwsvBfhkpAkiMty6UDmO856A8b+iq7f7SeQkG9tzDLQn8i5oBczZGjnZAFb1Ebsg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.alibaba.com;
-	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=eEo4vWlt;
-	arc=none smtp.remote-ip=115.124.30.124
-Received: from out30-124.freemail.mail.aliyun.com (out30-124.freemail.mail.aliyun.com [115.124.30.124])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=REQZO13o;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D345606A31A;
-	Mon, 21 Dec 2026 01:41:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7D345606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 68A9A606A31A;
+	Mon, 21 Dec 2026 06:52:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=eEo4vWlt
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1797817308; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
-	bh=TfpJ960dZBxqVOEF5SC1n9eM+tMfXd8aqlFGKCMJUCo=;
-	b=eEo4vWltqYQqs7+fvUhaqfUWaPOYqvD+rxi6XGLdiJuAxoTkCWKSUDDAaH94ht9AWTQLJDJ8MaJa9eWza97MabHRWkJs/5KrXhKaxcM7/C94CPE2nIrIdHND8jVI6itGYbPOcdhpU9Dz/XUf9aVYobsCleobUP08pXo4JtT6khc=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R201e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037026112;MF=xueshuai@linux.alibaba.com;NM=1;PH=DS;RN=13;SR=0;TI=SMTPD_---0XHjvEmM_1797817306;
-Received: from 30.246.161.76(mailfrom:xueshuai@linux.alibaba.com fp:SMTPD_---0XHjvEmM_1797817306 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Mon, 21 Dec 2026 09:41:47 +0800
-Message-ID: <17765435-a573-4020-adb4-eb416b5dd28d@linux.alibaba.com>
-Date: Mon, 21 Dec 2026 09:41:46 +0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=REQZO13o
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 6BB011F000D9;
+	Mon, 21 Dec 2026 06:52:03 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797835924;
+	bh=9BhLMfdKx3wnuG3iKI7SwUuKkHfIvozmqz6Y/Wt6pqg=;
+	h=From:To:Cc:Subject:Date;
+	b=REQZO13ocBCdcxQRt7h4xaIhlArRZ9/tAqO9nprAqqw78lrPl6qYmeDPAW6cGiYAa
+	 0vFmG2oZ7oFMJ7/YH7JntICu+3T5Gj3W4NzkSWRUlMpedjZZ20LNSoK1wJTL4N6voj
+	 jzICAnir63FY8Lu7NhkLBBzKHFBRhO3wT4ZQPaoABiewkJ8tNLmNs9qCGB3LX9FGGX
+	 20DXgiicKUuRin+gORW0B7upwO1eNOv2mgFUUDturpJDfipxuCwdYfVvGaQV7djllQ
+	 dM/Pzx9OYoZwlQzmtl1WK17bprMZtuRG1H3UH5dwFK8WXNs4kGYrlq/TEynDHl+pzr
+	 Zi88IjAwy7/mw==
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: linux-integrity@vger.kernel.org
+Cc: Jarkko Sakkinen <jarkko@kernel.org>,
+	keyrings@vger.kernel.org,
+	linux-crypto@vger.kernel.org,
+	linux-hardening@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linuxppc-dev@lists.ozlabs.org,
+	linux-security-module@vger.kernel.org,
+	Ard Biesheuvel <ardb@kernel.org>,
+	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
+	David Howells <dhowells@redhat.com>,
+	Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
+	Eric Biggers <ebiggers@kernel.org>,
+	Eric Snowberg <eric.snowberg@oracle.com>,
+	"Gustavo A. R. Silva" <gustavoars@kernel.org>,
+	James Bottomley <James.Bottomley@HansenPartnership.com>,
+	James Morris <jmorris@namei.org>,
+	Jasob Gunthorpe <jason.gunthorpe@obsidianresearch.com>,
+	"Jason A. Donenfeld" <Jason@zx2c4.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>,
+	Kees Cook <kees@kernel.org>,
+	Madhavan Srinivasan <maddy@linux.ibm.com>,
+	Michael Ellerman <mpe@ellerman.id.au>,
+	Mimi Zohar <zohar@linux.ibm.com>,
+	Nicholas Piggin <npiggin@gmail.com>,
+	Paul Moore <paul@paul-moore.com>,
+	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
+	Roberto Sassu <roberto.sassu@huawei.com>,
+	"Serge E. Hallyn" <serge@hallyn.com>,
+	Shrikanth Hegde <sshegde@linux.ibm.com>,
+	Stefan Berger <stefanb@linux.vnet.ibm.com>
+Subject: [PATCH v3 00/15] tpm: Refurbish tpm_transmit_cmd()
+Date: Mon, 21 Dec 2026 08:51:34 +0200
+Message-ID: <20261221065150.3010904-1-jarkko@kernel.org>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-hardening@vger.kernel.org
 List-Id: <linux-hardening.vger.kernel.org>
 List-Post: <mailto:linux-hardening@vger.kernel.org>
@@ -53,107 +84,151 @@ List-Unsubscribe: <mailto:linux-hardening+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hardening+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 0/3] ACPI: APEI: GHES: Add NVIDIA Vera CPER decoding
-To: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>,
- Kai-Heng Feng <kaihengf@nvidia.com>
-Cc: linux-acpi@vger.kernel.org, tony.luck@intel.com, bp@alien8.de,
- guohanjun@huawei.com, mchehab@kernel.org, lenb@kernel.org, kees@kernel.org,
- gustavoars@kernel.org, linux-hardening@vger.kernel.org,
- linux-kernel@vger.kernel.org, ashok.raj@oss.qualcomm.com
-References: <20260724122054.36162-1-kaihengf@nvidia.com>
- <20260804122318.88193-1-kaihengf@nvidia.com>
- <DLTA3UZV3REO.38GIFKJFC8B58@nvidia.com>
- <DNMJ6O0MFON4.325I7Q723VELZ@nvidia.com>
- <CAJZ5v0jYirp7AoEkdPWJNGs2bGmsuBbTUeacL7mKbu0Hj97AUQ@mail.gmail.com>
-From: Shuai Xue <xueshuai@linux.alibaba.com>
-In-Reply-To: <CAJZ5v0jYirp7AoEkdPWJNGs2bGmsuBbTUeacL7mKbu0Hj97AUQ@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 
+OVERVIEW
+========
+
+Two things motivated this series:
+
+1. A failed 8 KiB allocation can cause the driver to skip TPM2_Shutdown
+   or leave a context loaded. Reuse one command buffer per chip instead
+   of allocating one for each command.
+2. HMAC boilerplate obscures the TPM commands in five callers. Compute
+   the command HMAC and verify the response HMAC in tpm_transmit_cmd().
+
+BREAKDOWN
+=========
+
+01-05  Simplify TPM2 space management for /dev/tpmrmX.
+06-11  Reuse chip->buf across commands.
+12     Move TPM 2.0 HMAC handling to tpm_transmit_cmd().
+13-15  Add TCG algorithm identifiers and hash and HMAC helpers.
+
+CHANGES
+=======
+
+v3:
+- Split out the vTPM proxy patches [1] and the bug fixes and TIS
+  optimizations [2].
+- Drop the changes to tpm_buf_read*() and the tpm2-sessions.c
+  documentation.
+- Count each command handle as four bytes, not sixteen. Use unaligned
+  accesses when mapping handles.
+- Skip the saved context of a missing session before loading the next
+  one. Avoid flushing the same handles twice on error.
+- Allocate both 16 KiB buffers of a TPM space with one kvzalloc_obj().
+- Provide a stub for tpm2_read_public() when CONFIG_TCG_TPM2_HMAC=n.
+- Correct the commit message for "tpm2-sessions: Drop TPM2_NAME_SIZE".
+- Check session and parameter lengths before computing the HMAC or
+  encrypting or decrypting a parameter.
+
+v2:
+- Use atomic bit operations for the vTPM proxy state flags. Pair
+  lockless reads of the request and response lengths with WRITE_ONCE().
+- Include <linux/bits.h> in <linux/tpm_command.h> for BIT() and GENMASK().
+- Clarify in the commit message that only the /dev/tpmrmX cdev changes
+  parent. The sysfs hierarchy stays the same.
+- Keep buf->capacity so that the first handle after the 10-byte TPM
+  header stays aligned on a four-byte boundary. Check this at build time.
+- Validate the size of the authorization area before appending another
+  session. Reject invalid command buffers before transmission.
+- Fix the spelling of TCG_ALG_ECDSA in the commit message.
+
+REFERENCES
+==========
+
+[1] [PATCH v3 0/8] tpm: Refurbish the vTPM proxy driver
+    https://lore.kernel.org/r/20261220174406.2545901-1-jarkko@kernel.org/
+[2] [PATCH 0/7] tpm: Unsorted collection of bug fixes
+    https://lore.kernel.org/r/20261221061422.2218551-1-jarkko@kernel.org/
+
+VERSIONS
+========
+
+[v2] https://lore.kernel.org/r/20261220023749.2382873-1-jarkko@kernel.org/
+[v1] https://lore.kernel.org/r/20261220011037.1461168-1-jarkko@kernel.org/
+
+Cc: keyrings@vger.kernel.org
+Cc: linux-crypto@vger.kernel.org
+Cc: linux-hardening@vger.kernel.org
+Cc: linux-integrity@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org
+Cc: linuxppc-dev@lists.ozlabs.org
+Cc: linux-security-module@vger.kernel.org
+Cc: Ard Biesheuvel <ardb@kernel.org>
+Cc: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>
+Cc: David Howells <dhowells@redhat.com>
+Cc: Dmitry Kasatkin <dmitry.kasatkin@gmail.com>
+Cc: Eric Biggers <ebiggers@kernel.org>
+Cc: Eric Snowberg <eric.snowberg@oracle.com>
+Cc: "Gustavo A. R. Silva" <gustavoars@kernel.org>
+Cc: James Bottomley <James.Bottomley@HansenPartnership.com>
+Cc: James Morris <jmorris@namei.org>
+Cc: Jasob Gunthorpe <jason.gunthorpe@obsidianresearch.com>
+Cc: "Jason A. Donenfeld" <Jason@zx2c4.com>
+Cc: Jason Gunthorpe <jgg@ziepe.ca>
+Cc: Kees Cook <kees@kernel.org>
+Cc: Madhavan Srinivasan <maddy@linux.ibm.com>
+Cc: Michael Ellerman <mpe@ellerman.id.au>
+Cc: Mimi Zohar <zohar@linux.ibm.com>
+Cc: Nicholas Piggin <npiggin@gmail.com>
+Cc: Paul Moore <paul@paul-moore.com>
+Cc: "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>
+Cc: Roberto Sassu <roberto.sassu@huawei.com>
+Cc: "Serge E. Hallyn" <serge@hallyn.com>
+Cc: Shrikanth Hegde <sshegde@linux.ibm.com>
+Cc: Stefan Berger <stefanb@linux.vnet.ibm.com>
+
+James Bottomley (1):
+  tcg: Add hash and HMAC helpers for TCG algorithm identifiers
+
+Jarkko Sakkinen (14):
+  tpm: Look up command attributes once per TPM space command
+  tpm: Copy only modified data in tpm2_save_space()
+  tpm: Make chip->dev the parent of the /dev/tpmrmX cdev
+  tpm: Simplify TPM2 space setup and /dev/tpmrmX cleanup
+  tpm: Allocate work_space only for /dev/tpmrmX
+  tpm2-sessions: Resolve handle names before building commands
+  tpm: Reuse a per-chip command buffer
+  tpm2-sessions: Drop TPM2_NAME_SIZE
+  tpm: Use a static parameter body in tpm2_create_primary()
+  tpm-buf: Remove sized buffer support
+  tpm-buf: Remove buf->handles
+  tpm: Do HMAC computation in tpm_transmit_cmd()
+  tcg: Move algorithm identifiers to linux/tcg.h
+  MAINTAINERS: Add an entry for the TCG headers
+
+ MAINTAINERS                               |  10 +
+ drivers/char/tpm/st33zp24/st33zp24.c      |   4 +-
+ drivers/char/tpm/tpm-buf.c                | 136 +----
+ drivers/char/tpm/tpm-chip.c               |  47 +-
+ drivers/char/tpm/tpm-dev.c                |  11 +
+ drivers/char/tpm/tpm-interface.c          |  73 ++-
+ drivers/char/tpm/tpm-sysfs.c              |  78 ++-
+ drivers/char/tpm/tpm.h                    |  45 +-
+ drivers/char/tpm/tpm1-cmd.c               |  90 ++--
+ drivers/char/tpm/tpm2-cmd.c               | 357 +++++---------
+ drivers/char/tpm/tpm2-sessions.c          | 574 +++++++++-------------
+ drivers/char/tpm/tpm2-space.c             | 479 ++++++------------
+ drivers/char/tpm/tpm_tis_core.c           |  17 +-
+ drivers/char/tpm/tpm_vtpm_proxy.c         |  17 +-
+ drivers/char/tpm/tpmrm-dev.c              |  14 +-
+ include/linux/tcg.h                       |  24 +
+ include/linux/tcg_hash.h                  | 157 ++++++
+ include/linux/tpm.h                       |  88 ++--
+ include/linux/tpm_buf.h                   |  37 +-
+ include/linux/tpm_command.h               |  44 +-
+ lib/crypto/Kconfig                        |   9 +
+ security/integrity/ima/ima_crypto.c       |   4 +-
+ security/keys/trusted-keys/trusted_tpm1.c | 138 +++---
+ security/keys/trusted-keys/trusted_tpm2.c | 162 +++---
+ 24 files changed, 1138 insertions(+), 1477 deletions(-)
+ create mode 100644 include/linux/tcg.h
+ create mode 100644 include/linux/tcg_hash.h
 
 
-在 2026/12/17 18:34, Rafael J. Wysocki (Intel) 写道:
-> On Thu, Dec 17, 2026 at 12:04 AM Kai-Heng Feng <kaihengf@nvidia.com> wrote:
->>
->> On Thu Oct 1, 2026 at 2:13 PM CST, Kai-Heng Feng wrote:
->>> On Tue Aug 4, 2026 at 8:23 PM CST, Kai-Heng Feng wrote:
->>>> The NVIDIA GHES driver currently decodes the vendor CPER section used by
->>>> Grace systems. Vera uses a different section GUID and event layout.
->>>>
->>>> Refactor the Grace path into testable decode and print helpers, add the Vera
->>>> event decoder, and cover both formats with KUnit. The Vera parser follows
->>>> the extensible CPU information and event-context wire contracts: it accepts
->>>> new minor versions and extended information headers, validates every one of
->>>> the wire format's 0 to 255 contexts without allocation, and retains a valid
->>>> prefix when a later context is malformed.
->>>>
->>>> Printing walks the validated raw context span a second time. It limits
->>>> verbose output to 16 contexts and 32 key/value entries per section while
->>>> still validating the complete record. Existing one-context output remains
->>>> unchanged.
->>>>
->>>> The companion ras-tools series adds a fail-closed NVIDIA EINJ validator for
->>>> the non-fatal Grace CMET-INFO and Vera CMET-NULL samples.
->>>>
->>>> Changes since v2:
->>>>   - Move EINJ tooling out of the kernel series and into ras-tools.
->>>>   - Follow the Vera CtxSize padding and alignment contract while retaining
->>>>     the legacy opaque-context encoding.
->>>>   - Accept compatible CPU information extensions and validate the complete
->>>>     8-bit context count with an allocation-free cursor.
->>>>   - Bound verbose context and entry output independently, while reporting
->>>>     omitted contexts and entries.
->>>>   - Add wire-layout assertions, partial-context handling, severity-aware
->>>>     diagnostics, and 52 Grace/Vera KUnit cases.
->>>>
->>>> Verification:
->>>>   - x86_64 KUnit: 52/52 passed.
->>>>   - ARM64 KASAN+UBSAN KUnit under QEMU/HVF: 52/52 passed.
->>>>   - ARM64 GCC and Clang, built-in and module configurations, W=1: passed.
->>>>   - ARM64 GCC full Image link: passed.
->>>>   - ARM64 sparse C=2 with __CHECK_ENDIAN__: passed (one unrelated existing
->>>>     arm64 vDSO declaration warning).
->>>>   - Strict source checkpatch and git diff --check: passed.
->>>>   - The raw live sections were decoded independently by libcper at commit
->>>>     b83878a4aca9: Vera as an 80-byte CPU CMET-NULL event with one empty
->>>>     type-1 context, and Grace as a 544-byte CMET-INFO section with 32
->>>>     registers.
->>>>   - Vera live EINJ: a real 80-byte CMET-NULL CPER from GHES source 8193,
->>>>     event type/subtype 0, one 16-byte context, and zero entries (not the
->>>>     firmware-rejection record seen with the old selector).
->>>>   - Grace live EINJ: a real 544-byte CMET-INFO CPER from GHES source 896,
->>>>     severity 3, with all 32 register addresses decoded in order.
->>>>   - Both live runs reached the runner's PASS gate with empty tool stderr,
->>>>     captured the raw tracepoint record, and restored every EINJ control
->>>>     byte-for-byte.
->>>>
->>>> Kai-Heng Feng (3):
->>>>    ACPI: APEI: GHES: Refactor Grace decoder helpers
->>>>    ACPI: APEI: GHES: Add NVIDIA Vera decoder
->>>>    ACPI: APEI: GHES: Add Grace and Vera KUnit coverage
->>>
->>> A gentle ping on this series...
->>
->> Another gentle ping. I hope this can get into v7.5...
-> 
-> Nope.
-> 
-> For ACPI APEI there is this rule that you need to have a tag from one
-> of the designated reviewers (listed in MAINTAINERS) for the patches to
-> go anywhere and you have none.
-> 
-> There are no tags from anyone at all on this series if I'm not mistaken.
-> 
-> Thanks!
-
-Hi Kai-Heng,
-
-Could you please resend the patch set? I'd like to review it, but the 
-original email body is no longer in my inbox.
-
-Also, could you include a link to the ras-tools patch set in the resend?
-
-Thanks,
-Shuai
+base-commit: 1c7085b7b1c1af7a491a7c8275f02acb853e4045
+--
+2.47.3
 
