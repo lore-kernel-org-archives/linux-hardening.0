@@ -1,55 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.13
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797853510;
-	b=l7Yq039yGbgY3obIuyTyYczHs6DKji+3lvCz8mGqYS0FeKdNbwHPzfht9/loX4/OD6b6
-	 zHFd3Edj180U1hu4w++qQOcIBkmNz/BnR0npJs9oIzwDzlMMECsa82IJKDJGLEiYbsrC0
-	 oTbY00Lo8RCCaMvLGhotWkPTYKfOwG1a2ymSvYa7u32JWQ8bUrgkuuYXZZ8ufypsk4MgK
-	 mRH4mcEuKJvOC1RvO15UisjY87iGgwQ9XtS0iSrTdGMChjaGGO3M711A4hbrtlRTkb/wW
-	 VfA+7Dev9imcrwDBHnj81QR77D/Fb2CeLI7E5rPpYID2LDcceW7pQqWIn1iYI/a25hg==
+	t=1797855966;
+	b=wFc7NCWITAEi3gCQSg4CL8ObBI80djuboiJgL61JeqheLSgnen7hi5xkv870GE4smDTu
+	 9p3nksKl7cYpPK2TJnbwaboFbCI677ots23CkRiqqG3lMhw3y84TFDowj2JfoxnG3v2GN
+	 T1cqcrXsd6mvuDDMYMpErpzma3SJQRtQUgT1bmkn0zUVaUVl9RGuutJLQSXf3lLT4Isbm
+	 53HJp6K4Hvg7kmsXMm4JoU1yBVL+HO6JJz/Wxexn6O1Vwojvf0jy6radAo7HBoz9cxq8t
+	 ZGbUY2+/xHC76Oa7srq9UMO4xWxuA6aqGSzOoo/1EGbddqikWUNkaYCnR7UwStJT01w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797853510;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=WFB+es1xa5Fv6aP3aoQnbyGuEnU9+xxwNjRBhkbWtKo=;
-	b=iS4jsGt1bONKypm9OiebtqKOFVHQ46JZevpJDooyr4yGCD5aQ8ikJ+vAtKewRf2Y9OBm
-	 3bJD9H66CDKOAaDuhvbwFc7+5Px8sQdevf3dbBICZFDamKf5IN2zBf7AeewMvZwW0gzCG
-	 bU3pHJrlmLZpXPTarGa2TD+4twQRpqTGBnLe4eB0656JHSI/zr1wEkZzUKEOvLIzGcw4f
-	 aJ8aRWv5Chnnh6fe+hiH8kJQPo2bb/wJL3h/oKnPUSfwWpLT++HeQKpefponrQ8Y9OpGF
-	 OjRAO4T12L64qixdHNsrfqE4jBe3SQTyYhdVvAI2uKHnt/iG8olQ+hUQZQMvF3VHncw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797855966;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
+	 Organization;
+	bh=P2oq4WkwzMVColNInMbE++6oVEGQ0+5X1awiPvafb5w=;
+	b=K+Yof3g8KrUM3Fr37Yawl01YgMuUA4raTAJBoI5tO+oWMbiCSV+wVnbZNEslWVsADkhj
+	 ZP619anTb0HdfAdlFvO6+a7LmbHoZaZPaVgAL0ppEYO4LonfSd2m/BGiGSM0hlTP35H3t
+	 8TTx7vUOObPfMW7AgfN4lJL6RsACbBrQHq/R2XPMPg1IQBxSu0JFL/CDP8o2Om87Qi0OI
+	 k5Vtgl5xzGNidkiPv3MsthIBc+heGXn64xcOCmRT1MfdYbL5dBWvRh8MJ4QG4OHuPkdp4
+	 cZTF2Vb48PPVGNe01b9Btb7qMHN5i/Ndzifd6O6sjOdlNhibktqnaBzpjw9x1TyfSKg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ijii4ap+;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=SYo1IMVt;
+	arc=none smtp.remote-ip=192.198.163.13
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.13])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3EFD5606A31A
-	for <linux-hardening@vger.kernel.org>; Mon, 21 Dec 2026 11:45:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FDF2606A31A
+	for <linux-hardening@vger.kernel.org>; Mon, 21 Dec 2026 12:26:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9FDF2606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ijii4ap+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BA5B21F000D9;
-	Mon, 21 Dec 2026 11:45:08 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797853509;
-	bh=WFB+es1xa5Fv6aP3aoQnbyGuEnU9+xxwNjRBhkbWtKo=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Ijii4ap+v/vViS9bB8fdyzehI47Aq5uARnma/TYjoEYomjjckcQWkOSrIqFdYONPW
-	 3jkGCwnYsJSj70j51UQqOXhkgcyJzaeG030MW2piqg+l+qzL+KUYzufuVNa5UPAZlk
-	 tb73Eh6AkXy4AX9aIQCQTmCc4RBrA4cUAjzmM9+TMKsHYkXis5J8vttvEFvsDyibqm
-	 QTzbP8lqd0Cj6ht3s4fKdaar+dEmQfxHoiPYzGsRqokqysOdvNVIBEpdPHftU+iFX2
-	 Qpi1PMdJE4fj1xoPNa0sQy2cJEKQcmF8frjVtXHWx7OdBvZ3Upjylo+1uzFYfjkSV1
-	 W29O1BuU8mBQQ==
-Date: Mon, 21 Dec 2026 12:45:06 +0100
-From: Alejandro Colomar <alx+linux-hardening@kernel.org>
-To: Andy Shevchenko <andy.shevchenko@gmail.com>
-Cc: Alejandro Colomar <alx@kernel.org>, linux-hardening@vger.kernel.org, 
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=SYo1IMVt
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797855966; x=1829391966;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:content-transfer-encoding:in-reply-to;
+  bh=P2oq4WkwzMVColNInMbE++6oVEGQ0+5X1awiPvafb5w=;
+  b=SYo1IMVtZYBzfQVG4480LCZpFH5IOZ/MDDOHQ9docJSR6wfSIwKompU8
+   jMwv+21dWiLmQX/tM+8BLUrPw+sO8y5MN/+f8rb3xj5epbdvvI2+KbP1x
+   zGae3xA2R+FAJEVE1GM0KbygZlR2zfjCOdFc+hmVif9yQkdS+9zrX++qj
+   bgxV4NXIFHrTswJwXB3vdipeSjsrsY/X6xF1Y1CIPj5qTDk7k4hVGub6n
+   eyJrvsf79D/tibaSNlM9e5rGwyc447QjjvCntLUBl236xGJzDBwpXZ/0x
+   /DJY41iUUOac/iUIhD8jDbUlzra6f5GhmLwFHovLaa23nxjIFX8GjVBr0
+   Q==;
+X-CSE-ConnectionGUID: Qphk4GhWTSCypgElu1aUdg==
+X-CSE-MsgGUID: O908Lm8FS6Srgzo+pGFV1Q==
+X-IronPort-AV: E=McAfee;i="6800,10657,12002"; a="6933214"
+X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
+   d="scan'208";a="6933214"
+Received: from orviesa003.jf.intel.com ([10.64.159.143])
+  by fmvoesa107.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 04:26:05 -0800
+X-CSE-ConnectionGUID: ekWQstZ+RCmfqqdY3M27ow==
+X-CSE-MsgGUID: thaVwhwFQyOI16ksPCHQXQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
+   d="scan'208";a="18611932"
+Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.245.149])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 04:26:03 -0800
+Date: Mon, 21 Dec 2026 14:26:00 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: Alejandro Colomar <alx+linux-hardening@kernel.org>
+Cc: Andy Shevchenko <andy.shevchenko@gmail.com>,
+	Alejandro Colomar <alx@kernel.org>, linux-hardening@vger.kernel.org,
 	Andy Shevchenko <andy@kernel.org>
-Subject: Re: [PATCH v2 1/2] args: Add DEFARG() to implement macro default
- arguments
-Message-ID: <aykMDSywMUEWEkZu@devuan>
+Subject: Re: [PATCH v2 0/2] Simplify implementation of strscpy()
+Message-ID: <ayka2Ej7nJAWKcGJ@ashevche-desk.local>
 References: <cover.1797803692.git.alx@kernel.org>
- <8fe8d29579d30ef8b89cf0be786d7f49caebd043.1797803692.git.alx@kernel.org>
- <CAHp75VfZV1ex6bJtnp=1303ODS8hGThwAQzvU5KE+rzL4fm-Jw@mail.gmail.com>
+ <CAHp75VebHx+SrNrSxWCnVGc6LXJB=wYTt9gpbm3UGQzFBqN4mw@mail.gmail.com>
+ <aykKRNUv6EK_fF1M@devuan>
 X-Mailing-List: linux-hardening@vger.kernel.org
 List-Id: <linux-hardening.vger.kernel.org>
 List-Post: <mailto:linux-hardening@vger.kernel.org>
@@ -59,160 +82,49 @@ List-Unsubscribe: <mailto:linux-hardening+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hardening+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="g6oafbijjhuoiwq3"
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <CAHp75VfZV1ex6bJtnp=1303ODS8hGThwAQzvU5KE+rzL4fm-Jw@mail.gmail.com>
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <aykKRNUv6EK_fF1M@devuan>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
+
+On Mon, Dec 21, 2026 at 12:21:55PM +0100, Alejandro Colomar wrote:
+> > Date: 2026-12-21 12:28:08+0200
+> > From: Andy Shevchenko <andy.shevchenko@gmail.com>
+> > On Mon, Dec 21, 2026 at 12:03 AM Alejandro Colomar <alx@kernel.org> wrote:
+
+...
+
+> > You forgot to include maintainers.
+> 
+> I forgot.  I was focused on not messing the In-Reply-To header field
+> this time, and forgot about adding Kees.  Sorry!
+> 
+> > What `get_maintainer.pl` returns to
+> > you?
+> 
+> $ ./scripts/get_maintainer.pl patches/v2/v2-0001*
+> Alejandro Colomar <alx@kernel.org> (commit_signer:1/1=100%,authored:1/1=100%,added_lines:14/14=100%)
+> linux-kernel@vger.kernel.org (open list)
+> $ ./scripts/get_maintainer.pl patches/v2/v2-0002*
+> Kees Cook <kees@kernel.org> (maintainer:GENERIC STRING LIBRARY)
+> Andy Shevchenko <andy@kernel.org> (reviewer:GENERIC STRING LIBRARY)
+> linux-hardening@vger.kernel.org (open list:GENERIC STRING LIBRARY)
+> linux-kernel@vger.kernel.org (open list)
+> GENERIC STRING LIBRARY status: Supported
+> 
+> (Should I add lkml too?)
+
+To answer this Q: use proper tools like `b4`. That will give the ultimate
+answer to the Q of everything :-)
+
+> > Or do you use `b4`?
+> 
+> No.
+
+-- 
+With Best Regards,
+Andy Shevchenko
 
 
---g6oafbijjhuoiwq3
-Content-Type: text/plain; protected-headers=v1; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-From: Alejandro Colomar <alx+linux-hardening@kernel.org>
-To: Andy Shevchenko <andy.shevchenko@gmail.com>
-Cc: Alejandro Colomar <alx@kernel.org>, linux-hardening@vger.kernel.org, 
-	Andy Shevchenko <andy@kernel.org>
-Subject: Re: [PATCH v2 1/2] args: Add DEFARG() to implement macro default
- arguments
-Message-ID: <aykMDSywMUEWEkZu@devuan>
-References: <cover.1797803692.git.alx@kernel.org>
- <8fe8d29579d30ef8b89cf0be786d7f49caebd043.1797803692.git.alx@kernel.org>
- <CAHp75VfZV1ex6bJtnp=1303ODS8hGThwAQzvU5KE+rzL4fm-Jw@mail.gmail.com>
-MIME-Version: 1.0
-In-Reply-To: <CAHp75VfZV1ex6bJtnp=1303ODS8hGThwAQzvU5KE+rzL4fm-Jw@mail.gmail.com>
-
-Hi Andy,
-
-> Date: 2026-12-21 12:34:23+0200
-> From: Andy Shevchenko <andy.shevchenko@gmail.com>
->
-> On Mon, Dec 21, 2026 at 12:03=E2=80=AFAM Alejandro Colomar <alx@kernel.or=
-g> wrote:
-> >
-> > This could be implemented in a simpler way with __VA_OPT__() --it avoids
-> > COUNT_ARGS(), CONCATENATE(), and PP_ARG_2()--:
-> >
-> >         // DEFARG - default argument
-> >         #define DEFARG(def, arg)    DEFARG_(def, arg)
-> >         #define __DEFARG(def, ...)  ARG_1(__VA_ARGS__ __VA_OPT__(,) def)
-> >
-> >         // PP_ARG_1 - first argument
-> >         #define PP_ARG_1(...)       __PP_ARG_1(__VA_ARGS__)
-> >         #define __PP_ARG_1(a, ...)  a
-> >
-> > However, sparse(1) doesn't support __VA_OPT__() yet.
->=20
-> The commit message misses "why?". What do we gain with this exercise?
-
-The subject mentions it's for implementing macro default arguments.
-
-I guess I can expand the commit message to say it allows simplifying the
-implementation of strscpy(9) and friends, which currently hardcode this.
-
-> ...
->=20
-> > +/* PP_ARG_1 - first argument */
-> > +#define PP_ARG_1(...)          __PP_ARG_1(__VA_ARGS__)
-> > +#define __PP_ARG_1(a, ...)     a
-> > +
-> > +/* PP_ARG_2 - second argument */
-> > +#define PP_ARG_2(...)          __PP_ARG_2(__VA_ARGS__)
-> > +#define __PP_ARG_2(a, b, ...)  b
-> > +
-> > +/* DEFARG - default argument */
-> > +#define DEFARG(def, arg)    CONCATENATE(PP_ARG_, __DEFARG_SELECT(arg))=
-(def, arg)
-> > +#define __DEFARG_SELECT(x)  CONCATENATE(__DEFARG_SELECT_, COUNT_ARGS(x=
-))
-> > +#define __DEFARG_SELECT_0   1
-> > +#define __DEFARG_SELECT_1   2
->=20
-> No way. It's a non-scalable solution. Too much code to just make
-> *some* of the APIs be happy. Note, we have some calls that want up to
-> 15 arguments (or close to that number). This only changes something to
-> the functions up to 3 arguments.
-
-DEFARG() works fine for functions with more arguments, as long as
-there's only one default argument:
-
-#define func_with_many_args(a,b,c,d,e,f,g,h,i,j,k,l, m...) \
-      __func_with_many_args(a,b,c,d,e,f,g,h,i,j,k,l, DEFARG(42, m))
-
-These are the majority of functions with default arguments (it's usually
-just one size argument that can be omitted).
-
-> I think __VA_OPT__ is not such a bad
-> approach,
-
-Also, the variant implemented with __VA_OPT__() works in the same way:
-It only decides on one specific argument.
-
-You could decide on various arguments, but then you need empty commas at
-call site:
-
-#define func_with_many_args(a,b,c,d,e,f,g,h,i,j,k, l,            m...) \
-      __func_with_many_args(a,b,c,d,e,f,g,h,i,j,k, DEFARG(7, l), DEFARG(42,=
- m))
-
-and call as:
-
-	__func_with_many_args(a,b,c,d,e,f,g,h,i,j,k,)
-
-This is something NAKd by Linus (and Kees, IIRC).  It can be improved by
-using the 'default' keyword to explicitly ask for default parameters:
-
-	__func_with_many_args(a,b,c,d,e,f,g,h,i,j,k, default, default)
-
-(it needs a more complex implementation, of course, but it's doable)
-
-But that's not perfect, so it needs parenthesizing non-trivial
-arguments in the defaultable argument, which would mean changing around
-1k call sites, which is too much.  Which is why I used this
-implementation.
-
-The thing is that, for being able to associate a default value with
-a parameter, we must name that parameter, and once it's named, it is not
-variadic anymore (except for the last one, which can be made variadic
-with x...).  So, for anything other than one variadic argument, we can't
-use DEFARG().
-
-I'm trying to get the default keyword to work better, by not requiring
-the parentheses, but that'll take many years (need to convince GCC,
-Clang, and/or ISO C of adding a feature in the preprocessor for
-comparing tokens).
-
-> just make sparse work with it.
-
-Hmmm.  Yeah, that'd be interesting, even if just for simplifying
-DEFARG(), even thought it won't help using it with more than one
-variadic argument.
-
-
-Cheers,
-Alex
-
---=20
-<https://www.alejandro-colomar.es>
-
---g6oafbijjhuoiwq3
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQIzBAABCgAdFiEES7Jt9u9GbmlWADAi64mZXMKQwqkFAmspETwACgkQ64mZXMKQ
-wqkzdRAAs83ogT51XDkjTWpe5/H9PYEfwd87S0xnpzsrJfJhdnUX/+rEn9Of8Bj0
-VUq/YADf8Esj2MdBKzU0RKImzHPBMlX16Kcc+zrNMGMMXV1pq5fUMKHXFUIerZMP
-pKjJSlgPpEJO6rx/frCz0nqqAKz9fCSSJQueTV2Mp80XnLBhzCLpiwCQP6C8hHF3
-lXjJB55WEpmFaKap/Jp3LmU5yNzLdM0khvSp/fNAtMao90mf+b4sEL8GPa6zrRaK
-TAhsbDvLhosXAZlvHRjAs8JfY6soGcHRjmNLMp+7hCA/OL63rTvCyGU1yYxLWGgA
-di4AZUh/1LAEeAyicRtJDRuTcHHewVvGPl9nWMbQqqWlRIvWrlpBZq0AtBs8f81w
-Pou/XcvVmAO1ZsspQqsV00b3PqBaVMLRLHaksP7q63yur+m/0k+Q5Bs/FFUJpM95
-vVL1JTb6Vhx2Mbvz4L056IuA1OGjVWP1UDsYtDd5qjoI257T0xa0ocovnzHvssbB
-6Kvm5LjuUsiATFDDB3u6h8sPVTFzCsCDvcpIsF7s04cP6XpxPmiyqkTH3YNypPOL
-RXSXjNO8DQy2rW4Sx6cDArbWR0zxY+q2XZaBEJVPJKER3ocxMiXi3SzFD0+56hoz
-U7iB3HkZDcxOx/OfrNmYmylrt2kz57Q3Jv2ukmKqooEjJc+vEoU=
-=vta4
------END PGP SIGNATURE-----
-
---g6oafbijjhuoiwq3--
