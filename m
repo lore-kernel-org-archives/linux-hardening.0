@@ -1,99 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797920268;
-	b=Qbd/6vsQMnbxiM9C/F2ArGVUKK0jSFzbPSg79W8UaSh6ABO0X63SQM6fweTR2fEw5qlP
-	 VgVCHh7M5qil3f4zDBncwQUnRZeXP5Zmh0Dre9VHXzdBEQqXy/HC2m5zkW2PUM/hdgrh2
-	 7l3sAWNOs2cpnmAJSg3X6NwoTFBpEAYeu4uwCwMEQexqC0dDWCfJnETAjdqYxBf9Qo0t8
-	 4uj5xyujfBSRoFgMsR1ernTQbCTzOX8lxBsVV+DqcxiAF02DPRqGYcBF0IbG1nx+RJ2Ps
-	 ceWWYsu+vE5MDmyYTLJNNT4688qBLX/y4Cxj9Hdcd3KxTW2PVHvr0OlZDm3KU4fg8eA==
+	t=1797923409;
+	b=lZ4k8X1sOY17L3rAePhaD8CfibfZRyMmvJWkQKMH/ThlYvvct8NXK5xJ7wVwnPA9Ern5
+	 QQnHpTTwalHyJCjqTSmI2hPfrPJmo04q74GGm7TR4WLIVTOX98w2Dxl9ngqaPeFOFL5+T
+	 +7vYrAZh2YL+XjJqH2YgBJvaKsNZdq4Rsop8oSYBtDKFHE4JUM1uYKakGRf0ohPdwuPr7
+	 hl/cCWLAAdadwk2H/MVMSLDQ4ju9340zNaxzlFDx45p7gmZ/z4zDALpWyMSvt0Xd2b+AL
+	 TP2KdiGiV3AbwXq65BK5WUxV5BCN4/G6AZhOzZJZoQKjpHSod4TOm1aqSUaqrUtnJtw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797920268;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797923409;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=168IDNDW9GjVRgQbyJ9hWlFgn22i1ZU6OfYqNVDuJDI=;
-	b=jF8zXYF7LM0BTPz/rwxEcFj4GmaB6HmA6G9jOSEyNjxGLLgf7eEGV0GJKlmmAoS/QkKH
-	 Jh3eSytpiCIDgPErIt8FxC21fLm8sRmF8VdeSVoZq+ttyH4EnK8j4H75G4VHFhB5dv1x8
-	 iy0SUTHLHYUAqOiz9Larj41Tbq88q4+H8hHXPOcO8B0I3+C/M7pYg8G3Di23GBAae6R0i
-	 N1rr0Po1brLl1SmDIFXo6OlzP0Gn7fkUZn8PDriWUqHT46kcGbJ63LUWhq4fhMtbNM27N
-	 hQhi+tRGLLmkIQnjyCIGUNkNvLriqoZlmheopiyRwjjzSmBSOEdlGOS+zxBW9EQ7wbg==
+	bh=csLZI2yY4zqemnJRIEzhxgzz4vv3g35BCa0l7PejZMk=;
+	b=rhjzBvc5zzare6HMZpj74wjDaA9bFkcWginunT9B/uxwx/6zht36p8BxUJuR2pP4kbU2
+	 jvu7cJ/CdG2amemlKXpJOE2zXRAclwG9YqWMsCjNQuXL500yAsu5izg+Ze+KJppLT7vxY
+	 9EmiJIs9/xFQ6ODgtJnYoyXo26KKTB6aTQvWOGiuoW9m+VOtnq54bI8EyTULHThWSgl+8
+	 WNDz3JqXcgnOYQAMleeqe+lg058b1vWTLnNbJQ7U6pYKPHj1qHDhiWqNhygCX4rDM+Ww7
+	 qeM1d3nHfAtECSX6sNJBW70tjaNYE37aBJcMHuWiEyEn3N3Wdnt1ZQuzILKSzRANoeg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="D+HGLb/o";
-	arc=none smtp.remote-ip=74.125.82.48
-Received: from mail-dl1-f48.google.com (mail-dl1-f48.google.com [74.125.82.48])
+	dmarc=pass header.from=clyso.com;
+	spf=pass smtp.mailfrom=clyso.com;
+	dkim=pass header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=ZAP+Be64;
+	arc=none smtp.remote-ip=209.85.128.51
+Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5490A606A33D
-	for <linux-hardening@vger.kernel.org>; Tue, 22 Dec 2026 06:17:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5490A606A33D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1E62606A334
+	for <linux-hardening@vger.kernel.org>; Tue, 22 Dec 2026 07:10:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D1E62606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=clyso.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=clyso.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=D+HGLb/o
-Received: by mail-dl1-f48.google.com with SMTP id a92af1059eb24-1a2761c69fbso879278c88.0
-        for <linux-hardening@vger.kernel.org>; Mon, 21 Dec 2026 22:17:48 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=ZAP+Be64
+Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bd97590eb2so3835445e9.2
+        for <linux-hardening@vger.kernel.org>; Mon, 21 Dec 2026 23:10:08 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797920267; x=1798525067; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=168IDNDW9GjVRgQbyJ9hWlFgn22i1ZU6OfYqNVDuJDI=;
-        b=D+HGLb/oiFRwGYXReCH9Ra9SeTumkI21kqUtDVorOULpoaUBQoKIYU1aX733V/kSgz
-         zYJw0XH7WDwfAGlm6OTNQcTW9NtFme0HhQkjk0ULQRDWPqFHvhdHpTIhEJ8Dz6bQ1KNX
-         4YjmJkIFAm5R14tWf4zxobBiQ8UImIYHS8M0B+PuCrRVMSt3NFtB4wBgCBDLuBiXpn5K
-         RLDvw8GJPwEoIuF92mwwX1PBPmjfEldasraVhblF9LY7pZJlq3aDx5DLQCWQA48ilRV5
-         XROdafCiKwHCfeDW3OuwDfwoYLL2DQxQSv4R2LDG/f7JVBYq+P+ntn4Djn/8qNIUklC7
-         6fgg==
+        d=clyso.com; s=google; t=1797923407; x=1798528207; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=csLZI2yY4zqemnJRIEzhxgzz4vv3g35BCa0l7PejZMk=;
+        b=ZAP+Be64Ts+YMlunZXAtP2ZzlCBMSTxwQF9KqGwPY05Pi5wi/VcR8WLk8GM2jXyJ5X
+         MsEpZ+77mjITzMXiv03SPYroy+sLhlQ2M+veFh2y1QPDwUn9l5BL4w9bfM5Xlmr/jfr/
+         5nID2y3Y67FlW/XU/kDNUHtMli4UIawQ/WzEKQpQHBcLNBYJKWp4HZm/QeX2nPcPyg68
+         4vAEoGNMCEXtIYTU8Gwu97lLLgcPNrdJ5Yl6BwzByeOFUk6N/+s3qsJl94rs6MdbRAPH
+         u+5N/lHpaFiyOfC9Uc+QdA7guOwZXV42G+//56XcAKOba722bdPZvMvvI/P2O6zKX6x8
+         EEcw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797920267; x=1798525067;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1797923407; x=1798528207;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=168IDNDW9GjVRgQbyJ9hWlFgn22i1ZU6OfYqNVDuJDI=;
-        b=pVtjXCG7RvC93S8eIeRDzTq6hs+NN0CoWyPSqes+1Gq+8LxyukdTyeNfiqwCYzkzjX
-         qTbKols2o3QVs6sQzeyPD8X/POKmkLgl5f2PAswweOIMOPAqzEqjEVJd6iTu912uRHXc
-         3f1Ex8u7QmFRywIBl6KpbvUUf9Gcw+Nkp7iU4IEKiGr9/CCd1gAsAmMTw3DbCJ5SdOvt
-         Dft919l3YCY2GvbTqsAGjANTy/V0zR+Z0qlcv4U0UK/DAavLWGZ4PY7Wiurk5c9ni9yE
-         JbHMtBwfgIF5TYNPJLy+MRXeIniud40QvwZrzCE6sdwv0Rk7AGPq1J0G+vz1CwB/KCal
-         mm3w==
-X-Forwarded-Encrypted: i=1; AL+hErGNQPB5PXk9ABucMMIVuhXI8WEqgBKJBGSAfsAaW1C/eROnzoH9wPfuej2RlGUzQm5/aAyWmeAj0SYfY+GhD8w=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGuczs80r+9297fbaLd+h22IePpPoWFg5NYPL6dnUO/vrPJGIE1
-	fn4GBUjVQWPjQTshFEDnuys5Mz00/3kB/VvSxbevSbPWsATC+PLr+t9m
-X-Gm-Gg: AZFdTZcNWpB9Ipwp19MT/zIpAMkZQe3FD5idOQJUUSCYka66U9jfu5V56Ny3Fc8RewF
-	+D7qLGxGcfSzOuDF3LAwWidkCEe7hWVh6M9Na+3my7E8yNDBnGurF66ZMpgwyjT0rNojelr6Vpu
-	V2Df9f7tdFxPz3FKQ/8yjcYpJj23kUA4DCC/LRDXkLCinPe11+e1zhnz/hT/8Rz/tj9zNYti7JS
-	l7HuQGNMLamQZrdHx5asO59NGGoDPVMV8NcZYWv8Q3pWjCrEbynUnNGBU55cdo0FngyVh5JCuxu
-	dB2RpwplC6P1kWmTuyxfl8J/eIh0PhMxNiPTIN1DZXvB5X/v6m/0/BCCB5r+6+eCgi7twigciG0
-	7lfPdG8Ap7RQB4DmbzFWbqN465QnwoA7qx9frJFDFsYve95G1MU/Ji3sBqPyeJyJMXYrAvH4d+m
-	yv7uLytM97AJ1yWNpClAKyeddkqOMpwA4OAimATBzrxqZfsI073iQbuKiBek5LwvOau1XSe/zLY
-	LUS5EvauDRyLT2Ysr0fY8TEwXGTSsOamHhI6z35gjFkzex5hQ8zqjVbuWwab+pUlwdd6oeS8enC
-	OxMT5Xjo477HANMlGSTtuOHaGm5mFZAUS0c7mR22gpkHizlS68IPMg/msWVKVXa3fLTQt7JeLqG
-	mU/CpAQ==
-X-Received: by 2002:a05:701a:6958:20b0:1c3:b66d:e147 with SMTP id a92af1059eb24-1c9b7db1eb8mr1027977c88.23.1797920266690;
-        Mon, 21 Dec 2026 22:17:46 -0800 (PST)
-Received: from localhost.localdomain ([133.10.152.21])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15eb472absm33416595c88.8.2026.12.21.22.17.44
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Mon, 21 Dec 2026 22:17:46 -0800 (PST)
-From: Haruki Maekawa <mahaerukakiwa@gmail.com>
-To: linux-wireless@vger.kernel.org
-Cc: Jeff Chen <jeff.chen_1@nxp.com>,
-	Francesco Dolcini <francesco@dolcini.it>,
-	Johannes Berg <johannes@sipsolutions.net>,
-	Nathan Chancellor <nathan@kernel.org>,
-	Kees Cook <kees@kernel.org>,
-	linux-hardening@vger.kernel.org,
-	Nick Desaulniers <ndesaulniers@google.com>,
-	Bill Wendling <morbo@google.com>,
-	Justin Stitt <justinstitt@google.com>,
-	llvm@lists.linux.dev
-Subject: [PATCH wireless-next v2] wifi: nxpwifi: Mark region code mapping as nonstring
-Date: Tue, 22 Dec 2026 15:17:33 +0900
-Message-ID: <20261222061733.96580-1-mahaerukakiwa@gmail.com>
-X-Mailer: git-send-email 2.54.0
+        bh=csLZI2yY4zqemnJRIEzhxgzz4vv3g35BCa0l7PejZMk=;
+        b=hXCSQ1QQxOC67kuaBJJf6DnAXg+uR0zbWGQ5RAjkSejY/IobfjOzs2JddZ3Hfv1W40
+         F7bjyKptmTtxLOdqTSELJ3WqikS2zQ504j+qN0laZIu5grArRfaQJ0Y0UaHneLPc+NUN
+         ye5I8GGSL4hglS0CXvbM0kJnjTXyK6IZyNXH1+EiX690qUWyz9DZQ/W7IfVVIZgw33kk
+         RUntEY9kPOerirQrsXE+d/f83tmX/9QOvwyHh2yHOvEuWUmWBQY4wmeoe/qItmVsa93N
+         AIVaoyH8TYCWLUvs3Tnu6fjKl+xz3yXTrS6KH8wWP3nZuX4PSQoYbSvrnsYvW26VRGx3
+         uwvQ==
+X-Forwarded-Encrypted: i=1; AL+hErE9TzhWsePHBv3rqm2GkRVzg/wF5uFG6/l3ifVd6i9tQmDVWCu3UJJEzuZPmrflL7b4+T1y5LnKetN0yLBLudo=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGT11lxcGX/1i6P3tZtnUiVG7nGe6XhqWJxdcjndZKw706biujY
+	CTQoaJ5LYPlmLGI08GAzNcZncTo0oS7uJ9Yo+fFPYxZJivberpYbrcAUK0Uh1AE+4YM=
+X-Gm-Gg: AZFdTZfgLH3JAzIFbnckTNzqMjGbX2T8R3K7Pm3hYXDdVYvHIHtYtthL9Dj1zdeFHEx
+	MYavqzLjdM2aPaisLFwpEzw7eZT8S/amISBRiZB7tPWFyJYrky7Lu7c3gTxmq4hYozzgObKUMoN
+	5IES9J9nYSmsOLTGgSFMyMq+FKomX66jtuhf8TbvzYx/vXXPZk4WN1dSDWk/bAmp7pRhFR28dKh
+	ySmImB+/1mKMc1nl1OfSmDw6n6hnJJublAKtDEoFVs57rtrXFFxonLYw48vqqYNT6UdV+4up/iw
+	5k7UOQO1ndZYWqYyy4/VHOTYlT91P5W20AndB4Rvr9dCV/aqkLdSCV7UCvJko0l+EzWOKz/t3Xo
+	wcPbeX6z5Gx434+WrszgwwQbiBHjioGt5rOzVsFDlsVvYBGAhN/coBkbJuiIc0dWyGMVqmu07kD
+	Tv/rc1UGiAnoNBeyc1E1RZr8a1nFLI06oTd7C3obc3G/6cgCQa9rfL/56vy6dseqSd7ANyaYvfE
+	AUgdEFjtPa3vi/TIS4j7NuKs+hj05ANW0Z2fU2VEJgTNA2g9SVWOT49mjCyUVSXMYRhK3pe2adY
+	omH1a/cMfdXrJMqRQWeqaLmfDzm/KJERIJY06R/mxcMMY55ZTmwDEbLhygBQXrHf65MXlN/vcTS
+	o42o5YDFcs2dpyCtWMOhqLw2bcLLJ0aF6A07kA1fTGjuo5ZlUUDxIgSH1IWviO19kN1QJpXyFJM
+	R/i/vwNqP0NIQNmbhVvbgOETejAGiA
+X-Received: by 2002:a05:600c:3b05:b0:4a3:59c9:a756 with SMTP id 5b1f17b1804b1-4bdcf8bd559mr19187585e9.6.1797923406611;
+        Mon, 21 Dec 2026 23:10:06 -0800 (PST)
+Received: from ?IPV6:2409:8a20:4a10:5fa0:dc29:db57:722d:e0ce? ([2409:8a20:4a10:5fa0:dc29:db57:722d:e0ce])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a212433sm61553455ad.15.2026.12.21.23.10.00
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 21 Dec 2026 23:10:05 -0800 (PST)
+Message-ID: <77264e8c-c1fa-49ed-b005-90afb2065ec8@clyso.com>
+Date: Tue, 22 Dec 2026 08:09:58 +0100
 X-Mailing-List: linux-hardening@vger.kernel.org
 List-Id: <linux-hardening.vger.kernel.org>
 List-Post: <mailto:linux-hardening@vger.kernel.org>
@@ -103,64 +94,92 @@ List-Unsubscribe: <mailto:linux-hardening+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hardening+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 12/30] libceph: follow pool migrations
+To: aainscow@uk.ibm.com, Ilya Dryomov <idryomov@gmail.com>,
+ Alex Markuze <amarkuze@redhat.com>, Viacheslav Dubeyko <slava@dubeyko.com>
+Cc: Jeff Layton <jlayton@kernel.org>, Kees Cook <kees@kernel.org>,
+ "Gustavo A. R. Silva" <gustavoars@kernel.org>,
+ Alejandro Pacheco <ale@alepacheco.dev>,
+ Daolong Zhang <dlzhangak@isoftstone.com>, ceph-devel@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-hardening@vger.kernel.org
+References: <20261221-libceph-ec-direct-reads-pool-migration-v2-0-4de0cb4bf3e1@uk.ibm.com>
+ <20261221-libceph-ec-direct-reads-pool-migration-v2-12-4de0cb4bf3e1@uk.ibm.com>
+Content-Language: en-US
+From: Xiubo Li <xiubo.li@clyso.com>
+In-Reply-To: <20261221-libceph-ec-direct-reads-pool-migration-v2-12-4de0cb4bf3e1@uk.ibm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-The region field of struct region_code_mapping holds a three-byte
-country string (IEEE80211_COUNTRY_STRING_LEN) such as "US ", which is
-not NUL-terminated and is only passed to regulatory_hint(), which reads
-the first two characters as an alpha2 code. With
--Wunterminated-string-initialization enabled (GCC 15+, Clang 21+), GCC
-reports for every entry of region_code_mapping_t[]:
+On Mon, Dec 21, 2026 at 04:35:10PM +0000, Alex Ainscow wrote:
+ > +	checked_pool = t->target_oloc.pool;
+ > +	if (force_resend && is_write)
+ > +		t->ask_source = true;
+ > +	if (calc_migration_target(osdc, t, &pi,
+ > +				  force_resend || t->ask_source)) {
 
-  drivers/net/wireless/nxp/nxpwifi/cfp.c:138:17: warning: initializer-string for array of 'unsigned char' truncates NUL terminator but destination lacks 'nonstring' attribute (4 chars into 3 available) [-Wunterminated-string-initialization]
+Hi Alex,
 
-Annotate the field with __nonstring, as was done for the same structure
-in mwifiex by commit c04d96913c88 ("wifi: mwifiex: Add __nonstring
-annotations for unterminated strings"). No functional change.
+With this, a watch no longer follows a pool migration; v1 did.
 
-This addresses one of the remaining warnings tracked by KSPP #385 ahead
-of enabling -Wunterminated-string-initialization kernel-wide.
+calc_target() also runs on lreq->t, and a watch has
+CEPH_OSD_FLAG_WRITE, so the first force resend epoch of the migration
+sets lreq->t.ask_source.  Nothing clears it: the clearing that patch
+13 adds in collect_migrated_requests() is for the request's copy of
+the target only.  From then on recalc_linger_target() always gives the
+source, also in the loop that patch 15 adds to
+handle_migration_redirect(), and after the migration has finished.
 
-Link: https://github.com/KSPP/linux/issues/378
-Link: https://github.com/KSPP/linux/issues/385
-Signed-off-by: Haruki Maekawa <mahaerukakiwa@gmail.com>
-Reviewed-by: Nathan Chancellor <nathan@kernel.org>
----
+I mapped 6 rbd images from a replicated pool, migrated that pool to
+another replicated one and waited until the migration was over (two
+runs with v2 and with the fix below, one with v1).  Pool 16 is the
+source stub here, 17 the target:
 
-Notes:
-    Changes in v2:
-    - Move the AI usage and build testing notes below the '---' line, as
-      suggested by Nathan, and clarify their wording.
-    - Mention the mwifiex commit that added the same annotation, as pointed
-      out by Nathan.
-    - Add Nathan's Reviewed-by.
-    - No code changes.
-    
-    v1: https://lore.kernel.org/all/20261220093657.31143-1-mahaerukakiwa@gmail.com/
-    
-    AI disclosure: this patch was developed with AI coding tools (Claude
-    Code, Codex); I reviewed it and take responsibility for it.
-    
-    Build-tested: the affected object was compiled with GCC 16.2 using
-    allmodconfig for arm64, x86_64 and arm on next-20261218 with the
-    warning enabled. No Clang kernel build was performed.
+   LINGER REQUESTS (v2)
+   osd3  16.dc4edf76  16.6  [3,5,0]/3  rbd_header.12c83c4524fe  WC/0
+   ...
 
- drivers/net/wireless/nxp/nxpwifi/cfp.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+- v2: all 6 watches stay on the source.  Each ping goes to the source
+   and is redirected: 24 pings and 24 redirects in 20 seconds, on an
+   idle client.  When the primary of a header's PG in the target is
+   marked down, the watch isn't reconnected, as it is linked to another
+   OSD, and rbd gets a watch error:
 
-diff --git a/drivers/net/wireless/nxp/nxpwifi/cfp.c b/drivers/net/wireless/nxp/nxpwifi/cfp.c
-index 9d18bde01..cdacdc0c7 100644
---- a/drivers/net/wireless/nxp/nxpwifi/cfp.c
-+++ b/drivers/net/wireless/nxp/nxpwifi/cfp.c
-@@ -131,7 +131,7 @@ static const u16 ac_mcs_rate_nss2[8][10] = {
- 
- struct region_code_mapping {
- 	u8 code;
--	u8 region[IEEE80211_COUNTRY_STRING_LEN];
-+	u8 region[IEEE80211_COUNTRY_STRING_LEN] __nonstring;
- };
- 
- static struct region_code_mapping region_code_mapping_t[] = {
--- 
-2.54.0 (Apple Git-157)
+     rbd: rbd0: encountered watch error: -110
 
+   1 image in the first run, 2 in the second.  The same before the
+   migration only reconnects the watches, without an error.
+- v1 (rebased onto testing): the watches move to the target, no ping
+   is redirected, and marking the primary down gives no watch error.
+
+This fixes it for me: a linger request doesn't keep ->ask_source, so
+that it is targeted as in v1 (and as in Objecter, where force_resend
+lasts for one _calc_target() only):
+
+@@ static void linger_submit(struct ceph_osd_linger_request *lreq)
+  	linger_register(lreq);
+
+  	calc_target(osdc, &lreq->t, false);
++	lreq->t.ask_source = false;
+  	osd = lookup_create_osd(osdc, lreq->t.osd, true);
+  	link_linger(osd, lreq);
+
+@@ recalc_linger_target(struct ceph_osd_linger_request *lreq)
+  	enum calc_target_result ct_res;
+
+  	ct_res = calc_target(osdc, &lreq->t, true);
++	/* a watch follows the migration, it has nothing to ask the source */
++	lreq->t.ask_source = false;
+  	if (ct_res == CALC_TARGET_NEED_RESEND) {
+  		struct ceph_osd *osd;
+
+With it all 6 watches are on the target after the migration, no ping
+is redirected and marking the primary down gives no watch error, in
+both runs.
+
+(While a migration runs, rbd now and then gets a -107 watch error and
+registers the watch again.  I saw that with v1, v2 and the fix alike,
+so it is not part of this.)
+
+Thanks,
+Xiubo
