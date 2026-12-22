@@ -1,98 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.48
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797947951;
-	b=wvo+YCf7mPte7aAUo/0sh2TtcExkstGbOjNywZbrau/D+4VQ6adkFcqYa1+zF36x0u0l
-	 sntBO67S6NjarGPaoUuDY7ANUyifes99ORP0LBTS323RulxgIIjGSDgBYJ879JQxNCVnN
-	 Uer4Qgci8HpgmBAU1FR1bTPXRx0JXHYG6rFth6W6T1uW8Q523gkyKUqhfIq5e1Bjsz4sE
-	 dy2cU0Qs4E+fgo3z5f40dZ3OjuUSQ1CcKy3TuxZX7j891eK/szZYb4+m5AL+R0HJlDd9E
-	 2bg0frtcNrBC6MzSzim0f7aC77UmPBu9xz7IavtjthXCgNZH3bb26kI0rLs03W6J/qw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797947951;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:MIME-Version:Date:
-	 X-Gm-Features:Message-ID:Subject:To:Content-Type;
-	bh=uVYkrplv8yiYdH4whqMjozVuJO+xb/AUBLi79qFAuvk=;
-	b=Jsby+RGLfshXSC0fV4swU4N/N9xRL3LThDRmjvhKVA+y2giKq7auFIgWk1DkQ/9pQeXd
-	 ir+qp6IMnx1nXHUKJxNxDwWZxbWveoWP0yurQ3J33+ZZHf+QQslEuvQk1HzzqG37AgY3Z
-	 OYaF83WoBKdwsGlKegGVnvzj7OISqEGsQFWzyeh4UNOef4eV8fXh2IA7bH038rQu+pmJa
-	 /XAalSS10ftVZkjcIQ1coP5pORy5d6m69XAUxpgMsWCM60SycOvyy3Fzopzso5gbzuPSX
-	 56/kYs4PDtWfRmzJduwy7+pV3s3WO7wCETzHajklm0qEWUuAcOPxSVC/t97n35BDn5w==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=medios.digiscrypt.com;
-	spf=pass smtp.mailfrom=medios.digiscrypt.com;
-	dkim=pass header.d=medios.digiscrypt.com header.i=@medios.digiscrypt.com header.a=rsa-sha256 header.s=google header.b=ei+L1Y2W;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.48
-Received: from mail-ej1-f48.google.com (mail-ej1-f48.google.com [209.85.218.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797950917;
+	b=CsiW8aPfIBxpCvgwCSlprsjeWUDH++ZtP4Qo/qepGW3nISf0L3NG5pl8ERiGgP5Q91Mq
+	 oxf7kGxqcYxCjM3RjImJ3dtpnsytgpmhx9L3cey55GLAKvLYDEaONPHy7TNSlfV8M77jm
+	 71y9RZlDwioLVc3b6z68tnUceOZcfuKZ6u3X/xA2T5yNVXPlcASWZ/hKv5GIVLIaEKGVo
+	 x2D+EhoCqCFFDwakAh7VPhgMM7w4jsCkDxbdD9h0S+QJind/MvWQTdDreV3FbNQNmwg/v
+	 AI8ARoFo+g0X7zGaoe1Wtyh00peTWtpAg2w7csL8deU15CQRFRRKoXrZwiI80Yh3i+w==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797950917;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=gC+IwSzZIVse3qU3ku28MuAKOXlrm/ilwD5TfnPhjh8=;
+	b=p6uExJxAWr4CRurxE+v09iny1xIe13Az4zssWqi7HyPT/dEoLcLZ6b+BrqHi7z8yUK6A
+	 lbR2cx1gNPpLYZd+HoBNSN1g2FG4xrZqRfNheU5+naxOHlPO1TRPE5PkbTZ5XfKeW/Ce/
+	 hP+5pcv/yT/dOzOBZ1wsezVFHEt0f6UUVBHnIcxjDbwMDYNXX9yONmnINQvdZTS1C/vR6
+	 kq3kaW8lwK8v+iYJkWwt8f1Co5mwXTEYXNIhhseWFBwD8I+zdflkDta7BMeVuPbo1gX+C
+	 RSAZvhmI7BEs0JGmEKq5nb2wcWZiBpbWpMseB2Dmd+Y4OEakwYzc6HiwMgIUBYndEBA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mQr9Wj4f;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F895606A31A
-	for <linux-hardening@vger.kernel.org>; Tue, 22 Dec 2026 13:59:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8F895606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=medios.digiscrypt.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=medios.digiscrypt.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5271C606A31A
+	for <linux-hardening@vger.kernel.org>; Tue, 22 Dec 2026 14:48:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=medios.digiscrypt.com header.i=@medios.digiscrypt.com header.a=rsa-sha256 header.s=google header.b=ei+L1Y2W
-Received: by mail-ej1-f48.google.com with SMTP id a640c23a62f3a-c5678b92ac1so126015466b.0
-        for <linux-hardening@vger.kernel.org>; Tue, 22 Dec 2026 05:59:10 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797947949; cv=none;
-        d=google.com; s=arc-20260327;
-        b=qQD10/gZICPB9ZC7VbEPgrOL+Vupb88+1bgRzRN3xvShIlalYx5+m4RmS6e4gsdasw
-         9kMN/v4ezMoKZJEpqf5QL7Ts/xs/cnd1kQyWEKx304VSOe4EBM0jwZyLNC9KmK4OQ5q4
-         lP46Z6h8d9RN0tnGU+XwlwGndo9O2tgHTezoqBuWgW3UAyex5M3SL8QVMzdj3KV1NwfU
-         MfBId7oo210zR9g9XZIxcTiUt4phevtKqLJdnidieQ1Lf1dI+sxJzpQQU+ajWN7FOH7P
-         yf3D/jPjWAWlBgWiNhI9dDRYJnQy2N9OQKxoqlPJsqT1ifWmde2itesoeT6/hjBCAe0P
-         NixQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=to:subject:message-id:date:mime-version:from:dkim-signature;
-        bh=uVYkrplv8yiYdH4whqMjozVuJO+xb/AUBLi79qFAuvk=;
-        fh=cwK4rRt+/Js4c+3VEmbPJ1e8WzcGR27MpunX3j3EkDI=;
-        b=Oph2/G7n4EafuKZzI47+cQDdr9m+AByTyCahqOb9V8zAcsjiRJpgBg8cxQ6B3+QTyj
-         R60rEva5yXNPXHYDvZNa+YoichwQWxsUQ21RDB2mA4nkFAznNsIVO4O/e7oSsuV1KdFa
-         c/XGpcFP7bOax4lSvnJZpM5w4GzM2JCJLoRI+hj7F5kd/5CW2ghojFE+4uRvSB75nffq
-         Zb1UT4gA7GPbOkwvo5em6GD3k5JkctGnO/7cBvpt3g1m3/ASngkQw4xSVCTi6G76IcBL
-         bR87nM341jQ+DSVxDQEDW5SWSgqGUJH//4GAI6K9zAMgKKEjhgfHBVNEwzdhUpUcnx34
-         MSpg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=medios.digiscrypt.com; s=google; t=1797947949; x=1798552749; darn=vger.kernel.org;
-        h=content-type:to:subject:message-id:date:mime-version:from:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=uVYkrplv8yiYdH4whqMjozVuJO+xb/AUBLi79qFAuvk=;
-        b=ei+L1Y2WSoDhLHlyeBoV5cqcB/QmOfs4OGWZ3zuOIT8p8SmeQDcnGZqzcKlM5Aywji
-         HNAAddwhR5NRLyT9nFgnhb0JRPUQgnqi6lQ4ajjbR+PRO3bboptpi7LBcVfciVAUMCV/
-         GpjboO7XmU0A5tCNsHFpx6B08EqzLzB9OcYnnYeQMBtV9Ko+qIkrVWqvTmFmhxUztyB3
-         HIIFwwy9v3ufrXLBScTz83giaBiw38eOzKOeWK7ByPcdSfsXJ7axUfC3C+ckF+uFEzBt
-         HwJPSVJOLnHI5ERtxv3298ih34xrSE0ObC6Kbg1oYhSCnbBoH1zcOaqkEVkWPbd3Zr2t
-         ZoGw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797947949; x=1798552749;
-        h=content-type:to:subject:message-id:date:mime-version:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=uVYkrplv8yiYdH4whqMjozVuJO+xb/AUBLi79qFAuvk=;
-        b=EJQhv5B88UPNT+ClW5eSrsIR3TyJLeT4rZ+ZdS4LSjs37Niy5Jg7mvFxktXcDaNoiF
-         rQidfCaqgVQax3fnXEFko66nNw9/grKsF6M8tLfmY2uFwqpPWuukF2RMF0G3GifaHOp7
-         9KX0OvlFEt9EvBAJix1W4KLdmpXJQg8SZInKJ60hzlB+GvDz9Pzmf1OlyfpUhYPlPoN+
-         Mp5dUjWitnB1DB69ZpIX+jJXxhSt4nDe6dVHmV9kTm9fBauvDX+804LLbDYHRE0IGEth
-         J1OpTX76uPVCBJlEjlwmIfmPvApQHr9ww1rWJbcT7W1giMljRXxYqQizeHqVyoPQ7ecs
-         SOYw==
-X-Gm-Message-State: AB4q+uHJMxGYAH0aYxkr3dc+MmXaJZ/AF7/7az5IMdZI1E9NhvgRMqzt
-	p2t7LVvWw2+Ri8mLxngbgBawh+PCcdEAJFDsJCUWXaJMJrbHcAKHD5+7/sOvf0hRAVqnOBR7eYA
-	NxmStgxNbTNIzEilXa6kjh0aqJHA06L+uQUYFZJmwIogVkZRsAnWMNw==
-X-Gm-Gg: AZFdTZe9gCfMgMhSWyxUNAbKE+xMgJNEh/feaWHaEb8PTWxbZdTsS0L+h91M57uHm2B
-	HU/LZYXBkh+eQtNfPKZxcSKiwmd6u6Sh5c0PeXE+inf+6zk8mK8z7yahr8qQCDDCEiWYa3Irn80
-	pRfINa1hOP1McdZhaNrZHgsSE83r8qnrnNx/ke11ISlEWWXJExOdTPTxbdFD9kBl3r2aIEfH73v
-	p3AoSWtvHb8oSUK4urM21eDDJK4VPhqLKThrJ5gK2xGzVSg2JdFGmrbQQaFpsZ8mX/bFGQX299U
-	oYvkCqDl5L1e42q01AQmeqn3BcK/gBV2DC33wJWo/r5SniMEsCh9k1Jg72wqeAQtxnhhBbW3QZ1
-	q/aIfu1Rv0cOaM50VpX8+hZ8mk+glrIEipSER2AwpG/O6suyBWk06unA=
-X-Received: by 2002:a17:906:c141:b0:c52:55ed:709f with SMTP id
- a640c23a62f3a-c59ea5fd546mr146059666b.5.1797947948717; Tue, 22 Dec 2026
- 05:59:08 -0800 (PST)
-Received: from 796743478778 named unknown by gmailapi.google.com with
- HTTPREST; Tue, 22 Dec 2026 08:59:08 -0500
-From: ramsha <ramsha@medios.digiscrypt.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mQr9Wj4f
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4C2F71F000D9;
+	Tue, 22 Dec 2026 14:48:36 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797950916;
+	bh=gC+IwSzZIVse3qU3ku28MuAKOXlrm/ilwD5TfnPhjh8=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=mQr9Wj4fKWf8EimYo20s8SNNffwe6NNPbYgVXjwOHR9E9LaUyAok5UGmQdSGYE1/l
+	 k0+XcwKLn7uhWCwfbO6WP6DtYno8t4Vnwrp9ULc/UL4NH0ZIVQCGWpnPPoyViexRvG
+	 3AOaYBTKED4N8LsOXM8qlMNfUAyVmA2LYf8DswM4KEW8015X+sQXXEO9KcBwlPMSVR
+	 /fNXYeZpTdDg8MbsIGcnJ3NseWVBYHJaKP9UFVNd4C2QplIJPzK0+Nx6vztOTFlwcg
+	 WhF75mwCtBZGxSOIRtHySaolZ4/1ampT6+qiNKvI+ZF/pGNK0Ovl5wrSOOQDMnOH2T
+	 lt+U+fgRmNLyg==
+Date: Tue, 22 Dec 2026 15:48:33 +0100
+From: Alejandro Colomar <alx+linux-hardening@kernel.org>
+To: ramsha <ramsha@medios.digiscrypt.com>
+Cc: linux-hardening@vger.kernel.org
+Subject: Re: [PATCH] wifi: mwifiex: debugfs: bound multicast list in info read
+Message-ID: <ayqNBQfNnwu4DNnp@devuan>
+References: <CAHUbcTO6dWLADduEoAf_huGV8FZBPnqLYhfdFjGVZn54FDBRZw@mail.gmail.com>
 X-Mailing-List: linux-hardening@vger.kernel.org
 List-Id: <linux-hardening.vger.kernel.org>
 List-Post: <mailto:linux-hardening@vger.kernel.org>
@@ -102,90 +55,180 @@ List-Unsubscribe: <mailto:linux-hardening+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hardening+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 22 Dec 2026 08:59:08 -0500
-X-Gm-Features: Aa3M54oBwGzmRlj6fVZx6XwiAYvhjx4vCkT3lXV94NXeYpK1SeiGtGqhvZ3yCGw
-Message-ID: <CAHUbcTO6dWLADduEoAf_huGV8FZBPnqLYhfdFjGVZn54FDBRZw@mail.gmail.com>
-Subject: [PATCH] wifi: mwifiex: debugfs: bound multicast list in info read
-To: linux-hardening@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="l7n6kmkyciuehlfl"
+Content-Disposition: inline
+In-Reply-To: <CAHUbcTO6dWLADduEoAf_huGV8FZBPnqLYhfdFjGVZn54FDBRZw@mail.gmail.com>
 
-mwifiex_info_read() formats the "info" debugfs file into a single
-PAGE_SIZE buffer. For station-mode interfaces it appends one
-"multicast_address[N]="xx:xx:xx:xx:xx:xx"" line (41 to 43 bytes) for
-every address on the netdev multicast list, using plain sprintf() with
-no limit on the remaining space.
 
-The list is not bounded by the driver. MWIFIEX_MAX_MULTICAST_LIST_SIZE
-only limits what is sent to the firmware (seemwifiex_set_multicast_list()),
-not what the netdev holds, and local sockets joining multicast groups add
-entries to it. The fixed part of the output ahead of the list is roughly
-650 bytes, so a list of about 85 or more addresses runs past the end of
-the page when the file is read.
+--l7n6kmkyciuehlfl
+Content-Type: text/plain; protected-headers=v1; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+From: Alejandro Colomar <alx+linux-hardening@kernel.org>
+To: ramsha <ramsha@medios.digiscrypt.com>
+Cc: linux-hardening@vger.kernel.org
+Subject: Re: [PATCH] wifi: mwifiex: debugfs: bound multicast list in info read
+Message-ID: <ayqNBQfNnwu4DNnp@devuan>
+References: <CAHUbcTO6dWLADduEoAf_huGV8FZBPnqLYhfdFjGVZn54FDBRZw@mail.gmail.com>
+MIME-Version: 1.0
+In-Reply-To: <CAHUbcTO6dWLADduEoAf_huGV8FZBPnqLYhfdFjGVZn54FDBRZw@mail.gmail.com>
 
-Stop the loop with scnprintf() once the page is full. The statistics
-and tx queue state printed after the list are also written with
-unbounded sprintf(), so keep MWIFIEX_INFO_TAIL_SIZE (512) bytes free
-for them. Their worst case is about 411 bytes: eight counter lines of
-up to 43 bytes, the carrier line, and four tx queues. Four is
-IEEE80211_NUM_ACS, the queue count passed to alloc_netdev_mqs().
-Addresses beyond what fits are not printed. The multicast_count line
-above them still shows the full number.
+Hi ramsha,
 
-The file is under debugfs, which is root-only by default, so the reader
-must be privileged, although the list contents are influenced by
-unprivileged users.
+> Date: 2026-12-22 08:59:08-0500
+> From: ramsha <ramsha@medios.digiscrypt.com>
+>
+> mwifiex_info_read() formats the "info" debugfs file into a single
+> PAGE_SIZE buffer. For station-mode interfaces it appends one
+> "multicast_address[N]=3D"xx:xx:xx:xx:xx:xx"" line (41 to 43 bytes) for
+> every address on the netdev multicast list, using plain sprintf() with
+> no limit on the remaining space.
+>=20
+> The list is not bounded by the driver. MWIFIEX_MAX_MULTICAST_LIST_SIZE
+> only limits what is sent to the firmware (seemwifiex_set_multicast_list()=
+),
+> not what the netdev holds, and local sockets joining multicast groups add
+> entries to it. The fixed part of the output ahead of the list is roughly
+> 650 bytes, so a list of about 85 or more addresses runs past the end of
+> the page when the file is read.
+>=20
+> Stop the loop with scnprintf() once the page is full. The statistics
+> and tx queue state printed after the list are also written with
+> unbounded sprintf(), so keep MWIFIEX_INFO_TAIL_SIZE (512) bytes free
+> for them. Their worst case is about 411 bytes: eight counter lines of
+> up to 43 bytes, the carrier line, and four tx queues. Four is
+> IEEE80211_NUM_ACS, the queue count passed to alloc_netdev_mqs().
+> Addresses beyond what fits are not printed. The multicast_count line
+> above them still shows the full number.
+>=20
+> The file is under debugfs, which is root-only by default, so the reader
+> must be privileged, although the list contents are influenced by
+> unprivileged users.
+>=20
+> Tested: compiled drivers/net/wireless/marvell/mwifiex/debugfs.o with
+> W=3D1 (defconfig plus MWIFIEX=3Dm, CFG80211, DEBUG_FS), no warnings, and
+> checkpatch.pl --strict is clean. Not tested: the overflow was not
+> reproduced and the patch was not run, because no mwifiex hardware was
+> available.
+>=20
+> nxpwifi/debugfs.c has the same loop and is not changed here.
+>=20
+> Fixes: 5e6e3a92b9a4 ("wireless: mwifiex: initial commit for Marvell
+> mwifiex driver")
+>=20
+> Signed-off-by: Ramsha <ramsha@medios.digiscrypt.com>
+> ---
+>  drivers/net/wireless/marvell/mwifiex/debugfs.c | 17 ++++++++++++++---
+>  1 file changed, 14 insertions(+), 3 deletions(-)
+>=20
+> diff --git a/drivers/net/wireless/marvell/mwifiex/debugfs.c
+> b/drivers/net/wireless/marvell/mwifiex/debugfs.c
+> index 573768b6ad91..5914680bb858 100644
+> --- a/drivers/net/wireless/marvell/mwifiex/debugfs.c
+> +++ b/drivers/net/wireless/marvell/mwifiex/debugfs.c
+> @@ -28,6 +28,12 @@ static char *bss_modes[] =3D {
+>  	"P2P_DEVICE",
+>  };
+>=20
+> +/*
+> + * Space kept free in the 'info' page for the fixed-size statistics and
+> + * queue state printed after the multicast address list.
+> + */
+> +#define MWIFIEX_INFO_TAIL_SIZE	512
+> +
+>  /*
+>   * Proc info file read handler.
+>   *
+> @@ -111,9 +117,14 @@ mwifiex_info_read(struct file *file, char __user *ub=
+uf,
+>  		p +=3D sprintf(p, "region_code=3D\"0x%x\"\n",
+>  			     priv->adapter->region_code);
+>=20
+> -		netdev_for_each_mc_addr(ha, netdev)
+> -			p +=3D sprintf(p, "multicast_address[%d]=3D\"%pM\"\n",
+> -					i++, ha->addr);
+> +		netdev_for_each_mc_addr(ha, netdev) {
+> +			if (page + PAGE_SIZE - p <=3D MWIFIEX_INFO_TAIL_SIZE)
+> +				break;
+> +			p +=3D scnprintf(p, page + PAGE_SIZE - p -
+> +				       MWIFIEX_INFO_TAIL_SIZE,
 
-Tested: compiled drivers/net/wireless/marvell/mwifiex/debugfs.o with
-W=1 (defconfig plus MWIFIEX=m, CFG80211, DEBUG_FS), no warnings, and
-checkpatch.pl --strict is clean. Not tested: the overflow was not
-reproduced and the patch was not run, because no mwifiex hardware was
-available.
+This feels quite brittle.  How about using a pointer variable to mark
+the delimiter, which would simplify the arithmetic?
 
-nxpwifi/debugfs.c has the same loop and is not changed here.
+Also, the conditional break would be better after the scnprintf() call,
+avoiding unnecessarily finding the next iteration.
 
-Fixes: 5e6e3a92b9a4 ("wireless: mwifiex: initial commit for Marvell
-mwifiex driver")
+	diff --git i/drivers/net/wireless/marvell/mwifiex/debugfs.c w/drivers/net/=
+wireless/marvell/mwifiex/debugfs.c
+	index 573768b6ad91..22735293b7a6 100644
+	--- i/drivers/net/wireless/marvell/mwifiex/debugfs.c
+	+++ w/drivers/net/wireless/marvell/mwifiex/debugfs.c
+	@@ -101,6 +101,8 @@ mwifiex_info_read(struct file *file, char __user *ubuf,
+		p +=3D sprintf(p, "mac_address=3D\"%pM\"\n", netdev->dev_addr);
+	=20
+		if (GET_BSS_ROLE(priv) =3D=3D MWIFIEX_BSS_ROLE_STA) {
+	+               char *e;
+	+
+			p +=3D sprintf(p, "multicast_count=3D\"%d\"\n",
+				     netdev_mc_count(netdev));
+			p +=3D sprintf(p, "essid=3D\"%.*s\"\n", info.ssid.ssid_len,
+	@@ -111,9 +113,13 @@ mwifiex_info_read(struct file *file, char __user *ubu=
+f,
+			p +=3D sprintf(p, "region_code=3D\"0x%x\"\n",
+				     priv->adapter->region_code);
+	=20
+	-               netdev_for_each_mc_addr(ha, netdev)
+	-                       p +=3D sprintf(p, "multicast_address[%d]=3D\"%pM\"=
+\n",
+	+               e =3D page + PAGE_SIZE - MWIFIEX_INFO_TAIL_SIZE;
+	+               netdev_for_each_mc_addr(ha, netdev) {
+	+                       p +=3D scnprintf(p, e-p, "multicast_address[%d]=3D=
+\"%pM\"\n",
+						i++, ha->addr);
+	+                       if (p >=3D e)
+	+                               break;
+	+               }
+		}
+	=20
+		p +=3D sprintf(p, "num_tx_bytes =3D %lu\n", priv->stats.tx_bytes);
 
-Signed-off-by: Ramsha <ramsha@medios.digiscrypt.com>
----
- drivers/net/wireless/marvell/mwifiex/debugfs.c | 17 ++++++++++++++---
- 1 file changed, 14 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/net/wireless/marvell/mwifiex/debugfs.c
-b/drivers/net/wireless/marvell/mwifiex/debugfs.c
-index 573768b6ad91..5914680bb858 100644
---- a/drivers/net/wireless/marvell/mwifiex/debugfs.c
-+++ b/drivers/net/wireless/marvell/mwifiex/debugfs.c
-@@ -28,6 +28,12 @@ static char *bss_modes[] = {
- 	"P2P_DEVICE",
- };
+Have a lovely day!
+Alex
 
-+/*
-+ * Space kept free in the 'info' page for the fixed-size statistics and
-+ * queue state printed after the multicast address list.
-+ */
-+#define MWIFIEX_INFO_TAIL_SIZE	512
-+
- /*
-  * Proc info file read handler.
-  *
-@@ -111,9 +117,14 @@ mwifiex_info_read(struct file *file, char __user *ubuf,
- 		p += sprintf(p, "region_code=\"0x%x\"\n",
- 			     priv->adapter->region_code);
+> +				       "multicast_address[%d]=3D\"%pM\"\n",
+> +				       i++, ha->addr);
+> +		}
+>  	}
+>=20
+>  	p +=3D sprintf(p, "num_tx_bytes =3D %lu\n", priv->stats.tx_bytes);
+> --=20
+> 2.56.1
+>=20
 
--		netdev_for_each_mc_addr(ha, netdev)
--			p += sprintf(p, "multicast_address[%d]=\"%pM\"\n",
--					i++, ha->addr);
-+		netdev_for_each_mc_addr(ha, netdev) {
-+			if (page + PAGE_SIZE - p <= MWIFIEX_INFO_TAIL_SIZE)
-+				break;
-+			p += scnprintf(p, page + PAGE_SIZE - p -
-+				       MWIFIEX_INFO_TAIL_SIZE,
-+				       "multicast_address[%d]=\"%pM\"\n",
-+				       i++, ha->addr);
-+		}
- 	}
+--=20
+<https://www.alejandro-colomar.es>
 
- 	p += sprintf(p, "num_tx_bytes = %lu\n", priv->stats.tx_bytes);
--- 
-2.56.1
+--l7n6kmkyciuehlfl
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAABCgAdFiEES7Jt9u9GbmlWADAi64mZXMKQwqkFAmsqjboACgkQ64mZXMKQ
+wqmsaQ//aRm+mPWUZaBLjETF+7Rypmqs3QWyE3OS8pq3hMyYbdoEVr7P/6j+7XRm
+dtaD7jM3CZfBpr/7Re3BVdfeLB6Zpfv867lFFUXGexiwV41h0QgSbp6SM2lsmZ+D
+V2GfvJT9EE0gCLwvDi2pfx77l6sC8vvPLI0BnOR1qdXCAxHa7dOYinSEV7gV/Rom
+y4ard76j5WBhM7n0a+lBtCi8gr82bIk+LLo+azBKDi7jYoKe41ZJz8Tsj3KMICnu
+MCFmyMc/Mu2X4cO/uRvRIvKnY27JXetUyV0dqPHvCUaNZyamByXBNeSK8TzPPNz3
+ECYeIvdR1xHrJj/2gpDDea5y8tmscsmpL7dQjFqNVUNHJF7GbKJHq3EqH6WkXHo9
+xZeOxg+NXfZUPAwXrTX+XkO56C4z3WCkCgsxuB5x3GktPwutu3qlPxvZ0qA+AkzG
+8heNlq7ABznoSjDqAgksvngUKT7mVcDMt0rSh9TMr2JcBGDckD37nAKdVC8XWeId
+qsMBMVixZQS5FFRBXE2z4wEPXeTJzI60yMqQaMmXpn3Tpc5yPcIAnKnbQVMTIv9O
+EcwUioepVfoC8fOGxoRjdY9A/jp3J1ReWwJLhbLY+5TrSeLZVCwti2C6D4Ni6qLJ
+WE5pW3ZuclonvKFujRWkQgeLof+Du0fqCbFAR+eVcg5DzL5oKpI=
+=PxhU
+-----END PGP SIGNATURE-----
+
+--l7n6kmkyciuehlfl--
