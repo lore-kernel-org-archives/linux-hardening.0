@@ -1,100 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.50
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797893905;
-	b=duTzDRFjFLD+bh1Mtl7ankhc6UHNobyB7ZjP9FciDRlL/AiuUi7mwd56fQGHyvWoCBIB
-	 rJ9elm17cKYVBaK22DDVAXBantJU0BJWYJr3xdBB9qfdMgOYWb4qFnWCLQeGLYr9cWSD9
-	 lUj5Ry3Cq0Q4FgV/W6O1Yz6jnJJrxYe6xdlChpW5vGXBec+JjDFzOJkkrg6QITsjvS+zk
-	 HBSvYaRSvRlDRO9yDb2SG2m6EXA2b9LXY6o2IysReQlIJmD/M7h9/p9nh7fBKjP+mF3GB
-	 /sR20kqVFbF9OX27JIlBkHGWMjZeWtxWGD4Qb+bgFEDHf+56hIoPDeTjPG3tgeKqBeQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797893905;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.169
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797907867;
+	b=n/HKyIuoWYFbIou0LsudEVRlOhU+8EVwyQZBTR+RSBaRm+Z443RvdtwljpRRyeE0I283
+	 J3ut8YzrHw4MPX0rJMYuQe2PKcVWMiqYaHTmCGV1doRIIoyu1wtRMcPGBcYh4PYHemn9u
+	 KPtWkkjiSjxT75w7LM4iL+9RQ3ofLeXjD4oe17Ps4UYwizOOc7e9EzcLL1ILtfzRaPSFB
+	 9o6ONd5g78zeQg7Bljwz+MEKsfOgQFc+ZgPr711djUTrXq3zNABwUgpEZh1DNzvZqAutI
+	 w8DhDDUNxt1kyMzpT9A1ziwPgYEL6JtElRTZ822X5ouXmGZgmywt9hHSCxIe5+z0eYQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797907867;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=qfid4enDhIel2gf6kySZoI9KkA19B8fXkOZ0Wvvh0Zc=;
-	b=zLfPZgS2djv8aP+3D7r4oOKpu8ykB3C9LYzAPOlxvZtAnAOxlFw03foKb5N+WCzTms5M
-	 0PpNC6aFFwT47vqk8cTTSrYg2/Pwscd5St5XFr03nmHxyoZ6W6x4jJm+fpo+jHs0YUiNr
-	 /weDNEb6xNsNubJy7Cb2Zw4LAMskYa/9bGhsNHs6VAcKTVyDxMIW6jZtlbfDIluxVOcVa
-	 KaGEVO3GWk4flCw+kD7Esn/Jhqq3lyGRfXbWMg3nZp1ve8wEuRCe+y8t/4A/zWmNk3RQ+
-	 p7KZJnXoFbs89nS7++WstJtvk5yCDjv724AeYnsA7JRP2/bY++rgTd4zNT7tP8wiXvQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="E/rkevDx";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.50
-Received: from mail-dl1-f50.google.com (mail-dl1-f50.google.com [74.125.82.50])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=ApLuKsbplrjDnp0X5vxpmAPohRpQ5Iw1vsV9ImfQ6ls=;
+	b=3TJx2d4xp3cyGc4bWeAV0KkcwxjbtYBgQrjVEehsnGzMN5zJEaqKGWqeO9LriTG/tIDZ
+	 MkFuDhfsUaix8xO1ktD9nRMuZyiC3lmnY1hMDV5UsG4MYT3QsSFtgwEVwQOk3enTlko16
+	 d5UEZGGixSZUIpW+k8u3oRGgL+txFyAm1+gUC/Nhz8Xz9J4VN+g5CRNbfAMj6RTlSVUla
+	 Kc0RTIvN/I7D6ZOEtXUcXyAbq5n1qrCeNyUdo+DvQOgn9ZjlEBf93hRJ6Gzjl+VHPgYKg
+	 wYH+vclsq5St/hnIWbdpOHzYRX353H/BWiB6fcgIEDh8rhxBTR+hJ5vqKcXLSx/QmzA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vOQVK6PY;
+	arc=none smtp.remote-ip=209.85.210.169
+Received: from mail-pf1-f169.google.com (mail-pf1-f169.google.com [209.85.210.169])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99E29606A334
-	for <linux-hardening@vger.kernel.org>; Mon, 21 Dec 2026 22:58:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 99E29606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1168606A31A
+	for <linux-hardening@vger.kernel.org>; Tue, 22 Dec 2026 02:51:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C1168606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=E/rkevDx
-Received: by mail-dl1-f50.google.com with SMTP id a92af1059eb24-1c00498b961so341022c88.0
-        for <linux-hardening@vger.kernel.org>; Mon, 21 Dec 2026 14:58:24 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797893904; cv=none;
-        d=google.com; s=arc-20260327;
-        b=l1SqRO+IYPH5zNt2fBS6f6m8TZ6XiIYmPk2N0EGiU9un5RI/k3HqUnwOZwRsF4JPX0
-         JFdWRd8yyE0lMSthv51tttCHHRywG9ouUsWhqTWOVJd6opj2ORjgnC05Xtd+9aQkXzpb
-         CRbRNa2pwQQvkrjFQwJCXIih+JM4thk2nlspCWUu8Rv4qK7ppw7uoGWHi6P1Kh5knnTZ
-         XcA+MrXewcClrOW9demqQhSzcTdvG/oxqjnmHhV5yEwpFsNhgty7At88ODnlxb7FPJ3y
-         xw46EPooLcfMJyYF+5udqcDlNQXVqq1y9pfohs+IgeyujKqIF73gffYLCaIKD5aNe9S+
-         nw/A==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=qfid4enDhIel2gf6kySZoI9KkA19B8fXkOZ0Wvvh0Zc=;
-        fh=iZKZ2ELlxvulyYCywBRnuMD/e+N2UNo+bL6+6uSmtKM=;
-        b=eB+9+e1ucgSmlfW0BzPAC2wbHEB6Iok/6N3XFl9ZJwhivcute/aZsv/8lyh97jrJ3q
-         o5fhIjx+7/Ug5PyKpqNUss33sjHc3yZsxu6Ddxw55Fz2OcYJTl2WmT49KEJL1CXMKFtJ
-         +O7e5YU9hyTfCL/FtdUEUSWiQDqv82Sjl/VBiI7kJE8E//LHXb5hWoNzs5dxErbzfP/M
-         mQ1rYuOWSVaXReQHFJjteEJCp81XmQXJVOnTAJkeB7+ZNwuW1rh0eLQ0TSKsC0Fo09Ge
-         mMfAwuqwqa2fyVDwFuO3pUF9lP9DeWWoe5kApdJOUaHVumfYSRhfgRCAJYvcn4oFBI8n
-         d/Sw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vOQVK6PY
+Received: by mail-pf1-f169.google.com with SMTP id d2e1a72fcca58-8f2468a852dso167814b3a.3
+        for <linux-hardening@vger.kernel.org>; Mon, 21 Dec 2026 18:51:06 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797893904; x=1798498704; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+        d=gmail.com; s=20260707; t=1797907866; x=1798512666; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=qfid4enDhIel2gf6kySZoI9KkA19B8fXkOZ0Wvvh0Zc=;
-        b=E/rkevDxE8MikJMu0Hc3VB76hTQNS7cdUjemHvYw1GurNx7xyzGq0UoG1ZV4W/IF91
-         aUr5o+fU1VLoTredGGfaY4mCCK68Hwle3bc9bJjuIvESpl4RONbhEZ1/tzOB1KhG8my/
-         22H97aDpWp+y1LfxPKkLgj4cXFajk08lA0ZAOV7GwguBZJrVtuXRWmlo/D6T9yLp0DU9
-         RmNs9Tl/rmmDGFHWTVACOB/7zT4WJTQLw1qondzjnsK6iOum6VHXooqiNlOeL+oFC6xP
-         gdHLHZsg3DX2AzmrND27qldblLPpmnkshI940VXgZfZbHfmX3Ix36FVF6sqeusnC3YVX
-         8JAg==
+        bh=ApLuKsbplrjDnp0X5vxpmAPohRpQ5Iw1vsV9ImfQ6ls=;
+        b=vOQVK6PYUJlRuiz4E2w09E5WPQSitx1UBTh3X1cBo/jWhiCtYZ/snqh/Tfmt2Jg2HK
+         5pGBA7UDTnCvLBd3qlj0wYbzHzPSF54jFe8ZiFDAk9o+Yu9lZSMHYxTqIbDPeck6d5JU
+         lK1Clb2HFU2NcxotaFz8pdFnotpbbyYmY/28C3ytCcdR5iIoTvCyGFQMvYZCMmB9UwZA
+         MgbbRW3/bD165o6wQ87HYIrBs3R+NKtwRUE8gLvkJkRLezsYS1fO7KicQ3z2INjN3sl7
+         zNBLNmApj5P1mJM/5dMnwT2YUi4AykObMufe7M26Vo3hxjI38XVmOpnpWDAA4D/VpmRp
+         9vDg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797893904; x=1798498704;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=qfid4enDhIel2gf6kySZoI9KkA19B8fXkOZ0Wvvh0Zc=;
-        b=jcurBuCiZd1Z2iA69dClmYX1lKT0DWjhdEKuo2N0XGm9bh8i33lyRSSpq3Oy49Jgep
-         1etjZ+FoF8NWYRSVgqpMu4hT40rll0ZskvfUNDaKT9QxLE6acxp6oKp2RFaVYc5YOPkT
-         BOCYNvDOQPMxGf+RZIpT3iVF9a77HBx8bAlM97JuzAsSwgVeRJVHN2pLZQvvihLnYHgw
-         W1Zq6ZtSp7LkEuUq4n3EvdkchlHgNmZ627H+oXIfOzObKYj5ctyRS8YP/kTOzYGPgY5C
-         WTh8fiSXqhKVg8TXL1D+MSN70KYxLjBptsCiW0rUVGc9mDFbryDuE03sAklIVFE1Zag2
-         E5MA==
-X-Forwarded-Encrypted: i=1; AL+hErHGif5lwJxQA+66xoxXwFQa2RxGz/iNqgPdoXewif2BdDoXxDmWjQOsO67J+/cy9gUDPA0AohSw3jkCI9sKVNE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEFgGm+e5j1Lp/5JthFQjFFqXrcjcFouPPP16Bo7Q7BfuTGFQdL
-	OcolEaA7Pgvwq57AWDpfCdKQQdX/gHxQyEuwK7v3jfcgbHD2Ol1sE0Wyfv/VKELd1UwB5dqwjY6
-	13Zisl5L2ml6qkaXIW11HSDxQIUE7d6Sw/Waepx1R
-X-Gm-Gg: AZFdTZcVRPBoIpR1Yymq5nEH32pdFEuFkWmXzHv6C0OdtDYv/TSZd4kX7eYPQNnBW4O
-	nMhJG4tNLgxQ3qlwDNzdB0UlE+wrVbRGyOKta7+RQSevwcx2BdAJa5EknDHy+R2hkqlKOWn+t1m
-	UH2//wnauPr4NdIpmJSXzeUOfz3+HKxUReKTzIDgLSx4SDpcj4MRje3WLJoV+tF5jbezmJBPqgh
-	bfRZ3vrco7L6ufDX+gs/PpK1CNuH4NGGWU4K1NeMJV+c7N/FpVYnP1ASuQibkmorhAbQzo6ch8X
-	T0cpGYclkTWL7Ok8zZPfOvIy/spuMZBXpfG8hi3kjb4kgqLAxq1bRjlAxA2ZHmJPMIk8lh+h/yE
-	vC8ZYjJ8q60jm88L7xo6EnsVNXLEbyj5CGv6Np0iV8VkvdVV2S+K+xqC1LEryWbCBU0vh5TkCNj
-	6BR4TYWQN8ihc4
-X-Received: by 2002:a05:701a:8147:20b0:1b5:a9e0:7f with SMTP id
- a92af1059eb24-1c9b741404amr74694c88.6.1797893902756; Mon, 21 Dec 2026
- 14:58:22 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797907866; x=1798512666;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=ApLuKsbplrjDnp0X5vxpmAPohRpQ5Iw1vsV9ImfQ6ls=;
+        b=yCzUIPWxYD8lqXUPGl9oRbM0hNq7Gguf92norslaatutSceWSuYvHqak6uHTd+pSC4
+         fP/wSPaugkUDS4iL0OyUGS3FKJJTbnE1yW5uGbMWypLVKIT93wlfJrc4dcCAjetyFN+v
+         uizN+mtJDQ6CvYv37fh113HicNOz/qbPaUc+zxY/hBY0Pdgr3LfUqYkw7Lmk6u5AiaY6
+         E86f715X2xJjS0mtFz8wU9yYODm1kEKZ7JOv1gxGI4XSiNj1NoINnI7yvPhpLRcCPye0
+         Tj1UkosQ7xBH3TUMosmeDStzqkepU+SZzZP4WsJ819Ibl0DTfgYJLzjqXt+aoPqIyNIk
+         8zjg==
+X-Forwarded-Encrypted: i=1; AL+hErHBOylpVhX1GTzCmNrCFWGiK2e3X1ayOoNe+WpvpEakHyPEZlzRC6mjQjenMts+RxYkDwTwv8DMgpBOKrZW5Ks=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFkw2YZYGXloFqYA72YZDGpTltoudULJerZWY1CTJ+UF06Ti/aL
+	7CCQh+Hqw1wUykDXoi+8pWftDanb5kHbqM192IzeAiBBWnewPMHyQWSn
+X-Gm-Gg: AZFdTZfxpLOQhyrYSIb2A3SmQWF5o4ZRhSTn6WdgN7/Tg+aDt8sptt96qtfAPyZfDuY
+	RVMPSC6ARUesgY17U5zI/beWP1Wys9xIlc7Y0v/6ix7lYZKQtoKvqTe3KE6H5V2Quf65JI01zKi
+	Opt1vKiGWt7GrDJxWnOUp7d1bIRrY9jToGfBpJhYNk5n4pc1hH4yV/IZf6eURuv4WgaEhDHXPH4
+	mfvb/1i22SKY28MfdaUcdFN8s4b69cEhsgIU2YAc1KxEa6E8h+PBVAsMjbwXSS24D9hLafT2mDK
+	IyzzaeyFecfpRFDHnN6SR9SVN44dGLk2uHytgxoCbKr0OgltpFMWtQr4/DKCOKRdmhsGm0KOiYi
+	yrphSno0ASsW7HR2u5ns0OKyrdXJG6Vw7inofWQqNCG5WapyqszxB1EIKreaCkwH5Uumt/hFBWR
+	kDzVIuvtgVecawjjAfxLwsuHNzqhoJkxICMgKcf1zZ1Ch3fEMYietjG7hKXZIICJbALFhRueBEP
+	Dddyh/IwJTW9hLOoJUQ6SSw8mCuaaI+rnlHVRGOxIaifn4ydfg0P8dgMAYE2sM9qbQbfuOyk2bc
+	9dU2WOS9FvSyY80RjLmqTXCqXHFeyoJQ9K5XXYzwG0wRyhreYucValNOL8LObu79I8SQj4UtWCd
+	yFZzkp6A=
+X-Received: by 2002:a05:6a00:2e13:b0:8f2:40d8:aff8 with SMTP id d2e1a72fcca58-8f274dafdf9mr563136b3a.12.1797907865967;
+        Mon, 21 Dec 2026 18:51:05 -0800 (PST)
+Received: from HFGF46V04Q.bytedance.net ([203.208.189.14])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24626d04dsm7006605b3a.37.2026.12.21.18.51.00
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Mon, 21 Dec 2026 18:51:05 -0800 (PST)
+From: Lian Wang <lianux.mm@gmail.com>
+To: linux-mm@kvack.org
+Cc: linux-kernel@vger.kernel.org,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Chris Li <chrisl@kernel.org>,
+	Nhat Pham <nphamcs@gmail.com>,
+	Baoquan He <baoquan.he@linux.dev>,
+	Barry Song <baohua@kernel.org>,
+	Youngjun Park <youngjun.park@lge.com>,
+	Kairui Song <kasong@tencent.com>,
+	Jihan LIN <linjh22s@gmail.com>,
+	Kunwu Chan <kunwu.chan@linux.dev>,
+	Kees Cook <kees@kernel.org>,
+	"Gustavo A. R. Silva" <gustavoars@kernel.org>,
+	Thomas Gleixner <tglx@kernel.org>,
+	linux-hardening@vger.kernel.org
+Subject: [PATCH v6 00/15] mm/swap: introduce a priority queue for swap device allocation
+Date: Tue, 22 Dec 2026 10:50:40 +0800
+Message-ID: <20261222102026.16f384397572-1-lianux.mm@gmail.com>
 X-Mailing-List: linux-hardening@vger.kernel.org
 List-Id: <linux-hardening.vger.kernel.org>
 List-Post: <mailto:linux-hardening@vger.kernel.org>
@@ -104,326 +107,186 @@ List-Unsubscribe: <mailto:linux-hardening+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hardening+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261219013417.3965790-1-kees@kernel.org>
-In-Reply-To: <20261219013417.3965790-1-kees@kernel.org>
-From: Marco Elver <elver@google.com>
-Date: Mon, 21 Dec 2026 23:57:43 +0100
-X-Gm-Features: Aa3M54q-IuphTQfJbnkMqhu8UH0ik8ueq7FXpPGvxoMowp8-WY6J9SWNnvvqeGQ
-Message-ID: <CANpmjNOcS=omd6WqhFJBMyWQ9qLP-EEGY5NogQmPwFw9RgVoaw@mail.gmail.com>
-Subject: Re: [PATCH v2] ubsan: Allow individual sanitizers to trap
-To: Kees Cook <kees@kernel.org>
-Cc: Nathan Chancellor <nathan@kernel.org>, Catalin Marinas <catalin.marinas@arm.com>, 
-	Will Deacon <will@kernel.org>, Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, 
-	Borislav Petkov <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org, 
-	Arnd Bergmann <arnd@arndb.de>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
-	Andrew Morton <akpm@linux-foundation.org>, Nicolas Schier <nsc@kernel.org>, 
-	Justin Stitt <justinstitt@google.com>, llvm@lists.linux.dev, 
-	linux-hardening@vger.kernel.org, Mark Rutland <mark.rutland@arm.com>, 
-	"H. Peter Anvin" <hpa@zytor.com>, Andrey Konovalov <andreyknvl@gmail.com>, 
-	Andrey Ryabinin <ryabinin.a.a@gmail.com>, linux-arm-kernel@lists.infradead.org, 
-	linux-kernel@vger.kernel.org, kasan-dev@googlegroups.com, 
-	linux-kbuild@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Sat, 19 Dec 2026 at 05:56, Kees Cook <kees@kernel.org> wrote:
->
-> Enabling sanitizers for a given workload tends to be a progressive
-> effort across each kind of misbehavior, and have different coverage
-> properties. In particular, I'd like to have bounds checks trap without
-> losing the warnings about shifts, but the only choices are to trap on
-> shifts too, or not to enforce neither.
->
-> Add UBSAN_BOUNDS_TRAP, UBSAN_SHIFT_TRAP, UBSAN_DIV_ZERO_TRAP,
-> UBSAN_BOOL_TRAP, and UBSAN_ENUM_TRAP, which each make one sanitizer trap
-> while the others keep warning:
->
->         # CONFIG_UBSAN_TRAP is not set
->         CONFIG_UBSAN_BOUNDS=y
->         CONFIG_UBSAN_BOUNDS_TRAP=y
->         CONFIG_UBSAN_SHIFT=y
->
-> UBSAN_TRAP=y still means that everything traps, and hides the new
-> options, as WERROR hides DRM_WERROR. Like UBSAN_TRAP, they are
-> unavailable with COMPILE_TEST, so allmodconfig is built as before. They
-> need -fsanitize-trap=, which means Clang, or GCC 13 or later.
->
-> The other sanitizers get no such option: UBSAN_UNREACHABLE already
-> panics, UBSAN_ALIGNMENT is deliberately kept from trapping, and
-> UBSAN_INTEGER_WRAP is still marked BROKEN.
->
-> Have the new options and UBSAN_TRAP select a hidden UBSAN_ANY_TRAP,
-> which enables the decoding of Clang's traps on x86 and arm64. Enable the
-> trap-only UBSAN_LOCAL_BOUNDS with UBSAN_BOUNDS_TRAP too, teach LKDTM
-> about that option, and keep debug.config from trapping.
->
-> Tested in QEMU on x86_64 and arm64, with Clang 23 and GCC 16, using
-> lib/test_ubsan.c, LKDTM's ARRAY_BOUNDS, FAM_BOUNDS, and PTR_BOUNDS, and
-> a module that trips one sanitizer at a time. Each option makes only its
-> own sanitizer trap. (Only Clang emitted an enum check, and
-> UBSAN_DIV_ZERO needs GCC.) With UBSAN_TRAP=y, vmlinux is unchanged apart
-> from LKDTM.
->
-> Written with an LLM's help.
->
-> Suggested-by: Nathan Chancellor <nathan@kernel.org>
-> Link: https://lore.kernel.org/all/20261219000602.GB1622007@ax162/
-> Signed-off-by: Kees Cook <kees@kernel.org>
-> ---
-> v2:
-> - Give each sanitizer an option to trap, instead of one to warn despite
->   UBSAN_TRAP (Nathan Chancellor)
-> - Say who wants this (me), and why :)
-> v1: https://lore.kernel.org/all/20261217110524.2799846-1-kees@kernel.org/
->
->  arch/arm64/kernel/debug-monitors.c |  2 +-
->  arch/arm64/kernel/traps.c          |  2 +-
->  arch/x86/kernel/traps.c            |  2 +-
->  drivers/misc/lkdtm/bugs.c          | 24 ++++++-----
->  include/linux/ubsan.h              |  2 +-
->  kernel/configs/debug.config        |  4 ++
->  lib/Kconfig.ubsan                  | 67 +++++++++++++++++++++++++++++-
->  lib/ubsan.c                        |  2 +-
->  scripts/Makefile.ubsan             |  7 ++++
->  9 files changed, 95 insertions(+), 17 deletions(-)
->
-> diff --git a/arch/arm64/kernel/debug-monitors.c b/arch/arm64/kernel/debug-monitors.c
-> index e271fbac5f827..e6fe7ee6645ed 100644
-> --- a/arch/arm64/kernel/debug-monitors.c
-> +++ b/arch/arm64/kernel/debug-monitors.c
-> @@ -219,7 +219,7 @@ static int call_el1_break_hook(struct pt_regs *regs, unsigned long esr)
->                 (esr_brk_comment(esr) & ~KASAN_BRK_MASK) == KASAN_BRK_IMM)
->                 return kasan_brk_handler(regs, esr);
->
-> -       if (IS_ENABLED(CONFIG_UBSAN_TRAP) && esr_is_ubsan_brk(esr))
-> +       if (IS_ENABLED(CONFIG_UBSAN_ANY_TRAP) && esr_is_ubsan_brk(esr))
->                 return ubsan_brk_handler(regs, esr);
->
->         if (IS_ENABLED(CONFIG_KGDB)) {
-> diff --git a/arch/arm64/kernel/traps.c b/arch/arm64/kernel/traps.c
-> index d6391ab20db38..05519f75606ee 100644
-> --- a/arch/arm64/kernel/traps.c
-> +++ b/arch/arm64/kernel/traps.c
-> @@ -1096,7 +1096,7 @@ int kasan_brk_handler(struct pt_regs *regs, unsigned long esr)
->  }
->  #endif
->
-> -#ifdef CONFIG_UBSAN_TRAP
-> +#ifdef CONFIG_UBSAN_ANY_TRAP
->  int ubsan_brk_handler(struct pt_regs *regs, unsigned long esr)
->  {
->         die(report_ubsan_failure(esr & UBSAN_BRK_MASK), regs, esr);
-> diff --git a/arch/x86/kernel/traps.c b/arch/x86/kernel/traps.c
-> index 30aa8369957e9..c25e04b71bcba 100644
-> --- a/arch/x86/kernel/traps.c
-> +++ b/arch/x86/kernel/traps.c
-> @@ -448,7 +448,7 @@ noinstr bool handle_bug(struct pt_regs *regs)
->                 break;
->
->         case BUG_UD1_UBSAN:
-> -               if (IS_ENABLED(CONFIG_UBSAN_TRAP)) {
-> +               if (IS_ENABLED(CONFIG_UBSAN_ANY_TRAP)) {
->                         pr_crit("%s at %pS\n",
->                                 report_ubsan_failure(ud_imm),
->                                 (void *)regs->ip);
-> diff --git a/drivers/misc/lkdtm/bugs.c b/drivers/misc/lkdtm/bugs.c
-> index 7c799fef89a89..fc0d162dda1f8 100644
-> --- a/drivers/misc/lkdtm/bugs.c
-> +++ b/drivers/misc/lkdtm/bugs.c
-> @@ -414,6 +414,17 @@ static void lkdtm_OVERFLOW_UNSIGNED(void)
->         ignored = value;
->  }
->
-> +static void pr_expected_bounds_config(void)
-> +{
-> +       if (!IS_ENABLED(CONFIG_UBSAN_BOUNDS))
-> +               pr_expected_config(CONFIG_UBSAN_BOUNDS);
-> +       else if (IS_ENABLED(CONFIG_UBSAN_TRAP) ||
-> +                !IS_ENABLED(CONFIG_CC_HAS_SANITIZE_TRAP))
-> +               pr_expected_config(CONFIG_UBSAN_TRAP);
-> +       else
-> +               pr_expected_config(CONFIG_UBSAN_BOUNDS_TRAP);
-> +}
-> +
->  /* Intentionally using unannotated flex array definition. */
->  struct array_bounds_flex_array {
->         int one;
-> @@ -460,10 +471,7 @@ static void lkdtm_ARRAY_BOUNDS(void)
->         kfree(not_checked);
->         kfree(checked);
->         pr_err("FAIL: survived array bounds overflow!\n");
-> -       if (IS_ENABLED(CONFIG_UBSAN_BOUNDS))
-> -               pr_expected_config(CONFIG_UBSAN_TRAP);
-> -       else
-> -               pr_expected_config(CONFIG_UBSAN_BOUNDS);
-> +       pr_expected_bounds_config();
->  }
->
->  struct lkdtm_cb_fam {
-> @@ -502,10 +510,8 @@ static void lkdtm_FAM_BOUNDS(void)
->         if (!IS_ENABLED(CONFIG_CC_HAS_COUNTED_BY))
->                 pr_warn("This is expected since this %s was built with a compiler that does not support __counted_by\n",
->                         lkdtm_kernel_info);
-> -       else if (IS_ENABLED(CONFIG_UBSAN_BOUNDS))
-> -               pr_expected_config(CONFIG_UBSAN_TRAP);
->         else
-> -               pr_expected_config(CONFIG_UBSAN_BOUNDS);
-> +               pr_expected_bounds_config();
->  }
->
->  struct lkdtm_extra {
-> @@ -577,10 +583,8 @@ static void lkdtm_PTR_BOUNDS(void)
->         if (!IS_ENABLED(CONFIG_CC_HAS_COUNTED_BY_PTR))
->                 pr_warn("This is expected since this %s was built with a compiler that does not support __counted_by_ptr\n",
->                         lkdtm_kernel_info);
-> -       else if (IS_ENABLED(CONFIG_UBSAN_BOUNDS))
-> -               pr_expected_config(CONFIG_UBSAN_TRAP);
->         else
-> -               pr_expected_config(CONFIG_UBSAN_BOUNDS);
-> +               pr_expected_bounds_config();
->  }
->
->  static void lkdtm_CORRUPT_LIST_ADD(void)
-> diff --git a/include/linux/ubsan.h b/include/linux/ubsan.h
-> index 3ab8d38aedb8d..e0c787b226930 100644
-> --- a/include/linux/ubsan.h
-> +++ b/include/linux/ubsan.h
-> @@ -2,7 +2,7 @@
->  #ifndef _LINUX_UBSAN_H
->  #define _LINUX_UBSAN_H
->
-> -#if defined(CONFIG_UBSAN_TRAP) || defined(CONFIG_UBSAN_KVM_EL2)
-> +#if defined(CONFIG_UBSAN_ANY_TRAP) || defined(CONFIG_UBSAN_KVM_EL2)
->  const char *report_ubsan_failure(u32 check_type);
->  #else
->  static inline const char *report_ubsan_failure(u32 check_type)
-> diff --git a/kernel/configs/debug.config b/kernel/configs/debug.config
-> index ac878669c1936..7ec68d2cfefed 100644
-> --- a/kernel/configs/debug.config
-> +++ b/kernel/configs/debug.config
-> @@ -27,7 +27,11 @@ CONFIG_SECTION_MISMATCH_WARN_ONLY=y
->  # Generic Kernel Debugging Instruments
->  #
->  # CONFIG_UBSAN_ALIGNMENT is not set
-> +# CONFIG_UBSAN_BOOL_TRAP is not set
-> +# CONFIG_UBSAN_BOUNDS_TRAP is not set
->  # CONFIG_UBSAN_DIV_ZERO is not set
-> +# CONFIG_UBSAN_ENUM_TRAP is not set
-> +# CONFIG_UBSAN_SHIFT_TRAP is not set
->  # CONFIG_UBSAN_TRAP is not set
->  CONFIG_DEBUG_FS=y
->  CONFIG_DEBUG_FS_ALLOW_ALL=y
-> diff --git a/lib/Kconfig.ubsan b/lib/Kconfig.ubsan
-> index 1ecaae7064d2a..d20084927943e 100644
-> --- a/lib/Kconfig.ubsan
-> +++ b/lib/Kconfig.ubsan
-> @@ -13,9 +13,16 @@ menuconfig UBSAN
->
->  if UBSAN
->
-> +config UBSAN_ANY_TRAP
-> +       bool
-> +       help
-> +         Selected by UBSAN_TRAP and by the options that make a single
-> +         Sanitizer trap, to build the code that reports which one failed.
-> +
->  config UBSAN_TRAP
->         bool "Abort on Sanitizer warnings (smaller kernel but less verbose)"
->         depends on !COMPILE_TEST
-> +       select UBSAN_ANY_TRAP
->         help
->           Building kernels with Sanitizer features enabled tends to grow
->           the kernel size by around 5%, due to adding all the debugging
-> @@ -35,6 +42,16 @@ config UBSAN_TRAP
->           out the details of a UBSAN violation. It makes the kernel log
->           output less useful for bug reports.
->
-> +         This option makes every enabled Sanitizer trap. To have only some
-> +         of them trap, say N here and enable their own options, such as
-> +         UBSAN_BOUNDS_TRAP. Those need Clang, or GCC 13 or later.
-> +
-> +config CC_HAS_SANITIZE_TRAP
-> +       def_bool $(cc-option,-fsanitize-trap=undefined)
-> +       help
-> +         The -fsanitize-trap= option chooses which Sanitizers trap. GCC
-> +         before version 13 can only make all of them trap, or none.
-> +
->  config CC_HAS_UBSAN_BOUNDS_STRICT
->         def_bool $(cc-option,-fsanitize=bounds-strict)
->         help
-> @@ -78,13 +95,14 @@ config UBSAN_ARRAY_BOUNDS
->           the correct options in Makefile.ubsan.
->
->  config UBSAN_LOCAL_BOUNDS
-> -       def_bool UBSAN_ARRAY_BOUNDS && UBSAN_TRAP
-> +       def_bool UBSAN_ARRAY_BOUNDS && (UBSAN_TRAP || UBSAN_BOUNDS_TRAP)
->         help
->           This option enables Clang's -fsanitize=local-bounds which traps
->           when an access through a pointer that is derived from an object
->           of a statically-known size, where an added offset (which may not
->           be known statically) is out-of-bounds. Since this option is
-> -         trap-only, it depends on CONFIG_UBSAN_TRAP.
-> +         trap-only, it depends on CONFIG_UBSAN_TRAP or
-> +         CONFIG_UBSAN_BOUNDS_TRAP.
->
->  config UBSAN_SHIFT
->         bool "Perform checking for bit-shift overflows"
-> @@ -160,6 +178,51 @@ config UBSAN_ALIGNMENT
->           Enabling this option on architectures that support unaligned
->           accesses may produce a lot of false positives.
->
-> +if CC_HAS_SANITIZE_TRAP && !UBSAN_TRAP && !COMPILE_TEST
-> +
-> +config UBSAN_BOUNDS_TRAP
-> +       bool "Abort on out of bounds array indexes"
-> +       depends on UBSAN_BOUNDS
-> +       select UBSAN_ANY_TRAP
-> +       help
-> +         Trap on an out of bounds array index, instead of warning and then
-> +         performing the access. With Clang, this also enables
-> +         UBSAN_LOCAL_BOUNDS. See UBSAN_TRAP for the trade-offs.
-> +
-> +config UBSAN_SHIFT_TRAP
-> +       bool "Abort on bit-shift overflows"
-> +       depends on UBSAN_SHIFT
-> +       select UBSAN_ANY_TRAP
-> +       help
-> +         Trap on a bit-shift overflow, instead of warning. See UBSAN_TRAP
-> +         for the trade-offs.
-> +
-> +config UBSAN_DIV_ZERO_TRAP
-> +       bool "Abort on integer divide-by-zero"
-> +       depends on UBSAN_DIV_ZERO
-> +       select UBSAN_ANY_TRAP
-> +       help
-> +         Trap on an integer division by zero, instead of warning. See
-> +         UBSAN_TRAP for the trade-offs.
-> +
-> +config UBSAN_BOOL_TRAP
-> +       bool "Abort on non-boolean values used as boolean"
-> +       depends on UBSAN_BOOL
-> +       select UBSAN_ANY_TRAP
-> +       help
-> +         Trap on loading a boolean that is neither 0 nor 1, instead of
-> +         warning. See UBSAN_TRAP for the trade-offs.
-> +
-> +config UBSAN_ENUM_TRAP
-> +       bool "Abort on out of bounds enum values"
-> +       depends on UBSAN_ENUM
-> +       select UBSAN_ANY_TRAP
-> +       help
-> +         Trap on loading a value outside the range of its enum, instead of
-> +         warning. See UBSAN_TRAP for the trade-offs.
+Hi all,
 
-Is selecting all of these equivalent to UBSAN_TRAP? It should be.
+Happy holidays! I don't want to interrupt anyone's break, so please
+feel free to set this aside until you're back. It looks like a few
+people could use these patches now, so I spent part of my own break
+preparing, testing and posting this revision.
 
-But now that means we have 2 ways of getting there: selecting all
-these options, or selecting UBSAN_TRAP. If it wasn't for
-CC_HAS_SANITIZE_TRAP, a more natural way would have been to make
-UBSAN_TRAP select UBSAN_*_TRAP. But on the other hand having the
-single compiler option is better if just UBSAN_TRAP is selected,
-rather than several of them.
+This is v6 of Kairui Song's swap priority queue series.
 
-The current approach is reasonable if we can live with the above
-redundancy for users:
+Special thanks to Chris Li for helping bring the series down from
+19 patches in v5 [1] to 15. After reviewing v5 [2], Chris replaced
+the per-priority rings with a flat array and a one-word availability
+mask. This lets patch 11 handle traversal and rotation directly,
+eliminating the need for four separate follow-ups (v5 16-19).
 
-Reviewed-by: Marco Elver <elver@google.com>
+Today the swap allocator can reuse a cached per-CPU cluster before
+checking device priorities. When selecting a device, CPUs rotate a
+shared priority list under swap_avail_lock.
+
+This series selects the device first, then looks for slots on it.
+Each CPU tracks its own position and page budget within each group
+of equal-priority devices. This takes the shared list rotation out
+of the allocation path. Swap priorities, memcg accounting and limits
+are unchanged. There is no new userspace interface.
+
+The array holds devices in priority order. Under the swapon_rwsem
+read lock, the allocator takes a local copy of the availability mask.
+The first set bit identifies the highest priority with a candidate.
+Each attempt clears one bit in the local copy. For a large folio,
+retries stay at that priority so the caller can split the folio
+before trying a lower priority.
+
+This series applies on top of mm-new at 14b95caa9960 with the
+off-list fix [3] applied first. I sent that fix separately because
+the existing plist allocator also needs it.
+
+Changes since v5
+----------------
+
+- Kept the swap header and hibernation cleanups (01-02). Split the
+  enable and disable helper extraction from the change that narrows
+  the scope of si->lock (03-04). Kept the common swapoff cleanup path.
+
+- Simplified the iterator and distinguished all descriptors from
+  writable devices (05). Clarified when readers take swapon_rwsem
+  (06) and how swapon publishes swap_file, restores the reference
+  and enables writes under one write lock (07).
+
+- Preserved the original order when a device fills up (08). Mark it
+  unavailable before checking whether to schedule reclaim. Retained
+  per-device cluster selection (09) and the restriction on direct
+  reclaim when allocating cluster metadata (10).
+
+- In the flat queue (11), dev_group[] maps an index in devs[] to its
+  priority group and group_start[] gives the group boundaries. The
+  availability mask replaces the tagged pointers.
+  Rotation uses fixed per-CPU storage and skips groups with only one
+  remaining candidate. A rebuild assigns starting offsets in the order
+  CPUs appear in for_each_possible_cpu().
+
+- Dropped v5 patch 14 to keep swap_active_head for queue rebuilds
+  and swap throttling.
+  A failed swapoff rebuilds the indices before restoring SWP_WRITEOK.
+  Throttling uses a read trylock. Removed the available list and
+  plist_requeue(), but kept swap_avail_lock to serialize updates to
+  device state and the corresponding queue bit. Renamed the off-list
+  bit to SWAP_USAGE_UNAVAIL_BIT to cover full and disabled devices
+  (11-13).
+
+- Split the single-cluster discard helper from the policy change
+  (14-15) as Chris suggested [4]. After an order-0 allocation fails,
+  the allocator scans the array for pending discards, takes a device
+  reference and drops the read lock before I/O. It retries allocation
+  after each cluster returned, with a limit of one such cluster per
+  swap type for that folio.
+
+Testing:
+
+I ran Kairui's benchmarks [5] on one x86-64 host, one 64-vCPU KVM
+guest at a time. The table compares the 7.4-rc6 base (14b95caa9960)
+with the same kernel plus the off-list fix [3] and all 15 patches
+in v6.
+
+For kbuild, I built the same source (4dbe24720eb3) with
+x86_64_defconfig, make -j96 and eight 8-GiB ZRAM devices. Each build
+used a fresh output directory. The BRD test used twelve 8-GiB RAM
+disks, a 24-GiB memcg limit and one invocation per kernel.
+
+  usemem --init-time -O -y -x -n 32 1536M
+
+Times are in seconds (means for kbuild).
+
+  Workload        Runs/kernel   SYS: Before -> After      Wall: Before -> After
+  kbuild, 2 GiB        12       8131.20 -> 8000.58        242.19 -> 240.39
+  kbuild, 3 GiB        12       3972.04 -> 3946.02        167.22 -> 166.93
+  12-BRD                1         67.53 ->   59.39          4.54 ->   4.41
+
+With the full series, kbuild used 1.61% and 0.65% less system CPU
+time at 2 GiB and 3 GiB, respectively. Elapsed time fell by 0.75%
+and 0.17%. BRD throughput (48 GiB mapped divided by elapsed time)
+rose from 10815 to 11139 MiB/s (+2.99%).
+
+Effect of the swap queue (patch 11)
+-----------------------------------
+
+I also tested two intermediate kernels against the same base.
+Both include the off-list fix [3] and patches 01-10. Patch 09 moves
+the per-CPU cluster cache back to each device, so the allocator
+must select a device before it can reuse a cached cluster. The
+second kernel adds only patch 11, which replaces shared plist
+rotation with per-CPU rotation.
+
+  kbuild, 2 GiB (mean system CPU time, 12 builds)
+    Before:          8131.20 s  (global per-CPU cluster cache)
+    After patch 10:  8713.76 s  (shared plist)
+    After patch 11:  8083.86 s  (swap queue)
+
+  kbuild, 3 GiB (mean system CPU time, 12 builds)
+    Before:          3972.04 s
+    After patch 10:  4362.86 s
+    After patch 11:  3969.00 s
+
+  12-BRD (one run per kernel)
+    Before:         10815.42 MiB/s
+    After patch 10: 11452.47 MiB/s
+    After patch 11: 12206.19 MiB/s
+
+I used one boot per kernel for each benchmark. BRD throughput was
+6.58% higher after patch 11 than after patch 10.
+
+With per-device cluster caches, patch 11 reduced kbuild system CPU
+time by 7.23% at 2 GiB and 9.03% at 3 GiB compared with patches
+01-10. This brought system CPU time back to within 1% of the original
+baseline at both limits, while still letting the allocator select
+a device before looking up a cluster.
+
+Thanks to Kairui Song and Kunwu Chan for their feedback, and to
+Youngjun Park and Baoquan He for their work on per-device cluster caches.
+
+Best regards,
+Lian Wang
+
+[1] https://lore.kernel.org/all/cover.1795439990.git.lianux.mm@gmail.com/
+[2] https://lore.kernel.org/all/CACePvbUV+EDwwmjeER3AHrr=CgdFiGd-hRyqNqKr-MUp4VR5Uw@mail.gmail.com/
+[3] https://lore.kernel.org/all/20261220142710.2727-1-lianux.mm@gmail.com/
+[4] https://lore.kernel.org/all/CACePvbWxj51BCy2-JVDQwqsZtBxNzUVkRHOu1NdzR+VXntWUUw@mail.gmail.com/
+[5] https://lore.kernel.org/all/20260714-swap-pcp-priq-v1-0-de9b164ed419@tencent.com/
+
+---
+
+Kairui Song (11):
+  mm/swap: remove unused parameter for reading swap header
+  mm/swap: clean up hibernation error handling
+  mm/swap: extract swap_device_enable() and swap_device_disable()
+  mm/swap: clean up and document swap device availability flag locking
+  mm/swap: introduce swap device iteration helper
+  mm/swap: change the swapon lock into a percpu rwsem
+  mm/swap: serialize swap publication before removing swapon mutex
+  mm/swap: consolidate swap inuse accounting helpers
+  mm/swap: remove available list
+  lib/plist.c: remove requeue function
+  mm/swap: extract the discard of one pending cluster
+
+Lian Wang (3):
+  mm/swap: avoid direct reclaim when populating swap cluster metadata
+  mm/swap: add flat priority-ordered swap device queue
+  mm/swap: bound synchronous discard to one cluster per swap type
+
+Youngjun Park (1):
+  mm/swap: change back to use each swap device's percpu cluster
+
+ include/linux/plist.h |    2 -
+ include/linux/swap.h  |   40 +-
+ lib/plist.c           |   71 ---
+ mm/swap.h             |   12 +-
+ mm/swapfile.c         | 1077 +++++++++++++++++---------------
+ 5 files changed, 606 insertions(+), 596 deletions(-)
+
+base-commit: 14b95caa99603d7d1c5554485075c7363a5d50f8
+prerequisite-patch-id: 0203d8528449a6cd565eb0ddf0cccd6106ea9aab
