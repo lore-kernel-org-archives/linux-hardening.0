@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797969774;
-	b=ava6MXhUIzfz4r34SZCQdTaMfzXn6qAo/1imI8NgGbuxttcXBidWX/B94r2Umex4Jghp
-	 x5lcloq616zWlGkR069Ye4l9CTbrd8pDmal5EQf2yKyfoNtTIgKmqcx/bws1m8qJjz3nk
-	 R32CTtDKobnt2XskJND5Yjm6jNDfz5QenFaEP33756Srip5MTAkKitFSIkqHSwLl5mN3z
-	 bCTrCu7o4Pa+YdUBhLSySFHefZH2K5t8cJZW6GXuTwT9RekguE2+6/b+nnGSVqN+gdVt8
-	 IjAbLuUjaStxzwKxFM8CuS7wXzxiPZ317TXTLmr2pctKyWE/bpYzBQDAGvm8mTTOXoQ==
+	t=1797973025;
+	b=f3uTYiQSC5cWJNU4bI2oV0xnSsRJzas2aixIy1JcEMdEnhIhFJp4qRVGpr89WaOnatT5
+	 Ww5JVsowop9DoUHGKeUGXs02JczlfP5z7IGyiXQPsrK02uMnWnMMOoJPXVO0yz77jEIEe
+	 a4ok/Vr21y38yMlAy+eoY2LM1gXF98Jmj3xRVEwJtaocjMbjhZAdmoqjRJfC75sHsPCrH
+	 czL3cOI5xLnB0ZeUpAA58N2zro7HBBjJXl3oeE5QsaAv1snZrQmLHB+Sxh5cH7HWJT2nw
+	 TGLTZ91ysoM66OfgXFCopD8sEsyFCXbwBTmCj0XdEKezhnL2PDNZw7CqCjwwIIzKiWw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797969774;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797973025;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Mime-Version:Content-Transfer-Encoding:Content-Type:Date:Message-Id:
-	 Subject:From:To:Cc:X-Mailer:References:In-Reply-To;
-	bh=mjxl/qsUGU7+UYnR9Bw2nf4jXcAuP6yW2WudsTuTYGA=;
-	b=sNDfGJjGfbAGnrNiJzpjSnshpRHd5ckimLoWgi7H+hXRMtTlC1sDP8qSuhq0c0Wf+2MU
-	 TT8qcfGdWKgUakgdWrgOowKeOYatfh/Tqjn6nj+5SBTB2fvtoT6jwP8uOY7aIqfhrxuCA
-	 JZpjuYVzAQ0VRf6uBiopi7GxpSDmPs3W/IVmmd6xaWnRXevDlqSNs14VXMdgygwNQgY+1
-	 yZg5j7LnoexqoETBMhVWFHwYEhDNlVdloatXZX3Fg3VSYf098cqOoSON7011+M/KzWQz4
-	 Rh+X6jNUQT9XaxXyzSRZ6yr4WcgMe9aWiREaJk03qm/vaa9xN1tUK1y7chUuTlP1BlA==
+	 To:Cc:Subject:From:X-Mailer:References:In-Reply-To;
+	bh=Hsdc/HDtMlfW4REZaZtaT/Qz6HhCK2wxwIDHFi0VP6Q=;
+	b=prHGr+G4WjyTq8kPkKMak+LmC4Jsevppl59UR1xJ1zHI88RzcWhuP9yQJhuQ5ZkJAzEd
+	 0K7ohWU/zX2ndndChvIzS8aVtIku4+Utx5T5j/HzSbQ4PIdKN6Cu7dVbd+HiVtImQcz8c
+	 gbdwnZkVqKh8UiTiBqMZBrNIcB+XeodRiPkdMAb3tMfno4KWuo7NTbfWmw8CIAs5jPwJ1
+	 i/Qx0ZXd/GBURDvsbJm5VQUFP/QOxEf4gHAweVzDDQAc6S/pBBPyIXei4iXKq+eXjaKIZ
+	 gOe6qqq82hPPmMLDF4GviHBB3+3njYzH/hJ+A+i5/T5c9GzCoyXYqW2cpP+3r4aSDZg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0RM1W5Jh;
-	arc=none smtp.remote-ip=209.85.160.174
-Received: from mail-qt1-f174.google.com (mail-qt1-f174.google.com [209.85.160.174])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VSfuvm6U;
+	arc=none smtp.remote-ip=209.85.222.178
+Received: from mail-qk1-f178.google.com (mail-qk1-f178.google.com [209.85.222.178])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3515E606A33A
-	for <linux-hardening@vger.kernel.org>; Tue, 22 Dec 2026 20:02:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3515E606A33A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A18E606A336
+	for <linux-hardening@vger.kernel.org>; Tue, 22 Dec 2026 20:57:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9A18E606A336
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0RM1W5Jh
-Received: by mail-qt1-f174.google.com with SMTP id d75a77b69052e-55eafee7931so15202841cf.3
-        for <linux-hardening@vger.kernel.org>; Tue, 22 Dec 2026 12:02:54 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VSfuvm6U
+Received: by mail-qk1-f178.google.com with SMTP id af79cd13be357-952968a0784so113175085a.1
+        for <linux-hardening@vger.kernel.org>; Tue, 22 Dec 2026 12:57:04 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797969773; x=1798574573; darn=vger.kernel.org;
-        h=in-reply-to:references:cc:to:from:subject:message-id:date
+        d=gmail.com; s=20260707; t=1797973024; x=1798577824; darn=vger.kernel.org;
+        h=in-reply-to:references:from:subject:cc:to:message-id:date
          :content-type:content-transfer-encoding:mime-version:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=mjxl/qsUGU7+UYnR9Bw2nf4jXcAuP6yW2WudsTuTYGA=;
-        b=0RM1W5JhgQXDpyWQMCb4HDeHVl4AZJnNDzeVxvndsb2FCe0xQw3aNEYznsklh0x7/3
-         Udt8V0qeYg6CduOseipLhGqCt9DA8+Wu46kW/46Kmrf4C5sHnnCk42VATzVu+b3EzV+h
-         9SkK8lLrrN60XocpKQmTjcVn10nxRu5utvmbgyckCccwWy3ujIOo/t/O1DP5S5OV/0+x
-         7cJAyGGQpCllwMTzZt1+hcd5vtAcavIhNieplIiiMwXXh9szr7hin6Jv1T5a7Nv3OIkp
-         W+p0sZIcJWevHKOvYrVe+tFZ1CQy2NDiTf+SodVIUIpwU0cUEsPSDRU8/xZjHhX8CHIm
-         ozxw==
+        bh=Hsdc/HDtMlfW4REZaZtaT/Qz6HhCK2wxwIDHFi0VP6Q=;
+        b=VSfuvm6U/R7AJ2yVfqDQ/DY84a8KgTQc9g7l40SrzNsP3E9roX/mHHvPEHg6/zzBuD
+         sm6KQV55EP+6TxZq5Aa8lA2306qnDN2VKArzqis9BnyrBM4t40bo3/GEegGppTShGJzG
+         d3dlgWInYRuhLgsbnau+6IYWBvStL3fvRkJ9/s8TfSbj+2W474EFRMtZZIMSQxWIruny
+         fm20FsXxil233WMfymyCeWOuN1MNs0c+wRmCp81D2AL4WksqtNTJ6BJ4Eal3CGXYOq6c
+         leMkgRHZMIbQWTISxrYVQDZdWdpmj7qdjdvtlHSIRAZLQNsOdN++iG5gaelY8eiD1VKJ
+         WUWQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797969773; x=1798574573;
-        h=in-reply-to:references:cc:to:from:subject:message-id:date
+        d=1e100.net; s=20260707; t=1797973024; x=1798577824;
+        h=in-reply-to:references:from:subject:cc:to:message-id:date
          :content-type:content-transfer-encoding:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=mjxl/qsUGU7+UYnR9Bw2nf4jXcAuP6yW2WudsTuTYGA=;
-        b=ZKmxoAvaI5rZd7NDQ7tuovExU+R+7zAPDLu5lnWDcINYSvu+I/eGCVqAcAcT6eyGi8
-         SXJFIS9+HtV7EOLILtzm14AnEYhuRt5tqqrRWqdhp44IJhSlxwExopWN2WRyJePy+bqZ
-         p6E9iABycqabL59LqgndxBynTkmgGucQyeh+AlIfhSHZwSZXnxh8BJIR429II/uFFD/V
-         fJ89a/r79dM/ZkTolPbtpwe2mb9S9NFDd63j45LV+8RjB5g7eaXS2LXF0kzXANHKHcpa
-         r/xXRmATeRIL6r38J3ZNjc3hFoVbpe92k5mdDE2XwIWMdYm5H/RyDT23zR05MwpDPEjt
-         1obg==
-X-Forwarded-Encrypted: i=1; AL+hErFwAn/SlJPkLCA007haKA94fhwlO+15ORkEyEbm8rbvIlI5BydLqTdh4bYwUO7U+sp6AUcSLFaqgQpnGLkjGGo=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE8e9i/GbyuDvZTdwcnlJegQuSMuBd97OoB3FViVxBOXFiQn1+d
-	I7xM6fQjdiPr1qZ2KbjXMLVmK/ujJNumC9Dqf4juZE9k3b5BjQQ50D29
-X-Gm-Gg: AZFdTZfAKozxu9hg4c+r4/Ri7ASWRFDP4qhaIt6YJkpB1XMGG0jebcThxz99+88G/c3
-	Xx2vEU310XQC7chUsrVgZBg2PdM5Hq/+5yFzs1DJCumW8kd7jLYEizOfZ80obJnkfT+Rry5EyjZ
-	7PukDbIwDErJn5XtZx347firMr2+OdqkQNPkahxqweqB0PT8jdkVzFyxQ5YXac49Fkmp15VNz7O
-	jFJ65/hLGaaf88ZZvdXC2wIaFTzhae+skXIKgkDj7/63HESkAyFIrI79YdyDszrmFUqfr+gWzqo
-	+BV3YReuz7L6tHRGbhjeZJLlOLOU6B8nXl2u4CKlyR+bbPZ1NAZsZz+4CtFv1u78aijJH4shiD5
-	OUGRTUDC4LIsBW+/7tfBVD/9jbAYeTma6A84WIoaHMYqNHNX9QzfxGcTxCmpg1tiMNGWpYrfaNe
-	T9mCB1cFPqRFXQNtGxCA9N8HAP2ata6SzhKK7YcN5ZY5NgpXeycfLmCsVpZy+hZHw8rcBD5If9a
-	P/c7iCCSajzufS1lSNbIc0vl0Fy7iCJ1XXCI13/Kyi7CBBcQLItr7L5CfGMYklcqYuBLZLimQnO
-	IAqAqHiN/c/c4c1MUhhOYD42jhL3QGbj7BmY
-X-Received: by 2002:ac8:5d4f:0:b0:560:70d0:999b with SMTP id d75a77b69052e-5608f509c70mr64365101cf.67.1797969772718;
-        Tue, 22 Dec 2026 12:02:52 -0800 (PST)
+        bh=Hsdc/HDtMlfW4REZaZtaT/Qz6HhCK2wxwIDHFi0VP6Q=;
+        b=a62dACxKpfTaTTZAK6RJNknuTK32ZKm2sheNgkCDq0pvbgE+olDYi8WmQQ5Me/QIRd
+         KpBkG+mk0UMb0KbJPwFhUwKknB4IJt2EirIC4iH9eiwf+PxSQk1t9C8GGK14/Km2D26Q
+         ZwgSpfaAEsSKjKP2wbeybWM9XDHenV63LP38pmwCvcLUGCnFNOqQ2l2rpgqkLOWujedD
+         TPuatE2nZAbhhrUTjzCLVrXmZQQ6oHN4epglJwZU2rB0KZN9gIfjbtXcuBoN1u7NwByE
+         YHcEe0dh/m0HjcWJ9neV4lysFeRXFtOAM9/DX8akL2as1ybeWoM9MIX4nkDnlZ6VlhBT
+         sOkw==
+X-Forwarded-Encrypted: i=1; AL+hErGheZOQcvhvesSNIICvOM3OjJEJ3m2DxeyaOKaQHR9ezcA3h0bAv65CEZk/qLIf9jDJpiY6/SjIVE1LYX9Y3MM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH1tLjkZIF0hxZ0XWhACp+nIx1kJB8yfuB4ji7dLcXSlftf3lqd
+	JjoVtCsWxe3AlfLG7wWTcnWSCj807N/KFvrJcO92fEnnFuC7MxJIOAdG
+X-Gm-Gg: AZFdTZc5Fh+imfcAS2LAuW257Ox7JDZSHBAS0X1xEDqURCXjdT+8WEL00xs/PlIyBTO
+	lco07aeE+GjnEhMFs4UEHMQBifYb6T2ZRSURLmMur7EGngZsIdVNCzWr9IGdn3XOoismg6N+lpv
+	wPG4+igyjMxmDH1HsT4/RiR3ylUK4sO0olN4H7YRqvExPoB6WHtIgWrxclV9bIttAQF6RqCye5m
+	dhSsgbO+eXsvigbbe5+MREdxZVhpjKBUN6/jjJ/Ioye1JvHrUghMbNvVA3qDeAx/VTFlevQHfyb
+	mN2t3Br9yhxuO2XCnrrICY2kQptUBgk2eYa/y4O4/d1WL/hniBp3Aphwdhu39WOPVQ3bpMm//d3
+	YKbGrO2IxQdh2tDROMEgvxZfvL+HpDDC8h2maVgmlo7tGRn2xjnW3+/egJQVon20NS980Qc3maa
+	TR6uM0nPsIk2xk30fYeDApgv6lqrmwE6CNiBJUpcO4Scnm091GJJXHQlCKgDfYduhJbc5Aj1mWR
+	S3IiTU9bqMmyaHJJoo1I6MiTWUuw2Y61S6r5GJ6xuW/FhBlZnMXRbMotReN6ae7AFWt99xTtAtD
+	EXplxwRpS92rYT2AoBGRLtnqBJlQJxrCwqi8
+X-Received: by 2002:a05:620a:2a0c:b0:94b:fe90:86aa with SMTP id af79cd13be357-9562c2ecd41mr646276185a.14.1797973023374;
+        Tue, 22 Dec 2026 12:57:03 -0800 (PST)
 Received: from localhost ([2620:10d:c091:500::5:ae6])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-560813f7c3csm56819561cf.28.2026.12.22.12.02.51
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-95262f128dasm831457185a.31.2026.12.22.12.57.02
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 22 Dec 2026 12:02:51 -0800 (PST)
+        Tue, 22 Dec 2026 12:57:02 -0800 (PST)
 X-Mailing-List: linux-hardening@vger.kernel.org
 List-Id: <linux-hardening.vger.kernel.org>
 List-Post: <mailto:linux-hardening@vger.kernel.org>
@@ -90,11 +90,8 @@ Precedence: list
 Mime-Version: 1.0
 Content-Transfer-Encoding: quoted-printable
 Content-Type: text/plain; charset=UTF-8
-Date: Tue, 22 Dec 2026 15:02:50 -0500
-Message-Id: <DNRJ39YAUK7K.1BX0GRYQUEQKU@gmail.com>
-Subject: Re: [PATCH iwl-next v2 07/14] idpf: psp: add support for psp rx key
- allocation
-From: "Daniel Zahka" <daniel.zahka@gmail.com>
+Date: Tue, 22 Dec 2026 15:57:01 -0500
+Message-Id: <DNRK8RHB8NI5.3VJ0SYQYR1LCD@gmail.com>
 To: "Stan Iliev" <stani@google.com>, "Tony Nguyen"
  <anthony.l.nguyen@intel.com>, "Przemek Kitszel"
  <przemyslaw.kitszel@intel.com>, "David S. Miller" <davem@davemloft.net>,
@@ -110,142 +107,58 @@ Cc: <netdev@vger.kernel.org>, <linux-kernel@vger.kernel.org>, "David
  "Willem de Bruijn" <willemdebruijn.kernel@gmail.com>, "Kees Cook"
  <kees@kernel.org>, "Gustavo A. R. Silva" <gustavoars@kernel.org>,
  <linux-hardening@vger.kernel.org>
+Subject: Re: [PATCH iwl-next v2 08/14] idpf: psp: add support for psp key
+ rotation
+From: "Daniel Zahka" <daniel.zahka@gmail.com>
 X-Mailer: aerc 0.21.0-threadmapfix
 References: <20261216102331.1525250-1-stani@google.com>
- <20261216102331.1525250-8-stani@google.com>
-In-Reply-To: <20261216102331.1525250-8-stani@google.com>
+ <20261216102331.1525250-9-stani@google.com>
+In-Reply-To: <20261216102331.1525250-9-stani@google.com>
 
 On Wed Dec 16, 2026 at 5:23 AM EST, Stan Iliev wrote:
-> Add support for allocating PSP RX keys on demand:
-> - Introduce VIRTCHNL2_OP_PSP_ALLOCATE_KEYS (560),
->   enum virtchnl2_psp_allocate_response_flags,
->   struct virtchnl2_psp_allocate_keys_request/_response and
->   struct virtchnl2_allocate_psp_key_v0/_v1.
-> - Implement idpf_send_allocate_psp_key(), which allocates one V0 RX
->   key with a synchronous request, validates the reply (key type,
->   keys_size_bytes and length) and wipes the key from the mailbox
->   buffer. The key, its SPI and the generation of its master key are
->   returned in struct idpf_psp_rx_key.
-> - Implement the rx_spi_alloc PSP device op. It gets the adapter from
->   the netdev of the PSP device.
-> - Keep a copy of the vport ID in adapter->psp.vport_id: the PSP requests
->   are sent without vport_ctrl_lock, while a soft reset rewrites the
->   vport and a hard reset frees it.
-> - Wipe the RX keys of late replies, which libie passes to
->   idpf_recv_event_msg() after the request timed out.
+> Add support for PSP master key rotation:
+> - Introduce VIRTCHNL2_OP_PSP_ROTATE_KEYGEN_REQUEST (563),
+>   struct virtchnl2_psp_rotate_keygen_request/_response,
+>   VIRTCHNL2_EVENT_PSP_ROTATE_KEY (4) and
+>   struct virtchnl2_psp_rotation_event/_data.
+> - Implement the key_rotate PSP device op with
+>   idpf_psp_rotation_request(), which fails with -EOPNOTSUPP if
+>   VIRTCHNL2_CAP_PSP_REQUEST_ROTATION was not granted.
+> - Make the PSP device generation follow the master key generation of
+>   the CP. The CP owns the two master keys and also rotates them on its
+>   own: a function may not even be allowed to request a rotation. It
+>   reports the generation of the master key with each RX key and in its
+>   reply to a rotation request. The PSP device generation advances when
+>   that generation does, instead of only when the PSP core rotates, so
+>   the generation of an association identifies the master key of its RX
+>   key whoever rotated. It advances by one whatever the number of
+>   rotations of the CP, as the PSP core only compares generations. The
+>   RX path, in a later patch, reports for each packet the generation of
+>   the master key that the key phase bit of its SPI selects: the
+>   associations of a master key that the CP discarded stop matching.
+> - The PSP core gives the generation to an association before the RX key
+>   is allocated. If the CP rotated on its own since the last RX key, that
+>   generation isn't the one of the new RX key: the allocation fails with
+>   -EAGAIN, once, as the generation is updated for the next one. An RX
+>   key of an older master key than the one already known is refused.
+> - A rotation request that failed or timed out doesn't change the
+>   generation, nor does one for which the CP doesn't report a newer
+>   master key generation, which fails with -EIO. If the CP still rotated
+>   after a timeout, the late reply is logged, and the rotation is handled
+>   as one that the CP did on its own.
+> - Handle VIRTCHNL2_EVENT_PSP_ROTATE_KEY in idpf_recv_event_msg() with
+>   idpf_psp_rotation_event(), which logs the new master key generation.
+>   The PSP core isn't told about the rotations it didn't request, like
+>   in mlx5: the associations aren't marked stale and no notification is
+>   sent. Document the limitation.
 >
+
+The lack of true support for external rotations in PSP core is a bit of
+a gap here. The gen sync machinery should harden against the most
+obvious exploits of getting bad data past the policy checks at the
+sockets layer, but things like notifications for key rotations are still
+needed for rekeying. Do you have any work planned to make this more
+supported?
+
 > Signed-off-by: Stan Iliev <stani@google.com>
-
-Minor comments. LGTM overall.
-
-Reviewed-by: Daniel Zahka <daniel.zahka@gmail.com>
-
 > ---
->  drivers/net/ethernet/intel/idpf/idpf_lib.c    |  3 +
->  drivers/net/ethernet/intel/idpf/idpf_psp.c    | 43 ++++++++++
->  drivers/net/ethernet/intel/idpf/idpf_psp.h    |  6 ++
->  .../net/ethernet/intel/idpf/idpf_psp_def.h    | 20 +++++
->  .../ethernet/intel/idpf/idpf_psp_virtchnl.c   | 82 +++++++++++++++++++
->  .../ethernet/intel/idpf/idpf_psp_virtchnl.h   |  2 +
->  .../net/ethernet/intel/idpf/idpf_virtchnl.c   |  3 +
->  include/linux/net/intel/virtchnl2.h           | 78 ++++++++++++++++++
->  8 files changed, 237 insertions(+)
->
-> diff --git a/drivers/net/ethernet/intel/idpf/idpf_lib.c b/drivers/net/eth=
-ernet/intel/idpf/idpf_lib.c
-> index 4491ab610c56..bb6bb1b0e666 100644
-> --- a/drivers/net/ethernet/intel/idpf/idpf_lib.c
-> +++ b/drivers/net/ethernet/intel/idpf/idpf_lib.c
-> @@ -1145,6 +1145,9 @@ static struct idpf_vport *idpf_vport_alloc(struct i=
-dpf_adapter *adapter,
->  	/* fill vport slot in the adapter struct */
->  	adapter->vports[idx] =3D vport;
->  	adapter->vport_ids[idx] =3D idpf_get_vport_id(vport);
-> +	/* Copy for the PSP requests, which are sent without vport_ctrl_lock */
-> +	if (IS_ENABLED(CONFIG_INET_PSP) && !idx)
-> +		WRITE_ONCE(adapter->psp.vport_id, adapter->vport_ids[idx]);
-> =20
->  	adapter->num_alloc_vports++;
->  	/* prepare adapter->next_vport for next use */
-> diff --git a/drivers/net/ethernet/intel/idpf/idpf_psp.c b/drivers/net/eth=
-ernet/intel/idpf/idpf_psp.c
-> index 1164698a7060..50ef5c037a38 100644
-> --- a/drivers/net/ethernet/intel/idpf/idpf_psp.c
-> +++ b/drivers/net/ethernet/intel/idpf/idpf_psp.c
-> @@ -100,6 +100,9 @@ void idpf_psp_init(struct idpf_adapter *adapter)
->  		return;
->  	}
-> =20
-> +	/* The counters cover the time since the core init */
-> +	atomic_set(&psp->keys_allocated, 0);
-> +
->  	WRITE_ONCE(psp->enabled, true);
-
-I don't have any familiarity with idpf, but this looks like the kind of
-thing where a store release would be needed.
-
->  }
-> =20
-> @@ -122,9 +125,49 @@ static int idpf_psp_set_config(struct psp_dev *psd, =
-struct psp_dev_config *conf,
->  	return 0;
->  }
-> =20
-> +/**
-> + * idpf_psp_rx_spi_alloc - Allocate a PSP RX SPI and key
-> + * @psd: PSP device
-> + * @version: PSP version
-> + * @key: filled with the allocated SPI and key
-> + * @extack: netlink extended ack for error reporting
-> + *
-> + * Allocate one RX key with a synchronous VIRTCHNL2_OP_PSP_ALLOCATE_KEYS
-> + * request.
-> + *
-> + * Return: 0 on success, negative error code on failure.
-> + */
-> +static int idpf_psp_rx_spi_alloc(struct psp_dev *psd, u32 version,
-> +				 struct psp_key_parsed *key,
-> +				 struct netlink_ext_ack *extack)
-> +{
-> +	struct idpf_adapter *adapter =3D idpf_netdev_to_adapter(psd->main_netde=
-v);
-> +	struct idpf_psp_rx_key rx_key;
-> +	int err;
-> +
-> +	/* Only version 0 keys are allocated, see idpf_psp_register() */
-> +	if (psp_key_size(version) !=3D sizeof(rx_key.key)) {
-> +		NL_SET_ERR_MSG_MOD(extack, "Unsupported PSP version");
-> +		return -EOPNOTSUPP;
-
-PSP core checks this. I think you can remove this.
-
-> +	}
-> +
-> +	err =3D idpf_send_allocate_psp_key(adapter, &rx_key);
-> +	if (err) {
-> +		NL_SET_ERR_MSG_MOD(extack, "Failed to allocate RX SPI and key");
-> +		return err;
-> +	}
-> +
-> +	key->spi =3D rx_key.spi;
-> +	memcpy(key->key, rx_key.key, sizeof(rx_key.key));
-> +	memzero_explicit(&rx_key, sizeof(rx_key));
-> +
-> +	return 0;
-> +}
-[...]
-> +/**
-> + * struct virtchnl2_allocate_psp_key_v1 - Allocated PSP V1 key entry
-> + * @spi: Security parameter index
-> + * @pad: Reserved/padding
-> + * @v1_key: 256-bit key
-> + */
-> +struct virtchnl2_allocate_psp_key_v1 {
-> +	__le32 spi;
-> +	u8 pad[4];
-> +	u8 v1_key[VIRTCHNL2_PSP_KEY_SIZE_V1];
-> +};
-
-nit: IIUC the driver at this point only ever advertizes v0 in its
-psp_dev caps, so some of these v1 defines are probably not needed unless
-they are for something like aligning message types for FW ABI.
