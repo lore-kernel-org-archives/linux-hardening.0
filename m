@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797974414;
-	b=FKOg84pB6mB7ge36e8v3GgmKMFRl0TRUauY7h5qsYVJiQTBVZ6nt2VXGYwTHy+jZYnZM
-	 rUQAhzdhCzFCbQ0ii0DDuFPDkw2IHIA7fHHfK4m2OkiglE2cEoJZpH/AME5i0ao+qxc+n
-	 9wl7C9mAd7JOilMoK+N8gUAAxx6kXVlxDxsv1yKDnYEvMsC04jiikYHt7nwb03unaTxeI
-	 URqGe8QB6aOB0YweGiFMN3fVTF9EPYTCeJyl/RIq3Vj9PfCExIKpOzrj4CECMsmV+WKMH
-	 S9yX7hRhM0QnOutELMHYvXJ3Rwcwn3TvA3h1cqbalEZ6Nj3Wpip7SiflfMegOsIDD3Q==
+	t=1797974468;
+	b=RStPJCXM6Nq6+4H/FL8AO93bT3VeBzoSr4JP8M4hkiG/fZwUc65pHlLKIe4Fg3uSHSU6
+	 ZYwjHoUxvsYj3xbktdD70TdYjYyurCGJ4ZMqhT2fRGV+SxfAuwa406QTqNgqHxTddrdUZ
+	 hU0SnSzFY84aWtdaZg6U9ehWSldjjsRMp8rPJTVNoNuiBuFecn1x74wHq+0WWmte0Pn2/
+	 Hp+JWdbwwL3alQ52+0mjama6b60PHYJdix7izf+yKk4hQ5/3X0Psw1y1BIrEj897ei7t5
+	 ra+zI5Af8rMF5iL3aH0PNXTrX6vjITT9vHTzrSvWD0ILhjF7gs7iKA1U8roc1ljJXdQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797974414;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797974468;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Mime-Version:Content-Transfer-Encoding:Content-Type:Date:Message-Id:
-	 Cc:Subject:From:To:X-Mailer:References:In-Reply-To;
-	bh=5TfSHt9uI/qfy2xRX/gbJSSx4v462D2PPq3UjjsuCXM=;
-	b=j/0CYdMwA1l4tZsNRYfwpI6AxwFZzlB9iUF2Cuxsar9u7gUCjZLd/kvuOMpYnt91WmaZ
-	 fWbsxcwXjYPDssLpOs4WCU3xGB6LP2vPo55nBZo2Dm3u/L74cAU02VjNpm572+qrd/3XA
-	 wUVEKdTOix9F012d63zdbhYO6eDf/F1oY5MyZEL687XUn1l/mYujRrJOLY5dYInTrXIaQ
-	 wJF4MFGExk/XW3/naJlZ8xycSSvN0YhxTzK516yh8p+p0+xZuwxC3z/o48voqQqVWjein
-	 7AhBXX0KfFB2YSDCd9LYOFxt5JeQ7mhAGYhq4vB9dOjPDQZj/CU5JTxEIHXeupm3vrg==
+	 Subject:From:To:Cc:X-Mailer:References:In-Reply-To;
+	bh=b8cFlflYB47kgC5wlfCaQyWuCAqvObLEptsEDwk1tFU=;
+	b=2mKC7WnG9ghxxB4c+N411zuk5P41iC4VbYioTx5g4kfc45u4ihLn0y74LEmEK1fgYdA1
+	 EZzNzrznOWgcjNBypQveVDbvBuUPH1hIj04oC1OCkf2rbsywVamsBzk/QBZxf/+PhbfIP
+	 HFUCH61m88L2hZAEmgQmEeTmYw2oIfYAwwCsDdp+iWNe0MrMiWxtiII/oqpye48usIvqn
+	 z+YuERbYtNcN4Ll91mBrmM8/qJ3QWFKsekwzcRrT3IHbe/tGT2GCcmQQgJmspsIXjYqw/
+	 ucVdSefsqzfHKEo00FHBKyi7wWz34BtlcOagg8lez2BLvjP/sg/lsC4jBIGDppVRsTA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LzmSJvi7;
-	arc=none smtp.remote-ip=209.85.222.170
-Received: from mail-qk1-f170.google.com (mail-qk1-f170.google.com [209.85.222.170])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CX6vZXA2;
+	arc=none smtp.remote-ip=209.85.219.43
+Received: from mail-qv1-f43.google.com (mail-qv1-f43.google.com [209.85.219.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D5EA606A334
-	for <linux-hardening@vger.kernel.org>; Tue, 22 Dec 2026 21:20:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2D5EA606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E35A606A31A
+	for <linux-hardening@vger.kernel.org>; Tue, 22 Dec 2026 21:21:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2E35A606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LzmSJvi7
-Received: by mail-qk1-f170.google.com with SMTP id af79cd13be357-94c91e29ebaso135564785a.0
-        for <linux-hardening@vger.kernel.org>; Tue, 22 Dec 2026 13:20:13 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CX6vZXA2
+Received: by mail-qv1-f43.google.com with SMTP id 6a1803df08f44-91c847584b8so11765266d6.0
+        for <linux-hardening@vger.kernel.org>; Tue, 22 Dec 2026 13:21:08 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797974413; x=1798579213; darn=vger.kernel.org;
-        h=in-reply-to:references:to:from:subject:cc:message-id:date
+        d=gmail.com; s=20260707; t=1797974467; x=1798579267; darn=vger.kernel.org;
+        h=in-reply-to:references:cc:to:from:subject:message-id:date
          :content-type:content-transfer-encoding:mime-version:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=5TfSHt9uI/qfy2xRX/gbJSSx4v462D2PPq3UjjsuCXM=;
-        b=LzmSJvi7J+F0fievIvgboZ2dfRbrCjQAIf5o034oUo7eHZDbpq5OcXXgd4hVMe+SEX
-         LR8kmM13D87T5wP9fDPblHJgyUtkt03Dv+OOQWiUKW0asLbIzxm1+hYJKXpjgTOOdGPk
-         smYsuxBmQaPPUch+l0fHh/sCSHpmMGFsdwGMZ6CunNjedaHK0hyxkIKOUVz3Kdwu0UKl
-         XlRSOWj8/4olIuasswllaA1RUjnQ5cO7T2RDcq2NQ3JYme+6WcaPIUp8jG7Fj2XeYkYh
-         5DZ2kpesKCedf3RxD+nfXLfoLz8GmAn3lW5/P0WWLMiOj/aY9bEiVDa/54Cxs6njkODF
-         cIow==
+        bh=b8cFlflYB47kgC5wlfCaQyWuCAqvObLEptsEDwk1tFU=;
+        b=CX6vZXA2tA+gRp0ePFul+XUMTmZJ/dZ+yroXyxuDZELXYUmzl9S4j7O0EDX9Fi1jab
+         +wNxu3NEyh+/KAar6fuxmTJV/g+k5b35ugGfbDpAjW7SSxqDHk44xvYCs5IttgZ77Mk7
+         FIth60JTGDribc9UYr42+FmmDNS9o0N2aYblXkqa39M2K9Kv18zlHogz08/smNF2mW0D
+         8jZ8bwv12B1aHUVNyS7qw2Gq2RK1Q1CSfg6cMzPQJgJzPd1Rxnwnr0U7BaMlT035shOI
+         Y78fnemyLyF6UXBa3UCg5QictJ35NalO7XuJklialIg7e3MROeFWG/Y24A/4t0tVa9bp
+         B5xA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797974413; x=1798579213;
-        h=in-reply-to:references:to:from:subject:cc:message-id:date
+        d=1e100.net; s=20260707; t=1797974467; x=1798579267;
+        h=in-reply-to:references:cc:to:from:subject:message-id:date
          :content-type:content-transfer-encoding:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=5TfSHt9uI/qfy2xRX/gbJSSx4v462D2PPq3UjjsuCXM=;
-        b=AOV8JGNQuTIt7qRM+W9wwWEs1cTz7KuzzkCIuXFHJ2eERzTXO3wLLOAmrwRVhvqKZn
-         e94wWMNCIJdEKu0Xx4ZiK2zWCKbKGTO4z/LhI9ywNKakVTEjdKPIb7Ls5Rrj5Ud1kukp
-         3RQoBQutHM30jTXikWAaoQCHPnxjrRr4OGJCEfmlQPghz2Y6n9jhjweARrdPAAA5AqaG
-         VC4ltDWE14uI6yfIwmrXNxOL/aoeMb/GlC5FKoy9jG0+pGKwfLh7npR7+Pc+7pjH0nw4
-         G9kimGeONO2VNIiyE/ydkmYAahYT5Ou3nqHdNczldFPR3aXpP1n8RFNfAXsam573SkOf
-         uPIw==
-X-Forwarded-Encrypted: i=1; AL+hErH3MlOglfgCbpmsQ1ZhEfi2553tG/yDWW5KQEYXY7R+nVbqNpM7zr1mLEMElEOEtsOrXH5OVs+dSvHKRa4IcLE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFvG5Q1m0FDaC/9WBGnbPEYTG592KLAnc/G5rIVynceVCCOcoN5
-	20ABIiV68WPF6tsZH3+BC4odv3S2fmnS666dm8JMLvlAavG3AzzmRiGN
-X-Gm-Gg: AZFdTZceGIa4t52D7MiV3oxCfKEFJzzSekUk5hRA6xm7/yusMRrrGvGS/n373aMBhm0
-	g/L0VYLHfE8nV7DvOCL5qmJyIDx6q1mPERIavLSlORhT2g+S6a2/dWPCQifUKgKhxNKKjUo/Az3
-	Xipqc/EhWTprJgoj5NABZXW0A7lt797Cfw+D5Kp8SLXeubSctAhleegpseT3Txc/BWapPcqrSNr
-	Ku8xmQvmi62kig2y/lkqTxDXH8OJtWRtxtxckcMBsVVgV9BRcPLhbEnLK2LaQ6nOCNQ0gMFQEF9
-	NI7W7WlWmfVjLvttp+xn8FL9ZQ6lsa0kDwOWA7pQD8tYe1BnG8p86EOMtVzf9tvvhKSJLdUZvFD
-	Jm2uqxUJ7e9iM5hnRrTKNR9+IT0FwZdXgyuHdJw+bkY6FlwkI31ifkdAFBlQ2ybEyjKgtd19FI9
-	ZSHs9o2ALLss/hRMPjbCv5MGUJv4yfRDfsiPtUlQsLSjB6KS2I8djw+aJYp+i4VlG/MLaPh7qHm
-	3iFrazNd9y2vX0ymLZ17cftCWryLsM3RclD4QObI+W0DEsBMFLqPNAeewWTx+zam71NJuT+8RAU
-	O4iwpTS2waN1GOlyqz791akHaKkSohAdCmjc
-X-Received: by 2002:a05:620a:2941:b0:949:744e:12f2 with SMTP id af79cd13be357-9562b554898mr623042685a.22.1797974413030;
-        Tue, 22 Dec 2026 13:20:13 -0800 (PST)
+        bh=b8cFlflYB47kgC5wlfCaQyWuCAqvObLEptsEDwk1tFU=;
+        b=DYBV8hXwB6tfjjtsKqgpSx1O+66cY8IDYtDTroUPgElMnlDXKx0vSlqW8df8AZGBpl
+         xPe2EIkWVabloN+mb1kyhj7mrfx13BaPGFcLpTh9pX350AjEFzC+SUFFNBzLpQl8e3zH
+         vYxkZIlZFSTw0odJtE/T0Nc/v6neqOKY5LVJbwzGG4zG5exTOTTEeOgHrNtvK0S7tA3h
+         khaxkIlX/bDEzCG3l2xEoiC21jQZe3vsTqFKqtfKFIJL49CRVGF/EZBPz7TUHPT+k1Be
+         2vjYeorcZsPA7UYhxZ9oRo+e15EtKMEqSrgx2LQC03JoLI/m+ZssiLwc6EhZLs0BVXmr
+         EOIA==
+X-Forwarded-Encrypted: i=1; AL+hErEPuQpsXC+CHP300Eu9GbY2fjjhY1KNDTKa4PEsCsm6qDamcpScmumWHzHs9bnG9RcfREKI59ujLhUZVjOLY3s=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEWD+Plwg9e553ZoC+dukRlNjgRpLjOdY1jfcV1A3xduMUnBtP5
+	l09EOZz9Q1c1axC6coVkTpxjlyKn+/8/XFywx/wc1J/9skrQ81us54OT
+X-Gm-Gg: AZFdTZe4Ie1DKALwvEAoL3gxbGBuob6xS0rMX6N8msio0viNGaA758QFZl7y822HYkP
+	/PihuGQiC2uDjULgRsJKJoS/YrW1uTeBkpEO8MA2Ai5N2PL3Z2m4yx3rA9pj/sQ5mN8lesfiYB8
+	soh+zxDwlQ0+Ibe9mUDQf0K4uL7NcTHXid2CZfdnBd9wuWrxGMngVZB9FFEUIyF7Eru+5aoAoLD
+	hzZFeBI2idNV4Q3Dmo6xckZHjY8SBJBAls+c/6fmqkH6di7V+O4TWBoJVQGKuNmrucyX2/9Hc4n
+	evDFtViQnMEhY4YSoVSpmIZhhzNErYqXTbmTRcd9mKfJB5b6Mxe6Lf2FQ/4YTpM79sp8wOqjHI0
+	By/GyCAJbwiD0kyMPjSq2AoxTAK4wOZvxG85CE0k1v5qkibQrsc8wnO+e1eE1pWb2BA456CK3Ez
+	qUJlePtLaoOvJwYcktrkQ3F7xkxWIPpkKLgKNhsyVFPJ87XrM7xmEO/KOAwUTupVyCEyHw7OPok
+	aQFEdt1WxiDu0rqVhzUnUVctD5oaFuQ2qwrYmkG66Je8EnbJh1h9DZXBCYTdY8Ch2Umsen+oETM
+	ninPsm8lpgNjcb8j1u1ZGYci8dvwIC0fb/8X
+X-Received: by 2002:a05:6214:509b:b0:924:96fc:b148 with SMTP id 6a1803df08f44-9249d048c6dmr80774836d6.29.1797974467091;
+        Tue, 22 Dec 2026 13:21:07 -0800 (PST)
 Received: from localhost ([2620:10d:c091:500::5:ae6])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9246ef2206bsm89795906d6.22.2026.12.22.13.20.12
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-92478e771dbsm85426626d6.14.2026.12.22.13.21.06
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 22 Dec 2026 13:20:12 -0800 (PST)
+        Tue, 22 Dec 2026 13:21:06 -0800 (PST)
 X-Mailing-List: linux-hardening@vger.kernel.org
 List-Id: <linux-hardening.vger.kernel.org>
 List-Post: <mailto:linux-hardening@vger.kernel.org>
@@ -90,8 +90,17 @@ Precedence: list
 Mime-Version: 1.0
 Content-Transfer-Encoding: quoted-printable
 Content-Type: text/plain; charset=UTF-8
-Date: Tue, 22 Dec 2026 16:20:11 -0500
-Message-Id: <DNRKQHWRCCRG.3RN5I07X6QU8F@gmail.com>
+Date: Tue, 22 Dec 2026 16:21:05 -0500
+Message-Id: <DNRKR6RLQVSH.KNPWAUBROKCG@gmail.com>
+Subject: Re: [PATCH iwl-next v2 11/14] idpf: psp: add support for psp tx key
+ deletion
+From: "Daniel Zahka" <daniel.zahka@gmail.com>
+To: "Stan Iliev" <stani@google.com>, "Tony Nguyen"
+ <anthony.l.nguyen@intel.com>, "Przemek Kitszel"
+ <przemyslaw.kitszel@intel.com>, "David S. Miller" <davem@davemloft.net>,
+ "Eric Dumazet" <edumazet@kernel.org>, "Jakub Kicinski" <kuba@kernel.org>,
+ "Paolo Abeni" <pabeni@redhat.com>, "Andrew Lunn" <andrew+netdev@lunn.ch>,
+ <intel-wired-lan@lists.osuosl.org>
 Cc: <netdev@vger.kernel.org>, <linux-kernel@vger.kernel.org>, "David
  Decotigny" <decot@google.com>, "Madhu Chittim" <madhu.chittim@intel.com>,
  "Emil Tantilov" <emil.s.tantilov@intel.com>, "Sridhar Samudrala"
@@ -101,43 +110,48 @@ Cc: <netdev@vger.kernel.org>, <linux-kernel@vger.kernel.org>, "David
  "Willem de Bruijn" <willemdebruijn.kernel@gmail.com>, "Kees Cook"
  <kees@kernel.org>, "Gustavo A. R. Silva" <gustavoars@kernel.org>,
  <linux-hardening@vger.kernel.org>
-Subject: Re: [PATCH iwl-next v2 10/14] idpf: psp: add psp tx key state
-From: "Daniel Zahka" <daniel.zahka@gmail.com>
-To: "Stan Iliev" <stani@google.com>, "Tony Nguyen"
- <anthony.l.nguyen@intel.com>, "Przemek Kitszel"
- <przemyslaw.kitszel@intel.com>, "David S. Miller" <davem@davemloft.net>,
- "Eric Dumazet" <edumazet@kernel.org>, "Jakub Kicinski" <kuba@kernel.org>,
- "Paolo Abeni" <pabeni@redhat.com>, "Andrew Lunn" <andrew+netdev@lunn.ch>,
- <intel-wired-lan@lists.osuosl.org>
 X-Mailer: aerc 0.21.0-threadmapfix
 References: <20261216102331.1525250-1-stani@google.com>
- <20261216102331.1525250-11-stani@google.com>
-In-Reply-To: <20261216102331.1525250-11-stani@google.com>
+ <20261216102331.1525250-12-stani@google.com>
+In-Reply-To: <20261216102331.1525250-12-stani@google.com>
 
 On Wed Dec 16, 2026 at 5:23 AM EST, Stan Iliev wrote:
-> TX keys are inserted into the SADB asynchronously: the SA index of a
-> key is only known when the CP replies. Add struct idpf_psp_tx_key, the
-> reference counted state of a TX key, stored in the driver data of its
-> PSP association in a later patch:
-> - idpf_psp_tx_key_alloc(), idpf_psp_tx_key_get() and
->   idpf_psp_tx_key_put(). The TX path reads the SA index of the key
->   under RCU: the key is freed after an RCU grace period.
-> - The SA index is IDPF_PSP_IDX_IN_PROG while the insertion is pending,
->   IDPF_PSP_IDX_ERROR if it failed and IDPF_PSP_IDX_DELETED once the key
->   was deleted, see idpf_psp_idx_valid().
-> - idpf_psp_saidx_ok() checks the SA indexes returned by the CP against
->   the SA index width negotiated for the adapter.
+> Add support for deleting TX keys from the SADB:
+> - Introduce VIRTCHNL2_OP_PSP_DELETE_KEYS (562) and
+>   struct virtchnl2_psp_delete_keys_request/_response.
+> - Add the delete queue, filled by idpf_psp_queue_delete(): a list of
+>   the TX keys whose SA index (hw_idx) must be deleted, which holds a
+>   reference on them. No deletion is queued during a reset or remove,
+>   as the SADB is flushed then.
+> - Implement idpf_send_delete_psp_keys(), which deletes up to
+>   IDPF_PSP_DELETE_KEYS_MAX (1018) SA indexes per request:
+>   - the SA indexes of a request the CP failed, e.g. because of an
+>     invalid SA index, are retried once each on their own;
+>   - only the num_sa_indexes_deleted SA indexes of the reply are
+>     removed, the others are counted as lost;
+>   - a request that timed out is not sent again, as the CP may have
+>     processed it: its SA indexes are counted as lost. A late reply,
+>     passed by libie to idpf_recv_event_msg(), moves the deleted ones
+>     to removed, at most the SA indexes counted as lost. A late reply
+>     received while a request is in flight may be the reply of that
+>     request once it timed out: the SA indexes beyond the ones counted
+>     as lost are held back, and counted once the request settled if it
+>     timed out. The counters are reset under del_lock, as the mailbox
+>     task runs during the core init;
+>   - a request that couldn't be sent is queued again.
 >
 > Signed-off-by: Stan Iliev <stani@google.com>
-
-not hooked up to the driver API yet, and same for the rest of the
-series. I will just ack as the FW IPC vs. the PSP driver API
-implementation is of less interest to me.
 
 Acked-by: Daniel Zahka <daniel.zahka@gmail.com>
 
 > ---
->  drivers/net/ethernet/intel/idpf/idpf_psp.c    | 51 +++++++++++++++++++
->  drivers/net/ethernet/intel/idpf/idpf_psp.h    | 31 +++++++++++
->  .../net/ethernet/intel/idpf/idpf_psp_def.h    | 30 +++++++++++
->  3 files changed, 112 insertions(+)
+>  drivers/net/ethernet/intel/idpf/idpf_psp.c    |  44 ++++
+>  drivers/net/ethernet/intel/idpf/idpf_psp.h    |   3 +
+>  .../net/ethernet/intel/idpf/idpf_psp_def.h    |  30 +++
+>  .../ethernet/intel/idpf/idpf_psp_virtchnl.c   | 240 +++++++++++++++++-
+>  .../ethernet/intel/idpf/idpf_psp_virtchnl.h   |   1 +
+>  .../intel/idpf/idpf_psp_virtchnl_def.h        |  17 ++
+>  include/linux/net/intel/virtchnl2.h           |  30 +++
+>  7 files changed, 364 insertions(+), 1 deletion(-)
+>  create mode 100644 drivers/net/ethernet/intel/idpf/idpf_psp_virtchnl_def=
+.h
