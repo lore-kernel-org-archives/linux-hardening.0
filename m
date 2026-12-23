@@ -1,103 +1,113 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.48
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798018185;
-	b=a1BnLLkgmnlEu0gowi8uD0PqzEj+rMmIT1ruASqjHEOqr3LL3q8pgX10G054LpFWM5H6
-	 h8lZWFtDrsReKDuvkeiAz7JOpH0ADoz2rKhpTPhNxBQzQQ5o9XXHxeQIOD5QeZSoVBKD/
-	 wNPopx4TfcTR5jzhGnTz8DF/S+0zHue8ftbhJ7xxAFpD/sLbxg1KgNgOR6Dyo5lMj1RZq
-	 4EPR4PTGL9Q6JyWpIEAevVo96dfRQwsbKb7IU0UIwMOYoHQg54T+Rea/i5OCHBnitsymM
-	 LUnuCUmpXk4oTPpOzu78kQ7OQcRS+7jYrwh5l+/UqMLvubBhvEkdQ8uaHGfbob+xk0A==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798018185;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798026291;
+	b=kPdyp35Hfa/+4SbR1qqyP8n8rW1/jgYFGE8/Sa4zXFoWx833eDahFIN0lvfp+suZi2qo
+	 c5I5Bb8i31cHDKSMsT+oOxIwoe78UGnlvKwYTBoCy9v9ZRewkC7Htjrq9LP/0HnJ4DPzy
+	 rrARiBX5jszuJQhdCi2ajOfdWyCTLjw0hdtteUWudWbxSFpZcYlCAq8hDLCLY7mxSAUzW
+	 LnjBynjz6vgClhlr1ynoL6uF9m0xI4GdpDTQWLJIDX1eipDVsvprrgX4VczfafcB9V5gH
+	 suDGFy2T3h4x7BEXmInW+UW5w3D8akyQG5piVI0t+PUrK8MunwlRnR/JfaUA1ukipiw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798026291;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:In-Reply-To:
-	 References:MIME-Version:Date:X-Gm-Features:Message-ID:Subject:To:
-	 Content-Type;
-	bh=rzUeXZC4ru/H7u4V5ulpqPYoeIMtWd2w8KN7IH+gB1M=;
-	b=K+yFPEUBesfajJAJ+Hk6VJNZbohTbBONWzKY+jFbsZ1jUUWXhMDjrR8ZIBVtOBKmFQ0K
-	 g/3FmYHoJYe37dOcRkZke/i3xcspVGzZ5s+hZSR2H8p3w+MI1D9IpMNHK3aKjysUFF4Uy
-	 BawjRYPlWA/HMFpg+2xMwDWQ7CvNRvrtaPYa1hquGBWB2cZwG9ccWTgwSs09si2JBrB65
-	 nFOAPRMgLBBH9LBEVFAu2nPOs/JAJY0XJ/j5lao34n9Fq/2u/rbbPRqNzsdne1eH+aQNF
-	 yzVUSldL1ykXdxmweZOI3A5kGLpFgcF/tj6mmPYVR9PGZqJEnan6GqAJsBO4lPaop9w==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=medios.digiscrypt.com;
-	spf=pass smtp.mailfrom=medios.digiscrypt.com;
-	dkim=pass header.d=medios.digiscrypt.com header.i=@medios.digiscrypt.com header.a=rsa-sha256 header.s=google header.b=HMgbebQE;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.48
-Received: from mail-ed1-f48.google.com (mail-ed1-f48.google.com [209.85.208.48])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=LF1p8Yo4g3ruvqk1atOgvTdRA/0aGkQ7TKicEs569wM=;
+	b=F1aYXhxw1naJy3Ol9TQqTrRl8DI9vTp4ZXoUsl0IHjK6rVV0vLtUHy2xcpWWhfQJWyAu
+	 dGC7g8x6Qj0CGmtZZWlqTf7ABhyT0i47bAoN6cda2L05V1oMVBo0YSivOI0umVHHlbLVO
+	 5m0DtTWGEIuXbUTDU5j5mQcAwbUnUnzoQH+h7lR20HUEtWE26qdu8yeioIQv3v+LYZbCf
+	 ohZkwhc9gmerazml6Ai+4Q5FrZYAgMX++9OpD+jtGxTC22E2SRDAjQMQvfl4DEbIZfaQ+
+	 1uXc/fsjgNK6pde4g2VVUFMmTlRssWZw2G75iA1HKfKuxn9Ei4Fr8N9uua6jlm4ZZWw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uT2ymvS6;
+	arc=none smtp.remote-ip=209.85.128.45
+Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98AEC606A31A
-	for <linux-hardening@vger.kernel.org>; Wed, 23 Dec 2026 09:29:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 98AEC606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=medios.digiscrypt.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=medios.digiscrypt.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D128606A31A
+	for <linux-hardening@vger.kernel.org>; Wed, 23 Dec 2026 11:44:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6D128606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=medios.digiscrypt.com header.i=@medios.digiscrypt.com header.a=rsa-sha256 header.s=google header.b=HMgbebQE
-Received: by mail-ed1-f48.google.com with SMTP id 4fb4d7f45d1cf-6cf0c1da5adso1916237a12.3
-        for <linux-hardening@vger.kernel.org>; Wed, 23 Dec 2026 01:29:44 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798018183; cv=none;
-        d=google.com; s=arc-20260327;
-        b=Yi1Iv7PXuaAzYKb2yfDiOtxXt5/PZnnXEC4vNpQzJ6VbOI9aGdzpuwZkhrdlt5BhWq
-         9kd2onOjnNJHCFZxDqfMzCVb9RTy7K0gYCy+ZIpYKBR8Stb1v8lTQVzXcGNrEBfu8ON4
-         +Q5ZX+3/njXDQudGBxWEjgAQErRJRs85QgPAznIZqfXc5hSFB9wyeUOOwbYZPOYyo+6K
-         fSihy8Pz3b7lGPI4gpqOVH+DwDK6HbqFiCfWr+8pJRY+6I/ajFwPIsJTTpSsce8ZlenL
-         qRTIFK3qXtlhoQAyM2Vtp4SSmcIMon4zFj/f+DaRJE+oGzA5pMFdxzawP89G+JdMsXCR
-         S6CQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=to:subject:message-id:date:mime-version:references:in-reply-to:from
-         :dkim-signature;
-        bh=rzUeXZC4ru/H7u4V5ulpqPYoeIMtWd2w8KN7IH+gB1M=;
-        fh=cwK4rRt+/Js4c+3VEmbPJ1e8WzcGR27MpunX3j3EkDI=;
-        b=luSY67ywhChxumqHCev7eekdWmfTIhmVJWdhZquvEpMqq2igX9vHN+zjOqRJLuMrAn
-         5mDxJKsCwmbcBSkG3Grz18+ug1RkbpcRcLWet0g0tY19MMmKJ8HULHAqYzlYD1TDi4g1
-         ncjjVZ0Z75i91+a/V8JrKTeWOc/NPN9JNH8A2AWQ8Bz3HXhYAFrgl5V2eQ9xxCIvwi4d
-         d5m1HFhDZuy45ZyL5XUpeSMBi9q3zfqFS6Z2eGcehzcnOtspAMiCZBbIsXGA+0H6NLgk
-         0PCtLvzCfssC+IBQlHtDP0vDOfiMA8dOIOh6UNT01c16hiqofjZrd7jL96xqhltmq+Hf
-         +VQg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uT2ymvS6
+Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4bce42696e3so16528265e9.0
+        for <linux-hardening@vger.kernel.org>; Wed, 23 Dec 2026 03:44:51 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=medios.digiscrypt.com; s=google; t=1798018183; x=1798622983; darn=vger.kernel.org;
-        h=content-type:to:subject:message-id:date:mime-version:references
-         :in-reply-to:from:from:to:cc:subject:date:message-id:reply-to
+        d=gmail.com; s=20260707; t=1798026290; x=1798631090; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=rzUeXZC4ru/H7u4V5ulpqPYoeIMtWd2w8KN7IH+gB1M=;
-        b=HMgbebQEFMyzJS1+k6K6mTU7SygWPsSVHjLCrchbMWMIjleCMgm/mpopFvxMRsKIbo
-         t9NgBfjn4a0CaTIXsikqvI05Nfxx7Sg8GI9flmSQmWL76xJ4aPM4myfkCU92ess3mEl1
-         1jaXaSW1sk4WpYDBRvXVa3F0goa3yAuv9t4s7AWjdMWBA8uTmDKEZ4cUt+t3dIrp7fc8
-         GcEFyDg4uTqyALEaTz0eeJXsS1r9UZMZPJp5fMyvFbSXhcXnstJC5w3yrWtSjz4KsRKp
-         tVg/P3KmtTRM3qeyW2/ArLvMh+suuPD98tUFnFe3TSfMv+G6NbR+hnO9kpKQ1dOZOvsa
-         Fz3Q==
+        bh=LF1p8Yo4g3ruvqk1atOgvTdRA/0aGkQ7TKicEs569wM=;
+        b=uT2ymvS6fqEjnKtHILzH/ZvVI3BvHa7dz/cJIYgzx8F2eA6icvi05VbUSpstZpWm0w
+         FuB23KzEeLG5prmPbDkGpSJsuF9jJJHUtgt5ifvukBjMi4n4Pb/7L7u6lvbMTv8SFjG+
+         5J3n9M+ypc7+kpF9h11rdMg7uec652KCtxACgn4IXalsaWX32nO9ZgTk5kNJxs6mCgMe
+         /4AZacu/Oam07arhu2D2cMkXMzhT4otOfNWOroRprW8cFXfIC//h5HbSxj6EAk10zCKN
+         J4WSc1cC30iccj7dkZusoNHHNPxPogoW5oAFSjLyUUSoq6xceMi7jQpN6GgSwRmVRUSH
+         q5yA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798018183; x=1798622983;
-        h=content-type:to:subject:message-id:date:mime-version:references
-         :in-reply-to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=rzUeXZC4ru/H7u4V5ulpqPYoeIMtWd2w8KN7IH+gB1M=;
-        b=OeCXzeujVYSpY94zXy9sVfv0eCoCUA+Jr9OpaTIyZmyl+GXYL32T6PBEWQAZufuldq
-         +Cbc372uaKj2RjZKFTm5ivgS34dcQChMYpnnF7c7jo+HlOBU7klxrv5YDs/7DPW2JypS
-         3ecRc+df2bkx0R4ngdbqIWIJw1nkchXjmSd9LQEsdLskXBOnbdzPrkZ3XmXz9RL6tJCU
-         UL6clqX0tnzI4Dd+UFYwxK2uMFHbL2/LncAV//dPV/CoKPTOsr27dOwY/7i7MoxoKb2w
-         iZpISgHJrBTSLozmw1TQ7ucoSiTaAeHA3Txv/HJLm6LbNIEL2b7ufOMnHsEALdv5oGvQ
-         B2bg==
-X-Gm-Message-State: AB4q+uFzEPR8tQDhe9NuMzY19Y2+knE7SOmFSYII0Iw8RgptEcednosg
-	zcaUVz41QzLF8/6CLbHb51IbBbjGlWsgATKMt6Xk/keywWj3q+Xky+WKb4dkaNYEYWVSGERPij2
-	dhPMIniL/kYamCrSQbNPp5TsCe7cTR6uWz/WU0UfHp1RlRI3q5uuOig==
-X-Gm-Gg: AZFdTZfIbW0AHYpgNL89Mj0lcCfdenPDsB6KeXxnHQh4AqH7WwJjRRjzBjKJHZX7RYz
-	rtev/MC+G0+GxweAToWvZXD2ljRt+zofAWbodXA7nF4QdUz0LZxvTAwMkbtmf2k3dnadkKPDmbN
-	ospYkf3SdkHeXAec2FMhkAOJ9JsJJFSkIB56CJWZfstbizvA4JE2H6o7iyms4n71oIOPo49uZAH
-	zO9xgJa5T8XVhhnpikz29jD8arsE8lwXqeOsVFeE3wGdFAxDurA3bCFsf7AEIiF3AuG9MgzX/rF
-	eNLDhZhkRgTcBrA0TNzjfrU3ccZ6bD7m94xIhZmPYT9iTqK0PYUd1dSgLUdm23FE69fYBxKejo4
-	dS/bDN8UGTaqlZyC54mszKSNuDqFlFV5Cl+aOIWi5KdBJwtncEAwx84TU
-X-Received: by 2002:a05:6402:2105:b0:6d3:1e46:d8fa with SMTP id
- 4fb4d7f45d1cf-6d31e46dc12mr2773124a12.13.1798018182943; Wed, 23 Dec 2026
- 01:29:42 -0800 (PST)
-Received: from 796743478778 named unknown by gmailapi.google.com with
- HTTPREST; Wed, 23 Dec 2026 04:29:40 -0500
-From: ramsha <ramsha@medios.digiscrypt.com>
-In-Reply-To: <4be76588cfa547849a6d38847b044108@medios.digiscrypt.com>
-References: <4be76588cfa547849a6d38847b044108@medios.digiscrypt.com>
+        d=1e100.net; s=20260707; t=1798026290; x=1798631090;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=LF1p8Yo4g3ruvqk1atOgvTdRA/0aGkQ7TKicEs569wM=;
+        b=EqvL6tbfcP++TYKBfb8s5E9Mqqx84/1uuDYxXQm7CIcFMrqyZjFyZErjaoL+xKnHeS
+         igHrviCDFi4N4C6pQlj1QmmZJVlMPsM5B8sB0NDeOuBe6H1mGN5ZaVQQxPjHv9lD7VDx
+         q9rZas4GHziqDkv4gqFUzeGFcgCdecixQ9PZUB0w9pP+mtt0KCJiru+CRxbfqM5bk6F1
+         EOUByqpdXaDIp8+BxSeabU15AJnyK7o22rqr7DhJ2gvjRoa8tPtRE2PTLhUDHCKC2h0H
+         LeQoUb8mao5W+5XBfnT1hF94fjcmdFzCUNqVrfNHUd0ad/vb5pP6SvTPbqleGzKgAcXu
+         PLAQ==
+X-Forwarded-Encrypted: i=1; AL+hErETxl4NZD6PjvjyKT4UZrFufhE2AOisFphVvNkMnvbNgV6CT1LlgKs25lMUo0WA86EKxqinqJGOhE5tLzxc2ZE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE1qEhXqhh/x2oXx4LGPJj5+KoUnWzVdYOvayax33Dj/rdDauOW
+	0kwrGvMXx4vR6+SFqJwVeh/GHLWSTWsN4TlkZHkTd2Q30jxUBqyk0EIM
+X-Gm-Gg: AZFdTZdkRGlLMx0i084ih7vpyXIh1Y2c/bvtwLIg0Jpdw4xWuSIs5Bn+/ZDiLR4OqyL
+	Vo3BFjGisMwbSpHm+esHtdMcuNlOK7VhOQRCcTguCimbngRf67M5GluMaTV3SVOpyt8gNj0FwV+
+	G4mP2xlScBLBlSNDr6jDm/ZORvvDbtlw2dMGBPfEKeNfAcha5iTOnd8CT+Ut95I5YkaoARel9I/
+	8YQ3tFvMM2x6aIZbFI9Q+XEaR+iLTXJz895a/ci98P0ELAv8jajM+jtCAG+2R/zVq9ueMC3UYDc
+	4mfjy59x8m9sPlAZKlEYisvZ5F60LIuF5S4uzajvLyMv6QW3Kk4tZQk8iOGnYJIQMpwYcFURXzv
+	+3eQA/NLYUP1yU7eSzZiODqyyCTLl+wIIyLnK3rP2rX+Nxv8wEU3h37wnVR9uCt2zVf1pGqYWL8
+	32FbUG0wycRXBNrkZtvYXRulJzZMknDhN4oOPIab9ZKR98mVCkjc2dC75fISUZeTESof/wDZ9ki
+	P10EQdQLG8TZNGoev6+mWq2RB4jvZXPzlWLXoOQavOPgrL3GpcjhkdtQZOSlT4EzzeqGAj/eIeI
+	vzqQzFMHfVLKrHOYpOmf+zYSxtANfgXPCGGyh30WJtEuWOpNUv38dGrEUjrZf53yJX1lApYvbaf
+	RnUw/i3RjcFFG7VPUHaI=
+X-Received: by 2002:a05:600c:3554:b0:4bd:a1a6:70e1 with SMTP id 5b1f17b1804b1-4bdcf8aa2f5mr104890215e9.12.1798026289551;
+        Wed, 23 Dec 2026 03:44:49 -0800 (PST)
+Received: from andrewsalko.domain.foss.kharkov.ua ([188.190.249.216])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb95c42e5sm220995825e9.10.2026.12.23.03.44.47
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 23 Dec 2026 03:44:49 -0800 (PST)
+From: Vladyslav Tymoshchuk <tvlad744@gmail.com>
+To: Bjorn Andersson <andersson@kernel.org>,
+	Konrad Dybcio <konradybcio@kernel.org>,
+	Sebastian Reichel <sre@kernel.org>,
+	Heikki Krogerus <heikki.krogerus@linux.intel.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+	Dmitry Baryshkov <lumag@kernel.org>,
+	Johan Hovold <johan+linaro@kernel.org>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Abel Vesa <abelvesa@kernel.org>,
+	Guenter Roeck <linux@roeck-us.net>,
+	Jishnu Prakash <jishnu.prakash@oss.qualcomm.com>,
+	Joonhoe Kim <26rote@gmail.com>,
+	Zhendong Liu <yzddmr6@gmail.com>,
+	Jameson Thies <jthies@google.com>,
+	Ivan Ezequiel Rodriguez <ivanrwcm25@gmail.com>,
+	Mingxuan Guo <gmx472@qq.com>,
+	Kees Cook <kees@kernel.org>,
+	"Gustavo A . R . Silva" <gustavoars@kernel.org>,
+	linux-hardening@vger.kernel.org,
+	linux-pm@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org,
+	linux-usb@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v4 0/7] soc: qcom: pmic_glink: Deliver notifications from a freezable workqueue
+Date: Wed, 23 Dec 2026 13:44:30 +0200
+Message-ID: <cover.1798025833.git.tvlad744@gmail.com>
+X-Mailer: git-send-email 2.45.1.windows.1
 X-Mailing-List: linux-hardening@vger.kernel.org
 List-Id: <linux-hardening.vger.kernel.org>
 List-Post: <mailto:linux-hardening@vger.kernel.org>
@@ -107,104 +117,178 @@ List-Unsubscribe: <mailto:linux-hardening+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hardening+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 23 Dec 2026 04:29:40 -0500
-X-Gm-Features: Aa3M54qSiCaWbIems3rfpu2CZoErl65Ai2QTG8O0mmn5xG6JIX-_Zeuf7lXf9Nc
-Message-ID: <CAHUbcTMDGVr01n+Fakt6GV4S6T1Pa3ctASSCDEk_-6SuBNLcpw@mail.gmail.com>
-Subject: [PATCH v2] wifi: mwifiex: debugfs: bound multicast list in info read
-To: linux-hardening@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-mwifiex_info_read() formats the "info" debugfs file into a single
-PAGE_SIZE buffer. For station-mode interfaces it appends one
-"multicast_address[N]="xx:xx:xx:xx:xx:xx"" line (41 to 43 bytes) for
-every address on the netdev multicast list, using plain sprintf() with
-no limit on the remaining space.
+The GLINK interrupt is not suspended, so PMIC GLINK clients receive
+notifications while devices are suspended and can access suspended
+hardware (hit on X Elite [1], SM8850 [2] and SM8750 [3]).
+Commit c7c56b6ec077 ("soc: qcom: pmic_glink: Fix device access from
+worker during suspend") fixed altmode as a stop-gap and left queueing
+and wakeup filtering in pmic_glink for later.
 
-The list is not bounded by the driver. MWIFIEX_MAX_MULTICAST_LIST_SIZE
-only limits what is sent to the firmware (seemwifiex_set_multicast_list()),
-not what the netdev holds, and local sockets joining multicast groups add
-entries to it. The fixed part of the output ahead of the list is roughly
-650 bytes, so a list of about 85 or more addresses runs past the end of
-the page when the file is read.
+- Patch 1 clears connector state in ucsi_unregister() and serializes
+  all ucsi->ntfy and ucsi->connector updates under ntfy_lock.
+- Patch 2 disables notifications after unregistering connectors.
+- Patch 3 makes ucsi_glink handle a remote restart before register_work
+  runs.
+- Patch 4 delivers notifications and service state changes from
+  system_freezable_wq, keeping synchronous responses immediate via a
+  client response filter. Other clients with the same owner (altmode on
+  SC8180X) still get such a message in order.
+- Patch 5 reports wakeup events on behalf of wakeup-enabled clients.
+- Patch 6 enables wakeup for ucsi_glink [4] and reports connector
+  changes that arrive during a command from notify_work, where CCI is
+  known.
+- Patch 7 makes qcom_battmgr wakeup-capable for charger changes
+  (disabled by default) with devm cleanup on unbind.
 
-Stop the loop with scnprintf() once the page is full. The statistics
-and tx queue state printed after the list are also written with
-unbounded sprintf(), so keep MWIFIEX_INFO_TAIL_SIZE (512) bytes free
-for them. Their worst case is about 411 bytes: eight counter lines of
-up to 43 bytes, the carrier line, and four tx queues. Four is
-IEEE80211_NUM_ACS, the queue count passed to alloc_netdev_mqs().
-Addresses beyond what fits are not printed. The multicast_count line
-above them still shows the full number.
+Based on next-20261221. The patches build on each other across both
+subsystems, so this is best merged through the Qualcomm SoC tree with
+USB Type-C and power supply acks. PMIC GIO [5] and RTC [6] notifications
+are also held back.
 
-The file is under debugfs, which is root-only by default, so the reader
-must be privileged, although the list contents are influenced by
-unprivileged users.
+Not covered:
+- Client work queued right before suspend, or by a message that the
+  response filter accepts, can still overlap device suspend. Mingxuan
+  Guo's report on SM8475 [9] may be this case. A separate UCSI series on
+  top of this one moves the connector work and the delayed partner tasks
+  to freezable workqueues.
+- As Iván Ezequiel Rodriguez pointed out [10], ucsi_yoga_c630 reads
+  ucsi->connector[0].port without ntfy_lock, and its notifier stays
+  registered during ucsi_unregister(). That is not new and I cannot test
+  it, so it is not changed here.
+- When ucsi_glink is unbound, notify_work is disabled before
+  ucsi_unregister(), so a command in flight at that point still has to
+  time out. That is not new either.
 
-Tested: compiled drivers/net/wireless/marvell/mwifiex/debugfs.o with
-W=1 (defconfig plus MWIFIEX=m, CFG80211, DEBUG_FS), no warnings, and
-checkpatch.pl --strict is clean. Not tested: the overflow was not
-reproduced and the patch was not run, because no mwifiex hardware was
-available.
+Overlap: Zhendong Liu sent a patch resetting connector state in
+ucsi_unregister() without a lock [7]; for ucsi_glink a concurrent
+notification raced with ucsi_unregister() in 5/5 runs with an injected
+delay without ntfy_lock and 0/5 with it. Jameson Thies's v2 [8] enables
+notifications before registering connectors; patch 1 guards both ntfy
+and ucsi->connector under ntfy_lock. Both authors are Cc'd.
 
-nxpwifi/debugfs.c has the same loop and is not changed here.
+Tested on OnePlus Pad 3 (SM8750, s2idle only) with this and the UCSI
+series mentioned above applied to a 7.4-rc6 based tree plus debug hooks.
+These runs predate the last changes to patches 1 and 6:
+- 67 suspend cycles completed without a reset. Suspend was aborted only
+  in the runs that were meant to do that. During 40 of the cycles UCSI
+  did not answer, left over from the run without the response filter.
+- Unplugging and plugging in the cable during suspend: the system woke
+  up and the port state was right (2x each).
+- Simulated remote restarts (DOWN+UP, back-to-back DOWN+UP+DOWN+UP, and
+  DOWN+UP+DOWN with a late UP): the clients ended up in the right state
+  and the next suspend worked.
+- A UCSI command sent while suspending with no connector change pending
+  completes in 1-3 ms and does not abort suspend, neither with nor
+  without the wakeup_count protocol. A connector change injected into
+  CCI during the command does. Without the response filter the command
+  times out after 10 s, suspend is aborted and later UCSI commands fail
+  too (3/3).
+- ucsi_resume() called while the connectors are unregistered does not
+  queue resume_work (10/10).
+- The wakeup source stays active when another notification is queued
+  while a connector change is reported (2/2).
+With the code of this version, on the same setup:
+- 22 suspend cycles completed, without a reset and without an aborted
+  suspend. Unplugging (2x) and plugging in (1x) the cable during suspend
+  worked, and so did the checks above that I repeated.
+- A ucsi_init() that is made to fail with connector work queued: the
+  work is canceled, the retry succeeds and the next connector change is
+  handled (2/2). If EVENT_PENDING is not cleared, that change is ignored.
+- The wakeup source becomes active when a notification arrives while
+  notify_work is still queued for a command (3/3, before the change 0/3).
+- Unloading ucsi_glink right after a notification and loading it again
+  (2x).
+Not tested on hardware: queueing a response for the other clients in
+patch 4 (SC8180X, which I do not have), and a ucsi_init() that fails
+while resume_work is running. That only ran on UML with a fake PPM:
+there is a NULL pointer dereference in ucsi_resume_work() without
+patch 1 and none with it. Without a forced failure, I got connector work
+queued at that point only on UML, with frozen workqueues and without
+CONFIG_POWER_SUPPLY; with it the retry fails before that.
 
-Fixes: 5e6e3a92b9a4 ("wireless: mwifiex: initial commit for Marvell
-mwifiex driver")
-Signed-off-by: Ramsha <ramsha@medios.digiscrypt.com>
----
+v3 was also tested for resets: 5/5 unplugs in s2idle reset the SoC
+without the series, 0/10 unplugs and plugs with it. A real ADSP stop
+resets the SoC on this setup with or without the series.
 
-v2:
- - Mark the end of the usable area with a pointer instead of
-   recomputing the remaining size (review from Alex).
- - Test for a full page after scnprintf() instead of before it, and
-   break on p >= e - 1, since scnprintf() never writes past e - 1.
- .../net/wireless/marvell/mwifiex/debugfs.c    | 19 ++++++++++++++++---
- 1 file changed, 16 insertions(+), 3 deletions(-)
+Changes since v3:
+- Rebased onto next-20261221.
+- Patch 1: update Fixes: to c1b0bc2dabfa ("usb: typec: Add support for
+  UCSI interface") per Heikki Krogerus's feedback on [7]; protect
+  ucsi->ntfy reads in ucsi_role_cmd() and ucsi_resume_work() under
+  ntfy_lock and guard ucsi->connector updates in ucsi_init() /
+  err_unregister (Sashiko v3 review); clear ucsi->ntfy before canceling
+  resume_work and check it in ucsi_resume(), so that cros_ec_ucsi cannot
+  queue resume_work again during unregister or after a failed
+  ucsi_init(); cancel the connector work and clear EVENT_PENDING after a
+  failed ucsi_init(); dropped Iván Ezequiel Rodriguez's Reviewed-by due
+  to code changes.
+- Patch 2: added Fixes: 74ce3e412748 trailer; code unchanged, kept
+  Iván Ezequiel Rodriguez's Reviewed-by.
+- Patch 3: collected Konrad Dybcio's Reviewed-by; code unchanged.
+- Patch 4: embed state-change nodes so state transitions cannot fail
+  under OOM (and drop queued UP when DOWN arrives so DOWN->UP->DOWN
+  collapses cleanly), allocate new notification before evicting the
+  oldest, and add pmic_glink_client_set_response_filter() so in-flight
+  synchronous requests in ucsi_glink and qcom_battmgr cannot stall when
+  the freezable workqueue freezes (Sashiko v3 review). Only the client
+  that waits gets the response immediately.
+- Patches 5-7: replace direct <linux/pm_wakeup.h> include with
+  <linux/device.h> and <linux/suspend.h> (Sashiko v3 review).
+- Patch 5: dropped Joonhoe Kim's Tested-by due to code changes.
+- Patch 6: hold ucsi->dev wakeup source from pmic_glink_ucsi_callback()
+  until notify_work completes (Sashiko v3 review); notifications
+  that pass the response filter do not hold it, notify_work reports a
+  wakeup event for them if CCI has a connector change; dropped Joonhoe
+  Kim's Tested-by due to code changes.
+- Patch 7: drop the unverified SC8280XP/X1E80100 variant exclusion per
+  Sebastian Reichel's question, and register devm cleanup calling
+  device_init_wakeup(dev, false) before allocating the pmic_glink
+  client so unbind leaves no stale wakeup state (Sashiko v3 review);
+  dropped Joonhoe Kim's Tested-by due to code changes.
+- Link to v3: https://lore.kernel.org/all/20261211161608.1773-1-tvlad744@gmail.com/
+- Link to v2: https://lore.kernel.org/all/20261129134442.579-1-tvlad744@gmail.com/
+- Link to RFC v1: https://lore.kernel.org/all/20261022164151.592-1-tvlad744@gmail.com/
 
-diff --git a/drivers/net/wireless/marvell/mwifiex/debugfs.c
-b/drivers/net/wireless/marvell/mwifiex/debugfs.c
-index 573768b6ad91..10ab4ec49b2f 100644
---- a/drivers/net/wireless/marvell/mwifiex/debugfs.c
-+++ b/drivers/net/wireless/marvell/mwifiex/debugfs.c
-@@ -28,6 +28,12 @@ static char *bss_modes[] = {
- 	"P2P_DEVICE",
- };
+AI assistants (Claude and Gemini) helped with the analysis, patches and
+descriptions.
 
-+/*
-+ * Space kept free in the 'info' page for the fixed-size statistics and
-+ * queue state printed after the multicast address list.
-+ */
-+#define MWIFIEX_INFO_TAIL_SIZE	512
-+
- /*
-  * Proc info file read handler.
-  *
-@@ -101,6 +107,8 @@ mwifiex_info_read(struct file *file, char __user *ubuf,
- 	p += sprintf(p, "mac_address=\"%pM\"\n", netdev->dev_addr);
+[1] https://lore.kernel.org/all/20250205-ucsi-schedule-conn-worker-on-freezable-wq-v1-1-107d1356b77b@linaro.org/
+[2] https://lore.kernel.org/all/20261020132432.998-1-26rote@gmail.com/
+[3] https://lore.kernel.org/all/20261111090122.134-1-tvlad744@gmail.com/
+[4] https://lore.kernel.org/all/20260722-ucsi_glink_wakeup-v2-1-b43dee56df24@oss.qualcomm.com/
+[5] https://lore.kernel.org/all/20261118-gio-framework-rtc-driver-2026-10-12-v3-0-52d78a8f43ee@oss.qualcomm.com/
+[6] https://lore.kernel.org/all/20261103-rtc-glink-cleanup-v2-0-895eb6e8d890@qti.qualcomm.com/
+[7] https://lore.kernel.org/all/20261205-upstream3-ucsi-unregister-reset-v1-1-201f7b2f4107@gmail.com/
+[8] https://lore.kernel.org/all/20261204012637.2469388-1-jthies@google.com/
+[9] https://lore.kernel.org/all/tencent_B9D55405BBBDAB9DDC1B3D15FDCC20881C07@qq.com/
+[10] https://lore.kernel.org/all/20261211162758.2939006-1-ivanrwcm25@gmail.com/
 
- 	if (GET_BSS_ROLE(priv) == MWIFIEX_BSS_ROLE_STA) {
-+		char *e;
-+
- 		p += sprintf(p, "multicast_count=\"%d\"\n",
- 			     netdev_mc_count(netdev));
- 		p += sprintf(p, "essid=\"%.*s\"\n", info.ssid.ssid_len,
-@@ -111,9 +119,14 @@ mwifiex_info_read(struct file *file, char __user *ubuf,
- 		p += sprintf(p, "region_code=\"0x%x\"\n",
- 			     priv->adapter->region_code);
+Vladyslav Tymoshchuk (7):
+  usb: typec: ucsi: Clear the connector state on unregister
+  usb: typec: ucsi: Disable notifications after unregistering the
+    connectors
+  usb: typec: ucsi: glink: Handle a restart of the remote before the
+    work runs
+  soc: qcom: pmic_glink: Deliver notifications from a freezable
+    workqueue
+  soc: qcom: pmic_glink: Report wakeup events on behalf of clients
+  usb: typec: ucsi: glink: Wake up the system on connector changes
+  power: supply: qcom_battmgr: Allow charger changes to wake up the
+    system
 
--		netdev_for_each_mc_addr(ha, netdev)
--			p += sprintf(p, "multicast_address[%d]=\"%pM\"\n",
--					i++, ha->addr);
-+		e = page + PAGE_SIZE - MWIFIEX_INFO_TAIL_SIZE;
-+		netdev_for_each_mc_addr(ha, netdev) {
-+			p += scnprintf(p, e - p, "multicast_address[%d]=\"%pM\"\n",
-+				       i++, ha->addr);
-+			/* scnprintf() never writes past e - 1. */
-+			if (p >= e - 1)
-+				break;
-+		}
- 	}
+ drivers/power/supply/qcom_battmgr.c |  36 +++
+ drivers/soc/qcom/pmic_glink.c       | 368 ++++++++++++++++++++++++++--
+ drivers/usb/typec/ucsi/ucsi.c       |  75 ++++--
+ drivers/usb/typec/ucsi/ucsi.h       |   3 +
+ drivers/usb/typec/ucsi/ucsi_glink.c |  89 ++++++-
+ include/linux/soc/qcom/pmic_glink.h |   4 +
+ 6 files changed, 527 insertions(+), 48 deletions(-)
 
- 	p += sprintf(p, "num_tx_bytes = %lu\n", priv->stats.tx_bytes);
+
+base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
 -- 
-2.56.1
+2.43.0
+
