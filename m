@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798026392;
-	b=HNqc/LP89PfMug40T45KoZarABZm0wsvfFef2nBJ5TPoNMdF/1uXKvoQPuILFo8y8pfv
-	 cJxf5LK91XcdRQ0OQ2NejJpJjriHLKD2kmOsDp8nxRyDeQ6eMC6cui5Xwl4aH3DZjr3BA
-	 4KcVgcDBY2EUOP7wpzEUVAIKhhpx4ysdrJwmcq+sAYiylP05ekFpurN9QnmVP8IU8JZlz
-	 ZFwcZTZ7TwPws2v/cIhzzNXBZOMVXTrc4TQ/Trb5iPAqz+2JgayKNpor3AWZ1eASHcdws
-	 JbjRLXx40uRC5IKEJQr1QG+sg3qBmc4SL0G0V+A+1shoYwFKbQO72ywSwCW6R8JRizw==
+	t=1798026426;
+	b=lPELqEvTK9ZS4kPGBNRyaFr8WpPisi+NsBSPPNG+RbQ6NGNSYSuq0SpItIhH4kpbMa/P
+	 p+mKWsVNS1KLA58xtqvXfk7CRcQSTwKrF87rGdTfGU/MjbCCsEeUTycIiEHvJ0kvCnQ04
+	 rc25eQpo0HVWcybJ3Ylh+6Axsbne55TQM2t9mw+iUnrRvUdJVEsbsVYJsHzPTtYIx0nma
+	 iQfVgTQJAW0fQueFGHFPAe4dzOisRnX+WDisNkCwe820FkewQO4F41pZm39UMdRddpCFr
+	 Cv0ef7IFE7muMesNK1sYLfVOiNqS6u8O2z3vkt0OYOF9PhcBhKVTY1YmOz7XSNJdeRg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798026392;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798026426;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=bYg0k3VDC0fvogruTZzpq0+2yKRovsyxTaZu6vJAdIQ=;
-	b=WxIs5D0TJebBDqup69SJnb1XHqySjEJKTRVxMtQ/bjZvEZYWDc7SvNSrBYzZVHEQqTo3
-	 QW28vJX50SPEDyTGWH28PyvlZyZze+HG1MrmudVHFTFlQnClqv9zvVonCWIHcOR2zKncy
-	 TSQk3Jyw8GWb70rMQudxUiAy78bnxWrWWf11FjJdvQ/2Q6Gj+9Ox7P6klKP6lI043MEjG
-	 dFSN6FXHrN6+jNB+NrFZW3AUzCKfw897jaMXCKkGwsiC36db8Yatb5ZfN25Y5XE4T+FMH
-	 8kc7sK1aQk44uMOG8OstN0M1HRXhpWDaNxO/uoGZ00hvVt1tU3MJwWsGGabg1zUUO5w==
+	bh=kAmv5T7RNqkMyDQVOs4PotrbdglB4c+OnHhsM46XIgc=;
+	b=qBDM+zXuQe9G/oNrZ9RM3J67i3SgmTh5jn3PS+yyRGacTA+LUxP4noq8Mc7Mjwe5/rAE
+	 skl13+mVgPF8aBb012gHyuSkglmcf7D5Q0GdxWFU1PDE5p8AnIh1E4ViI1U/ESBF+EeFs
+	 OLeMWyEEGdqrkziCjcZ84eZV3rj3aP5W6UVriwiUYOiqF7wZ2UCrM6DBgPk/z5BF+kqoe
+	 Xm3q8Zi9oS7UxRJlV99x52bQinlvR4CEOSmwvohfhiYpCqiF8qx69O+YTuSW1C9mQDBQe
+	 eacZTDZcO2Ds44jakD4ClNTYzlKaYuCricyM0Nf+11DTEjVB6sQOsIno3+6hdkrsZJg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tb5dywVf;
-	arc=none smtp.remote-ip=209.85.221.44
-Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ditMEmxr;
+	arc=none smtp.remote-ip=209.85.128.50
+Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05665606A337
-	for <linux-hardening@vger.kernel.org>; Wed, 23 Dec 2026 11:46:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 05665606A337
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44202606A337
+	for <linux-hardening@vger.kernel.org>; Wed, 23 Dec 2026 11:47:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 44202606A337
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tb5dywVf
-Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-4f1416dd8a2so336364f8f.3
-        for <linux-hardening@vger.kernel.org>; Wed, 23 Dec 2026 03:46:31 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ditMEmxr
+Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4bd84544573so13164005e9.0
+        for <linux-hardening@vger.kernel.org>; Wed, 23 Dec 2026 03:47:05 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798026390; x=1798631190; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798026424; x=1798631224; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=bYg0k3VDC0fvogruTZzpq0+2yKRovsyxTaZu6vJAdIQ=;
-        b=tb5dywVfDDKBvMcQlNJAYKKc0wSiMniQ2jWmkn5rBdWCJ5SQEv4SpI5CD1EhBobXkC
-         Uv6fdD1tg70ESaIKeHH/jZIV7fP6NJ8ooPHj2ixupIqdsj1HKrBE91vZicWI5QUYOYkY
-         jsfE9CR4A6Ssys0qqijJ7EkAFG8lmzPkBInVN1Bt7jat37604u1mrsToP7vtRZIBhwHM
-         jUsPuTJ+T7W8wG3hFododrZWZjsbjTo2npR1eWIy8FV16sfN+c1Z/HZX+jEJu+r6i54n
-         Qi9HYLnT6Oitq2RwD8hhZUWEVgOK3YZkBkYbR58sraImWRGEOtfRa2VZQo3YzZyp/fvz
-         4QEA==
+        bh=kAmv5T7RNqkMyDQVOs4PotrbdglB4c+OnHhsM46XIgc=;
+        b=ditMEmxr+pjyfQTOJNKUq8NS2d7S4LaL0jkWvDh2GRCAd9nLIV3dWo1diS8LzMiX51
+         5jsIwMciJ3jdJlLZVQ2ckYT3NbOb++rLhH3P17W+IcrXrduos5v+q6V9kweeQEAeNy46
+         Nrbv9zS5w5ANuLefkOx2nOYlNTnHbA+McP0uuE8mh1ArPxukG5lm7f7GAFGmtECF8ug0
+         j/13x+ESyvJXpzHiahpfyWfbeSwXECDZMqWenZDTezH5+tEQNTsETHK4pgOndyWKP7LU
+         ylu7MUNtYRWcKCy90NR83qzmo6A0NAwt+7O1K6u0WjO/hTA6Ka361iMC3FCScb7RLchn
+         9GFw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798026390; x=1798631190;
+        d=1e100.net; s=20260707; t=1798026424; x=1798631224;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=bYg0k3VDC0fvogruTZzpq0+2yKRovsyxTaZu6vJAdIQ=;
-        b=vN0BFTgvEZd/AyGMLb7IIUeBSvSAax5aA6DMnMgr6Ay067NS4sq8zPCN5J3zLZcEdO
-         /CnJDbdErhqDDnBgJ0mwm5yk4TWK9PcnmH6I88QPz6+QXkcenP4bQaGhWjhe8qL4dydu
-         h44zWm6izpt8Iet+9ZrgAmTa11uyEf55GiqR8ow+YJUAldu4ktgr+LLY+m+Q5HrzRA1f
-         ObhUCuU2rQf8RZCsM4c3NKnUTwMeyKtXU6gMYLDhSnI3mcHJ3brtTFMxgxSMwYXAZ6pX
-         muMeBgCD7OAeCEoOTkeUAE1PIm6gKjaScZy8DYqUjGAoN0h3QbsXcs8XoFmwMIKYDCpf
-         tVrg==
-X-Forwarded-Encrypted: i=1; AL+hErGqg5o3Ur0tXXyaTDeYkNgSS1rxnunGyRP2lU9rwapwrTdkBj8iZFHt7G44m/n8qvktVvyeoiUv8o1iQR2ExqA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHfgyYeHT/xo2YgpjD2eNd0GcL/Gbp1zl0CLsQnjUuWxAcKqKeN
-	Kbbl7TWmHuRyG0yBX4WQteiHprjqOUqjR0XNfvslirTV3PinaGnuObZu
-X-Gm-Gg: AZFdTZeVEoGvHBzfFbKWR2BwD3J+zwQxJS1lSWfKtilqW9qRHXj5auVkgSCiInVlJyz
-	zJfwOLb9fzU9ZEJnTnHdVf535KYz5p83IVgBgKksOJX2S8+5Gp66tNkCx9Le1K6suPo5AF0z0tf
-	0MWd/DwJF8OWRabT2qwTrvQ6fSyXSdOJumqx1x/TBIwhhB2PMhY+yCqZFw3v+iTtp6yLqvMG+Se
-	wNFfOqUGq6JMeSmk5fNvUFVap5SR5bmZOD8Nx0bLw4JO1w5hNIX3b210qUUPxNQnivOea7Wy8jJ
-	0LmZkmZYAvdUjGtFk5YlxNEW62yOnRBNjJUHwrcvyzar5KqHhUT18Ki+H2nInPd339D+r0UcH58
-	9RflQtrE3s8Mhfxx3k4+LdLz1SQfZ1TeVU/Mgp8Ojj0ME1MW1zujNnUwGSFGSeAQ9Hj+3+IE4Ca
-	37E21CEkR5d+e67uiK4ywdAuAgcN6kLjMMU2naFCHA545lJdORksz0ztO/sPnqbs2HqxRoHowNf
-	sOQmBRfUjClLflgAnn370hLTusAXVbSdEJNJw6mKAjxPgVEEoqHF4mqjWEFuenb2TlR+SyOOLKp
-	wERHxiPO2fijcdVYBmOPsMoJBnPn7RTqy8BHkr4Hdoq45X4gzjr6gvFQPotpyXhl6v9p74dO7yN
-	RuL7BSaKueC0x8+x2Byg=
-X-Received: by 2002:a05:6000:2381:b0:4a3:d1d0:a38a with SMTP id ffacd0b85a97d-4f00dbfc84fmr9498664f8f.14.1798026390097;
-        Wed, 23 Dec 2026 03:46:30 -0800 (PST)
+        bh=kAmv5T7RNqkMyDQVOs4PotrbdglB4c+OnHhsM46XIgc=;
+        b=Vg6FyE952F6Dsm3Mx690wyTRlzVsPC9xlrW2uL8i57aDwfrllaGkHxN7Rz13gvgGcP
+         XFJ11IhmMOTtXNJM2d+LPc4L9XjSZtFhsqdPmJ9t/2iOG8RsgPwvS21mrx6qsqPxinxb
+         YGw6cnC149ZmOh64gEPsbSw5dmFzYf8b+HRnFqe8hEDST2Dc1HzrPLI5Xml308rbciyN
+         mgHcXslfH68zXBkhhF0Xxzh0hzxbkDdpewMBNQo7OOkKe2ywTR4wYNeHY2QLF6QflC/U
+         O37cXONUyj+WzRKLdcdmV9GXo6hqTJBazcZdRBinTAehwxJXLWthgNLcLq7ZPgki6g4+
+         wJmQ==
+X-Forwarded-Encrypted: i=1; AL+hErGdBxqWJREhxp2BT0qxQ+0Y3YEWet7YpG8/ZNoq1cl1P0GwU53ZBgDMWCTujnNWQpxSNIc3rFQYMr8zKkVGhMg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEaaq+awsvXXQeC0/vnWv1cRrAi6tfQ6+cZVhYLoWj0cXICp/aT
+	qDnoV/P7/6dAvSYuWdnI4oHmani2v0oOHUQ5ABhmVvKKlnTwIfjROPfn
+X-Gm-Gg: AZFdTZd/Q5HCtGo6N0BqTqtRxRT+HSMniGHXvmtq9VSarvkGOVqQ2LslCIVEe6Ufyrt
+	1XlR5sukk/9clRFhJkRN1/7138VLq4gRRLOYW2E3bOue27vgLuJitpTvRJWVfQOCtYDpT9nttQo
+	h4ARyQzNfYJP4hbuZR3tZbvY5iZCWw8lF/y+gRLx+1O2wdJw4AMlpRKEzf1OFKHlb4qutZewW+g
+	X4tTxwhn7b3wcbFbJZKbS+vgEQ2ZXT04/4Vbt72rrVJECDBPdgDQOZMJN4DWUEWrjxeak75KB/3
+	ZMaWlOG2NNJxAj1i1l4tnWkh/f/Am+w57O+YHGQSUEQZyIfZmiDtEZfBpbu5D3E+HmEB1O6qNDy
+	lgpoaIF+RsmYnbhknuxRXBIwxKm3yrLAosD25+6iXvABd8Sv0pXN+XG7byAv2u422E1Ob2aj7kf
+	Y1WhCctkr1RCeF9i+zsImqiLsy9/oxbWNLV3qjhJzFZ+oS4ACpYzYiNaA5eWRPmvAkjKPewmBsK
+	GMwuddjfyPcn0mnPHQqLmWZt+07xZyMLW8R7EpSA6vFhjZyUT2cVlkHakLz9kMP/UZTlOai7zpU
+	sI6oH6Ply3Lo6Dkan/1UEwLSewUdaQAJF7d0ub++jq8IZs3ee5YfxsKquKOC1dLhc6HvBuohoDY
+	W7W+fYbx8ETN2jc3fsEu4NQ6OZJkh6l3eiAVY6mCW
+X-Received: by 2002:a05:600c:8b74:b0:4bd:972f:d350 with SMTP id 5b1f17b1804b1-4bdcf8911aamr90992175e9.8.1798026423525;
+        Wed, 23 Dec 2026 03:47:03 -0800 (PST)
 Received: from andrewsalko.domain.foss.kharkov.ua ([188.190.249.216])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f0bcc1ee0bsm9379339f8f.4.2026.12.23.03.46.28
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef56b43259sm28981814f8f.30.2026.12.23.03.47.02
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 03:46:29 -0800 (PST)
+        Wed, 23 Dec 2026 03:47:03 -0800 (PST)
 From: Vladyslav Tymoshchuk <tvlad744@gmail.com>
 To: Bjorn Andersson <andersson@kernel.org>,
 	Konrad Dybcio <konradybcio@kernel.org>,
@@ -104,9 +104,9 @@ Cc: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
 	linux-arm-msm@vger.kernel.org,
 	linux-usb@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v4 3/7] usb: typec: ucsi: glink: Handle a restart of the remote before the work runs
-Date: Wed, 23 Dec 2026 13:44:33 +0200
-Message-ID: <2bda33da3cbcb4e0a0452027c801bf1cf661b795.1798025833.git.tvlad744@gmail.com>
+Subject: [PATCH v4 4/7] soc: qcom: pmic_glink: Deliver notifications from a freezable workqueue
+Date: Wed, 23 Dec 2026 13:44:34 +0200
+Message-ID: <f858301c7c31644b9a5da7bf21afd5d997beb38b.1798025833.git.tvlad744@gmail.com>
 X-Mailer: git-send-email 2.45.1.windows.1
 In-Reply-To: <cover.1798025833.git.tvlad744@gmail.com>
 References: <cover.1798025833.git.tvlad744@gmail.com>
@@ -121,83 +121,561 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-When the remote service goes down and comes back up before
-register_work runs, the work sees the service running and UCSI already
-registered, and does nothing, leaving the restarted firmware
-uninitialized.
+The GLINK interrupt is not suspended, so notifications reach clients
+during system suspend and resume. Client workers on the system workqueue
+can then access suspended devices, such as the Type-C switches, muxes and
+retimers that the UCSI connector work sets. On SM8750, unplugging USB in
+s2idle reset the SoC this way, until dwc3 moved the register access in
+question to its freezable role switch work.
 
-Record that the service went down so register_work unregisters and
-registers UCSI anew. Re-read the service state and clear pd_restarted
-after ucsi_unregister(), and only mark UCSI registered if
-ucsi_register() succeeds.
+Queue notifications and service state changes and dispatch them from
+system_freezable_wq, which is frozen while devices suspend. Embed the
+two state-change nodes so state transitions cannot fail under OOM,
+allocate before evicting the oldest notification, and keep at most 64
+deduplicated notifications. A notification is lost, with a warning, when
+the queue is full or the allocation fails.
 
-Fixes: 11bb2ffb6793 ("usb: typec: ucsi: Move unregister out of atomic section")
-Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+Dispatch PMIC_GLINK_REQ_RESP messages immediately, and let clients
+register a response filter for completions that arrive as
+PMIC_GLINK_NOTIFY (ucsi_glink during in-flight ucsi_sync_control_common()
+and qcom_battmgr for BATTMGR_REQUEST_NOTIFICATION) so synchronous
+requests cannot stall when the workqueue freezes. On SC8180X the altmode
+client shares the owner and the opcode of the UCSI notifications, so
+pass such a message only to the client that waits for it right away and
+queue it for the others, which need the notifications in order.
+
+Battery manager notifications that arrive once the workqueue is frozen no
+longer abort suspend through the wakeup source of the power supply, which
+they did under autosleep or the wakeup_count protocol.
+
+Client work queued right before freezing, or by a message that the
+response filter accepts, can still overlap device suspend.
+
+Fixes: 58ef4ece1e41 ("soc: qcom: pmic_glink: Introduce base PMIC GLINK driver")
 Signed-off-by: Vladyslav Tymoshchuk <tvlad744@gmail.com>
 ---
- drivers/usb/typec/ucsi/ucsi_glink.c | 27 ++++++++++++++++++++++-----
- 1 file changed, 22 insertions(+), 5 deletions(-)
+ drivers/power/supply/qcom_battmgr.c |   8 +
+ drivers/soc/qcom/pmic_glink.c       | 283 +++++++++++++++++++++++++---
+ drivers/usb/typec/ucsi/ucsi_glink.c |  29 ++-
+ include/linux/soc/qcom/pmic_glink.h |   2 +
+ 4 files changed, 298 insertions(+), 24 deletions(-)
 
-diff --git a/drivers/usb/typec/ucsi/ucsi_glink.c b/drivers/usb/typec/ucsi/ucsi_glink.c
-index 2696e0b978f6..74b7babe5d73 100644
---- a/drivers/usb/typec/ucsi/ucsi_glink.c
-+++ b/drivers/usb/typec/ucsi/ucsi_glink.c
-@@ -77,6 +77,7 @@ struct pmic_glink_ucsi {
- 	spinlock_t state_lock;
- 	bool ucsi_registered;
- 	bool pd_running;
-+	bool pd_restarted;
+diff --git a/drivers/power/supply/qcom_battmgr.c b/drivers/power/supply/qcom_battmgr.c
+index 9015e735941d..539065978c1e 100644
+--- a/drivers/power/supply/qcom_battmgr.c
++++ b/drivers/power/supply/qcom_battmgr.c
+@@ -1724,6 +1724,13 @@ static void qcom_battmgr_sm8350_callback(struct qcom_battmgr *battmgr,
+ 	complete(&battmgr->ack);
+ }
  
- 	u8 read_buf[UCSI_BUF_V2_SIZE];
- };
-@@ -313,19 +314,33 @@ static void pmic_glink_ucsi_notify(struct work_struct *work)
- static void pmic_glink_ucsi_register(struct work_struct *work)
- {
- 	struct pmic_glink_ucsi *ucsi = container_of(work, struct pmic_glink_ucsi, register_work);
-+	bool pd_running, pd_restarted;
- 	unsigned long flags;
--	bool pd_running;
-+	int ret;
- 
- 	spin_lock_irqsave(&ucsi->state_lock, flags);
- 	pd_running = ucsi->pd_running;
-+	pd_restarted = ucsi->pd_restarted;
-+	ucsi->pd_restarted = false;
- 	spin_unlock_irqrestore(&ucsi->state_lock, flags);
- 
--	if (!ucsi->ucsi_registered && pd_running) {
--		ucsi_register(ucsi->ucsi);
--		ucsi->ucsi_registered = true;
--	} else if (ucsi->ucsi_registered && !pd_running) {
-+	if (ucsi->ucsi_registered && (pd_restarted || !pd_running)) {
- 		ucsi_unregister(ucsi->ucsi);
- 		ucsi->ucsi_registered = false;
++static bool qcom_battmgr_is_response(const void *data, size_t len, void *priv)
++{
++	const struct pmic_glink_hdr *hdr = data;
 +
-+		/* The service may have changed state in the meantime */
-+		spin_lock_irqsave(&ucsi->state_lock, flags);
-+		pd_running = ucsi->pd_running;
-+		ucsi->pd_restarted = false;
-+		spin_unlock_irqrestore(&ucsi->state_lock, flags);
++	return le32_to_cpu(hdr->opcode) == BATTMGR_REQUEST_NOTIFICATION;
++}
++
+ static void qcom_battmgr_callback(const void *data, size_t len, void *priv)
+ {
+ 	const struct pmic_glink_hdr *hdr = data;
+@@ -1899,6 +1906,7 @@ static int qcom_battmgr_probe(struct auxiliary_device *adev,
+ 	if (ret)
+ 		return ret;
+ 
++	pmic_glink_client_set_response_filter(battmgr->client, qcom_battmgr_is_response);
+ 	pmic_glink_client_register(battmgr->client);
+ 
+ 	return 0;
+diff --git a/drivers/soc/qcom/pmic_glink.c b/drivers/soc/qcom/pmic_glink.c
+index 0e354fcd87c9..c018ecb02c02 100644
+--- a/drivers/soc/qcom/pmic_glink.c
++++ b/drivers/soc/qcom/pmic_glink.c
+@@ -6,6 +6,7 @@
+ #include <linux/auxiliary_bus.h>
+ #include <linux/cleanup.h>
+ #include <linux/delay.h>
++#include <linux/list.h>
+ #include <linux/module.h>
+ #include <linux/of.h>
+ #include <linux/platform_device.h>
+@@ -14,8 +15,11 @@
+ #include <linux/soc/qcom/pdr.h>
+ #include <linux/soc/qcom/pmic_glink.h>
+ #include <linux/spinlock.h>
++#include <linux/string.h>
++#include <linux/workqueue.h>
+ 
+ #define PMIC_GLINK_SEND_TIMEOUT (5 * HZ)
++#define PMIC_GLINK_MAX_NOTIFICATIONS 64
+ 
+ enum {
+ 	PMIC_GLINK_CLIENT_BATT = 0,
+@@ -29,6 +33,23 @@ struct pmic_glink_data {
+ 	const char	*charger_pdr_service_path;
+ };
+ 
++struct pmic_glink_event {
++	struct list_head node;
++	bool is_state;
++};
++
++struct pmic_glink_state_event {
++	struct pmic_glink_event event;
++	unsigned int state;
++};
++
++struct pmic_glink_notif_event {
++	struct pmic_glink_event event;
++	struct pmic_glink_client *served;	/* has got it, only compared */
++	size_t len;
++	u8 data[] __counted_by(len);
++};
++
+ struct pmic_glink {
+ 	struct device *dev;
+ 	struct pdr_handle *pdr;
+@@ -41,15 +62,25 @@ struct pmic_glink {
+ 	struct auxiliary_device ps_aux;
+ 	struct auxiliary_device ucsi_aux;
+ 
+-	/* serializing client_state and pdr_state updates */
++	/* serializing client_state, service_state and pdr_state updates */
+ 	struct mutex state_lock;
+-	unsigned int client_state;
++	unsigned int client_state;	/* last state passed on to the clients */
++	unsigned int service_state;	/* last state queued for the clients */
+ 	unsigned int pdr_state;
+ 	bool pdr_available;
+ 
+ 	/* serializing clients list updates */
+ 	spinlock_t client_lock;
+ 	struct list_head clients;
++
++	/* serializing the queue of events for the clients */
++	spinlock_t event_lock;
++	struct list_head events;
++	struct pmic_glink_state_event state_down;
++	struct pmic_glink_state_event state_up;
++	unsigned int num_notifications;
++	unsigned int num_dropped;
++	struct work_struct deliver_work;
+ };
+ 
+ static struct pmic_glink *__pmic_glink;
+@@ -63,6 +94,7 @@ struct pmic_glink_client {
+ 
+ 	void (*cb)(const void *data, size_t len, void *priv);
+ 	void (*pdr_notify)(void *priv, int state);
++	bool (*is_response)(const void *data, size_t len, void *priv);
+ 	void *priv;
+ };
+ 
+@@ -103,6 +135,24 @@ struct pmic_glink_client *devm_pmic_glink_client_alloc(struct device *dev,
+ }
+ EXPORT_SYMBOL_GPL(devm_pmic_glink_client_alloc);
+ 
++/**
++ * pmic_glink_client_set_response_filter() - identify immediate responses
++ * @client:	client from devm_pmic_glink_client_alloc(), not registered yet
++ * @filter:	called, in atomic context, for non-REQ_RESP messages matching
++ *		@client; returns true if the message completes a synchronous
++ *		request and must be passed to @client immediately instead of
++ *		being deferred to system_freezable_wq
++ *
++ * Other clients with the same owner still get the message in order with the
++ * other notifications.
++ */
++void pmic_glink_client_set_response_filter(struct pmic_glink_client *client,
++					   bool (*filter)(const void *, size_t, void *))
++{
++	client->is_response = filter;
++}
++EXPORT_SYMBOL_GPL(pmic_glink_client_set_response_filter);
++
+ void pmic_glink_client_register(struct pmic_glink_client *client)
+ {
+ 	struct pmic_glink *pg = client->pg;
+@@ -149,13 +199,103 @@ int pmic_glink_send(struct pmic_glink_client *client, void *data, size_t len)
+ }
+ EXPORT_SYMBOL_GPL(pmic_glink_send);
+ 
++/*
++ * Pass a message on to the client that waits for it, if there is one. Returns
++ * true if other clients have to get the message as well.
++ */
++static bool pmic_glink_dispatch_response(struct pmic_glink *pg, const void *data, size_t len,
++					 struct pmic_glink_client **served)
++{
++	const struct pmic_glink_hdr *hdr = data;
++	struct pmic_glink_client *client;
++	bool others = false;
++
++	*served = NULL;
++
++	guard(spinlock_irqsave)(&pg->client_lock);
++
++	list_for_each_entry(client, &pg->clients, node) {
++		if (client->id != le32_to_cpu(hdr->owner))
++			continue;
++
++		if (!*served && client->is_response &&
++		    client->is_response(data, len, client->priv)) {
++			client->cb(data, len, client->priv);
++			*served = client;
++		} else {
++			others = true;
++		}
 +	}
 +
-+	if (!ucsi->ucsi_registered && pd_running) {
-+		ret = ucsi_register(ucsi->ucsi);
-+		if (ret)
-+			dev_err(ucsi->dev, "failed to register UCSI: %d\n", ret);
-+		else
-+			ucsi->ucsi_registered = true;
++	return others;
++}
++
++static void pmic_glink_dispatch(struct pmic_glink *pg, const void *data, size_t len,
++				const struct pmic_glink_client *served)
++{
++	const struct pmic_glink_hdr *hdr = data;
++	struct pmic_glink_client *client;
++	unsigned long flags;
++
++	spin_lock_irqsave(&pg->client_lock, flags);
++	list_for_each_entry(client, &pg->clients, node) {
++		if (client != served && client->id == le32_to_cpu(hdr->owner))
++			client->cb(data, len, client->priv);
++	}
++	spin_unlock_irqrestore(&pg->client_lock, flags);
++}
++
++static void pmic_glink_add_notification(struct pmic_glink *pg, const void *data, size_t len,
++					struct pmic_glink_client *served)
++{
++	struct pmic_glink_notif_event *ne;
++	struct pmic_glink_event *event;
++
++	lockdep_assert_held(&pg->event_lock);
++
++	/* An identical notification brings nothing new, keep the latest one */
++	list_for_each_entry(event, &pg->events, node) {
++		if (event->is_state)
++			continue;
++		ne = container_of(event, struct pmic_glink_notif_event, event);
++		if (ne->len == len && !memcmp(ne->data, data, len)) {
++			ne->served = served;
++			list_move_tail(&event->node, &pg->events);
++			return;
++		}
++	}
++
++	ne = kmalloc_flex(*ne, data, len, GFP_ATOMIC);
++	if (!ne) {
++		pg->num_dropped++;
++		return;
++	}
++
++	if (pg->num_notifications == PMIC_GLINK_MAX_NOTIFICATIONS) {
++		list_for_each_entry(event, &pg->events, node) {
++			if (!event->is_state)
++				break;
++		}
++		list_del(&event->node);
++		kfree(container_of(event, struct pmic_glink_notif_event, event));
++		pg->num_notifications--;
++		pg->num_dropped++;
++	}
++
++	ne->event.is_state = false;
++	ne->served = served;
++	ne->len = len;
++	memcpy(ne->data, data, len);
++	list_add_tail(&ne->event.node, &pg->events);
++	pg->num_notifications++;
++}
++
+ static int pmic_glink_rpmsg_callback(struct rpmsg_device *rpdev, void *data,
+ 				     int len, void *priv, u32 addr)
+ {
+-	struct pmic_glink_client *client;
+ 	struct pmic_glink_hdr *hdr;
+ 	struct pmic_glink *pg = dev_get_drvdata(&rpdev->dev);
+-	unsigned long flags;
++	struct pmic_glink_client *served;
+ 
+ 	if (len < sizeof(*hdr)) {
+ 		dev_warn(pg->dev, "ignoring truncated message\n");
+@@ -164,12 +304,19 @@ static int pmic_glink_rpmsg_callback(struct rpmsg_device *rpdev, void *data,
+ 
+ 	hdr = data;
+ 
+-	spin_lock_irqsave(&pg->client_lock, flags);
+-	list_for_each_entry(client, &pg->clients, node) {
+-		if (client->id == le32_to_cpu(hdr->owner))
+-			client->cb(data, len, client->priv);
++	/* The sender of a request is waiting for the response */
++	if (le32_to_cpu(hdr->type) == PMIC_GLINK_REQ_RESP) {
++		pmic_glink_dispatch(pg, data, len, NULL);
++		return 0;
+ 	}
+-	spin_unlock_irqrestore(&pg->client_lock, flags);
++
++	if (!pmic_glink_dispatch_response(pg, data, len, &served))
++		return 0;
++
++	guard(spinlock_irqsave)(&pg->event_lock);
++
++	pmic_glink_add_notification(pg, data, len, served);
++	queue_work(system_freezable_wq, &pg->deliver_work);
+ 
+ 	return 0;
+ }
+@@ -210,13 +357,14 @@ static void pmic_glink_del_aux_device(struct pmic_glink *pg,
+ 	auxiliary_device_uninit(aux);
+ }
+ 
+-static void pmic_glink_state_notify_clients(struct pmic_glink *pg)
++static void pmic_glink_update_state(struct pmic_glink *pg)
+ {
+-	struct pmic_glink_client *client;
+-	unsigned int new_state = pg->client_state;
+-	unsigned long flags;
++	unsigned int new_state = pg->service_state;
++	struct pmic_glink_state_event *se;
+ 
+-	if (pg->client_state != SERVREG_SERVICE_STATE_UP) {
++	lockdep_assert_held(&pg->state_lock);
++
++	if (pg->service_state != SERVREG_SERVICE_STATE_UP) {
+ 		if (pg->pdr_state == SERVREG_SERVICE_STATE_UP && pg->ept)
+ 			new_state = SERVREG_SERVICE_STATE_UP;
+ 	} else {
+@@ -224,12 +372,87 @@ static void pmic_glink_state_notify_clients(struct pmic_glink *pg)
+ 			new_state = SERVREG_SERVICE_STATE_DOWN;
+ 	}
+ 
+-	if (new_state != pg->client_state) {
+-		spin_lock_irqsave(&pg->client_lock, flags);
+-		list_for_each_entry(client, &pg->clients, node)
+-			client->pdr_notify(client->priv, new_state);
+-		spin_unlock_irqrestore(&pg->client_lock, flags);
+-		pg->client_state = new_state;
++	if (new_state == pg->service_state)
++		return;
++
++	se = (new_state == SERVREG_SERVICE_STATE_UP) ? &pg->state_up : &pg->state_down;
++	pg->service_state = new_state;
++
++	guard(spinlock_irqsave)(&pg->event_lock);
++
++	if (new_state == SERVREG_SERVICE_STATE_DOWN)
++		list_del_init(&pg->state_up.event.node);
++	list_move_tail(&se->event.node, &pg->events);
++	queue_work(system_freezable_wq, &pg->deliver_work);
++}
++
++static void pmic_glink_notify_state(struct pmic_glink *pg, unsigned int state)
++{
++	struct pmic_glink_client *client;
++	unsigned long flags;
++
++	guard(mutex)(&pg->state_lock);
++
++	spin_lock_irqsave(&pg->client_lock, flags);
++	list_for_each_entry(client, &pg->clients, node)
++		client->pdr_notify(client->priv, state);
++	spin_unlock_irqrestore(&pg->client_lock, flags);
++	pg->client_state = state;
++}
++
++static void pmic_glink_deliver_work(struct work_struct *work)
++{
++	struct pmic_glink *pg = container_of(work, struct pmic_glink, deliver_work);
++	struct pmic_glink_event *event;
++	unsigned int dropped;
++	unsigned long flags;
++
++	for (;;) {
++		struct pmic_glink_notif_event *ne = NULL;
++		unsigned int state = 0;
++
++		spin_lock_irqsave(&pg->event_lock, flags);
++		event = list_first_entry_or_null(&pg->events, struct pmic_glink_event, node);
++		if (!event) {
++			dropped = pg->num_dropped;
++			pg->num_dropped = 0;
++			spin_unlock_irqrestore(&pg->event_lock, flags);
++			break;
++		}
++
++		if (event->is_state) {
++			state = container_of(event, struct pmic_glink_state_event, event)->state;
++			list_del_init(&event->node);
++		} else {
++			ne = container_of(event, struct pmic_glink_notif_event, event);
++			list_del(&event->node);
++			pg->num_notifications--;
++		}
++		spin_unlock_irqrestore(&pg->event_lock, flags);
++
++		if (ne) {
++			pmic_glink_dispatch(pg, ne->data, ne->len, ne->served);
++			kfree(ne);
++		} else {
++			pmic_glink_notify_state(pg, state);
++		}
++	}
++
++	if (dropped)
++		dev_warn(pg->dev, "%u notifications lost\n", dropped);
++}
++
++static void pmic_glink_release_events(void *data)
++{
++	struct pmic_glink *pg = data;
++	struct pmic_glink_event *event, *tmp;
++
++	disable_work_sync(&pg->deliver_work);
++
++	list_for_each_entry_safe(event, tmp, &pg->events, node) {
++		list_del(&event->node);
++		if (!event->is_state)
++			kfree(container_of(event, struct pmic_glink_notif_event, event));
  	}
  }
  
-@@ -354,6 +369,8 @@ static void pmic_glink_ucsi_pdr_notify(void *priv, int state)
+@@ -240,7 +463,7 @@ static void pmic_glink_pdr_callback(int state, char *svc_path, void *priv)
+ 	guard(mutex)(&pg->state_lock);
+ 	pg->pdr_state = state;
  
- 	spin_lock_irqsave(&ucsi->state_lock, flags);
- 	ucsi->pd_running = (state == SERVREG_SERVICE_STATE_UP);
-+	if (!ucsi->pd_running)
-+		ucsi->pd_restarted = true;
- 	spin_unlock_irqrestore(&ucsi->state_lock, flags);
- 	schedule_work(&ucsi->register_work);
+-	pmic_glink_state_notify_clients(pg);
++	pmic_glink_update_state(pg);
  }
+ 
+ static int pmic_glink_rpmsg_probe(struct rpmsg_device *rpdev)
+@@ -260,7 +483,7 @@ static int pmic_glink_rpmsg_probe(struct rpmsg_device *rpdev)
+ 	pg->ept = rpdev->ept;
+ 	if (!pg->pdr_available)
+ 		pg->pdr_state = SERVREG_SERVICE_STATE_UP;
+-	pmic_glink_state_notify_clients(pg);
++	pmic_glink_update_state(pg);
+ 
+ 	return 0;
+ }
+@@ -278,7 +501,7 @@ static void pmic_glink_rpmsg_remove(struct rpmsg_device *rpdev)
+ 	pg->ept = NULL;
+ 	if (!pg->pdr_available)
+ 		pg->pdr_state = SERVREG_SERVICE_STATE_DOWN;
+-	pmic_glink_state_notify_clients(pg);
++	pmic_glink_update_state(pg);
+ }
+ 
+ static const struct rpmsg_device_id pmic_glink_rpmsg_id_match[] = {
+@@ -315,6 +538,20 @@ static int pmic_glink_probe(struct platform_device *pdev)
+ 	spin_lock_init(&pg->client_lock);
+ 	mutex_init(&pg->state_lock);
+ 
++	INIT_LIST_HEAD(&pg->events);
++	INIT_LIST_HEAD(&pg->state_down.event.node);
++	pg->state_down.event.is_state = true;
++	pg->state_down.state = SERVREG_SERVICE_STATE_DOWN;
++	INIT_LIST_HEAD(&pg->state_up.event.node);
++	pg->state_up.event.is_state = true;
++	pg->state_up.state = SERVREG_SERVICE_STATE_UP;
++	spin_lock_init(&pg->event_lock);
++	INIT_WORK(&pg->deliver_work, pmic_glink_deliver_work);
++
++	ret = devm_add_action_or_reset(&pdev->dev, pmic_glink_release_events, pg);
++	if (ret)
++		return ret;
++
+ 	pg->data = of_device_get_match_data(&pdev->dev);
+ 	if (!pg->data)
+ 		return -EINVAL;
+diff --git a/drivers/usb/typec/ucsi/ucsi_glink.c b/drivers/usb/typec/ucsi/ucsi_glink.c
+index 74b7babe5d73..b6c645138ba1 100644
+--- a/drivers/usb/typec/ucsi/ucsi_glink.c
++++ b/drivers/usb/typec/ucsi/ucsi_glink.c
+@@ -3,6 +3,7 @@
+  * Copyright (c) 2019-2020, The Linux Foundation. All rights reserved.
+  * Copyright (c) 2023, Linaro Ltd
+  */
++#include <linux/atomic.h>
+ #include <linux/auxiliary_bus.h>
+ #include <linux/module.h>
+ #include <linux/mutex.h>
+@@ -78,6 +79,7 @@ struct pmic_glink_ucsi {
+ 	bool ucsi_registered;
+ 	bool pd_running;
+ 	bool pd_restarted;
++	atomic_t sync_pending;
+ 
+ 	u8 read_buf[UCSI_BUF_V2_SIZE];
+ };
+@@ -182,6 +184,21 @@ static int pmic_glink_ucsi_locked_write(struct pmic_glink_ucsi *ucsi, unsigned i
+ 	return 0;
+ }
+ 
++static int pmic_glink_ucsi_sync_control(struct ucsi *__ucsi, u64 command,
++					u32 *cci, void *data, size_t size,
++					void *msg_out, size_t msg_out_size)
++{
++	struct pmic_glink_ucsi *ucsi = ucsi_get_drvdata(__ucsi);
++	int ret;
++
++	atomic_inc(&ucsi->sync_pending);
++	ret = ucsi_sync_control_common(__ucsi, command, cci, data, size,
++				       msg_out, msg_out_size);
++	atomic_dec(&ucsi->sync_pending);
++
++	return ret;
++}
++
+ static int pmic_glink_ucsi_async_control(struct ucsi *__ucsi, u64 command)
+ {
+ 	struct pmic_glink_ucsi *ucsi = ucsi_get_drvdata(__ucsi);
+@@ -233,7 +250,7 @@ static const struct ucsi_operations pmic_glink_ucsi_ops = {
+ 	.read_cci = pmic_glink_ucsi_read_cci,
+ 	.poll_cci = pmic_glink_ucsi_read_cci,
+ 	.read_message_in = pmic_glink_ucsi_read_message_in,
+-	.sync_control = ucsi_sync_control_common,
++	.sync_control = pmic_glink_ucsi_sync_control,
+ 	.async_control = pmic_glink_ucsi_async_control,
+ 	.update_connector = pmic_glink_ucsi_update_connector,
+ 	.connector_status = pmic_glink_ucsi_connector_status,
+@@ -344,6 +361,15 @@ static void pmic_glink_ucsi_register(struct work_struct *work)
+ 	}
+ }
+ 
++static bool pmic_glink_ucsi_is_response(const void *data, size_t len, void *priv)
++{
++	struct pmic_glink_ucsi *ucsi = priv;
++	const struct pmic_glink_hdr *hdr = data;
++
++	return le32_to_cpu(hdr->opcode) == UC_UCSI_USBC_NOTIFY_IND &&
++	       atomic_read(&ucsi->sync_pending) > 0;
++}
++
+ static void pmic_glink_ucsi_callback(const void *data, size_t len, void *priv)
+ {
+ 	struct pmic_glink_ucsi *ucsi = priv;
+@@ -479,6 +505,7 @@ static int pmic_glink_ucsi_probe(struct auxiliary_device *adev,
+ 	if (IS_ERR(ucsi->client))
+ 		return PTR_ERR(ucsi->client);
+ 
++	pmic_glink_client_set_response_filter(ucsi->client, pmic_glink_ucsi_is_response);
+ 	pmic_glink_client_register(ucsi->client);
+ 
+ 	return 0;
+diff --git a/include/linux/soc/qcom/pmic_glink.h b/include/linux/soc/qcom/pmic_glink.h
+index 7cddf1027752..044e3b1dd3d5 100644
+--- a/include/linux/soc/qcom/pmic_glink.h
++++ b/include/linux/soc/qcom/pmic_glink.h
+@@ -28,6 +28,8 @@ struct pmic_glink_client *devm_pmic_glink_client_alloc(struct device *dev,
+ 						       void (*cb)(const void *, size_t, void *),
+ 						       void (*pdr)(void *, int),
+ 						       void *priv);
++void pmic_glink_client_set_response_filter(struct pmic_glink_client *client,
++					   bool (*filter)(const void *, size_t, void *));
+ void pmic_glink_client_register(struct pmic_glink_client *client);
+ 
+ #endif
 -- 
 2.43.0
 
