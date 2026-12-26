@@ -1,70 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.219
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798278198;
-	b=Dhs4Nhi9iWyeQY6jkPkRlYOkJmjdbPCj/t0lNfc/C32v9Aewkbn5y0qu1vM2AVicxGWV
-	 44IIvyj7qBBbyibpdzpt+hKF2QW7FafvvhvlFjSosxDVnWlJcDcYs6l0TWAvORnT2G9kx
-	 btj+w2lm0aiy/P53B2t2hifzcDYWLp7fY6mCmhi6T0e0F8RXqv6QxKB1IeuCzrDQM3QY1
-	 nknMvlkTDaqCeE6XVssdeWURxg5veHXbdbIWPuR9sLT55rq1graMxDVTm6BTPtQwF1huK
-	 ncS8iW82Br6J8zAaycMKv6kiFj0TMTJVzhUKdHtErrFTraR3WMt4q0SuwYMGX1yLqQQ==
+	t=1798290045;
+	b=y9IhsbYFZNIIn7Gzf6rJcP2nzcg+BXhM8ylBmNBZBfrRXhdjzmzLce/WnKsYfK8qEDT9
+	 PINYOAWAaQpDkpB1zALtaibGh9jOyX9iliP9CI5RPtPcyxNyl9E92m7tmvikGm1//QJhD
+	 moEtpk2dd9SKCxIiyTM0ho3rr5XZP6iXgi3UekpyadgU8M7EjUJ+1csyUHK2ubgfgHWZ6
+	 Z63rqS/XsTrn2/eyvBI6xMWOHkSrlpILoYCZ5ZWP3wyLIephAYHUz7n3s9srCWwhOOb0r
+	 eJtrvJCfA3NFT4QDD47n6KQvxvhNilGKGIo5orSwvO53vP2YZXqa3DjCmZZEo/S04gw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798278198;
-	h=DMARC-Filter:dkim-signature:Received:Received:Received:From:To:
-	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
-	 X-ClientProxiedBy;
-	bh=mg80huHocl5PdVK5k8S8cRqYxXCrKK/F/lPk5c+axsQ=;
-	b=wKc0S7Gn7/aXOz26KXlOyoBiibKQS5nalRMTYvlWrIvSGb9q0bP9N5C8F3wJhMY8zeV8
-	 FLihJpxBqaIyWmQYe16dk2t8BdjO/i9k1jeBHXcEvRQHioNEUbiRNeTTRi7Vnt8fd4Fwy
-	 hySE4uUzVQQ+VeitQTMeiWSd9Obdi3Aq4RxGLaoEfg1HLfy3Xlwcui2LOBGAynPdbMM9k
-	 m1NGn4FT6bZ2zsjTMERRrH7c4GfPITajQ5M5c2JJEh356J3vahjGKkMX/xovJn2pTGNJq
-	 IOR4nvRfOpFYLK60cUIH6GwX05UC6sE+gWxEwkk6CkxXz4bOadASCk3pLjBI5n7ObYg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798290045;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=Y4aN7jrO33G/918bhMhGCareyKXNX8q7XwsvIbIoXkY=;
+	b=gIAXlpTJ0c22aB5meNL+H5Zsm9xKhtQG0kjpn8Uj0f34ziJOJr9+QmD3ki/5ztD95BUn
+	 ajd5p289oIHyvUZ5xa6XZng/OU0knwET99Cuv0CKss3wPt7rMSJRCVQzypfCX0Shjismp
+	 DFyPItCRCe9VgoeIyhGHSQoBz+My7ABeXWqIY/1H/6Cqkunc7A7WGv7eMjdijYfuwGJax
+	 6pYKsdWitHra3Wo8q4/eyBwQnbZnNiPmDkRVk7IU5V7+mryWu1QHaikdbo9TD8GR670qQ
+	 WuJ9uFNTi4Zv/lkKoFkZebPvvmsWi8YvQ/WKmLUuIcupjf0PnSRD+/oyw86pCph7GPA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=huawei.com;
-	spf=pass smtp.mailfrom=huawei.com;
-	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=mOSKlVF5;
-	arc=none smtp.remote-ip=113.46.200.219
-Received: from canpmsgout04.his.huawei.com (canpmsgout04.his.huawei.com [113.46.200.219])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ierRgFYk;
+	arc=none smtp.remote-ip=209.85.210.177
+Received: from mail-pf1-f177.google.com (mail-pf1-f177.google.com [209.85.210.177])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4EA14606A31A
-	for <linux-hardening@vger.kernel.org>; Sat, 26 Dec 2026 09:43:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4EA14606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0079B606A31F
+	for <linux-hardening@vger.kernel.org>; Sat, 26 Dec 2026 13:00:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0079B606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=mOSKlVF5
-dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
-	c=relaxed/relaxed; q=dns/txt;
-	h=From;
-	bh=mg80huHocl5PdVK5k8S8cRqYxXCrKK/F/lPk5c+axsQ=;
-	b=mOSKlVF5dqjOX2Lz0FAKiUIBcMb3s4qLol1onm5tNdVgqTZKlWmJsFzwWUFcrfijbq/BJhs/Y
-	Dw8vX/KZEAX3WowX0SxyF5Kd4s722YEMEC3Iexm5Cg8m5T8vllOHS6fWi20T3q4mNVC+zHFMbJM
-	Hazh3QXEU+W8j1g/VB0MHVs=
-Received: from mail.maildlp.com (unknown [172.19.162.144])
-	by canpmsgout04.his.huawei.com (SkyGuard) with ESMTPS id 4jxHfs74c0z1prL2;
-	Sat, 26 Dec 2026 17:41:25 +0800 (CST)
-Received: from kwepemk200008.china.huawei.com (unknown [7.202.194.74])
-	by mail.maildlp.com (Postfix) with ESMTPS id 43C9940538;
-	Sat, 26 Dec 2026 17:43:04 +0800 (CST)
-Received: from huawei.com (10.90.53.73) by kwepemk200008.china.huawei.com
- (7.202.194.74) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Sat, 26 Dec
- 2026 17:43:03 +0800
-From: Jinjie Ruan <ruanjinjie@huawei.com>
-To: <catalin.marinas@arm.com>, <will@kernel.org>, <mark.rutland@arm.com>,
-	<kees@kernel.org>, <gustavoars@kernel.org>,
-	<jonathan.cameron@oss.qualcomm.com>, <tan.shaopeng@jp.fujitsu.com>,
-	<vladimir.murzin@arm.com>, <ardb@kernel.org>, <ruanjinjie@huawei.com>,
-	<kmehltretter@gmail.com>, <aneesh.kumar@kernel.org>, <hppiscas@163.com>,
-	<james.morse@arm.com>, <peterz@infradead.org>, <ada.coupriediaz@arm.com>,
-	<kas@kernel.org>, <linusw@kernel.org>, <yeoreum.yun@arm.com>,
-	<ryan.roberts@arm.com>, <linux-arm-kernel@lists.infradead.org>,
-	<linux-hardening@vger.kernel.org>, <tglx@kernel.org>
-Subject: [PATCH] arm64: entry: Randomize the kernel stack offset at syscall entry
-Date: Sat, 26 Dec 2026 17:43:23 +0800
-Message-ID: <20261226094323.2905807-1-ruanjinjie@huawei.com>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ierRgFYk
+Received: by mail-pf1-f177.google.com with SMTP id d2e1a72fcca58-8c70c2ab5a2so1949926b3a.3
+        for <linux-hardening@vger.kernel.org>; Sat, 26 Dec 2026 05:00:44 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798290044; x=1798894844; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Y4aN7jrO33G/918bhMhGCareyKXNX8q7XwsvIbIoXkY=;
+        b=ierRgFYkgcmRPSPZGHql1+SljnPh7aobj6NTJjuKXSgQ903nTs8Msiji2skZnx6M2G
+         NdTEvcQtGirHec+aSIvJz9c6HT5D5N8qRRSf0x7rBSDF+et4yGOnxG4yL8s2k3BipyZm
+         n2vZWMjh5GXXZrDYMP1Ng80h7Y/2j6TiA1+ugOFOwwcNPTK6qfRHmPRX+bKCbVdr+Rxm
+         dBKjVSNBjj68CX4dWz0uD2agZlMha1iMusUfI5Srx397QbDnRiyd99SehqamDLOTprm0
+         kmvg8cY1nGi6+emJLt5/GYhboPd089ka5+jxSc/KIigGU1b//ilmcaZvRFSbfo81cSSj
+         8mPw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798290044; x=1798894844;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=Y4aN7jrO33G/918bhMhGCareyKXNX8q7XwsvIbIoXkY=;
+        b=RuI/68kIHCQGXwhTzhcpPN7JwJEd9bv/7b3yvvYI2Mi6Rx23ylMvrnBytFAbWpo1xh
+         UoEERNecjmjI8ym11BsJ8+UqisAA4sCmORNE6RFh6A8qFxwr/7+diKay5e3Blc/PFvPf
+         U8I0zFdqFTz3RLW9Wx6EiIUcRBoMy/hLHcj6NdTB5pCCiFc2qKMDtze0GiWTURoo/ZDa
+         gm1I7l86PoNh2OpERZJ4GU/K8tgtaGM7u5eTww7GIYdwDLqcyKi7TZXJWhTvpdCbFCdL
+         da+1QwtEBaZF8Ovv4Gl7SKHz6JqGeu4Vq8xd6gjyiIUTaRQ81ygWBHtk7w7K5/mWRKfb
+         PL7A==
+X-Forwarded-Encrypted: i=1; AL+hErG6tryXfnL9ns4Y2Vj9H0+jpSjrhJQYMiX+dqpsNWixCPzdP15AWVRc5p7msScqMHW+FnSL2Y9BpR4tT+3apVM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH6JyLdm1Savv8DTSObHjEz+D/AgSJIhLhUYPf4k23mIwiDyXTW
+	SH/6Mhfv7/LbiovDEkyuyfQzvkv18KiaQM6k1QHUC0KYNFEjFEXiom5I
+X-Gm-Gg: AZFdTZcd+TEI38UYH04FAm7UvpmQng1fc0fHrs8OmDH0QLswi366M7Rs3+X5IXCFE4Y
+	c+VCw82Az3TIlDZIUHUKnWsaq4viFVYU1RgXUx5KjQbEHO7UFlmpTi5NKQaDzyKfgSn49zD2fHo
+	HeGrfapK3kqCXPHfpraU2fQKeh2qz0THFXwL0+chr3JimJLQaacJbtbEjJcIw935DY49t+Y1w9T
+	Asv0/kU6xCxkcsvljGe5sbiNbqU4iwUIydYMoSwvKi5c4ezyY1++Pz23amV1RC5hWyqal7+5iH4
+	fhnvrjHvQe0CiphzGruLyQCuJEHOA5sgGCiLazFm2DK8TlQagPybm4+B/fj51mK9FtwpR20xGk2
+	34Zmc5mRU4vp5QmMSvKX51kXIZ8Vm6JK3jvYjthkhhsWQQK0JUBnSuzk2qq5z7cbCWd0UWkAl8h
+	qstMu0OQ35BzkheszerjLzubdzplCQ5RcVeGzbF40iHNnJjMImDkiPn0dewOiypYVW+pUuoyP08
+	tQspx1sweu9WTJt3DK5gK22sT7OTNOCrpdbxphk3uO+vDJEqiH6TKmTn/8KrAEPvs27/cqE4yjj
+	JSQJZMXgLxBuGamMkZjPn/anbDK1nfNZYWeYHMbUuI2TQBgMBJFbVWDB2ZU=
+X-Received: by 2002:a17:902:fc86:b0:2f7:4ed9:3bbb with SMTP id d9443c01a7336-2f772110a99mr95336015ad.4.1798290044228;
+        Sat, 26 Dec 2026 05:00:44 -0800 (PST)
+Received: from [192.168.1.199] ([129.225.233.215])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58d8ad16esm148431775ad.60.2026.12.26.05.00.40
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 26 Dec 2026 05:00:43 -0800 (PST)
+From: Taiqi Ding <yinshibai114@gmail.com>
+To: Kees Cook <kees@kernel.org>, Andy Shevchenko <andy@kernel.org>, Andrew Morton <akpm@linux-foundation.org>
+Cc: Brendan Higgins <brendan.higgins@linux.dev>, David Gow <david@davidgow.net>, Rae Moar <raemoar63@gmail.com>, linux-hardening@vger.kernel.org, linux-kselftest@vger.kernel.org, kunit-dev@googlegroups.com, linux-kernel@vger.kernel.org
+Subject: [PATCH] lib/tests: string_helpers: Test sysfs string matching
+ boundaries
+Date: Sat, 26 Dec 2026 21:00:19 +0800
+Message-ID: <179829001994.15208.2866272516152050934@gmail.com>
 X-Mailing-List: linux-hardening@vger.kernel.org
 List-Id: <linux-hardening.vger.kernel.org>
 List-Post: <mailto:linux-hardening@vger.kernel.org>
@@ -74,113 +94,64 @@ List-Unsubscribe: <mailto:linux-hardening+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hardening+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: kwepems200002.china.huawei.com (7.221.188.68) To
- kwepemk200008.china.huawei.com (7.202.194.74)
 
-arm64 takes the offset in invoke_syscall(), after the ptrace
-syscall-enter stop, seccomp and audit, so those paths run at a fixed
-stack offset above pt_regs. Take it at the start of syscall entry
-instead, via enter_from_user_mode_randomize_stack(), as x86, s390,
-RISC-V and LoongArch do, and drop it from invoke_syscall(). arm64
-has work between enter_from_user_mode() and the syscall work
-handling (MTE, SME, Cortex-A76 erratum 1463225), so use the split
-variant rather than the combined macro.
+Exercise the sysfs comparison through sysfs_match_string() with one
+and two trailing newlines. Check both sides of the explicit count
+boundary with __sysfs_match_string().
 
-The offset is still taken once per syscall, now with DAIF masked,
-before local_daif_restore(DAIF_PROCCTX). A syscall skipped by the
-tracer consumes an offset too, bounded by KSTACK_OFFSET_MAX() (1008
-bytes).
+Place a valid entry after a NULL in the same array so an implementation
+that skips the terminator can be distinguished from one that stops there.
 
-Move the -fno-stack-protector exemption from syscall.o to
-entry-common.o, where the alloca() now lives: stack-protector-strong
-canaries every function that uses alloca(), regardless of the
-static key state, and entry-common.o takes no canaries today.
-
-Signed-off-by: Jinjie Ruan <ruanjinjie@huawei.com>
+Signed-off-by: Taiqi Ding <yinshibai114@gmail.com>
 ---
- arch/arm64/kernel/Makefile       |  4 ++--
- arch/arm64/kernel/entry-common.c | 15 ++++++---------
- arch/arm64/kernel/syscall.c      |  3 ---
- 3 files changed, 8 insertions(+), 14 deletions(-)
+AI assistance: OpenAI Codex helped draft the test and run validation.
 
-diff --git a/arch/arm64/kernel/Makefile b/arch/arm64/kernel/Makefile
-index 442f628bf9ce..cad6d3b334bf 100644
---- a/arch/arm64/kernel/Makefile
-+++ b/arch/arm64/kernel/Makefile
-@@ -10,8 +10,8 @@ CFLAGS_REMOVE_return_address.o = $(CC_FLAGS_FTRACE)
+ lib/tests/string_helpers_kunit.c | 16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
+
+diff --git a/lib/tests/string_helpers_kunit.c b/lib/tests/string_helpers_kunit.c
+index 9fbe91079..fc1e3ff58 100644
+--- a/lib/tests/string_helpers_kunit.c
++++ b/lib/tests/string_helpers_kunit.c
+@@ -8,11 +8,13 @@
  
- # Remove stack protector to avoid triggering unneeded stack canary
- # checks due to randomize_kstack_offset.
--CFLAGS_REMOVE_syscall.o	 = -fstack-protector -fstack-protector-strong
--CFLAGS_syscall.o	+= -fno-stack-protector
-+CFLAGS_REMOVE_entry-common.o = -fstack-protector -fstack-protector-strong
-+CFLAGS_entry-common.o += -fno-stack-protector
+ #include <linux/array_size.h>
+ #include <linux/bug.h>
++#include <linux/errno.h>
+ #include <linux/limits.h>
+ #include <linux/module.h>
+ #include <linux/random.h>
+ #include <linux/slab.h>
+ #include <linux/sprintf.h>
++#include <linux/string.h>
+ #include <linux/string_helpers.h>
+ #include <linux/types.h>
  
- # When KASAN is enabled, a stack trace is recorded for every alloc/free, which
- # can significantly impact performance. Avoid instrumenting the stack trace
-diff --git a/arch/arm64/kernel/entry-common.c b/arch/arm64/kernel/entry-common.c
-index 4c480e9379e0..3d79dcf7a8f7 100644
---- a/arch/arm64/kernel/entry-common.c
-+++ b/arch/arm64/kernel/entry-common.c
-@@ -121,13 +121,6 @@ static void noinstr arm64_exit_to_kernel_mode(struct pt_regs *regs,
- 	__arm64_exit_to_kernel_mode(regs, state);
+@@ -621,11 +623,25 @@ static void test_escape(struct kunit *test)
+ 		test_string_escape(test, "escape 1", escape1, i, TEST_STRING_2_DICT_1);
  }
  
--static __always_inline void arm64_syscall_enter_from_user_mode(struct pt_regs *regs)
--{
--	enter_from_user_mode(regs);
--	mte_disable_tco_entry(current);
--	sme_enter_from_user_mode();
--}
--
- /*
-  * Handle IRQ/context state management when entering from user mode.
-  * Before this function is called it is not safe to call regular kernel code,
-@@ -790,7 +783,9 @@ static void noinstr el0_brk64(struct pt_regs *regs, unsigned long esr)
++static void test_sysfs_match_string(struct kunit *test)
++{
++	static const char * const names[] = { "red", "blue", NULL, "green" };
++
++	KUNIT_EXPECT_EQ(test, sysfs_match_string(names, "blue\n"), 1);
++	KUNIT_EXPECT_EQ(test, sysfs_match_string(names, "blue\n\n"), -EINVAL);
++
++	/* Neither the explicit count nor the first NULL may be crossed. */
++	KUNIT_EXPECT_EQ(test, __sysfs_match_string(names, 1, "blue"), -EINVAL);
++	KUNIT_EXPECT_EQ(test, __sysfs_match_string(names, 2, "blue"), 1);
++	KUNIT_EXPECT_EQ(test, sysfs_match_string(names, "green"), -EINVAL);
++}
++
+ static struct kunit_case string_helpers_test_cases[] = {
+ 	KUNIT_CASE(test_get_size),
+ 	KUNIT_CASE(test_upper_lower),
+ 	KUNIT_CASE(test_unescape),
+ 	KUNIT_CASE(test_escape),
++	KUNIT_CASE(test_sysfs_match_string),
+ 	{}
+ };
  
- static void noinstr el0_svc(struct pt_regs *regs)
- {
--	arm64_syscall_enter_from_user_mode(regs);
-+	enter_from_user_mode_randomize_stack(regs);
-+	mte_disable_tco_entry(current);
-+	sme_enter_from_user_mode();
- 	cortex_a76_erratum_1463225_svc_handler();
- 	fpsimd_syscall_enter();
- 	local_daif_restore(DAIF_PROCCTX);
-@@ -942,7 +937,9 @@ static void noinstr el0_cp15(struct pt_regs *regs, unsigned long esr)
- 
- static void noinstr el0_svc_compat(struct pt_regs *regs)
- {
--	arm64_syscall_enter_from_user_mode(regs);
-+	enter_from_user_mode_randomize_stack(regs);
-+	mte_disable_tco_entry(current);
-+	sme_enter_from_user_mode();
- 	cortex_a76_erratum_1463225_svc_handler();
- 	local_daif_restore(DAIF_PROCCTX);
- 	do_el0_svc_compat(regs);
-diff --git a/arch/arm64/kernel/syscall.c b/arch/arm64/kernel/syscall.c
-index 2535cae9413d..5132a259106d 100644
---- a/arch/arm64/kernel/syscall.c
-+++ b/arch/arm64/kernel/syscall.c
-@@ -6,7 +6,6 @@
- #include <linux/errno.h>
- #include <linux/nospec.h>
- #include <linux/ptrace.h>
--#include <linux/randomize_kstack.h>
- #include <linux/syscalls.h>
- 
- #include <asm/debug-monitors.h>
-@@ -42,8 +41,6 @@ static void invoke_syscall(struct pt_regs *regs, unsigned int scno,
- {
- 	long ret;
- 
--	add_random_kstack_offset();
--
- 	if (likely(scno < sc_nr)) {
- 		syscall_fn_t syscall_fn;
- 		syscall_fn = syscall_table[array_index_nospec(scno, sc_nr)];
--- 
-2.34.1
-
