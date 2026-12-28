@@ -1,79 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.90.187
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=51.250.60.165
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798458192;
-	b=SDD09Tn3i2n6WyuzojJWZwmehk3A0P3vUvXHG8JTBZGX7UxmehpS8cO4lYV+XFltmtDE
-	 6bB+180F49QsJPvg3MAfSJUqpBPtcpMCX/PeCk52uiwE6SaFwWbrCU05+uMMz+uNNm10/
-	 OAOfcKg6TYY0aC6ITYrcAdWTnPl5Domxy4HI+LwTTkGkT9e+gwmoF+vPtDof/KmvaT6Io
-	 cMBQL1Zr/nWgMxofVlWk+3r1wNiEUGxtBrsSc6lKv4J1li1jlKRIkQ8gCI73BrTbA7tv6
-	 i2cgmq0kRk9IfbervkFLCT11Dbz50Y9AhkLpyL3A1OtuHA97mXCcOfjnwpOfa/E8Uag==
+	t=1798472928;
+	b=xtNKpAN+LoXVIU0LFNZGgFB+I1ZqTPyXvUZGColRu+CNRh8ncQ4fEImxkJYR4nyKx06A
+	 JTEARJswTbXuMAJ39ySlzq9F219k7m/VrFnJ7qQxPI6K/Li5/68MdRrMKz5wNWJwyw/ch
+	 3hnGKqShZFiY5H6XFkPcNmVplmM5NH6nbQ4lHyAB8rrYjYmsbIthGiVjkJ2Qw3nFWMe46
+	 ojIvKR04J+Pv5UClrWwP203sHF1+MCfYx/+gYiv+jR0cKeoeyu37AvfoFGXuiw31p2PId
+	 8DwKj+K+fR/dKRVFNSOSjKNLoJBqvpA4vTwyjDdTYQ5f1ccRbISAnWI2Y1jmfJVTk7A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798458192;
-	h=DMARC-Filter:Received:X-ICL-RepId:Dkim-Signature:
-	 mail-alias-created-date:Received:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Info:X-Authority-Info-Out:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:X-JNJ;
-	bh=ODYgQ4fCN0O6KSZhhVDOcDh778670AZEE6ln78XydN8=;
-	b=uz8kZwkbio7FQjz2dIV+ic6Ms0zDwHkFBkpv9D3UCKQJ12hgocXGiUccDZ+sMkuIoNMM
-	 fHw58svAqv4ISWcBzs0gPX0cOBKiF0ZyKq5+cU6oWpB6r6BRJmwd8Qm7+Z2caVKxa8XNH
-	 L2DQyE6MQ3Q+aPxGHsvJP8FIrof8vply4yJPL4Juy/ZpRTan7kdcQQJHckaIK9qSFMFwe
-	 vKYMnHiWPCWoohW/RlUOrgmlfyE5eQPx4+3w8V0tld5jqjOkgGSGrPvAXPToiw700iYIO
-	 MCL6V/CnOjX96MB2ZMo4CfUoHGlePUDCjqL9r5Yeu3bQjFfmlwpnAFmBaHw3ceyIV6w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798472928;
+	h=DMARC-Filter:Received:Received:X-Yandex-Fwd:DKIM-Signature:From:To:
+	 Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=+ipOAf89uXCt6X87Ko/vwk8w9ZDM/mMqBukHEVbkPOI=;
+	b=jJsscihnuzp09G8ejMsdt37j8UotlOX3yUHTqV+ZQCxko2Bxx3CFsFjjmuXvv0SgNbhi
+	 YeHxh2x9SE4edFq6OuOP3LeINN3sQ+tRFKgw3ttY/MJoE3EMkLeF1VaZaRUi+8JqZ+AMV
+	 ZGbbfvViCcCMPZpW6AhNOhdHBOvzddxyMuaMLF2Vgne+AQOByJEOKKor3dr6Vfwe5q8Ed
+	 8ioMlLioHn5R1t0hKXLQ8zC3Bs9dmBgX26FYdAAq6ukGLSYvqjs3FITWhYs4+Yja3PQqY
+	 FLVMX+wXLalDg3HpXA3/qzp2iv1FkHHNu206S1SXp9WXYnrzH3xJhpdWbQSYzpVybpQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=verdict.gg;
-	spf=pass smtp.mailfrom=verdict.gg;
-	dkim=pass header.d=verdict.gg header.i=@verdict.gg header.a=rsa-sha256 header.s=sig1 header.b=13oKWYMQ;
-	arc=none smtp.remote-ip=57.103.90.187
-Received: from outbound.ci.icloud.com (ci-2006f-snip4-6.eps.apple.com [57.103.90.187])
+	dmarc=pass header.from=yandex.ru;
+	spf=pass smtp.mailfrom=yandex.ru;
+	dkim=pass header.d=yandex.ru header.i=@yandex.ru header.a=rsa-sha256 header.s=mail header.b="eh/8xvHV";
+	arc=none smtp.remote-ip=51.250.60.165
+Received: from forward105d.mail.yandex.net (forward105d.mail.yandex.net [51.250.60.165])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B71AC606A684
-	for <linux-hardening@vger.kernel.org>; Mon, 28 Dec 2026 11:43:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B71AC606A684
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=verdict.gg
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=verdict.gg
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7B76606A31F;
+	Mon, 28 Dec 2026 15:48:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A7B76606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=yandex.ru
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yandex.ru
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=verdict.gg header.i=@verdict.gg header.a=rsa-sha256 header.s=sig1 header.b=13oKWYMQ
-Received: from outbound.ci.icloud.com (unknown [127.0.0.2])
-	by p00-icloudmta-asmtp-us-central-1k-100-percent-8 (Postfix) with ESMTPS id 0D4A018001C6;
-	Mon, 28 Dec 2026 11:43:07 +0000 (UTC)
-X-ICL-RepId: 01a2bc76-20de-7846-bef9-df650067b0e1
-Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=verdict.gg; s=sig1; t=1798458190; x=1829994190; bh=ODYgQ4fCN0O6KSZhhVDOcDh778670AZEE6ln78XydN8=; h=From:To:Subject:Date:Message-ID:MIME-Version:x-icloud-hme; b=13oKWYMQtXegLHKRVlbp874hCJtGF8Gwp6mE1ayZ2tqr4NhgW/UcJmepJtEaaj7suO2H9SJ66i0vMV6rcPIpH67xosqmvJLXUieEFwVMBDDaCuAoOjDl+WU/ZRhs/w8w+utyC3BVtUwqlSdjir+m4OrRlh8uXRGee2zSK8DDVtdugszm7/424nvCVEQaPdQ5srOGy+5mj+PIPJO7YTYoMAMD7IrOZ+qtsOKjes72Wb1a64q9D/oLfMvN9W8wsyPXGik75h0NkpOISe9puW5CtH2lWPQQQC2/arOm4eWeWks2+IFVZtXzXNABju+CQZZXWpJWr5sYeMDxAuBsXZV9pA==
-mail-alias-created-date: 1621344842221
-Received: from DelNac.mail.msk (unknown [17.57.156.36])
-	by p00-icloudmta-asmtp-us-central-1k-100-percent-8 (Postfix) with ESMTPSA id 296451800789;
-	Mon, 28 Dec 2026 11:43:04 +0000 (UTC)
-From: Vladimir Vdovin <deliran@verdict.gg>
-To: Pablo Neira Ayuso <pablo@netfilter.org>,
-	Florian Westphal <fw@strlen.de>,
-	Phil Sutter <phil@nwl.cc>,
-	Aaron Conole <aconole@ovn.org>,
-	Eelco Chaudron <echaudron@ovn.org>,
-	Ilya Maximets <i.maximets@ovn.org>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>
+	dkim=pass (1024-bit key, unprotected) header.d=yandex.ru header.i=@yandex.ru header.a=rsa-sha256 header.s=mail header.b=eh/8xvHV
+Received: from mail-nwsmtp-smtp-production-main-98 (mail-nwsmtp-smtp-production-main-98.yp-c.yandex.net)
+	by forward105d.mail.yandex.net (postfix) with ESMTPS id 17DBF100260;
+	Mon, 28 Dec 2026 18:48:36 +0300 (MSK)
+Received: by mail-nwsmtp-smtp-production-main-98 with ESMTPSA id XmnAWVeXk4Y0-DTHnyVWO;
+	Mon, 28 Dec 2026 18:48:35 +0300
+X-Yandex-Fwd: 1
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yandex.ru; s=mail;
+	t=1798472915; bh=+ipOAf89uXCt6X87Ko/vwk8w9ZDM/mMqBukHEVbkPOI=;
+	h=Message-ID:Date:Cc:Subject:To:From;
+	b=eh/8xvHVefX7Na46WfcU4BSRhq8Z4rsvT+NOU2Zi9iofWuajrHry7K6opS8NVCTKC
+	 MZ2up2BWaQNtI2oVZSL7N2GJWTKYT7UytUALQh5x2h04GMPvSBy7BMHsWwZF/HSA6T
+	 ez4ds/1ckoFJU+lajex2OKDt+v58NYovAb7+3Qgw=
+Authentication-Results: mail-nwsmtp-smtp-production-main-98; dkim=pass header.i=@yandex.ru
+From: Dmitry Antipov <dmantipov@yandex.ru>
+To: Jens Axboe <axboe@kernel.dk>
 Cc: Kees Cook <kees@kernel.org>,
-	"Gustavo A. R. Silva" <gustavoars@kernel.org>,
-	netfilter-devel@vger.kernel.org,
-	coreteam@netfilter.org,
-	netdev@vger.kernel.org,
-	dev@openvswitch.org,
+	=?UTF-8?q?Thomas=20Wei=C3=9Fschuh?= <linux@weissschuh.net>,
+	linux-block@vger.kernel.org,
 	linux-hardening@vger.kernel.org,
-	fmancera@suse.de,
-	jamessawyer@outlook.com,
-	Vladimir Vdovin <deliran@verdict.gg>
-Subject: [PATCH nf-next v2 4/4] openvswitch: conntrack: check the zone limit before recording a connection
-Date: Mon, 28 Dec 2026 14:42:31 +0300
-Message-ID: <20261228114231.35807-5-deliran@verdict.gg>
-X-Mailer: git-send-email 2.56.0
-In-Reply-To: <20261228114231.35807-1-deliran@verdict.gg>
-References: <20261228114231.35807-1-deliran@verdict.gg>
+	Dmitry Antipov <dmantipov@yandex.ru>
+Subject: [PATCH] block: ia-ranges: annotate flexible array member with __counted_by()
+Date: Mon, 28 Dec 2026 18:48:23 +0300
+Message-ID: <20261228154823.912265-1-dmantipov@yandex.ru>
+X-Mailer: git-send-email 2.98.0
 X-Mailing-List: linux-hardening@vger.kernel.org
 List-Id: <linux-hardening.vger.kernel.org>
 List-Post: <mailto:linux-hardening@vger.kernel.org>
@@ -84,73 +67,29 @@ List-Owner: <mailto:linux-hardening+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Proofpoint-ORIG-GUID: xdEcrVcUVtGQ_Vf01MqOs4Cdc-n2e5ae
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI4MDA0NSBTYWx0ZWRfX5MXzjo6K5qlO
- lBp3PTaH48wsF0BQN0Fm5ia+Hwlvch1xsFV/WoIVSrRd6wnKWaAI6uDo+Hx76KUMoRl5LUhQh4j
- iX1EngcWqujIovBC9ZxhgW1hNrYjPlA=
-X-Authority-Info-Out: v=2.4 cv=D4zSufRj c=1 sm=1 tr=0 ts=6b324b4d
- cx=c_apl:c_pps:t_out a=2G65uMN5HjSv0sBfM2Yj2w==:117
- a=2G65uMN5HjSv0sBfM2Yj2w==:17 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=HxOO8S7qDNDRVQTpMkN7:22 a=y_sQRuLYfanAyLy2Fkar:22 a=IW7hYr68iokAdlm5NzcA:9
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI4MDA0NSBTYWx0ZWRfX4COB73h4mPte
- L/7BSFN7ZMAuZLMWu03JjtdLFfklmvptw/15CUG7KrOYO0oRUrCiVnA00sbsI9Wo3K3QiNROEcx
- AgEjokQzl15AspYY4Z9Nm+PiZVX8hTXnhnDg52YFelpmHfFNxQuc5BEw5W/8PCJQqJPmTYx/RqH
- mysFNwEg0Ffk8wMSdOOQld82el6m6eWkjvFFm6eKiIWMXfLsObQyWesBayhHs8lhQUSPItkRKCU
- HGc0DJicLRfsUYLA2yTB+wPHYKvnljKnoFgrLKhAxZkOwjCl6q5hHXaRhajmxuwbxlvBWvuGFlO
- bd02aIMoLJE6nmTk1Nosze9KMwy/+uLZQpaGnNJJDZZHdLJpAdAuA3z2U/tkDs=
-X-Proofpoint-GUID: xdEcrVcUVtGQ_Vf01MqOs4Cdc-n2e5ae
-X-JNJ: AAAAAAABFuUWOf3oRgzo5ux2dwXczXn3+TpFlm+e7R+z+0XF+gBWCaqzbcUt2zg320CaNi
- w2EkgFM7lKJZct39diNdg3iJpU0aKR+WT2yO7UlSaAXzB/IJCVckqjaYX7bXB8S1P5C7lX
- ad6S/su4UC5Z1Bmtp9snxxswD1WYquDkoREdPdz4kAnEkc2g00VTfcktOtgI0GF8BZOY0K
- i4DNXZDRGCik15EQ1YVT5HeBnThyprHQD2lGS3Iv9iKS248FWFocx5DoWah+PBi7n3YRFb
- cbR1awsRDr7TmImyqN8eh/Ap6vHC5RX9Q2nh6TbxCq9ZrYsDogOzNJNBxUucAmfzdZw0uf
- UdIW6t0Cm6NOuk+Xg6Sp3F2oqCwxry/ARDhrO2Cl2x4V3sPlBMHd7FSesTTTFBJrPa8U0H
- lZSZA7OgnkXlMdxynIZqn8rzw//f/MhhdxavELJFMjMqPS78i1uAFmOrZb71+maf2He9fB
- y5u6Io2gxqKm0v/8IfRn3JKI1T1vRzBQ5ScNZ/ri2AZbpTIvAP4t/sIOyAvsrWB+Uh18p3
- GiBCBBoBUCAdKaMKHKpHgwtMj227CqCPRmuINVjS9d8OmSqc1g83mAirXcV/wL/NX4UYvn
- orbbZ5a6fem2YbETAGeyaBtcWQRIl0/+SDFeBixC/in0BDDuG2+Hdy5J3VQmFG44tAZa/a
- rB8vI8e2LVTrGK0cKQ4K4//S+62kAo4rknygJJmEa8FG7/AYa5P/Z4zLmFrkMXRt52Cro6
- /ACnrqmpBZpAOdclq6276w5YFcpJ6NIT4kcqKLbFFZidZSyLk0Pz2MY5FzlIKTh3abofrX
- F2irFz9YowYWlEx8t9FN+SkAZAiZI9jecqz0VBRj11oAXYfXFoU4XElUpsWXlyG+Z5VF15
- zkEHSUhbPs7FCWPyYgdOi8m5CPb9EdT7ohwKtv0yE1rA1NN5M5uDBxPtQeIKSPSQDq8ISt
- SmOSYABCEHRKdBuv0abI3B7X7G8jUCpU
 
-Once a zone is full, ovs_ct_check_limit() still takes list_lock
-to record each new connection, only to reject it and leave the
-entry for GC.
+Annotate flexible array member of 'struct blk_independent_access_ranges'
+with '__counted_by()' attribute to improve array bounds checking when
+CONFIG_UBSAN_BOUNDS is enabled.
 
-Check the count first using nf_conncount_count_skb() with a NULL
-skb. This still allows GC to reclaim expired entries. Keep the
-check after insertion since another CPU may fill the zone between
-the two calls.
-
-Below the limit this costs one extra lookup.
-
-Signed-off-by: Vladimir Vdovin <deliran@verdict.gg>
+Signed-off-by: Dmitry Antipov <dmantipov@yandex.ru>
 ---
- net/openvswitch/conntrack.c | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ include/linux/blkdev.h | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/net/openvswitch/conntrack.c b/net/openvswitch/conntrack.c
-index 2b5f6b9ec567..4622bc43719a 100644
---- a/net/openvswitch/conntrack.c
-+++ b/net/openvswitch/conntrack.c
-@@ -956,6 +956,15 @@ static int ovs_ct_check_limit(struct net *net,
- 	if (per_zone_limit == OVS_CT_LIMIT_UNLIMITED)
- 		return 0;
+diff --git a/include/linux/blkdev.h b/include/linux/blkdev.h
+index 888da05da931..9e51045a357a 100644
+--- a/include/linux/blkdev.h
++++ b/include/linux/blkdev.h
+@@ -490,7 +490,7 @@ struct blk_independent_access_ranges {
+ 	struct kobject				kobj;
+ 	bool					sysfs_registered;
+ 	unsigned int				nr_ia_ranges;
+-	struct blk_independent_access_range	ia_range[];
++	struct blk_independent_access_range	ia_range[] __counted_by(nr_ia_ranges);
+ };
  
-+	/* Another CPU may fill the zone between the count-only lookup
-+	 * and insertion, so check the limit again after insertion.
-+	 */
-+	connections = nf_conncount_count_skb(net, NULL, info->family,
-+					     ct_limit_info->data,
-+					     &conncount_key);
-+	if (connections >= per_zone_limit)
-+		return -ENOMEM;
-+
- 	connections = nf_conncount_count_skb(net, skb, info->family,
- 					     ct_limit_info->data,
- 					     &conncount_key);
+ struct request_queue {
 -- 
-2.56.0
+2.98.0
 
