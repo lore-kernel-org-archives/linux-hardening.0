@@ -1,17 +1,16 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.194.22
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.201.67
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1798543497;
-	b=f3QDjUoecuEi9qlpv60Rw/nZaaW+KYnyRfsGBZBthaEEhcQ1Q90Ir3N1azdxWOxgCtN6
-	 74lXHiyHRPthN6oc68mKm22kfnuAvwxR+MCYAdAZfQ8/IYB/jMNVffYCw/Dd3jgyBRDEX
-	 Gdt3p9ZTFgG15xA/A9Rw1Kwj5phaOLvEx1dd5lzaAgVSagnMoBIZFRzv+j0oY7bVQ9ivm
-	 VGl3fhg41BgLgFA+2PcreJZfyuryyHJUV+5p43iflCqT2BIWiUTKGS8tYQtS05hsU60xi
-	 ewlc5mS1zo6CyRVPIqumrM2bvZ4fYEqmjlkM6kN8uZYaLafVdyao50XJvQdcd77/H3A==
+	t=1798601986;
+	b=wE4vEdqqMSG7FeKXtNraRxDudRXKG2f5MlKLBqxFR2eHqZdW3hFftVvdhDbuqVd1LThj
+	 IbLZ05u6R4849ytCcaKDeDxS3cQ+YY+C/2AblfFpoUwyZeLwn/TiM0blK/U096xx6+UaX
+	 ZiVzY5+W3QGlhW8+CyHfeJ0keRssDk9pcaUlx12GksqEHhkGqVChtzTdRXpTEsFDYCZ1E
+	 +E8yxltVl4TIyQtSyQJEu2KGNKZF+C++WvlXNStuONGnOMvt/4C4zcNZkdnM/gV3qD9OG
+	 Vzow2Ah7R2qaM7ytX8qtfohVQv7qdkxBJXkgpPPDe2G9KzNK0cy3OM48w8l71mndj3w==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798543497;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798601986;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 Content-Transfer-Encoding:Content-Type:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 Date:Message-ID:In-Reply-To:References:Content-Type:X-ClientProxiedBy:
+	 MIME-Version:X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
 	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
 	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
 	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
@@ -24,80 +23,65 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
 	 X-MS-Exchange-CrossTenant-UserPrincipalName:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=q0dP4xbUDwgDBH269e3STamg/k2dt5RkOr48FXeN1wc=;
-	b=mj+GS5hhj3xlLFvydf0WgmqfPtfcmeXoV4asZ76t5SjCksaV8ju4gmwoumwu+yiCVF5/
-	 hq6VjzXdJzgneSP/C7AmN0LxJ/E8xYl/lMmMuBwarttoVbDmE/XcMbqZX7sxT9yiHhUia
-	 qArtLCjTe1O5+weyMX3OOhOcFa4KTPnpSCfOaUOm1t5sDj5vlXm4lDiPKYQgSbMmmKSEx
-	 5hHY7OGtvJw+aQ757+A1QVyEOA/caW5997BqDDla93Zud4yZhlM7vrt3PGRZzrcaxRJ/z
-	 eWv+CH9thYjrxIEr4NDs7Fxn2XvotBQ2qW9puvBgsL6qUFc9kzr+VhDrJ4nDkOGbtVg==
+	bh=kyoLiGU1dc7V70qfLc9C8alpH7uY9RdF6+2G1RCxE80=;
+	b=GU5U5z0tluQtDfSPlL+mg8ymacJyF46wps2iGvniMbtEYPsgWPyA7rDupmVz5vYoarZ2
+	 FnmUHWX+J3QlljSMoXK4ptorkjrEWYflZaROxme5J/sWIRXbWwJrltzyt/GwmzlZRYIjQ
+	 0kT2qP5nUq7B1/d+CHKBJnyxkLMRkBsx66RuEwtBn7E+B8Y6d96+T9CsT4yKSxmHoVRhR
+	 ayZyKpIr7gboXwqj76PoXRwdQLK6ZAXzoL4++BGPXheZfPn73CF4zSTccG5LZ1RPLUo+1
+	 rN9jwjj0fKhDVphwyhcqjnvNP6pQULFWfkZoWee/3twp0frDCmSgGhFGYIeniIleORA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=nvidia.com;
 	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=t6cNcpyi;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.194.22
-Received: from SN4PR0501CU005.outbound.protection.outlook.com (mail-southcentralusazon11011022.outbound.protection.outlook.com [40.93.194.22])
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=JACDv1B7;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.201.67
+Received: from PH7PR06CU001.outbound.protection.outlook.com (mail-westus3azon11010067.outbound.protection.outlook.com [52.101.201.67])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 253B3606A69A;
-	Tue, 29 Dec 2026 11:24:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 253B3606A69A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A918606A31F;
+	Wed, 30 Dec 2026 03:39:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3A918606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=t6cNcpyi
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=JACDv1B7
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=weVHaoxiUXHjWyWmS9FevfAwEZpgZYJ2+Ooz5pfkbzWru+92NGdxuazd+ces8E9DDUbOJid9/1fRvbTxqkHTrHNLC6X3aEiIyWO71SZeMPdtFv3W/9jU7yZ84i1nF/dKEc6E4Op2BnmdHasH4P9VlnOR+FXHTMRB65kUTP6TvXQmnWkwiMSrx1rIYoSIFFA7KkaS5zhGr9ml7V/TJIqEAj10RGF+imhCNdGDKwGAtWrrhw7f73zkoElC05x/9Zi8HmNdC1Vx/wF9+zDXDAZgRO99BSmPMbznhx74xF9qpViSIipsBQMchglTVE7oYW5TeZaRWV2GuKjXiKUDOi99iA==
+ b=mkbXQyuqYyBbDjw2aHczD1cNT+47XMf9O1Rdhwv7mmIr3NOv5x2SnlpzG4jx+I/ZatetVO9oQ7Ybn04cdRsTAwKSJM1NOFwTcQFAqZxQvtusPrJGxZhtCV6QXC0oRJ1HbmsP1Hp1nzSM4dTrosFppVGllcR6l23MA69jCKJNOQmjO/NzmVCvePJgirw5+xo85GK5A+cfNN9XeIgZ9D/K9sIxMiODLz4vfSW/U3kssLlAp1yu9ibPRStdFcHPrb8HwTHyq+J4+ddmMB1XhEXqd2QzSoBX200hqf1krAYqCsILFqR9wcn2BQJEK9otU22ybFeQM/KoyQfkJN9M4WjGzQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=q0dP4xbUDwgDBH269e3STamg/k2dt5RkOr48FXeN1wc=;
- b=YiKPuBnGNQ5lbH1jAtd3KWiA/NsnGTp/k5LDi/Y7t3pnfnPttTZ3IRsBXbY5hLi1dB6AZip0Q1IRIvJxNqlOm6f7X67VEipNiOp3KxPyEPVDFIlW3T+r5zvTFRGYq4/Qemad9N7eQd1lRwJpp9mW+yn5cmv0GCRtbLo4OkWSM4pBRLWr4DdxV+iVxdP3eTrQpQVBH2RX1tZnlhiVkxh8tBec2Bj7eh/b+AavHh8AonGnWcrneZmRHwNMTs5sTcNP3hhZMhNWqxIKdJcY+tjMSW3yjX5xTcfesEMW4ocJ39TOX9kxyQ26RD95bXF+3tyP3RnhBFcZlBSEpUaGamUzCw==
+ bh=kyoLiGU1dc7V70qfLc9C8alpH7uY9RdF6+2G1RCxE80=;
+ b=LGwmaeLzMxtNY71sUXRdbYiXkyF0+J3ri+YddHEvi0098lPmZ0T3ny1Cl6nznMI4zSFqB/py467bVmmiVjEcK7vC3SH95W3ofkNWxvVTJr38psagrGr7ivMcCAGkIfw0TlJVbUsQPTcGrhswNthooxUrqDxOv1W4npyLQ+xwVpvZBJrAy6JEdn/RyBJkr2+DdZUPOhbUFG3hIDxX8un5aYByPcg5yvUXfjfYskHXaFz2JLREKY7lrkqrPO2dBtvLSvc2Z4Q8AKP4kZk6gjlDHON7DO4sfELPNjDfnM5cKQVp5JToSPdU+l6n7ISjVcjp3sLz5bjpE1CIfjKP81RwGA==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
  dkim=pass header.d=nvidia.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
  s=selector2;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=q0dP4xbUDwgDBH269e3STamg/k2dt5RkOr48FXeN1wc=;
- b=t6cNcpyiYzeZ4UfKRzoRC4J5jo1PlKSsbHaFExK3B098ALE4Hz6GjKkKBRO5QOA3qPL8W9Vdnjz5xz6sAKCX/k6VJ22SXri7bmBraUqmvzYyjh+RX/e9BbGlG3HCdl195IYQYzWjs75aqPa4mubnVr7m9IiJahTcsciQFNbu51wupjemkcQXBm0KFUlw70WAiYfAAxNzCu4Naias1BoIZvu1I3YioemLcHfVginOlywnc8smajUTP61KSWGO7BRCxUxSpO9dANAqNxCeoB+52BBiQ3DPcU2xbr85YlGFfQMtkagYExWTXy29eQstFjxuDfh9LxTpvdGb/1r9LzuNdg==
+ bh=kyoLiGU1dc7V70qfLc9C8alpH7uY9RdF6+2G1RCxE80=;
+ b=JACDv1B7SRR2qNc3eJJcVIBFbydPZ3YdM+Yyj3vmtreCHhGrW3PNdM3owkMc9+808QdieIqXHmd0/13sxvLDyq6rnb1rDtNc/M4XFNDUqvECFC7bewZk5peEifjQO4UA20JTEVzjmYUMAGULXfM8vElQH+UktvTnEb4hnkQ5/BABcjSk/BPfvZaKbz9VMyHQMrb9yR6lzTIe/0k8ZNFGdqDzx6WgF7P4nBilzZhDzZB4Pk8Dabq/HDqs/hL6d770PCD5j7jMT9a9qHCpsSvkr+VITzr+uSqb0YAV11dxLY+rE0Ksv/ePzQG5FSpnq1DHXBfviu2GSMeYvGstuS1wcQ==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=nvidia.com;
 Received: from CHAPR12MB999224.namprd12.prod.outlook.com
- (2603:10b6:610:302::6) by MW3PR12MB4363.namprd12.prod.outlook.com
- (2603:10b6:303:56::14) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.779.7; Tue, 29 Dec
- 2026 11:24:51 +0000
+ (2603:10b6:610:302::6) by PH8PR12MB7134.namprd12.prod.outlook.com
+ (2603:10b6:510:22d::15) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.14; Wed, 30 Dec
+ 2026 03:39:38 +0000
 Received: from CHAPR12MB999224.namprd12.prod.outlook.com
  ([fe80::e6c2:bda3:91c7:9d17]) by CHAPR12MB999224.namprd12.prod.outlook.com
- ([fe80::e6c2:bda3:91c7:9d17%6]) with mapi id 15.21.0779.004; Tue, 29 Dec 2026
- 11:24:51 +0000
+ ([fe80::e6c2:bda3:91c7:9d17%6]) with mapi id 15.21.0779.007; Wed, 30 Dec 2026
+ 03:39:38 +0000
 From: Kai-Heng Feng <kaihengf@nvidia.com>
-To: rafael@kernel.org,
-	xueshuai@linux.alibaba.com
-Cc: linux-acpi@vger.kernel.org,
-	tony.luck@intel.com,
-	bp@alien8.de,
-	guohanjun@huawei.com,
-	mchehab@kernel.org,
-	lenb@kernel.org,
-	kees@kernel.org,
-	gustavoars@kernel.org,
-	linux-hardening@vger.kernel.org,
-	ashok.raj@oss.qualcomm.com,
-	Matt Ochs <mochs@nvidia.com>,
-	linux-kernel@vger.kernel.org,
-	Kai-Heng Feng <kaihengf@nvidia.com>
-Subject: [PATCH v4 3/4] ACPI: APEI: GHES: Separate Grace CPER decoding from reporting
-Date: Tue, 29 Dec 2026 19:24:25 +0800
-Message-ID: <20261229112426.76726-4-kaihengf@nvidia.com>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261229112426.76726-1-kaihengf@nvidia.com>
-References: <20261229112426.76726-1-kaihengf@nvidia.com>
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: SI2PR06CA0013.apcprd06.prod.outlook.com
- (2603:1096:4:186::18) To CHAPR12MB999224.namprd12.prod.outlook.com
+To: "Shuai Xue" <xueshuai@linux.alibaba.com>
+Cc: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>, <linux-acpi@vger.kernel.org>, <tony.luck@intel.com>, <bp@alien8.de>, <guohanjun@huawei.com>, <mchehab@kernel.org>, <lenb@kernel.org>, <kees@kernel.org>, <gustavoars@kernel.org>, <linux-hardening@vger.kernel.org>, <linux-kernel@vger.kernel.org>, <ashok.raj@oss.qualcomm.com>
+Subject: Re: [PATCH v3 0/3] ACPI: APEI: GHES: Add NVIDIA Vera CPER decoding
+Date: Wed, 30 Dec 2026 03:39:31 +0000
+Message-ID: <1798601971103559000.3d5b050c944cb0c83f212eaa@nvidia.com>
+In-Reply-To: <17765435-a573-4020-adb4-eb416b5dd28d@linux.alibaba.com>
+References: <20260724122054.36162-1-kaihengf@nvidia.com> <20260804122318.88193-1-kaihengf@nvidia.com> <DLTA3UZV3REO.38GIFKJFC8B58@nvidia.com> <DNMJ6O0MFON4.325I7Q723VELZ@nvidia.com> <CAJZ5v0jYirp7AoEkdPWJNGs2bGmsuBbTUeacL7mKbu0Hj97AUQ@mail.gmail.com> <17765435-a573-4020-adb4-eb416b5dd28d@linux.alibaba.com>
+Content-Type: text/plain; charset=utf-8
+X-ClientProxiedBy: SI2P153CA0021.APCP153.PROD.OUTLOOK.COM
+ (2603:1096:4:190::20) To CHAPR12MB999224.namprd12.prod.outlook.com
  (2603:10b6:610:302::6)
 X-Mailing-List: linux-hardening@vger.kernel.org
 List-Id: <linux-hardening.vger.kernel.org>
@@ -109,361 +93,82 @@ List-Owner: <mailto:linux-hardening+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CHAPR12MB999224:EE_|MW3PR12MB4363:EE_
-X-MS-Office365-Filtering-Correlation-Id: be0d90c4-2bba-4075-725a-08df659e5ad2
+X-MS-TrafficTypeDiagnostic: CHAPR12MB999224:EE_|PH8PR12MB7134:EE_
+X-MS-Office365-Filtering-Correlation-Id: a86b3f13-6c6f-421b-9f76-08df66268774
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|261223233116899003|366016|23010399003|1800799024|376014|7416014|18002099003|22082099003|10067099003|261026135527099003|261022113327099003|261022075727099003|261009223027099003|261022105027099003|261022115727099003|261021121427099003|261021133027099003|261021123027099003|261021130227099003|261021135927099003|261102123227099003|261026140227099003|261026121527099003|261026130827099003|261028144727099003|56012099006|11063799006;
+	BCL:0;ARA:13230040|1800799024|7416014|261223233116899003|376014|366016|23010399003|22082099003|18002099003|10067099003|261021121427099003|261022105027099003|261102123227099003|261028144727099003|261026140227099003|6133799003|4143699003|11063799006|56012099006;
 X-Microsoft-Antispam-Message-Info:
-	PsjMtfFun+t58eDzAZ7bMSqfISaUS4AHC09m6Ijweqf5aooPMiTa3o/9CM7wmjaHjCFoS90SniBVaYndsvp/EqOubi8fY+N7vIKSVmqp15YYIXrvG/tj+jSvQ/Nv1K0H36sdQMNYdqgx9GPrWNHzCa0tLjruLde7L/BKFojp0fsRRyb66KBMYlgSPSubT8s9OyDBX3knESA/rg7Se4pq5dbdzWQ5xPBpn5hoTZaWJp08BNgF7DTWka0rH/8X9D1/Qk3nIWNOspsmtv5InZYNwp8p5MqFeTEE8hiZucn8GTgdPM3KSEHlibFyiW8Xj3J/G6Mk17yW5PROnokP8Fen4DB6wY6Ss/zo4OqcMSfm+Ka86Hds7iscdn4yCHRLyGe5cx6GxZCsrE1qjLrLFdKf9SSOxd1USCXRiCSKmTXhERbs7Ew4jn4RAe+wRaTN7sFgEmBd+br9tdYShZydtjCVb4i2KLpKVAXndAru7gbW0Idaxghn6/qKC8LAFncERmUecWoPqKDu1SL/gkGrSYSy8r71G+BRHilPIYxPMVBxx9AKaP9z+Moas6n1BiOFXA/0flr0z04CRAkhrT5qJmggpIeWcH/dNdlW6kBdTEXM0pM8QMRyklpiW+Au/P3j+M94Ki3ZC1V3xdNs0HILX2blU8btpSxWYXDgbq0GBJwBm0o=
+	NnibvXib2xYWT49buICRXrI2Cc56BXe+fxhJRgpT/RyyLW7/y/EaWAI0XnQvRWZ/2FoV5+eFpoQA7p8IuGgEz+Uy8fjHxSKy8uViNgZKRiW+iSLt1fDQp8hNsfZRCEbBc/7Vtj/A83ZQudFlyARKX+hIvRHEK5fr/7UUX5TG7MXkf+dFaMaVKP4EF7yQv0eyLxdIAnenHDg7oz64Zz6BfvEAy5MQHWvl1xIhfMkfiTm+/4DSLUPTNlhOHoDt8Q5aaa4ZFkX8Mudpew+v8NOMD0g3lsLnbpisnSFkKG9S8sg00thZBwcfW9MNx8VkAg/kAATKhFUtLdygzo4Astrn0SZVtvoUXn1OO6vB42j8oC/wJ+MKqPsGuRZ1TF867PM47soqfr9numj+O/UZlcj3AF81/SfTZtdhL+4j6g15EX6quC/bbZ0V597e1sY1bcinxvpTPTRxXfp/pTsMsEq9PshUlnA6mHYHFJFVoGRKVPwqVCBZeTgdyH3mGq69zgxmWT8wZakMaPui/9H8oF22JVgDuw5RNA5rt1zLye3Ppw9nJyIC8xf7rYFkt67iL0qZs9zlKYkzd3aMskkAS4GLOm7kUbrPGMW2EhUcKtsTYe/JhU0rU7AlfqDB3qFqmyBL0NEpXm1mOm0Tpk43K7jhdYOqHDdrpgPfJ63PaVl56GA=
 X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CHAPR12MB999224.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(261223233116899003)(366016)(23010399003)(1800799024)(376014)(7416014)(18002099003)(22082099003)(10067099003)(261026135527099003)(261022113327099003)(261022075727099003)(261009223027099003)(261022105027099003)(261022115727099003)(261021121427099003)(261021133027099003)(261021123027099003)(261021130227099003)(261021135927099003)(261102123227099003)(261026140227099003)(261026121527099003)(261026130827099003)(261028144727099003)(56012099006)(11063799006);DIR:OUT;SFP:1101;
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CHAPR12MB999224.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(7416014)(261223233116899003)(376014)(366016)(23010399003)(22082099003)(18002099003)(10067099003)(261021121427099003)(261022105027099003)(261102123227099003)(261028144727099003)(261026140227099003)(6133799003)(4143699003)(11063799006)(56012099006);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?ey4lujBMbLN5XvGguv45UsArkPuZfOR6NsFiRhIWe8mvWQ3JjT2nGFDHgHH9?=
- =?us-ascii?Q?/uIZzvJe6hPmqpmDsCZVAhfvlz6tp50NJu5IWOFv8P6DSKAF/cwyO4Y7iREG?=
- =?us-ascii?Q?FzmeEygJ2ZQ1r9Bwp5YcG5EoZF4lZyjFTE88tDIa7X6X5y9klBdP1nIPa6zj?=
- =?us-ascii?Q?FPPGDPjKLzH8WXiNQRzozRyJ55MR+wlL19AukHRHoxL4X8axJLoNM7rnoQ3v?=
- =?us-ascii?Q?rpaIuNVmbjkUhKO1J2V90XoX2cV5/99gLWMmD8Z0Vk6lgyIqK7hG43cxaX2S?=
- =?us-ascii?Q?S25/yD9PLOB3bHvOLgykGemPeh+5lqf7NWPJM93xMmHAwDgyOAn3Aq4JHruG?=
- =?us-ascii?Q?qxwbXASxNQbZqig2ci0XvE4WOqh7sF37NqciIQNS7nzEmfvmGtcfnmROhrpw?=
- =?us-ascii?Q?YqgvX8F5cwOXI9rqF642KXR018aJbc8WasSfy+J2ZZ1mNDuOSFURtraqKIkw?=
- =?us-ascii?Q?v04ploUOO4W5z7KcY15n9nvaDFIFCV2DvGFXksQlQEenbvH12x07kg410VBJ?=
- =?us-ascii?Q?U8PgOde/VB10D5rYKjyc4+z0LS6OKTxohOZGzFTVrL3fKZxQPxu6vp7/ITv3?=
- =?us-ascii?Q?1vE8c5qo9xGWBT5NLM6tssKyUgAvPRW58+7JSLswQn8SnwORJA807KCh2EuU?=
- =?us-ascii?Q?ScEcYrBycnkVbZ1OcuisK9Jou7V8S8hvC7jf5pyXDzAHlztz0CnOOvx2CWqc?=
- =?us-ascii?Q?bRzUCPJFBtelkLNKhtjcucm7kuQk4LJbO1GUeS+kPlrBYcLSWVVbTPAcDztq?=
- =?us-ascii?Q?vM5exc8auDEYXkdPhc8Unt0yFb0dPnmEB/Ok6YoqNnu6ge0pNGlu2qEqWBgK?=
- =?us-ascii?Q?cCgjVRexHxJAIUo+8QDXv7IdHYsqmUdkIQ9/APdOT1q/JlbYKQ0ctbsm5xxT?=
- =?us-ascii?Q?oglYyKCX6w+kqRHyT5qiRVkhZdJJtNSkZhSo6d6fqAF/gM4AO+2GB17IQExz?=
- =?us-ascii?Q?sVIjb5D9oxTCv+Q++hoA59WapD8aMiU5K6XJtQ41EM1wqSBLTAy27Zfl4Zhx?=
- =?us-ascii?Q?XV59rIXwDxbQejSMMhb/D3WP4r6N37uNaA4iGfc1LbI7MEOTZ2udoN4uhkVP?=
- =?us-ascii?Q?zXJrfcSpchMttugLNlqNVMi5IgaClf6yTIElQzJREmFDQWgXq2OYkix1SaEI?=
- =?us-ascii?Q?jDvfFDOYK9wd2FBj5sEZ3VdhXdRH/6Ale8DypZ4lhNLiCxpZYUrM0gX2wPp+?=
- =?us-ascii?Q?9wEa8qdmhXH+HnK0Zr8pLroDV8iS5LMIoDuPMPatbubKorzC0C2vdgoFqPjY?=
- =?us-ascii?Q?ABin9w+Kv1K120MWmkzm2lvC7c3l+KTdmJf+tNEtE7wdmiblLQS0FvGjRsXE?=
- =?us-ascii?Q?Ue2j5768RudDjmCOhsS16S1Qe40yOViyphdmunyHdLHwU0VLV1/p4bQuEnc9?=
- =?us-ascii?Q?XzXHlHAXyTwwfOhH9p1qtu18bhlPWQdlSoKz4WSFW+Zddtw2V0AJRgjlngK1?=
- =?us-ascii?Q?O8DcdCcZVE8rOjrOgKaGQyrhGe5AhEJZcLZa6+Ek9u1kci9BoboTCWFL97Xm?=
- =?us-ascii?Q?Saz+/EICx5kyzt5LlmixWzPBXRl2qScYWLjEhNHhuxCYyHS/TF5Mcb5uU+SG?=
- =?us-ascii?Q?0RZRDYUib4Mvv0kAcOONk94Ya7danIs7j0x53QVE9L/wqXU7cUSGRrnCRn3u?=
- =?us-ascii?Q?R9MSVnnsjGuGhPZOKo98IAcE3CtoqkC4p2NeYnaUQmiYxR4TddB3OqqrRtoy?=
- =?us-ascii?Q?1cKNOwPgrDhYfl4J8BzgGlOQQWh6GDb6j6C6ULRw9+v4t4Fyqk8gviUdijd9?=
- =?us-ascii?Q?2qCH2CYWbA=3D=3D?=
+	=?utf-8?B?eXVGVTVLK25xSlAxdGFVTG93RWNXNERRdUNlbXNOMTlBb2NqckM5YmZFM2Ry?=
+ =?utf-8?B?MlhjRjVwV1dMeTlpdllXRXpzR1Y5UkV1SlZzUThjS2hmS3pacnRuNzBFUlp5?=
+ =?utf-8?B?Tzlmc0JGb0t1ZDg0bDlHbGZuVStrU1lHYmZzUlhseDFMYXpFTVJkQTNIOFgw?=
+ =?utf-8?B?eDQ1RHZIdFl6Y1FJMyszQi9qcUtRalRxTFk3aWxnWEMwY0JCVXAwNjZmWVpu?=
+ =?utf-8?B?UVpvR1RQNjJ2QVBOampzSi9SaDY3WGpHazFZQVdrZjBYSEFlakt1N2FnY1Fp?=
+ =?utf-8?B?ZHdOTlFobGxoTGFSVkxZNUN0eEVwYWZiZWRMZGxWMi9sRjRDRUkrYVRxMHhl?=
+ =?utf-8?B?MlBGaDdRWXR3a0F4QU5hMlJCNDRsdWNjMGp0K1Y3NFNPTTNEemV5dzg4bU9B?=
+ =?utf-8?B?UDNJYUlmb2EyMUZpb3dIcFJrVWRIb3pzVzZQbCtkQnIwU1ZoQzVlSC9GNnZa?=
+ =?utf-8?B?eXlUL0RVL0hkai84dWFkcm95VG81Sjg5Y1d3em1RVWtVbWNob3NIeUtkcUJ4?=
+ =?utf-8?B?L2VRbjNFQTBPSWM3SjBmVzhNMytXakNZZzA4ZG1zOXRWUlVNSEJIYStFL29U?=
+ =?utf-8?B?WTlrck9VemNpa1FlMFZNMUtWUGwycnNLVExOSG1Oc3hkMGdQRzhFcFBuaWp3?=
+ =?utf-8?B?VEJuMTl2OG5KQ1AyN0Q0WFB1aWpWZTZraFNlSDVzRVdSTEVZbXF2TEp1ZFpW?=
+ =?utf-8?B?aVFGTnhwMGNzUUVOaEN0YzhtZENDb1RaV0NNa3BGa0k2QWNLTEZWdDkwSzZL?=
+ =?utf-8?B?czgyUGZTS09mMFJZWkxIMThxOXY3RDlCT2sxdXc4VGxlNStWanNpYkJjZlFD?=
+ =?utf-8?B?OHpkbm1UNGI0c3ppV2NsNWFrWUdOVktZOHA0enVjdE9COEhwb3k2R0ZkSFlK?=
+ =?utf-8?B?ejRDeUFJaGRiV2FrQTROVmEwRUF5NjJ0U05ESll1Q0lWcnkwRmhxaW5UcmNt?=
+ =?utf-8?B?UmNhTjBvdjFmcW1IbnRUTVNzemRTelRqbkt2czArZ3NNUWkzS2dQZWQ2Ymp5?=
+ =?utf-8?B?K0JPZDdRTTJHNzJiNkdVQjNsd1F4SkxIN21qclpvYzhFUWNYSHd0dVMwMWlq?=
+ =?utf-8?B?ZFdGZG1KRkZ1elRHeXB5M1ZOeVo4dldhS014QlMrT3djcDREU0hQUXNaUUx6?=
+ =?utf-8?B?UGdvaElOclRoOW9SYmFlVXdyM09ueS9kQVM2RG9yYUx0RUF0aXk5Nk9rbTh4?=
+ =?utf-8?B?UUloMENXMW5HWW5oaGh6NTA3WitaeUpwbDJHMVUwUDZMbnJrbUcwTTIycVhU?=
+ =?utf-8?B?ME5iYUhNQmcvL2lVWDB2UDRRd1JQc0dnMXlRU2FjUFM2dWJyRVcwdXJWazhS?=
+ =?utf-8?B?N25iUzBLR2hZVS9abHVROGlQMFp6U3Jqald5MWJ3Vm9aUGFJbC9qYVdDOFlw?=
+ =?utf-8?B?UUp6d0w2L1VjTVFTRzEyckJrYlFkMkJ2KzVxbXV2NExqMFU1aTcrTStvZTFv?=
+ =?utf-8?B?RzNjY3RCaFdXTmVpSDJHL1hGTHdXUHExYjQ5a0huUjdMeldHWDJVYU05dG5r?=
+ =?utf-8?B?R04wWHhZRU9JYXZua3lpQXI5VjJxN1B1Qm92ZFlJVE9zM04vWHBadDV0TUZY?=
+ =?utf-8?B?NGJqSW1wU3ZLL3VLYXUzcjJCVllJai93bEV4REZ4dU42OE1DbjV5bXUxcCt5?=
+ =?utf-8?B?c3ZieS9hZXgrUHJlUGcwREcrM01QUnFRT3JGODNnRFRWb0pKZ2tHUEV4eng0?=
+ =?utf-8?B?aEdwUnBhYzk1MVBRVFZoQTVpRVhEdHRLcEhCT2ZxM0FmNG9mRUdyQzZ4ZXU1?=
+ =?utf-8?B?NURHenI5WXgwa2o0YzhPNUY5ODJnY3pTNXFqaHgxUnJ6eUZLb3JwYjlpUi94?=
+ =?utf-8?B?YkFUMkNDNzJCd0hONHBpcEZmVnJHTjgyQVBjQUUyYXNVK2N5all6ZUlSKzVN?=
+ =?utf-8?B?amJpek42NHZSQzk5UFcvb2pvcjE3TkxNL3pySlczR2ZlZ3Jta1ZteVZKT3RZ?=
+ =?utf-8?B?RHFkZTB2TVZvNE1uM1pvc2xyMXVEVndWZ0lyRTFya3J0MUd6OWEvU2FuNGhn?=
+ =?utf-8?B?dHQ0Q2k3eHR2UVRjb29CWlpBbVcrcFJ4T25sajdhRjMvR2NIaXJZQm1FNXZv?=
+ =?utf-8?B?VDMrWHc0QzdYd1ZyL0ZnMjR3dlQ4eE1lREhTRkN0SVdUR24rWUV6aG9SM0xX?=
+ =?utf-8?B?OTgveVVGTXJOWHI1SHN6OFlaNU9tVDBiZ2xjRHlTeWNNaU4wNFV4cDUyNjVH?=
+ =?utf-8?B?TUUzMU1DOTdRem92R0dzcWdjYkpFZy90c0RMVWNSc1FvZktMdWlDMm1RU1E1?=
+ =?utf-8?B?WThpaGNyYitaaUR1Z2drSDZRZ3A5My9xMSs2Q1c2MFhNenN6VFJ0cGNqazJl?=
+ =?utf-8?B?cUN5OFQ4bjFvc3hpVFU5U3JkdnE0K1ZDREQ2S1ZMYUVSRldLMlNuZz09?=
 X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: be0d90c4-2bba-4075-725a-08df659e5ad2
+X-MS-Exchange-CrossTenant-Network-Message-Id: a86b3f13-6c6f-421b-9f76-08df66268774
 X-MS-Exchange-CrossTenant-AuthSource: CHAPR12MB999224.namprd12.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 29 Dec 2026 11:24:51.5646
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Dec 2026 03:39:38.0925
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: b5uYG6gpsftbWke8mnPBGCu1CaAzKnwIMmCq244rvFY0cqvsxlvCkngBN9fPVU2/UZ5sryfJIlvi7n5K+cONHw==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: MW3PR12MB4363
+X-MS-Exchange-CrossTenant-UserPrincipalName: 1tMnyWcvmKfMC+N4d4ThLu1pnMOQ5PuDNgDq6sIYprNE8R8clFLLoXIyHwcChakoQqujCmeKX0ZsbqkfMErQbQ==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH8PR12MB7134
 
-Identify the section format by GUID and decode Grace sections
-independently of the ACPI device. Read packed fields with
-get_unaligned_le*() and validate the entire register array before
-exposing any register pair. Keep the header available for diagnostics
-if the array is truncated.
+Hi Shuai,
 
-Escape non-printable signature bytes. Rate-limit each malformed
-report as a unit only for corrected and informational sections.
-Another section can make the whole record recoverable, so use the
-section severity for throttling and keep the existing record-based
-log priority.
+On Mon, Dec 21, 2026 at 09:41:46AM +0800, Shuai Xue wrote:
+> Could you please resend the patch set? I'd like to review it, but the
+> original email body is no longer in my inbox.
+>
+> Also, could you include a link to the ras-tools patch set in the resend?
 
-Signed-off-by: Kai-Heng Feng <kaihengf@nvidia.com>
----
-v4:
- - Keep the existing "NVIDIA CPER section" banner for Grace.
- - Report the header even when the register array is truncated.
- - Rate-limit each malformed report as a unit using section severity.
- - Keep the decoder and its types in ghes-nvidia.c after dropping
-   the KUnit patch.
+Thanks for offering to review this. I resent the series as v4 [1] and
+included a link to the ras-tools series [2] in the cover letter.
 
-v3:
- - Use __packed + get_unaligned_le*() for Grace multi-byte fields,
-   including register pairs (Shuai Xue).
- - Keep __counted_by / struct_size; reject NULL grace_regs when
-   number_regs != 0; document the helper contract.
- - Rate-limit Grace decoder and notify error messages.
-v2:
- - No change.
+[1] https://lore.kernel.org/all/20261229112426.76726-1-kaihengf@nvidia.com/
+[2] https://lore.kernel.org/all/20261229065722.21073-1-kaihengf@nvidia.com/
 
-Sashiko found lost header diagnostics and a rate limit bypass in
-mixed records. OpenAI Codex helped fix them, keep the decoder
-private to the driver and verify the changes with QEMU.
-
- drivers/acpi/apei/ghes-nvidia.c | 213 +++++++++++++++++++++++---------
- 1 file changed, 156 insertions(+), 57 deletions(-)
-
-diff --git a/drivers/acpi/apei/ghes-nvidia.c b/drivers/acpi/apei/ghes-nvidia.c
-index 098845895fbc..1a45b3067a63 100644
---- a/drivers/acpi/apei/ghes-nvidia.c
-+++ b/drivers/acpi/apei/ghes-nvidia.c
-@@ -6,16 +6,47 @@
-  */
- 
- #include <linux/acpi.h>
-+#include <linux/build_bug.h>
-+#include <linux/cper.h>
- #include <linux/module.h>
-+#include <linux/overflow.h>
- #include <linux/platform_device.h>
-+#include <linux/ratelimit.h>
- #include <linux/types.h>
-+#include <linux/unaligned.h>
- #include <linux/uuid.h>
- #include <acpi/ghes.h>
- 
--static const guid_t nvidia_sec_guid =
-+enum nvidia_ghes_format {
-+	NVIDIA_GHES_FORMAT_UNKNOWN,
-+	NVIDIA_GHES_FORMAT_GRACE,
-+};
-+
-+struct nvidia_ghes_grace_reg {
-+	__le64 addr;
-+	__le64 val;
-+} __packed;
-+
-+struct nvidia_ghes_decoded {
-+	enum nvidia_ghes_format format;
-+	char signature[17];
-+	u16 error_type;
-+	u16 error_instance;
-+	u8 severity;
-+	u8 socket;
-+	u8 number_regs;
-+	u64 instance_base;
-+	const struct nvidia_ghes_grace_reg *grace_regs;
-+};
-+
-+/* Bound the notifier stack frame. */
-+static_assert(sizeof(struct nvidia_ghes_decoded) <= 128);
-+
-+static const guid_t nvidia_grace_sec_guid =
- 	GUID_INIT(0x6d5244f2, 0x2712, 0x11ec,
- 		  0xbe, 0xa7, 0xcb, 0x3f, 0xdb, 0x95, 0xc7, 0x86);
- 
-+/* Grace CPER section wire layout (header without flexible register array). */
- struct cper_sec_nvidia {
- 	char	signature[16];
- 	__le16	error_type;
-@@ -25,86 +56,154 @@ struct cper_sec_nvidia {
- 	u8	number_regs;
- 	u8	reserved;
- 	__le64	instance_base;
--	struct {
--		__le64	addr;
--		__le64	val;
--	} regs[] __counted_by(number_regs);
--};
-+	struct nvidia_ghes_grace_reg regs[] __counted_by(number_regs);
-+} __packed;
-+
-+static_assert(sizeof(struct cper_sec_nvidia) == 32);
- 
- struct nvidia_ghes_private {
- 	struct notifier_block	nb;
- 	struct device		*dev;
- };
- 
--static void nvidia_ghes_print_error(struct device *dev,
--				    const struct cper_sec_nvidia *nvidia_err,
--				    size_t error_data_length, bool fatal)
-+static int nvidia_ghes_decode_grace(const void *buf, size_t len,
-+				    struct nvidia_ghes_decoded *decoded)
-+{
-+	const struct cper_sec_nvidia *nvidia_err = buf;
-+
-+	if (!buf || !decoded)
-+		return -EINVAL;
-+	if (len < sizeof(*nvidia_err))
-+		return -ENODATA;
-+
-+	memset(decoded, 0, sizeof(*decoded));
-+	decoded->format = NVIDIA_GHES_FORMAT_GRACE;
-+	memcpy(decoded->signature, nvidia_err->signature, sizeof(nvidia_err->signature));
-+	decoded->signature[sizeof(nvidia_err->signature)] = '\0';
-+	decoded->error_type = get_unaligned_le16(&nvidia_err->error_type);
-+	decoded->error_instance = get_unaligned_le16(&nvidia_err->error_instance);
-+	decoded->severity = nvidia_err->severity;
-+	decoded->socket = nvidia_err->socket;
-+	decoded->number_regs = nvidia_err->number_regs;
-+	decoded->instance_base = get_unaligned_le64(&nvidia_err->instance_base);
-+
-+	if (len < struct_size(nvidia_err, regs, decoded->number_regs))
-+		return -ENODATA;
-+	if (decoded->number_regs)
-+		decoded->grace_regs = nvidia_err->regs;
-+
-+	return 0;
-+}
-+
-+static int nvidia_ghes_grace_reg_pair(const struct nvidia_ghes_decoded *decoded,
-+				      unsigned int index, u64 *addr, u64 *val)
- {
--	const char *level = fatal ? KERN_ERR : KERN_INFO;
--	size_t min_size;
--
--	dev_printk(level, dev, "signature: %.16s\n", nvidia_err->signature);
--	dev_printk(level, dev, "error_type: %u\n", le16_to_cpu(nvidia_err->error_type));
--	dev_printk(level, dev, "error_instance: %u\n", le16_to_cpu(nvidia_err->error_instance));
--	dev_printk(level, dev, "severity: %u\n", nvidia_err->severity);
--	dev_printk(level, dev, "socket: %u\n", nvidia_err->socket);
--	dev_printk(level, dev, "number_regs: %u\n", nvidia_err->number_regs);
-+	const struct nvidia_ghes_grace_reg *regs;
-+
-+	if (!decoded || decoded->format != NVIDIA_GHES_FORMAT_GRACE || !addr || !val)
-+		return -EINVAL;
-+	if (decoded->number_regs && !decoded->grace_regs)
-+		return -EINVAL;
-+	if (index >= decoded->number_regs)
-+		return -ERANGE;
-+
-+	regs = decoded->grace_regs;
-+	*addr = get_unaligned_le64(&regs[index].addr);
-+	*val = get_unaligned_le64(&regs[index].val);
-+
-+	return 0;
-+}
-+
-+static enum nvidia_ghes_format nvidia_ghes_format_from_guid(const guid_t *guid)
-+{
-+	if (guid_equal(guid, &nvidia_grace_sec_guid))
-+		return NVIDIA_GHES_FORMAT_GRACE;
-+	return NVIDIA_GHES_FORMAT_UNKNOWN;
-+}
-+
-+static void nvidia_ghes_print_grace(struct device *dev,
-+				    const struct nvidia_ghes_decoded *decoded,
-+				    bool recoverable)
-+{
-+	const char *level = recoverable ? KERN_ERR : KERN_INFO;
-+	u64 addr, val;
-+
-+	dev_printk(level, dev, "signature: %*pE\n",
-+		   (int)strnlen(decoded->signature, sizeof(decoded->signature)),
-+		   decoded->signature);
-+	dev_printk(level, dev, "error_type: %u\n", decoded->error_type);
-+	dev_printk(level, dev, "error_instance: %u\n", decoded->error_instance);
-+	dev_printk(level, dev, "severity: %u\n", decoded->severity);
-+	dev_printk(level, dev, "socket: %u\n", decoded->socket);
-+	dev_printk(level, dev, "number_regs: %u\n", decoded->number_regs);
- 	dev_printk(level, dev, "instance_base: 0x%016llx\n",
--		   le64_to_cpu(nvidia_err->instance_base));
--
--	if (nvidia_err->number_regs == 0)
--		return;
--
--	/*
--	 * Validate that all registers fit within error_data_length.
--	 * Each register pair is two little-endian u64s.
--	 */
--	min_size = struct_size(nvidia_err, regs, nvidia_err->number_regs);
--	if (error_data_length < min_size) {
--		dev_err(dev, "Invalid number_regs %u (section size %zu, need %zu)\n",
--			nvidia_err->number_regs, error_data_length, min_size);
--		return;
--	}
-+		   decoded->instance_base);
- 
--	for (int i = 0; i < nvidia_err->number_regs; i++)
-+	for (int i = 0; i < decoded->number_regs; i++) {
-+		if (nvidia_ghes_grace_reg_pair(decoded, i, &addr, &val))
-+			break;
- 		dev_printk(level, dev, "register[%d]: address=0x%016llx value=0x%016llx\n",
--			   i, le64_to_cpu(nvidia_err->regs[i].addr),
--			   le64_to_cpu(nvidia_err->regs[i].val));
-+			   i, addr, val);
-+	}
-+}
-+
-+static bool nvidia_ghes_low_severity(u32 severity)
-+{
-+	return severity == CPER_SEV_CORRECTED || severity == CPER_SEV_INFORMATIONAL;
-+}
-+
-+static int nvidia_ghes_notify_grace(struct device *dev,
-+				    struct acpi_hest_generic_data *gdata,
-+				    bool recoverable,
-+				    struct nvidia_ghes_decoded *decoded)
-+{
-+	static DEFINE_RATELIMIT_STATE(failure_rs, DEFAULT_RATELIMIT_INTERVAL,
-+				     DEFAULT_RATELIMIT_BURST);
-+	u32 len = acpi_hest_get_error_length(gdata);
-+	int ret;
-+
-+	ret = nvidia_ghes_decode_grace(acpi_hest_get_payload(gdata), len, decoded);
-+	if (ret && nvidia_ghes_low_severity(gdata->error_severity) &&
-+	    !__ratelimit(&failure_rs))
-+		return NOTIFY_OK;
-+
-+	if (decoded->format != NVIDIA_GHES_FORMAT_GRACE) {
-+		dev_err(dev, "Section too small (%u < %zu)\n",
-+			len, sizeof(struct cper_sec_nvidia));
-+		return NOTIFY_OK;
-+	}
-+
-+	dev_printk(recoverable ? KERN_ERR : KERN_INFO, dev,
-+		   "NVIDIA CPER section, error_data_length: %u\n", len);
-+	nvidia_ghes_print_grace(dev, decoded, recoverable);
-+	if (ret) {
-+		size_t min_size = struct_size_t(struct cper_sec_nvidia, regs,
-+					       decoded->number_regs);
-+
-+		dev_err(dev, "Invalid number_regs %u (section size %u, need %zu)\n",
-+			decoded->number_regs, len, min_size);
-+	}
-+
-+	return NOTIFY_OK;
- }
- 
- static int nvidia_ghes_notify(struct notifier_block *nb,
- 			      unsigned long event, void *data)
- {
- 	struct acpi_hest_generic_data *gdata = data;
-+	struct nvidia_ghes_decoded decoded = {};
- 	struct nvidia_ghes_private *priv;
--	const struct cper_sec_nvidia *nvidia_err;
- 	guid_t sec_guid;
- 
- 	import_guid(&sec_guid, gdata->section_type);
--	if (!guid_equal(&sec_guid, &nvidia_sec_guid))
-+	if (nvidia_ghes_format_from_guid(&sec_guid) == NVIDIA_GHES_FORMAT_UNKNOWN)
- 		return NOTIFY_DONE;
- 
- 	priv = container_of(nb, struct nvidia_ghes_private, nb);
- 
--	if (acpi_hest_get_error_length(gdata) < sizeof(*nvidia_err)) {
--		dev_err(priv->dev, "Section too small (%d < %zu)\n",
--			acpi_hest_get_error_length(gdata), sizeof(*nvidia_err));
--		return NOTIFY_OK;
--	}
--
--	nvidia_err = acpi_hest_get_payload(gdata);
--
--	if (event >= GHES_SEV_RECOVERABLE)
--		dev_err(priv->dev, "NVIDIA CPER section, error_data_length: %u\n",
--			acpi_hest_get_error_length(gdata));
--	else
--		dev_info(priv->dev, "NVIDIA CPER section, error_data_length: %u\n",
--			 acpi_hest_get_error_length(gdata));
--
--	nvidia_ghes_print_error(priv->dev, nvidia_err, acpi_hest_get_error_length(gdata),
--				event >= GHES_SEV_RECOVERABLE);
--
--	return NOTIFY_OK;
-+	return nvidia_ghes_notify_grace(priv->dev, gdata,
-+				       event >= GHES_SEV_RECOVERABLE,
-+				       &decoded);
- }
- 
- static int nvidia_ghes_probe(struct platform_device *pdev)
--- 
-2.54.0 (Apple Git-157)
-
+Thanks,
+Kai-Heng
