@@ -1,101 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=209.85.128.54
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1798689435;
-	b=rFtOu9zRquRZLJdKeVudtB7E7x+DAv7ex0vcOA/xNJxosFRxDTSZcSEWfJE0NqTtcgmP
-	 0Zx2hDYW4leU1hx0EpweB72aVjofSyUyk1x9js+n2hBx/YqB4cs0LniQyNTi/m/8JHiTk
-	 RCWUV0CsvBbe9z6+hthCBDFSJzeZGntdhTpmH9IXZxJrgEuBBfPDcWPxumtpQIuvjwLtT
-	 Oa+cQBcn3m+dZpO27PdNQKixrAfB3eRKN4kieXx8m7lsJ4nVEiPCksNBVNEJW2F/kDSvQ
-	 /8MZ5l2kZeAlZUVsweFZ3voZg1KLegTNBuvR7ouM4nQfGKwDOTsVCgKEbczJPlVGx3Q==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798689435;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=HCI7D1h2aNhkBVRE/bMVQgHl7uv4f3GrN8jgZpmOtrQ=;
-	b=v9GaPuiVjx+UOWQ2dCBFcc5SDuuwDQ47KDJGSQld2PWyAnno/hM8YnQXSeRhcQAAyc1a
-	 MtnWGGmCOjfbCzbKyihgRAeoc8Bg2TD0S0x2G3uZ1CNyHmmrcLOsD2qxE461eWteSkej5
-	 bdCDnCESFg80f2jQpV2mJz2usahWi0AAhroKMOY3ruM/i3anC2KdbxHTQYD41NFFf+4wD
-	 dCPxUywnJHWtkqLkE70Q3zbIF6d1JcupfUkxHDKkNVvULBQXGcTBbnItUDzm0/zNgQa6K
-	 c+5r/RbBMvUl5SkGm/HZE35g+woMtiEX8NLVCe4wvAvFDPU2GXIFJvSSxuSmgj+8hbg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SM8cTEcs;
-	arc=fail smtp.remote-ip=209.85.128.54
-Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.11
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1798694046;
+	b=paIQhAo3HZYW35ZMcxj+s3Me/s8pDX/gYvlWbEmjf+Eerb5Pq8sTAUWC+xX/4xSPesju
+	 vaMw57g07QgYsP1dtYbvYGA+vK2d1IQTdYBhKDBRTGGhwxzkZlO8aa8OWZSZNuZjNCeoe
+	 FDwxPIz5waHwoOLMHvUE+DBxBqPrqAToBFQomF6BLX+um3AYq2+pxC7a14seCdNWfDL89
+	 tXFXPMP07OWyvXNNnvpZEyUDCYQzB33saC1cO+fRhbIJ6B7AEWFlhLK2b8Tnnu0QRNgiL
+	 aza7CYaBvGqW6RD6cd9jRqOJcl0MN9a0LCQm3QaWOcN06NXEkE20dkBkt0/Kk8jeNLw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798694046;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:MIME-Version:Content-Type:Content-Disposition;
+	bh=zoUxBEJmE4RbTt46/XIrnczWk9gba8yC5LOliRND5vI=;
+	b=rKNBDI6PZ6/T2LvLxKurgG8Nc+3rpneV8NmbTSDmKj8xPYdzpoDy8NAdSDlJnv9VaR/e
+	 Ny08w+SOBuNzNaCTlfq4fnLBrEQ21Fsb/bVbmM/aOot6dB4xlLQUrLdcblRiNl9ycvHu+
+	 Yd6JDXk/vIxxUDSv+GN+OP5vXH6r+qEOizaXO2ttxOFZGgOCBlG6nTGrrNiif8v3G+NLC
+	 EJE0babokHnIRqxg183p1ar4+7lHFips0Oy7Tgl5Q2JAQ33C/Z4iBMLg1FJX9CQwHCuRU
+	 EmXjindWgni8LEftcSxakqSeSGbKsB5l5M7OB+0yAY+ql4UTs1jFEHs5w60HErEQj2w==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=CNImXFXg;
+	arc=none smtp.remote-ip=192.198.163.11
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.11])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61C94606A683
-	for <linux-hardening@vger.kernel.org>; Thu, 31 Dec 2026 03:57:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 61C94606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4FE4606A683;
+	Thu, 31 Dec 2026 05:14:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D4FE4606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SM8cTEcs
-Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4a1fbd52ab6so52264545e9.0
-        for <linux-hardening@vger.kernel.org>; Wed, 30 Dec 2026 19:57:15 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798689434; cv=none;
-        d=google.com; s=arc-20260327;
-        b=o6fmjF+mG73hUbIkRmD8JnexXcwvhs2lrC4SstUHkOsp0LyD0ptnjcQikaWrV69+Cw
-         Uh0mfWGmmjBLJomtJZdZ84EMveZPY4tuA2u3ZVxpvcfYrXD7sKt5ZV864FUPYCLlo3EW
-         HuH9hdL1pkrY23iyYMF4VYEWZnAUOC9NRbOL/PWlu1VZetfOHhQMM3iQ2KbjMLJem9xk
-         86Cjm4SqhJo7KCnW71xvD7Jzd6pZiLU2OiPg1u/5g+0Dh9z4envHE3FoddFPhvz05TqN
-         URUD+BIbzkB13PqVnmwovh5Z9eGWLrOPxgiJ8vJx/ptYnw1TwQVA5h5V2BxsgSyPGDxn
-         MFdg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=HCI7D1h2aNhkBVRE/bMVQgHl7uv4f3GrN8jgZpmOtrQ=;
-        fh=zOdwrGKTryPVIvpMzEv4zCfVFdD8ZRL28hIWZc+j+Vg=;
-        b=ese+qppWc4I00igTE8JTK2pILo5PGxviLZpmgkJ+4XCPo+LfB2m279Dxwlvj+a5Noe
-         FDeD/mMTkJq+bnxZRLFldR8fktb/S3PcKpl27WxFMkbqmdmEChAh8+itAN2ZSvz6Hqz9
-         fKa/hGUQDM7Qm6lZQasrDtU/cvB/JR0PdIv6LL/lby4tfI/MkFtzF8EMEPc63kUZJ8iH
-         B9ZhWErSLIHTCa957FTkKGNBgVegyCcZx0Dc0gG89ywmtTp1zLRuaQPaq/PWh4/WoJUo
-         QDpobedTGHqjNfBEnMDjTy92iIDZZpxA8T59WALy98b3yCrRkz5Bumf81Sl5NGrpo3gA
-         +wGw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=CNImXFXg
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798689434; x=1799294234; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=HCI7D1h2aNhkBVRE/bMVQgHl7uv4f3GrN8jgZpmOtrQ=;
-        b=SM8cTEcsp9a8g/+tR3dbYz+lsZQhLgpooOHPCcm9AEK5YMOsxIcalmHGCPdaSUL0sP
-         jP5PjG905GrsnwLz4nq/RlI9QgN5UHiT9dbELJmnGypce6rbHkCfiGZ7THFZAQggi/4G
-         N3P7Znlr5ZIavIAaHueaNZ51j5Z9LYa5Ks9rNODo/J2ZPePALh7Ge1KBCstv+ER9ZXYM
-         jobgmX28EzWBMYqnvhdiI4Km8kQN/IsPLNghekPzGaqqd8SJRpG2VzA2jNjNXT1Ngn0A
-         ftz017prMNysVXVgT+OAnm4MsIMK6nQJ277nldvledONDTWzxc1IDkiEM5gtoSlarBDX
-         V2Tg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798689434; x=1799294234;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=HCI7D1h2aNhkBVRE/bMVQgHl7uv4f3GrN8jgZpmOtrQ=;
-        b=KSHbKO/nq9w03CVI3WMc7Hcs9XiWYpJPpR/yDZfV/r0VpeY6vTo6cXCB/caTRjGllL
-         s6f6DOgBhaBYDZPyB1AsrnbGOKES3sc5tEyudTcuS3DaJHM25JX+65XMiwyqVes0bsg5
-         bjkxxLMpVjPIXQncB9X7p0ZMQ+9W/Mx56wF/0d2Y56PclBwbIE0Q8gH2oUQhlZtA20pO
-         8K/vxH0sU8Fj30pBABWAE4W1lirCoN05i1lOn1c/kBgutWVcIrrCSAeBFVbnja9vqMQb
-         lWfzUXVnUzDUAJrUhHi5v83TWdSANj/pzFTNzW6H2iOutyG5pKo30GI4EWe19vauYlki
-         /AYQ==
-X-Forwarded-Encrypted: i=1; AL+hErErcjdPzS6uUXNzqKhVbyptu2ggPtgEjCkAc/sPsr1jVntm+CD/ouLNEmatGj4kqWITx0VR+7uau5mlzFe/X2Y=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHdMEExB3H1C+L3DNjY+lR1Pn31sZDUvPK9fbZ6beTb8IEZGJHD
-	YqGLYnJ0dG8VeNhyn+x7bBkydpETzkF8nrAmc2QwXPSjkkdiAh77e5CnswCGEi1OWEtEN+QikAF
-	+fYcMBZArYGCZyw9nZ/FGbAgjRgfwZiI=
-X-Gm-Gg: AZFdTZfckLK/oe/+5qiaKVrUouYG3mAAmpp2pg0RYSgvO6E9ZvaFbwbNRTrRIQqXRs4
-	+M+AMq/kUzjBzK5FXjK0OV6R9PqbAHbHRtFurRh6HnUkdtMD0k++y5tBr1bBTxnU+haQ21V2g0y
-	2dzEGMy1+h7wSV+p5jOcvD08L1j7GRghWQT5fHQ70Cz9Dq/wmQB+4xL2ximB4pdzu2aeClFckgA
-	mmRNikNC61qjNxpjFjYvPchCS2DYQ0Ohk2r1vpHR1PdrWEsn5YnQXYGv4cDpdW8WWCYNSeOk5hX
-	v7MU1nEEeU7tdSQVaMOzpu0T2L1Pr1jQVTix9w2FWf/tagokum7roIAd6Loq2ftGfl9yWoXFzQ/
-	QcD5fCqHwhNVLU6xZzZDV8PhknvjbC+M07tmK1fu2xQedVeJSyoVSzYxziY3RB87MSBFxTE7nPQ
-	0fQHYCQ2dCh9MfkNof
-X-Received: by 2002:a05:600d:650f:20b0:4bd:972f:d351 with SMTP id
- 5b1f17b1804b1-4bdcf891513mr276722445e9.7.1798689433539; Wed, 30 Dec 2026
- 19:57:13 -0800 (PST)
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1798694045; x=1830230045;
+  h=date:from:to:cc:subject:message-id:mime-version;
+  bh=zoUxBEJmE4RbTt46/XIrnczWk9gba8yC5LOliRND5vI=;
+  b=CNImXFXgQRwPPovXF/d50PfcRsp5p60eIVYnDCyodtS8G32qYdHgfAi0
+   b/9VsVi8v5REHNgk3HQQKN1Yc7VdmTJmV4G7IwrElkKo/FTiEitub9xvC
+   wTiWa+T4pLDxGLHOXGcE+8RYNeQB3F1V/YtTlbOLcs8s00loK/HHpkZkx
+   y2HN274+9Ez7RN0dVVd/XeZ+XWqemXht0JDuMKI+TF7r6J7wu4Oh2o5kM
+   3RRiYRNCQmPtuj0HFu33pXth/31eOkVDmeDvHPZ/wPv4742SLNEQGTjHQ
+   UBhB6+ixEmixZ+15suqaM45EJUsUbj77P4qRtFBjGBloz8fQxbgJ5itBk
+   w==;
+X-CSE-ConnectionGUID: GqlBEnJYTv2CpWHYr6FHuw==
+X-CSE-MsgGUID: pfsNLO7QSvyBUuRDFGE8Aw==
+X-IronPort-AV: E=McAfee;i="6800,10657,12011"; a="7526495"
+X-IronPort-AV: E=Sophos;i="6.29,136,1794902400"; 
+   d="scan'208";a="7526495"
+Received: from fmviesa005.fm.intel.com ([10.60.135.145])
+  by fmvoesa105.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Dec 2026 21:14:04 -0800
+X-CSE-ConnectionGUID: rKwX7zK7Sg+PjeDGvOvjcg==
+X-CSE-MsgGUID: 9SaGE0TUQC6iFdeKY5qf9w==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,136,1794902400"; 
+   d="scan'208";a="20870179"
+Received: from ly-workstation.sh.intel.com (HELO ly-workstation) ([10.239.182.64])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Dec 2026 21:14:01 -0800
+Date: Thu, 31 Dec 2026 13:13:58 +0800
+From: kernel test robot <yi1.lai@intel.com>
+To: Marco Elver <elver@google.com>
+Cc: oe-lkp@lists.linux.dev, lkp@intel.com, linux-kernel@vger.kernel.org,
+	Vlastimil Babka <vbabka@kernel.org>,
+	GONG Ruiqi <gongruiqi1@huawei.com>, Harry Yoo <harry@kernel.org>,
+	linux-kbuild@vger.kernel.org, linux-mm@kvack.org,
+	linux-hardening@vger.kernel.org, kasan-dev@googlegroups.com,
+	yi1.lai@intel.com
+Subject: [linus:master] [slab]  feb662d916:
+ vmalloc_error:size#,vm_struct_allocation_failed,mode:#(GFP_KERNEL|__GFP_ZERO),nodemask=
+Message-ID: <20261231040651.6009c259-lkp@intel.com>
 X-Mailing-List: linux-hardening@vger.kernel.org
 List-Id: <linux-hardening.vger.kernel.org>
 List-Post: <mailto:linux-hardening@vger.kernel.org>
@@ -105,87 +80,157 @@ List-Unsubscribe: <mailto:linux-hardening+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hardening+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261224080315.16715-1-nikitash.mariiaw@gmail.com> <ay0T78UUXkb-ddjF@devuan>
-In-Reply-To: <ay0T78UUXkb-ddjF@devuan>
-From: Mariia Nikitash <nikitash.mariiaw@gmail.com>
-Date: Wed, 30 Dec 2026 19:57:02 -0800
-X-Gm-Features: Aa3M54qpXruJDnoAZ1S22-81x7S-eIutV9n8PpbFx9JNr5vGgXj2aXtuAkQLNRM
-Message-ID: <CAPDEY+XNe=XxfFEJ=jx+_+Q0N-+ZUc+2omtTyZanF7H6EPvcQA@mail.gmail.com>
-Subject: Re: [PATCH v3] wifi: brcmfmac: Replace strlcat() with snprintf() in brcmf_fw_alloc_request()
-To: Alejandro Colomar <alx+linux-hardening@kernel.org>
-Cc: arend.vanspriel@broadcom.com, linux-wireless@vger.kernel.org, 
-	brcm80211@lists.linux.dev, brcm80211-dev-list.pdl@broadcom.com, 
-	linux-hardening@vger.kernel.org, morbo@google.com, kees@kernel.org, 
-	justinstitt@google.com, pkshih@realtek.com, alx@kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-
-Hi Alejandro,
-
-On Thu, Dec 24, 2026 at 4:47=E2=80=AFAM Alejandro Colomar
-<alx+linux-hardening@kernel.org> wrote:
->
-> Hi Mariia,
->
-> > Date: 2026-12-24 00:03:14-0800
-> > From: Mariia Nikitash <nikitash.mariiaw@gmail.com>
-> >
-> > From: Bill Wendling <morbo@google.com>
-> >
-> [...]
-> > -                     if (end !=3D '/') {
-> > -                             strlcat(fwnames[j].path, "/",
-> > -                                     BRCMF_FW_NAME_LEN);
-> > -                     }
-> > -             }
-> > -             strlcat(fwnames[j].path, mapping_table[i].fw_base,
-> > -                     BRCMF_FW_NAME_LEN);
-> > -             strlcat(fwnames[j].path, fwnames[j].extension,
-> > -                     BRCMF_FW_NAME_LEN);
-> > +             snprintf(fwnames[j].path, BRCMF_FW_NAME_LEN, "%s%s%s%s", =
-mp_path,
-> > +                      (mp_path_len && end !=3D '/') ? "/" : "",
->
-> I find positive logic slightly easier to follow on average than negative,
-> and I think in this case it'd improve the code.  How about this?
->
->                         (mp_path_len && end =3D=3D '/') ? "" : "/",
->
-
-Thanks for the suggestion! I think it would change the behavior when
-mp_path_len is zero, as it would insert a leading '/' even when no
-alternative firmware path is provided.
-An equivalent alternative would be:
-
-                          (!mp_path_len || end =3D=3D '/') ? "" : "/"
-
-However, since Arend confirmed in the v2 review that the
-implementation is equivalent to the original code, I think we could
-keep the current expression.
-
-> Sorry for not having seen this in v2!
->
->
-> Have a lovely day!
-> Alex
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
 
-Happy holidays!
+Hello,
 
-Best,
-Mariia
+kernel test robot noticed "vmalloc_error:size#,vm_struct_allocation_failed,mode:#(GFP_KERNEL|__GFP_ZERO),nodemask=" on:
 
->
-> > +                      mapping_table[i].fw_base, fwnames[j].extension);
-> >               fwreq->items[j].path =3D fwnames[j].path;
-> >       }
-> >
-> >
-> > base-commit: c7e6e95444f8ce006354c276220cbcf1948d086a
-> > --
-> > 2.43.0
-> >
-> >
->
-> --
-> <https://www.alejandro-colomar.es>
+commit: feb662d9168b63e1d4c02671ec96005410c6f3ce ("slab: support for compiler-assisted type-based slab cache partitioning") https://git.kernel.org/cgit/linux/kernel/git/torvalds/linux.git master
+
+[test failed on linux-next/master 7fb701e686ca2395cb196a473617499557d0e56c]
+
+in testcase: trinity
+version: 
+with following parameters:
+
+	runtime: 300s
+	group: group-01
+	nr_groups: 5
+
+
+config: i386-randconfig-2200-20261123
+compiler: gcc-14
+test machine: qemu-system-i386 -enable-kvm -cpu Haswell-noTSX,enforce,lm=off -smp 4 -m 4G
+
+(please refer to attached dmesg/kmsg for entire log/backtrace)
+
+
+If you fix the issue in a separate patch/commit (i.e. not just a new version of the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <yi1.lai@intel.com>
+| Closes: https://lore.kernel.org/oe-lkp/20261231040651.6009c259-lkp@intel.com
+
+
+[ 48.468980][ T80]
+[ 49.265364][ T1] init: tty4 main process (1359) terminated with status 1
+[ 49.268855][ T1] init: tty4 main process ended, respawning
+[ 49.320257][ T1] init: tty5 main process (1376) terminated with status 1
+[ 49.322302][ T1] init: tty5 main process ended, respawning
+[ 49.333240][ T1] init: tty3 main process (1378) terminated with status 1
+[ 49.335258][ T1] init: tty3 main process ended, respawning
+[ 49.343168][ T1] vmalloc_node_range for size 16384 failed: Address range restricted to 0xf7bfe000 - 0xff3fe000
+[ 49.347118][ T1] init: vmalloc error: size 8932, vm_struct allocation failed, mode:0xdc0(GFP_KERNEL|__GFP_ZERO), nodemask=(null)
+[ 49.356781][ T1] CPU: 0 UID: 0 PID: 1 Comm: init Not tainted 7.1.0-rc3-00001-gfeb662d9168b #1 PREEMPT
+[ 49.359324][ T1] Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
+[ 49.362006][ T1] Call Trace:
+[ 49.362836][ T1] dump_stack_lvl+0x32/0x64
+[ 49.364004][ T1] dump_stack+0xd/0x14
+[ 49.365103][ T1] warn_alloc+0x89/0xec
+[ 49.366160][ T1] __vmalloc_node_range_noprof+0x68/0xe0
+[ 49.367617][ T1] __vmalloc_node_noprof+0x45/0x50
+[ 49.368936][ T1] ? n_tty_open+0x11/0x88
+[ 49.370058][ T1] vzalloc_noprof+0x17/0x20
+[ 49.371197][ T1] ? n_tty_open+0x11/0x88
+[ 49.372294][ T1] n_tty_open+0x11/0x88
+[ 49.373386][ T1] tty_ldisc_open+0x2d/0x44
+[ 49.374554][ T1] tty_ldisc_setup+0x26/0x40
+[ 49.375750][ T1] tty_init_dev+0xc6/0x138
+[ 49.377085][ T1] tty_init_dev+0x1e/0x28
+[ 49.378230][ T1] ptmx_open+0x8b/0x148
+[ 49.379307][ T1] ? pty_close+0x160/0x160
+[ 49.380447][ T1] chrdev_open+0x10d/0x134
+[ 49.381604][ T1] ? cdev_put+0x14/0x14
+[ 49.382676][ T1] do_dentry_open+0x1a3/0x2f8
+[ 49.383887][ T1] ? cdev_put+0x14/0x14
+[ 49.385012][ T1] vfs_open+0x1b/0x40
+[ 49.386041][ T1] do_open+0x1dd/0x290
+[ 49.387096][ T1] path_openat+0xf4/0x140
+[ 49.388218][ T1] do_file_open+0x8d/0xd4
+[ 49.389457][ T1] ? __this_cpu_preempt_check+0xf/0x18
+[ 49.390914][ T1] ? _raw_spin_unlock+0x22/0x38
+[ 49.392166][ T1] ? alloc_fd+0xf6/0x108
+[ 49.393308][ T1] do_sys_openat2+0x43/0x80
+[ 49.394472][ T1] ? proc_sched_show_task+0x474/0x658
+[ 49.395868][ T1] do_sys_open+0x25/0x30
+[ 49.401723][ T1] __ia32_sys_open+0x17/0x20
+[ 49.402953][ T1] ia32_sys_call+0x48/0x1110
+[ 49.404242][ T1] __do_fast_syscall_32+0x1d1/0x308
+[ 49.405637][ T1] ? do_fast_syscall_32+0x28/0x50
+[ 49.407028][ T1] ? __this_cpu_preempt_check+0xf/0x18
+[ 49.408459][ T1] ? lockdep_hardirqs_on+0xdc/0x10c
+[ 49.409878][ T1] ? __do_fast_syscall_32+0x2f9/0x308
+[ 49.411288][ T1] ? fdput_pos+0x19/0x20
+[ 49.412400][ T1] ? do_fast_syscall_32+0x28/0x50
+[ 49.413762][ T1] ? __this_cpu_preempt_check+0xf/0x18
+[ 49.415221][ T1] ? lockdep_hardirqs_on+0xdc/0x10c
+[ 49.419082][ T1] ? __do_fast_syscall_32+0x2f9/0x308
+[ 49.420543][ T1] ? __up_read+0x1b0/0x1cc
+[ 49.421705][ T1] ? do_fast_syscall_32+0x28/0x50
+[ 49.423055][ T1] ? trace_hardirqs_off+0x69/0x98
+[ 49.424520][ T1] ? preempt_latency_start+0x1e/0x54
+[ 49.425903][ T1] ? __do_fast_syscall_32+0x45/0x308
+[ 49.427301][ T1] do_fast_syscall_32+0x28/0x50
+[ 49.428559][ T1] do_SYSENTER_32+0x15/0x1c
+[ 49.429810][ T1] entry_SYSENTER_32+0x98/0xf8
+[ 49.431047][ T1] EIP: 0xb7f804c4
+[ 49.431988][ T1] Code: e3 ff 0f 00 00 89 19 85 d2 74 05 c1 e8 0c 89 02 8b 5d fc 31 c0 c9 31 d2 31 c9 c3 90 90 90 8d 76 00 51 52 55 89 e5 0f 34 cd 80 <5d> 5a 59 c3 90 8d 76 00 58 b8 77 00 00 00 cd 80 0f 0b 90 90 b8 ad
+[ 49.437185][ T1] EAX: ffffffda EBX: b7eb9b60 ECX: 00000102 EDX: 004eac20
+[ 49.439031][ T1] ESI: 00000000 EDI: 0051fd80 EBP: bff6bcd8 ESP: bff699d8
+[ 49.440912][ T1] DS: 007b ES: 007b FS: 0000 GS: 0033 SS: 007b EFLAGS: 00000246
+[ 49.478084][ T80] [main] 566215 iterations. [F:486394 S:79818 HI:143797]
+[ 49.478096][ T80]
+[ 49.509141][ T1] Mem-Info:
+[ 49.511790][ T1] active_anon:2374 inactive_anon:19302 isolated_anon:0
+[ 49.511790][ T1] active_file:0 inactive_file:0 isolated_file:0
+[ 49.511790][ T1] unevictable:89077 dirty:0 writeback:0
+[ 49.511790][ T1] slab_reclaimable:13200 slab_unreclaimable:4886
+[ 49.511790][ T1] mapped:9132 shmem:5057 pagetables:273
+[ 49.511790][ T1] sec_pagetables:0 bounce:0
+[ 49.511790][ T1] kernel_misc_reclaimable:0
+[ 49.511790][ T1] free:603082 free_pcp:0 free_cma:0
+[ 49.511790][ T1] active_anon:2374 inactive_anon:19302 isolated_anon:0
+[ 49.511790][ T1] active_file:0 inactive_file:0 isolated_file:0
+[ 49.511790][ T1] unevictable:89077 dirty:0 writeback:0
+[ 49.511790][ T1] slab_reclaimable:13200 slab_unreclaimable:4886
+[ 49.511790][ T1] mapped:9132 shmem:5057 pagetables:273
+[ 49.511790][ T1] sec_pagetables:0 bounce:0
+[ 49.511790][ T1] kernel_misc_reclaimable:0
+[ 49.511790][ T1] free:603082 free_pcp:0 free_cma:0
+[ 49.511790][ T1] active_anon:2374 inactive_anon:19302 isolated_anon:0
+[ 49.511790][ T1] active_file:0 inactive_file:0 isolated_file:0
+[ 49.511790][ T1] unevictable:89077 dirty:0 writeback:0
+[ 49.511790][ T1] slab_reclaimable:13200 slab_unreclaimable:4886
+[ 49.511790][ T1] mapped:9132 shmem:5057 pagetables:273
+[ 49.511790][ T1] sec_pagetables:0 bounce:0
+[ 49.511790][ T1] kernel_misc_reclaimable:0
+[ 49.511790][ T1] free:603082 free_pcp:0 free_cma:0
+[ 49.540078][ T1] Node 0 active_anon:9496kB inactive_anon:77208kB active_file:0kB inactive_file:0kB unevictable:356308kB isolated(anon):0kB isolated(file):0kB mapped:36528kB dirty:0kB writeback:0kB shmem:20228kB kernel_stack:640kB pagetables:1092kB sec_pagetables:0kB all_unreclaimable? no Balloon:0kB gpu_active:0kB gpu_reclaim:0kB
+[ 49.559797][ T1] Normal free:725372kB boost:0kB min:3456kB low:4320kB high:5184kB reserved_highatomic:0KB free_highatomic:0KB active_anon:0kB inactive_anon:0kB active_file:0kB inactive_file:0kB unevictable:8168kB writepending:0kB zspages:0kB present:904816kB managed:850976kB mlocked:0kB bounce:0kB free_pcp:0kB local_pcp:0kB free_cma:0kB
+[ 49.578804][ T1] lowmem_reserve[]: 0 17503 17503
+[ 49.583423][ T1] Normal: 174kB (UM) 58kB (UM) 516kB (UM) 432kB (M) 564kB (UME) 16128kB (UME) 13256kB (UME) 11512kB (UM) 131024kB (UM) 62048kB (UM) 168*4096kB (M) = 725372kB
+[ 49.610167][ T1] 94107 total pagecache pages
+[ 49.611470][ T1] 786302 pages RAM
+[ 49.612475][ T1] 560098 pages HighMem/MovableOnly
+[ 49.616779][ T1] 13460 pages reserved
+[ 49.617982][ T1] ptm ptm2: ldisc open failed (-12), clearing slot 2
+[ 49.626959][ T1] init: Failed to create pty - disabling logging for job
+[ 49.629022][ T1] init: Temporary process spawn error: Cannot allocate memory
+[ 49.646968][ T1] init: tty2 main process (1383) terminated with status 1
+[ 49.649001][ T1] init: tty2 main process ended, respawning
+[ 49.655606][ T1] init: tty6 main process (1386) terminated with status 1
+[ 49.660402][ T1] init: tty6 main process ended, respawning
+[ 50.484648][ T80] [main] 584268 iterations. [F:501901 S:82364 HI:148089]
+[ 50.484662][ T80]
+
+
+The kernel config and materials to reproduce are available at:
+https://download.01.org/0day-ci/archive/20261231/20261231040651.6009c259-lkp@intel.com
+
+
+--
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
+
+
