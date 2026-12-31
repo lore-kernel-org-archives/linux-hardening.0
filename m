@@ -1,75 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.69
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798699089;
-	b=w9Lu4Tpn0aFddq4NU++n2ge/Him1ljbadKzAIw8bFONZOuLF+ChVthydGgQcAgYvHcxw
-	 BOdjHi2hJUZKZqtb9dQYce8biEi68BPITLZPOma5749sLPioY5Zp9RNOADUm432i7tGF6
-	 gjeOl3n8429yeSueRfJAe0GX+CksewVHSXxgSXKw8beyPkUJqd7x/O8QBmMAM7g3WS0KC
-	 to8oMWlUN+31FlIQDkkr4pRqM/bnRZhT0KEgSSIRByJRDJKMwpavGxwxzrg3siVdpRh9+
-	 OMJAxDXGi7YLZhgb4bf5gAK4y/V2/2d3AgN/TggYh2MbXwrpZoDEQroitWRPlQqfUKQ==
+	t=1798712888;
+	b=qww48rIR9upDnRTyOuTs6Nv0i7XaYCi/W3dehUzuU9smtUzDwkmQR3LgdmrsUCjvMKtR
+	 hB+HBuydoT/bAxBsQuc+dERm4sid09Xd1jSR+bvrW+rdQKRfKo5ntNR6sUb5PQupRh2R0
+	 BPecswS39Mu0SA9F3RNCxx1MufIoBBH6jg31zDZI3kd9kLIf1ej0EHIPQgLxSqvjohC84
+	 l3yDjjAbLVSyLjC28bk/wWD2j1cN5tfu+B4hAClTzDZvmDhfVIvqu1Up5huTyB4F+9mkv
+	 jPkmaS4t9ePpbMQHXfYy987nNlDLjMFo4Y7YVewgOAbsTyRe3bE5wLrAg7NvvkAVdvA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798699089;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=pzGIGk6v+DAjSfNyOM96sMEo79aikhnLSYnTsghnJ1A=;
-	b=JPbepu/JXpW/gMnqqwT9AmOnd1pOs/Rf0K5v3Bk5i2VP0qGggA2SHx6xABIg8mm+Jkkz
-	 wOBw/GFG5d8VAAmyKI19lL69OL0fOWpATzkBaQJ7EGHczqytVMIhEfVcW4cE5K+oDrbNa
-	 TzX7VieyKhN0uNUzBiqWtsi5zzdK+gDCUPLHRp8pLojUtOTNDBcixoughWaR+ZNxoTp3E
-	 7slYRXlFshnCPVPImPNd3GQ6wXl/fvINLd/M5Ed3fgBeURHLLxVOk2g/egATbHKwjjZaK
-	 4w4wMupL4dVhEwUVNhPMbE/ypRh+4KInXFEJ7liWLPMOHv2JjWGdM59gqcvIL+7TOnQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798712888;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=fVTvVU2AAlVGe3Ud79t/CmVMMxY1skdNeeKWvht8tXE=;
+	b=xOBC4+ua6PhtobkGOIHxmhIGdh8qigEFgwHZ8naczrJSGflo5T6At+CzUFu3zorIadxu
+	 3qQ7cWSMOf/A/47PCoK0XqCpnQhgYiKMB+ZGB7bLaUH3WqdiMUwXVccFbtxB8ExuIq6XT
+	 w15YtcGSEaI55SSNq0k58L3aOgJCq26aqh6P2Cf4KkcS844E91/EBCf5cqE4ljLoQ8VTT
+	 IQuXDvSgIltLz1sXpeOhHY+rYTcqjmJAyzCM4RoywrsRaLVAXSxsQB1OFd0m3XKxY6OoX
+	 NCm8V2SOil86MIQECxJYA+0TpvgmZfRCpZI76o+z+I2AsJs+wwawjx5pHX7XdiUB3QA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Rp5dkRxg;
-	arc=none smtp.remote-ip=209.85.216.69
-Received: from mail-pj1-f69.google.com (mail-pj1-f69.google.com [209.85.216.69])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mrHeElyO;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 166FF606A684
-	for <linux-hardening@vger.kernel.org>; Thu, 31 Dec 2026 06:38:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 166FF606A684
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A568606A698;
+	Thu, 31 Dec 2026 10:28:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Rp5dkRxg
-Received: by mail-pj1-f69.google.com with SMTP id 98e67ed59e1d1-3bc1569e8fbso5234743a91.2
-        for <linux-hardening@vger.kernel.org>; Wed, 30 Dec 2026 22:38:08 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1798699088; x=1799303888; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=pzGIGk6v+DAjSfNyOM96sMEo79aikhnLSYnTsghnJ1A=;
-        b=Rp5dkRxgLsyb1rfRPyCvDDpbU3DPGY+Qdrb2mybprX4lqC1Y2iAz7B6VOvmZQKo4/F
-         AbuCp9n8cyaGJnlIfIrEX14axp77lBbVaozxhbR2yyFeHhARTjHcSMaBG/bCKolggB/V
-         4UxJzXjBDbVecqs4N7UtuXg5b/5FRgTqPZDHQhuH3Gn/cUgDSSoAz8joigDFtbEBQiOC
-         w39inEzYYj30Rzf4zJnMPvENon2faJxYFZOQTmSvoVoNtRvWBmfupJ3dl77I54lcDb+t
-         F6uk8Blklkm+IIzE3wjcOfukDH6P7n/R/EcAjlWtuSpduLg51M5mZB2qFH/oTc2TuOQq
-         18ug==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798699088; x=1799303888;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=pzGIGk6v+DAjSfNyOM96sMEo79aikhnLSYnTsghnJ1A=;
-        b=ff1i9mfv9Xb9PZpT5AO5aCNBpFhwRDtvuwF1qx70BCm83fimBf9/QwtTp7PkPiAgks
-         qs0BZdxPYfBtskc27sCruUDjQvDIncqPIo6TuMdHUwTBA7Kldr6d7ejyrE6S83KqcH9I
-         4Kkc3cSofRRDiI/VYlX3fiEAbBJdlaFoZa+/o/2auTun4RVRTh3T1hFv7wGotcDIGf5g
-         G0kB7hB/xT6A79hC/0smPOkKvgwhj91ZVjdWvpjv9bWcM7/VQfx9dtTpsafDfjG5z9V+
-         exVgW5Lbw0l7TSD8ovpUZ+WWY+pvghfW+SKWCiLjKJD9+8jAENWttOKUsLq1HuSe119v
-         4ilQ==
-X-Forwarded-Encrypted: i=1; AL+hErHFxuBDLmmW9iiwVuX3xp3evy8BjD5r0zoC8VlpD3V3so7CoDMbtOLviTdJXwAYsB+R57gZeBuSJhsQ6Dboi5Q=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEeGqgrS6unrdlxdmNoFilFRseHiZxCtbALHbMGhz5h3iEGVuK3
-	LvbQT8LPUDR9nJ+jevO9YcPZtNoUL4/p3dQLs+rafNx9d904HxlxFgp7HTbNGZxN7YJB8A1X0t0
-	amnaTMgfhfL8T+QIixwR+33RgN7xdHE9VuA==
-X-Received: from pjqz15.prod.google.com ([2002:a17:90a:b10f:b0:3bc:561e:11d7])
- (user=rathodpriyank job=prod-delivery.src-stubby-dispatcher) by
- 2002:a17:90a:10c8:b0:3bb:d322:7bd6 with SMTP id 98e67ed59e1d1-3bbd3228496mr13078952a91.48.1798699088156;
- Wed, 30 Dec 2026 22:38:08 -0800 (PST)
-Date: Thu, 31 Dec 2026 06:38:07 +0000
-In-Reply-To: <20261229112426.76726-1-kaihengf@nvidia.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mrHeElyO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A0A531F000DB;
+	Thu, 31 Dec 2026 10:28:05 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798712887;
+	bh=fVTvVU2AAlVGe3Ud79t/CmVMMxY1skdNeeKWvht8tXE=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=mrHeElyOAJOVMcgqnbYoKUIr41PRTS6lrZ1zs6CPJWsDzPR1DUqA5Gn4OUpKW7rzq
+	 l2r+q0wx2iqT9f17GYViXmA1hQVM6L0YW9qm7UHZFho/U5PJS2teH23zGOKUMsdK7H
+	 x5Dhpg/npM6LX1GgDBu4VJlgTOaU8WQE3JA/uj8hL8xYI+0IAKnlqTS0oQBdjds8jB
+	 ht3XHrMulVD/ZJtubZacevWaEnZZ9v7ledPbxC5qv25We52qJVXqj+7y/zeF2EGLRt
+	 sNlvpnLMS+Eh26Wz//ncCeXrNFAhRcIb/XEU617rvtcKFLcRU/apFQvG3QrnKRhhWr
+	 VQ9Egqr93TEaA==
+Date: Thu, 31 Dec 2026 11:28:01 +0100
+From: Alejandro Colomar <alx+linux-hardening@kernel.org>
+To: Mariia Nikitash <nikitash.mariiaw@gmail.com>
+Cc: arend.vanspriel@broadcom.com, linux-wireless@vger.kernel.org, 
+	brcm80211@lists.linux.dev, brcm80211-dev-list.pdl@broadcom.com, 
+	linux-hardening@vger.kernel.org, morbo@google.com, kees@kernel.org, justinstitt@google.com, 
+	pkshih@realtek.com, alx@kernel.org
+Subject: Re: [PATCH v3] wifi: brcmfmac: Replace strlcat() with snprintf() in
+ brcmf_fw_alloc_request()
+Message-ID: <azYt4ml62RYUSSQZ@devuan>
+References: <20261224080315.16715-1-nikitash.mariiaw@gmail.com>
+ <ay0T78UUXkb-ddjF@devuan>
+ <CAPDEY+XNe=XxfFEJ=jx+_+Q0N-+ZUc+2omtTyZanF7H6EPvcQA@mail.gmail.com>
 X-Mailing-List: linux-hardening@vger.kernel.org
 List-Id: <linux-hardening.vger.kernel.org>
 List-Post: <mailto:linux-hardening@vger.kernel.org>
@@ -78,30 +60,101 @@ List-Subscribe: <mailto:linux-hardening+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-hardening+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hardening+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261229112426.76726-1-kaihengf@nvidia.com>
-X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
-Message-ID: <20261231063807.3712394-1-rathodpriyank@google.com>
-Subject: Re: [PATCH v4 0/4] ACPI: APEI: GHES: Fix CPER bounds checks and add
- NVIDIA Vera decoding
-From: Priyank Rathod <rathodpriyank@google.com>
-To: Kai-Heng Feng <kaihengf@nvidia.com>, rafael@kernel.org, xueshuai@linux.alibaba.com
-Cc: linux-acpi@vger.kernel.org, tony.luck@intel.com, bp@alien8.de, 
-	guohanjun@huawei.com, mchehab@kernel.org, lenb@kernel.org, kees@kernel.org, 
-	gustavoars@kernel.org, linux-hardening@vger.kernel.org, 
-	ashok.raj@oss.qualcomm.com, Matt Ochs <mochs@nvidia.com>, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="zfwxerrgzfuhtn72"
+Content-Disposition: inline
+In-Reply-To: <CAPDEY+XNe=XxfFEJ=jx+_+Q0N-+ZUc+2omtTyZanF7H6EPvcQA@mail.gmail.com>
 
-Hi Kai-Heng,
 
-I went through v4 and the two generic bounds checks in patches 1 and 2
-cleanly close the double-read length shift and short trailing section
-header gaps. Keeping the Grace/Vera decoders private to ghes-nvidia.c and
-rate-limiting malformed and low-severity sections by section severity
-also makes sense.
+--zfwxerrgzfuhtn72
+Content-Type: text/plain; protected-headers=v1; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+From: Alejandro Colomar <alx+linux-hardening@kernel.org>
+To: Mariia Nikitash <nikitash.mariiaw@gmail.com>
+Cc: arend.vanspriel@broadcom.com, linux-wireless@vger.kernel.org, 
+	brcm80211@lists.linux.dev, brcm80211-dev-list.pdl@broadcom.com, 
+	linux-hardening@vger.kernel.org, morbo@google.com, kees@kernel.org, justinstitt@google.com, 
+	pkshih@realtek.com, alx@kernel.org
+Subject: Re: [PATCH v3] wifi: brcmfmac: Replace strlcat() with snprintf() in
+ brcmf_fw_alloc_request()
+Message-ID: <azYt4ml62RYUSSQZ@devuan>
+References: <20261224080315.16715-1-nikitash.mariiaw@gmail.com>
+ <ay0T78UUXkb-ddjF@devuan>
+ <CAPDEY+XNe=XxfFEJ=jx+_+Q0N-+ZUc+2omtTyZanF7H6EPvcQA@mail.gmail.com>
+MIME-Version: 1.0
+In-Reply-To: <CAPDEY+XNe=XxfFEJ=jx+_+Q0N-+ZUc+2omtTyZanF7H6EPvcQA@mail.gmail.com>
 
-For the series:
-Reviewed-by: Priyank Rathod <rathodpriyank@google.com>
+Hi Mariia,
 
-Thanks,
-Priyank
+> Date: 2026-12-30 19:57:02-0800
+> From: Mariia Nikitash <nikitash.mariiaw@gmail.com>
+>
+[...]
+> > > +                      (mp_path_len && end !=3D '/') ? "/" : "",
+> >
+> > I find positive logic slightly easier to follow on average than negativ=
+e,
+> > and I think in this case it'd improve the code.  How about this?
+> >
+> >                         (mp_path_len && end =3D=3D '/') ? "" : "/",
+> >
+>=20
+> Thanks for the suggestion! I think it would change the behavior when
+> mp_path_len is zero, as it would insert a leading '/' even when no
+> alternative firmware path is provided.
+> An equivalent alternative would be:
+>=20
+>                           (!mp_path_len || end =3D=3D '/') ? "" : "/"
+
+Ouch!  Indeed!
+
+> However, since Arend confirmed in the v2 review that the
+> implementation is equivalent to the original code, I think we could
+> keep the current expression.
+
+That's fine too; thanks!
+
+> > Sorry for not having seen this in v2!
+> >
+> >
+> > Have a lovely day!
+> > Alex
+>=20
+>=20
+> Happy holidays!
+>=20
+> Best,
+> Mariia
+
+Have a lovely new year!
+
+Cheers,
+Alex
+
+--=20
+Alejandro Colomar
+PGP fingerprint: A9348594CE31283A826FBDD8D57633D441E25BB5
+
+--zfwxerrgzfuhtn72
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAABCgAdFiEES7Jt9u9GbmlWADAi64mZXMKQwqkFAms2LicACgkQ64mZXMKQ
+wqn0XA//YSsCHA46mKcYOkwXqwuFYsT/kRxcVAHzedh/KBoDNVBo9GS4N7mosFKd
+6DIkvfaIvf1gC98P7vacEZvRpUc33MlCmGwKB35fzLF5Mqi4M+iClGVTfY5otZnk
+xyd3qv2+P4ussn++WUgGGHXJfbBOjJrt17SK6dgk0NbYz6YHMlRfbGg0NM79Lzut
+j8jaq7JqLfBVSksZjklg5JX6ljXhGu08mG2GFdoMRlz7iYyFLGMOdAzLNRAUk5kN
+RMVrLHFgwUd8IgaxwPLQgXyxAB6idZmd9XhG23NiB/3GOdHrVvRwE0D1cB2dPctG
+pXttBYiFhllqo7rO/kyXXbHLNjWAA5WQvWFEAjIR+GcRHRXIKeWI1xXlBo0oJjBK
+YvtXrIP7YauSeQpJaBJL0KCbecs1leSchXrj1n0k3oQV22nCCeaFWwAFPuh3+6qL
+UjqJ4sA6Ne0cS69RYm7egt6B2nm4ykWNSyG1DOe82vrvdP3b1jMmsQFQrPNmXE4k
+RaNS9/rkpwpI80duGRm/6fxgWYDSYLIhyWadoGOVUkndbHn03XMw1YVSMhS/RPub
+HpEDmxekW8BT/gVnBNrn+Nukp2BN2k1lv+Jsc1WUb807LWigfNImzrVpJ2slsTn7
+F5ZaOjPMZU3vU6Cf2nYbcdX/f16ZjDycczfhELXnIze0w3xK40U=
+=z+u8
+-----END PGP SIGNATURE-----
+
+--zfwxerrgzfuhtn72--
