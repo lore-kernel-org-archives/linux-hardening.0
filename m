@@ -1,84 +1,84 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798721186;
-	b=QRQ64ir7CUruaZBfnodI7NqZL6OYYj4V7eg/n+qm80Np3f2Gj75c6vIelOAE0EeEtb+K
-	 lMOy5AjRXxYi3DYzaSvNHHJDKSvDWxvfR3wsGJj0oP7AI6p71nJRJjrzCRpBDlJYn5L50
-	 8Pja3983l6DIjAiZwJl7JhtCK9wIfVC18dvEcMCei+WlWs/PAI5qFdRr06PKyh/Uu8ERt
-	 ytrsT1WFTYoev8Lbj3RrPtSaHTQfAW4LZTlOtog/hq4+cTdcP6AVPG30oqt/kCzc0risR
-	 iGmMXRL4ErzjnYT3JernX8b0aGyqcPi1QbBmyHm35F4CIrbF2htcF50Vjzpn6ZiAKTg==
+	t=1798721188;
+	b=P8hJHyjqZPzefi5ytFZy4pZvwNxcPFc0kBx2gl1BdWoo6sn4yxLVD9SerA/S4isbtcan
+	 VJlKoJoyu2SSLjS9UxmepySg1iP4dkxqxllBXydA82+ziQ2Ef46aH++E4gF740ZHnPEeH
+	 7MhnsRVugNCeEvlZG/sHjXuoD7ibVJ/jU3d9DDCkx/hwuqQxIDxZqc/uPO85c/z1W51L4
+	 iUINziiKBu9xTZg+mnbAPnhJmM8BuXr3Q14Xv/lTPF8cFIopW9kqqCxvzTqrRFYOIAq7q
+	 VP3Kfzgg8tpS2wQGG6chU5QsgSoMGInPJiFBmvwNj23eWcBX/1YBd46PCYlbYzpKm5g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798721186;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798721188;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=lAMOaTqpBkMHWbtOiYPU14ll4BD3yxe1W0ZzgGhGXTA=;
-	b=cIiFYvcwgG/FI9+zCNYOVw7Mfm6Pk/fhYOSzyx2GemIzQVYLzQdaxjBJ36rVxXHsyGnW
-	 4Uz6LKdO8L9Ndu/iuobq9qjSdVh7jdSgd4X9URMOYhgNuxPOGMVvm3Y6FR+9a/fVd3yDG
-	 KlpbTAIH5VXekn/YW5iUVYFrpgY4ikACPeu1VTfV55GJTU6kVpvR+mv1PmwbY3HFcdnhA
-	 6brxjdEFZJt7fRrwNJ2U2SufcsV0OGcoXzsGlg7UJcVSz+AIceKDVzBBVJ0+Qz2+qlm7M
-	 6KTgtaG3tWJcq8YocsUk3KfuOj8o0RCu+JouBwtugcoijO1hMZg5ZNSOVYUTglY+sCQ==
+	bh=gTml5Nws0d5Ia5uPSRZgdF2EdnAymUYsB7mLuMdQSm8=;
+	b=FM7XazXIgUyeZ5r/Vh1o2rVbQVlp56fQ/j2U1T9bE6AeKE5Ayfxqq+4eAYauF7JDQ4c8
+	 kMO2A5lTFI3wo3PPYDTorX+wHRMZcJvcm3U+JB49XULt7Kn8JF4qVD4zEqTQ+r19qeBpv
+	 U1ITei05ZyvAJnvsm5Teo88poxZWlz8KQ4uRZeAC2yb0zeltPqRcPD5fAezeJVMS/iqpJ
+	 kbMft/ufB51K9ikpIAlsComPhiG96ax4hDHa9Q7VkGnovCWg6+ObC8yDFSwUqR1Ly/0qE
+	 5guEhexp0TnW2w2t8LW12BrIxsyx5WDAcPerUX4QM1hxhxxfkiCDahgg2vxVZxllElg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nQCzlAd3;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ubg4Rswf;
 	arc=none smtp.remote-ip=209.85.218.48
 Received: from mail-ej1-f48.google.com (mail-ej1-f48.google.com [209.85.218.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29208606A696
-	for <linux-hardening@vger.kernel.org>; Thu, 31 Dec 2026 12:46:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 29208606A696
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1ACB7606A692
+	for <linux-hardening@vger.kernel.org>; Thu, 31 Dec 2026 12:46:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1ACB7606A692
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nQCzlAd3
-Received: by mail-ej1-f48.google.com with SMTP id a640c23a62f3a-c59a1620ef2so1293013266b.1
-        for <linux-hardening@vger.kernel.org>; Thu, 31 Dec 2026 04:46:25 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ubg4Rswf
+Received: by mail-ej1-f48.google.com with SMTP id a640c23a62f3a-c598e3634b5so1367616366b.1
+        for <linux-hardening@vger.kernel.org>; Thu, 31 Dec 2026 04:46:26 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798721184; x=1799325984; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798721185; x=1799325985; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=lAMOaTqpBkMHWbtOiYPU14ll4BD3yxe1W0ZzgGhGXTA=;
-        b=nQCzlAd3io+EhEcHJFOwlsHT5xD/2TMkl8duiBItRkYDK3qoeROneyu+Dx+Cl6hgBw
-         zxqbb+9ESfliUCyHihteiA+ZZdPpeCQrtDqUYsr8ZyTb4Or49gYZuopKP80uhm1BR0Ur
-         gJbXBWp+yHuBtp3CtU1TyQ5EPC4xRopO5Twu4WdE4rRPmuFa2lC5R5gtO67yZgD3EtnA
-         +GvdY3tlro9+ZM8WZtzFHubPztGQdq4+ZWxhJ61NyO9UNq/KN82tR/h9NNCZipMoagI6
-         18jchLPum0s+BSWGuUnPFd1DYhQF9EDP9D4pS+lmog0n25K2AjGOD2dArNDXvs6q18CY
-         7Q5Q==
+        bh=gTml5Nws0d5Ia5uPSRZgdF2EdnAymUYsB7mLuMdQSm8=;
+        b=Ubg4RswfWRnc8XzjNwbVFx1coOVj40RhATREHOZgBYWxMm7hHzx3HIZQI/GGjxsc9V
+         6GibYTenbFWVixXruLZ1SIdcHOthkOF0+xI5OZ/21eS2gp5fZtjoaU7jG1xaZnmoE5zM
+         UJE1SakM9ZdwDfUf2r/XEAm4ef4s1Xi7TiQDkU8HsLW/zspD+Q7peyscHVhCyamJFitI
+         62hj3HJ45VDHrRwWVRgpiK0lOB3hfFXv173oLSauICNC62pXyRTqsUbk4GtLJ5ipXvHw
+         AEtrSVNdJtq9lqwy0i+zR3Jdo31SrewWRB5+UKjCKJ25Le+p8KIbsMRm7ILge8sIeEwb
+         0WqA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798721184; x=1799325984;
+        d=1e100.net; s=20260707; t=1798721185; x=1799325985;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=lAMOaTqpBkMHWbtOiYPU14ll4BD3yxe1W0ZzgGhGXTA=;
-        b=FlL1fu/hC0TRhlfQvt2hxptr3ZJ9l5kvjPDm5LD6OwNJDcgISMXqmH/IHj+iC7I3Sk
-         yqODN9R6DWQvpKFa5vjbHgdlk9R4oQ9Ls1IT694Mwt9lqv+UUJZUW/W3zPy7cWaGUCzG
-         +orNd2LIgzfUrIL1qioGgEzn58xALYafAxEmG7sR7VSPVnwXRUDmCuEqm84zTSu9P3SY
-         W5s2WAQi8BpoxMP68tkuBc7Ho/iX4T76tr2I/9v9sfPD99+u+plzrsHyF59gN6UfYVnb
-         dXcZ7IeTez4i5mI/t/c5X59AullMyZd+uOs3XEHU7y/PmhQ04wzWEOaqoSrI2CTrr09C
-         lTSw==
-X-Forwarded-Encrypted: i=1; AL+hErFFR8Z5+qHwKYxAOlKQC5xsaJisFV+SMe6BwP576cTsQw5Ca9dnUaC21rho9XIhcMeI3ik+CmmyeYoEGLYHjKs=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFxAeMOKt4gN34akO/dc9HMMEdPBXzJKr+Z8NUc55UfNCpxIb0A
-	0CTmk6bzPvuGj4c+n7Yrv0zsQQi+pXpFWxFt2K7O0eteIdsMRYZPwc48
-X-Gm-Gg: AZFdTZed3IxTENDcN7ts0woQ4fcUyt2ToyxewAsKwC4Nqtx/m4hdVA7DU/++zsFqP05
-	mnTXC5Tei4SNDpXmoDSxb8M4eWcUv2jPX5EQ3oKo/Fk24NqJrRjxHVSS2jAyFdkgc4W19N/liGq
-	k3Q+gqfaCQvNR03lqdLsNJ80Ue7Xr2L4ECotCCyxwpgzbqdJli1jjN+r2DtWaGoiXDEuMDAF/nk
-	CcmT1YhONS3H5+0dnOtHXPIgsTC2bffZ+vAtS6DP8y6Et5yQsPb9S0ioZ8I1FcMcjya9ReYN4+P
-	q/KbcvnlB7ENgMQvo7wCQR0se1vtOJK+WOG4zjdFHtRXQ0SM1MzBhYkx9xI8wGcm14ZGnVrCcV1
-	qd1ffvJjFuRO2zIOWYS+RFRevEYQe5EtkHZ13DjMraIgJcI6k5dve4OyDTx6mIigrsUEWyD2rpR
-	7X+Dq2SJp4B6gSLTQV2iEHNlNAb82+zAQm08Q0Bz3keZugtJJ7ivVUl2cQRouDowqy8BsCvpRur
-	i/kjnXDBX7bQpCDIGE4m5/jOH7Of7P3YCsLQ8TfANCZcOIDZ9WA7Gl89bi08zsjty2l8gRglQ66
-	qmuZpkKsPoHXZ2wh1VNCBA4Vm8skZRoU4zNylFaH6GsM2lMs3jsglLKjpWDcs7GSCnBVXAQd8Ql
-	g1/EQMnqBWj5/Qn7DTWh4w+2uJMIgeZoqZftaEA==
-X-Received: by 2002:a17:907:a287:b0:c55:410f:73a1 with SMTP id a640c23a62f3a-c59ea7bfd12mr1726527166b.14.1798721184234;
-        Thu, 31 Dec 2026 04:46:24 -0800 (PST)
+        bh=gTml5Nws0d5Ia5uPSRZgdF2EdnAymUYsB7mLuMdQSm8=;
+        b=eKtE62NlkG2RJBD796vifRDBaL2r8kM2BcjqMAgDsyD2GGCSvLgrI7EQ1J1EnSYe0Z
+         zPFK1YMkNABnfRXk1xOW7ALu7HmDZV4R0KqtYrNUxM1XLCWU7pt7HmReQYU+BooLMmyw
+         38xH9bOGg4bZjJF/ebPVjDDTyaCfGTsN0bzHSiX6PPP3wI4coWXxhr2rYT89ABMNvSiv
+         YNWuoUE4PYTahbADHOJf4VQZxx0Gg6bPUhZo6IUnf4UoqupLFf6yvf8AJiawexNFZKGc
+         0CZnCzZylVpPeX7U+nX9Q18Az+OWv7kIPmCIuhfauOEGhtIoIw7hDVf5DFaSrJInp90Q
+         mwhQ==
+X-Forwarded-Encrypted: i=1; AL+hErENCQW/T3EaXGMbdquML1jRP4Uoeruqc1sIpavg5Tkyo6QrwvvmzyHIYJEl+/8xrShz0jDNhcqvUHu6xK4Z6O4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFGRzygc2Wcdlu8W+vtUdcaxpFt/Z3ZbDG4GaIqW4qP35uoOFBb
+	5Ic2bpzj9PtfS9GDZ5BWCyKsxPxJCgqRgInmlpf+BLe1OBhYEC4FnVez
+X-Gm-Gg: AZFdTZe58BtUVQGhY99jpK2SMoYLDwW0N/6SNcJY7w/eVapEd2KsrjpXw3ltrTzXRrb
+	rMrhrJqkARXXN0BtZQZPYRyFQ4sekKAK4JDjep+loU5VPq/OIXObqjN/CRp1/DkC5mvg7/tiEjO
+	ngjsD1Ypp8bHDCKSzB8TN3Cz2aNJCqCWODu9NzX0AFzxlNUeNLaD77BdcYb2f5HbRW8qxgHWo+S
+	w5lVfU69uw/3NDf4I8Vr0PjsZnrmuc95+0KhuC8yRQUGtZBmOqhEXRt08ruz0xqTL6ga7RpPbxR
+	8N7fsdU17ZLxHLoFQz8Xtsr1qaTP/NHoZVzzvBRrFUgb1WkueXsbZN+jCiUnTheo4T27s90YR14
+	wwBzA0/I710Be4WJV9ZdAcrwYhZrle31jQQkC2qLNx39RJ4NFCKz7CnYs5v+ONTOREFeeJ1PUuh
+	gAefSGlO1kKiG5EA82xXw4dmz+noDqdvvtp8o/kKCcz2WMV/Teu0/hdsYKcio9U5MU1SXuIT7Cy
+	3VwN6L69OoH50J28Rl8TOyWSQT713Qz1gz1JUOhtk5KSkXWi3oXgmcknokcJ/v/oh5lnT6qCBo1
+	cwdw6tUQraKCgT0zpZ7rPwocAN8lx4DLs4WvrdLULEgoOXM1ZAUylJADVnf4j3B/JuojyqJGe/k
+	vq9IHQYLr8bus4mowkwb9x34VJLusJpzCE2AsQA==
+X-Received: by 2002:a17:907:2d08:b0:c4c:c997:8711 with SMTP id a640c23a62f3a-c59ea931b0emr1715373166b.38.1798721185251;
+        Thu, 31 Dec 2026 04:46:25 -0800 (PST)
 Received: from buildhost.darklands.se ([2001:9b1:ff:d701:51eb:176f:63d9:53f8])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a6374basm1076528966b.63.2026.12.31.04.46.23
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a6374basm1076528966b.63.2026.12.31.04.46.24
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 31 Dec 2026 04:46:23 -0800 (PST)
+        Thu, 31 Dec 2026 04:46:24 -0800 (PST)
 From: Magnus Lindholm <linmag7@gmail.com>
 To: richard.henderson@linaro.org,
 	mattst88@gmail.com,
@@ -87,9 +87,9 @@ To: richard.henderson@linaro.org,
 	linux-hardening@vger.kernel.org
 Cc: linmag7@gmail.com,
 	kees@kernel.org
-Subject: [PATCH 2/8] lib/string_kunit: check strncat() termination across word boundaries
-Date: Thu, 31 Dec 2026 13:45:24 +0100
-Message-ID: <20261231124614.1639465-3-linmag7@gmail.com>
+Subject: [PATCH 3/8] alpha: copy differently aligned memmove() overlaps a quadword at a time
+Date: Thu, 31 Dec 2026 13:45:25 +0100
+Message-ID: <20261231124614.1639465-4-linmag7@gmail.com>
 X-Mailer: git-send-email 2.56.0
 In-Reply-To: <20261231124614.1639465-1-linmag7@gmail.com>
 References: <20261231124614.1639465-1-linmag7@gmail.com>
@@ -104,55 +104,178 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-A zero-filled destination can hide a missing NUL when strncat()
-appends exactly count bytes. Seed the next two bytes with nonzero
-values and check both the terminator and the following byte.
+When the source and destination overlap but differ in alignment,
+memmove() copies each byte with a quadword read-modify-write.
+Moving a buffer by one byte is particularly expensive.
 
-Vary the starting offset so that the last character and the NUL
-land in different words in one iteration. On Alpha with
-CONFIG_ALPHA_EV67, offset four fails without the strncat() fix.
-The test also passes on UML, i386 and x86_64.
+For moves of at least eight bytes, align the destination and combine
+adjacent source quadwords with extql and extqh. Carry one source
+quadword across iterations so each subsequent store needs one new
+load. Walk backwards when the destination follows the source.
 
-OpenAI Codex helped develop the test and ran it on Alpha under QEMU.
+Handle each partial destination quadword with a masked store. Use
+the first or last eight bytes of the source for these edges. At the
+trailing edge, bytes that an earlier store may have changed are
+discarded by the insert. Keep the existing byte loops for shorter
+moves and preserve the layout of the co-aligned loops.
+
+In a userspace benchmark of the kernel routines, a 64-byte move with
+a one-byte displacement gave these median speedups over the old code
+across eight alignments and two CPUs per system.
+
+                          dst = src - 1    dst = src + 1
+  AlphaServer ES40 (EV67)        9.96x            8.41x
+  AlphaServer 4000 (EV56)        9.00x            9.98x
+
+The text grows by 288 bytes. All 213,394 correctness checks in the
+harness passed on both systems. The three memmove KUnit tests passed
+on DP264 and GENERIC kernels under QEMU, both UP and SMP.
+
+OpenAI Codex assisted with the implementation, tests and analysis.
 
 Signed-off-by: Magnus Lindholm <linmag7@gmail.com>
 ---
- lib/tests/string_kunit.c | 18 ++++++++++++++++++
- 1 file changed, 18 insertions(+)
+ arch/alpha/lib/memmove.S | 106 +++++++++++++++++++++++++++++++++++++--
+ 1 file changed, 101 insertions(+), 5 deletions(-)
 
-diff --git a/lib/tests/string_kunit.c b/lib/tests/string_kunit.c
-index 0819ace5b027..9ecce617b843 100644
---- a/lib/tests/string_kunit.c
-+++ b/lib/tests/string_kunit.c
-@@ -595,6 +595,23 @@ static void string_test_strncat(struct kunit *test)
- 	KUNIT_EXPECT_STREQ(test, dest, "fourAB");
- }
+diff --git a/arch/alpha/lib/memmove.S b/arch/alpha/lib/memmove.S
+index 3a27689e3390..eee06ce35a79 100644
+--- a/arch/alpha/lib/memmove.S
++++ b/arch/alpha/lib/memmove.S
+@@ -2,7 +2,7 @@
+ /*
+  * arch/alpha/lib/memmove.S
+  *
+- * Barely optimized memmove routine for Alpha EV5.
++ * Alpha memmove with forward and backward overlap handling.
+  *
+  * This is hand-massaged output from the original memcpy.c.  We defer to
+  * memcpy whenever possible; the backwards copy loops are not unrolled.
+@@ -83,10 +83,10 @@ $skip_aligned_word_loop_dn:
  
-+static void string_test_strncat_alignment(struct kunit *test)
-+{
-+	const char src[] __aligned(8) = "d";
-+	char buf[16] __aligned(8);
-+	int i;
+ 	.align 4
+ $misaligned_dn:
+-	nop
++	cmpult $18,8,$2
+ 	fnop
+ 	unop
+-	beq $18,$egress
++	beq $2,$unaligned_dn
+ 
+ $byte_loop_tail_dn:
+ 	ldq_u $3,-1($5)
+@@ -152,10 +152,10 @@ $skip_aligned_word_loop_up:
+ 
+ 	.align 4
+ $misaligned_up:
+-	nop
++	cmpult $18,8,$2
+ 	fnop
+ 	unop
+-	beq $18,$egress
++	beq $2,$unaligned_up
+ 
+ $byte_loop_tail_up:
+ 	ldq_u $3,0($5)
+@@ -179,5 +179,101 @@ $egress:
+ 	nop
+ 	nop
+ 
++/*
++ * Differently aligned overlap of at least eight bytes.  $3 is nonzero for
++ * a forward copy.  $16/$17 point to the start and $4/$5 to the end.
++ */
++$unaligned_up:
++	addq $16,$18,$4
++	addq $17,$18,$5
++	beq $1,$forward
 +
-+	/* The appended byte and its terminator can span two words. */
-+	for (i = 0; i < 8; i++) {
-+		char *dest = buf + i;
++	/* The insert drops source bytes that earlier stores overwrote. */
++$partial_low:
++	ldq_u $1,0($17)
++	ldq_u $2,7($17)
++	ldq_u $6,0($16)
++	extql $1,$17,$1
++	extqh $2,$17,$2
++	mskql $6,$16,$6
++	bis $1,$2,$1
++	insql $1,$16,$1
++	bis $1,$6,$1
++	stq_u $1,0($16)
++	beq $3,$egress
 +
-+		memcpy(dest, "abc\0!!", 6);
-+		KUNIT_EXPECT_PTR_EQ(test, strncat(dest, src, 1 + unconst), dest);
-+		KUNIT_EXPECT_MEMEQ_MSG(test, dest, "abcd\0!", 6,
-+				       "destination offset %d", i);
-+	}
-+}
++$forward:
++	negq $16,$1
++	and $1,7,$1
++	addq $16,$1,$6
++	addq $17,$1,$7
++	subq $18,$1,$18
++	lda $18,-8($18)
++	blt $18,$forward_tail
++	ldq_u $1,0($7)
 +
- static void string_test_strlcat(struct kunit *test)
- {
- 	char dest[8] = "";
-@@ -902,6 +919,7 @@ static struct kunit_case string_test_cases[] = {
- 	KUNIT_CASE(string_test_strscpy),
- 	KUNIT_CASE(string_test_strcat),
- 	KUNIT_CASE(string_test_strncat),
-+	KUNIT_CASE(string_test_strncat_alignment),
- 	KUNIT_CASE(string_test_strlcat),
- 	KUNIT_CASE(string_test_strtomem),
- 	KUNIT_CASE(string_test_memtostr),
++	/* Carry the high source quadword into the next iteration. */
++	.align 4
++$forward_loop:
++	ldq_u $2,7($7)
++	extql $1,$7,$1
++	lda $18,-8($18)
++	extqh $2,$7,$19
++	lda $7,8($7)
++	bis $1,$19,$19
++	mov $2,$1
++	stq $19,0($6)
++	lda $6,8($6)
++	bge $18,$forward_loop
++
++$forward_tail:
++	and $4,7,$1
++	bne $1,$partial_high
++	ret $31,($26),1
++
++$unaligned_dn:
++	beq $1,$backward
++
++$partial_high:
++	ldq_u $1,-8($5)
++	ldq_u $2,-1($5)
++	ldq_u $6,-1($4)
++	extql $1,$5,$1
++	extqh $2,$5,$2
++	mskqh $6,$4,$6
++	bis $1,$2,$1
++	insqh $1,$4,$1
++	bis $1,$6,$1
++	stq_u $1,-1($4)
++	bne $3,$egress
++
++$backward:
++	and $4,7,$1
++	subq $4,$1,$6
++	subq $5,$1,$7
++	subq $18,$1,$18
++	lda $18,-8($18)
++	blt $18,$backward_tail
++	ldq_u $1,-1($7)
++
++	/* Carry the low source quadword into the next iteration. */
++	.align 4
++$backward_loop:
++	ldq_u $2,-8($7)
++	extqh $1,$7,$1
++	lda $18,-8($18)
++	extql $2,$7,$19
++	lda $7,-8($7)
++	bis $1,$19,$19
++	mov $2,$1
++	stq $19,-8($6)
++	lda $6,-8($6)
++	bge $18,$backward_loop
++
++$backward_tail:
++	and $16,7,$1
++	bne $1,$partial_low
++	ret $31,($26),1
++
+ 	.end memmove
+ 	EXPORT_SYMBOL(memmove)
