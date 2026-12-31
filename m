@@ -1,55 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798717765;
-	b=P+OkJ8XcsRtslXFQslrZXHO5MKoXjHkJnH5TV2/EFjpnFbmcPv0wUY/ATBeoxgReCyCK
-	 NdZQ9DrUMTyPvXfLGJeZkdJS1TUnnFu7ZsKGlQkQBUqGuD2CPyW7tjZdwoXerlXph7rre
-	 5pQFIuEhBKDoXrf3UOxJ+XD2yXdxzwhVFGL3+6dx+jR63AZrcHKyMTmtbHMsPc2MBq9xh
-	 Ud9BvLIf61ZJGIGUEBPOd5oviHSxKRXv/z9Uu58s+RNeDbTuEru9KHAwjepdVwX2i5+sZ
-	 s0UVmU3ssKITiQgJDioY+6AYypxAuAyLqnPelx6LRoa77TUC0z0FdK7/L7H/H8SX3yQ==
+	t=1798721184;
+	b=idBylMv16nmim/LZHbFfePaq9gk7zvq/EsOLWdldeLzulbvLwfS/gPjhPmM0BAzlLPuY
+	 Sl8s91ORjdPOJCUq9pHvQ+Tmm9tFbjNf0M3aVWbNEk07skzC5CXa2ZfKKNtsEwN/bV77a
+	 V2qD2HbsKYc72YqRpxqFvawUZGb0dJOpPQv3EX7OrrEqlpcUw2uo8c4JurR3qwpOacfzn
+	 YwG0HYJjwOKTKdB10H2v1YQfNA4tAA5ka48BoE4MkFnax7Iga7XKFE/lca0xQMTJOaLxm
+	 SDbKVJ5nH3g8ncbjVdL7hNiGJQrLmJzLU3sGf6SX71fZSw6XxEEn1zHVjF0DrqP7CNw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798717765;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=Ej9wzW+gp3O7ii4ZXAjmE1zaZXGXDmAxaD5SryIHD40=;
-	b=ZbHm76AR/k0EGHYVcwbhXupaYTPEKo+rlyOqczNbTi2rmJBXaPnKKBI5P3JtqYuEVgNQ
-	 CL7icZB5vlDLsiAfjOocM1PMm3S6Hbk1r7D8ftgLiemRX/zqTXLplIRROzUYwgFL70Har
-	 KyzJ94AE/GGk/YEEgeRDEKcvkMHydFcRur0v5X9gJrzMhquHH/3Hf4q+3ANO6RFoFDGjC
-	 zDALJ4RBgC3VoUudaLiHpKrVr6CgK4dg4mUNmM6jdjSwi1WAXyIXeRqMb+tOtH7dJ4Pt6
-	 f7UCs+c20RwdITk2TKBdF5Bv0W0fBQhGoUWLOMiiyq2+AxZ564Au5tnjT90yF/iKDJw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798721184;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=VmCeGXogdxIl4npAa0yAUZBKfDZvneduW/01hjqpG4w=;
+	b=hO08+pVIMjo0EiTjx2yZO/TAgjWZ/zA077IquuJZSTabzMbrxlmSp9lA8uZj8yxJNa4U
+	 rKnirVLGyFmjchnPpT8JZOJ3OCPWfRjysCJyqux3bKcr7DjCJuZfgkhgLaAneLcffWf13
+	 QIKAJiyh1+NfED1Lw5l/re4gAhTzrrhGEYAt21F1S76VZKhha5NCKAnRMlE9twXwR2Fq0
+	 Vsbyx9QhjO/RHNjaEjp7hSQup8ypkkEW12Pr/xyQeZMcBawSNOqAvdu1+1HQh98QIzrXW
+	 zdgovAfnMUMLTSdBpbqVFYot1LsAD7HRjgyGZcq8Xi20oWRNSytzFkGrFqq97RA/Pvg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g54OHDaN;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DxlRXbFS;
+	arc=none smtp.remote-ip=209.85.218.44
+Received: from mail-ej1-f44.google.com (mail-ej1-f44.google.com [209.85.218.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 478EC606A688;
-	Thu, 31 Dec 2026 11:49:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27B37606A31F
+	for <linux-hardening@vger.kernel.org>; Thu, 31 Dec 2026 12:46:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 27B37606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g54OHDaN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 81F871F000DB;
-	Thu, 31 Dec 2026 11:49:24 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798717764;
-	bh=Ej9wzW+gp3O7ii4ZXAjmE1zaZXGXDmAxaD5SryIHD40=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=g54OHDaN2S2TqYKXBNHes7CmgmbBWmaQgO95stAAYvW5wAbIZ+ZtGFTrZI91sODCq
-	 uo0UpV/6qFr+UF40jk+hlaBQGoBPhEhredi7Hh4uDrPvXG5Ggc4bgYpg0T0SYZnE4r
-	 JESp4AiiCbrhPeYc/gyK918E1garRBtfJ67ixWNquvcCjfGmxG78j9tyqOt6XEEv6i
-	 ek+I/wfUVVyKKvgo0UzPfvRMvjFpJ9DJdopl372XnxX1gSwQ38OUYIFOmeP67xDU7i
-	 wrpbRKPJRhHe9YeagRT9MIkkoHJJVJRsKOANANWExgWzjw+om19FwJ3cJ5htarwiME
-	 O7yLHhRgQyPIA==
-Date: Thu, 31 Dec 2026 11:49:22 +0000
-From: Harry Yoo <harry@kernel.org>
-To: kernel test robot <yi1.lai@intel.com>
-Cc: Marco Elver <elver@google.com>, oe-lkp@lists.linux.dev, lkp@intel.com, 
-	linux-kernel@vger.kernel.org, Vlastimil Babka <vbabka@kernel.org>, 
-	GONG Ruiqi <gongruiqi1@huawei.com>, linux-kbuild@vger.kernel.org, linux-mm@kvack.org, 
-	linux-hardening@vger.kernel.org, kasan-dev@googlegroups.com
-Subject: Re: [linus:master] [slab]  feb662d916:
- vmalloc_error:size#,vm_struct_allocation_failed,mode:#(GFP_KERNEL|__GFP_ZERO),nodemask=
-Message-ID: <azY8zkZDmKAxcYxy@kernel.org>
-References: <20261231040651.6009c259-lkp@intel.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DxlRXbFS
+Received: by mail-ej1-f44.google.com with SMTP id a640c23a62f3a-c59f8a10782so910319966b.2
+        for <linux-hardening@vger.kernel.org>; Thu, 31 Dec 2026 04:46:23 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798721182; x=1799325982; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=VmCeGXogdxIl4npAa0yAUZBKfDZvneduW/01hjqpG4w=;
+        b=DxlRXbFSDPR5En0BxWTMhAOHVAnTbddLFKW/yIl20h+YWkt1ebHBc3jv59toAdpWfH
+         RI8HOukJsgRTK1a4qDg361mVxIQVtoialc8AWhuXkr+BUyrpGCCWMDVuKNsBb3XXVNub
+         Pov6WJOxs/M3ahO51FEZgCpO06Qh71rOcxljgMFIGUlzLOhwR27bIs5Hg6SxOSKBefwm
+         2Egmsm9BhLvOrEM0aWC0rytBPIZa4fizqO23MhSq+S6O9g8MMl9qZVkCQXeyzd3Yk8uJ
+         RiVbx/7bWPdkwpBGD8dykG5TPga3Q4aHhqvn6romI6vXCai2fwiz7R0DhJGPlpsgsXTA
+         O4Zw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798721182; x=1799325982;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=VmCeGXogdxIl4npAa0yAUZBKfDZvneduW/01hjqpG4w=;
+        b=p31qxIOa7e0V8TCaNApXbhEGpu0GoEMA05XRVgPSd/zHtnzw3VuwZfJGk86KkgW4+K
+         22Std74cbUiVHPNZddMOuOkIG4R0q8PaOActTbiiwv3wwYzU6nQ9LkyLjGac4YeBE3R5
+         ewI2Lcrvy/pYIiQzE3rzQx2n2c8uBjzENyVZ7MEtiH2Rngfbp9+WgqFXSAjS0ZB09Bj2
+         4WdKZ/1BqvX1iAwcI16siNqB++iVIsb0vHrhc41CknLh26rg33K+j84in1YF0RsujRj0
+         BKhIOwusEGkoDwQUSwjHbQ5lR1wHMIj/pwm4D901VQFeae/BMUMKPGxV77WZUkxXJuj5
+         m0Qg==
+X-Forwarded-Encrypted: i=1; AL+hErG+FHKHojqh0cgrlbKS8WOWV9QPn3Lu8I4Yl+for+7M92MMNEg1/TxDL3aRynX9RNsmquB3P75CgRk/mqhip3I=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHMNhn4wRgUpS0hKoE3Kq3A1NCnOEvWsJvmDHD/aQM6PKKtz3sA
+	VB7Tw5KiefpX/D0xqLDy5oU18APLqIv2M4WEjTC+twt9JvTBXcaz00xA
+X-Gm-Gg: AZFdTZeHA2OuJSwYfNTOtRksdR1945P2w3owKVksz4Oac3WqqNP7wT2EDJib75gJsQo
+	i8UAcpTbtLw5ACPSrVis47DTU93O7wuTOB710wTMsgaW+XOn4fY/TtjwYjtrwdOks0mdZpBeogi
+	HjB/7Chrvv7LKA+xRp8TekWvwaydGIatZleJilXOLUco/flBHjle9JaBVyu7kUHDGZd9WPoCG+u
+	FT6elEbweT3uOzxGkIDaCbT5D7K4MNrXQEF4BxmsJ3rkRreuGGR2zYZfzmDe6lolX2wwLu7T/e6
+	Hu+oqXam4+Mi42eeNIoOt21Wn38vTjEB2oG2Lor5zEj3SWJrNsS654QmvQq9pYTvVzOH/r9U1Ka
+	NL9xqPiV1MNlcmydhK64GtV1PO4qqC+pZhQom1GJHZ2xxZ6crhvM1vU0gcwnLg015GKPyxvY4xc
+	suyX6fNs4pRlmbL2KZDg78RqPa/DcGl+DupC0rgAFzQiYbkF/1ChXbKqGXOUHGepxtZ52z3FDUL
+	Lg7Y5p8NTEv/z13N0P7b11Xx9JQgB/dRlZoGNFFgNZqSKWlkJsHmztZgr3GZSBFXhw4GAJzjp8u
+	Ct3b9tqhWuiO0t0AoI/d0+pS6wxfeMkyekKvKH3n/F7SEwVN+zgzEcR3uBdky2F25SkiUhjnYcJ
+	RlJOwFcy8m6ojI9lv
+X-Received: by 2002:a17:907:9411:b0:c56:7fdc:e36c with SMTP id a640c23a62f3a-c59ea7f8d24mr1828174366b.25.1798721182235;
+        Thu, 31 Dec 2026 04:46:22 -0800 (PST)
+Received: from buildhost.darklands.se ([2001:9b1:ff:d701:51eb:176f:63d9:53f8])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a6374basm1076528966b.63.2026.12.31.04.46.21
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 31 Dec 2026 04:46:21 -0800 (PST)
+From: Magnus Lindholm <linmag7@gmail.com>
+To: richard.henderson@linaro.org,
+	mattst88@gmail.com,
+	linux-kernel@vger.kernel.org,
+	linux-alpha@vger.kernel.org,
+	linux-hardening@vger.kernel.org
+Cc: linmag7@gmail.com,
+	kees@kernel.org
+Subject: [PATCH 0/8] alpha: fix strncat() and clear_user(), tune moves and fills
+Date: Thu, 31 Dec 2026 13:45:22 +0100
+Message-ID: <20261231124614.1639465-1-linmag7@gmail.com>
+X-Mailer: git-send-email 2.56.0
 X-Mailing-List: linux-hardening@vger.kernel.org
 List-Id: <linux-hardening.vger.kernel.org>
 List-Post: <mailto:linux-hardening@vger.kernel.org>
@@ -59,115 +99,113 @@ List-Unsubscribe: <mailto:linux-hardening+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hardening+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261231040651.6009c259-lkp@intel.com>
+Content-Transfer-Encoding: 8bit
 
-On Thu, Dec 31, 2026 at 01:13:58PM +0000, kernel test robot wrote:
-> 
-> Hello,
-> 
-> kernel test robot noticed "vmalloc_error:size#,vm_struct_allocation_failed,mode:#(GFP_KERNEL|__GFP_ZERO),nodemask=" on:
-> 
-> commit: feb662d9168b63e1d4c02671ec96005410c6f3ce ("slab: support for compiler-assisted type-based slab cache partitioning") https://git.kernel.org/cgit/linux/kernel/git/torvalds/linux.git master
-> 
-> [test failed on linux-next/master 7fb701e686ca2395cb196a473617499557d0e56c]
-> 
-> in testcase: trinity
-> version: 
-> with following parameters:
-> 
-> 	runtime: 300s
-> 	group: group-01
-> 	nr_groups: 5
-> 
-> 
-> config: i386-randconfig-2200-20261123
-> compiler: gcc-14
+Hi,
 
-typed-based slab cache partitioning is not supported by gcc.
-so functional change here would be minimal.
+This series fixes strncat() on EV67 and __clear_user() on Alpha.
+It also speeds up overlapping moves and large fills. The fixes can
+be taken independently of the performance changes.
 
-the randconfig has CONFIG_KMALLOC_PARTITION_CACHES=y and
-CONFIG_KMALLOC_PARTITION_RANDOM=y.
+Patch 1 fixes strncat() on EV67. When the count runs out at the last
+byte of a quadword, the result can be left unterminated and a byte
+farther along can be cleared instead.
 
-Which will turn off partitioned kmalloc caches before commit
-feb662d9168b63e1.
+Patch 2 adds a KUnit test for this to lib/tests, because the strncat()
+contract is the same on every architecture. It fails on EV67 without
+patch 1. Kees and Andy, could you ack patch 2 so I can take both
+patches through the Alpha tree?
 
-> test machine: qemu-system-i386 -enable-kvm -cpu Haswell-noTSX,enforce,lm=off -smp 4 -m 4G
-> 
-> (please refer to attached dmesg/kmsg for entire log/backtrace)
-> 
-> 
-> If you fix the issue in a separate patch/commit (i.e. not just a new version of the same patch/commit), kindly add following tags
-> | Reported-by: kernel test robot <yi1.lai@intel.com>
-> | Closes: https://lore.kernel.org/oe-lkp/20261231040651.6009c259-lkp@intel.com
-> 
-> 
-> [ 49.343168][ T1] vmalloc_node_range for size 16384 failed: Address range restricted to 0xf7bfe000 - 0xff3fe000
-> [ 49.347118][ T1] init: vmalloc error: size 8932, vm_struct allocation failed, mode:0xdc0(GFP_KERNEL|__GFP_ZERO), nodemask=(null)
+Patch 3 addresses a case where generic C beat the Alpha memmove(). When
+overlapping ranges differ in alignment, the old loop does a
+read-modify-write for each byte. The new loop combines adjacent source
+quadwords. Across 2,992 of these cases per machine, with hot buffers,
+the median speedup over the old code was 7.98x on EV67 and 6.99x on
+EV56. It costs 288 bytes of text.
 
-vmalloc failed while there is plenty of low memory.
-perhaps ran out of vmalloc address space on 32bit?
+Patch 4 moves the EV6 write hint from one to three cache lines ahead in
+memset() and memset16(). On the ES40, median time for streaming fills
+fell 33.2% at 4 KiB but rose 2.3% at 384 bytes and 7.0% at 448 bytes.
+Hot-buffer medians barely changed. The AS4000 uses a different fill
+routine, so results from another EV6-family machine would be welcome.
 
-I'm not really sure this is a slab issue.
-Is this test flaky?
+Patch 5 fixes a separate problem with the EV6 __clear_user() loop.
+Near the end of a clear, the loop can issue wh64 for a line it has
+already zeroed. The fix selects the line the next iteration will
+clear. With each hint modeled as clobbering its line, the number of
+failed clears fell from 4,872 to zero in 6,184 quadword-aligned tests.
 
-> [ 49.356781][ T1] CPU: 0 UID: 0 PID: 1 Comm: init Not tainted 7.1.0-rc3-00001-gfeb662d9168b #1 PREEMPT
-> [ 49.359324][ T1] Hardware name: QEMU Standard PC (i440FX + PIIX, 1996), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
-> [ 49.362006][ T1] Call Trace:
-> [ 49.362836][ T1] dump_stack_lvl+0x32/0x64
-> [ 49.364004][ T1] dump_stack+0xd/0x14
-> [ 49.365103][ T1] warn_alloc+0x89/0xec
-> [ 49.366160][ T1] __vmalloc_node_range_noprof+0x68/0xe0
-> [ 49.367617][ T1] __vmalloc_node_noprof+0x45/0x50
+Patch 6 fixes the handling of an unaligned destination in the same
+routine. After a partial first quadword, the byte loop can start at
+the wrong address. This also happens without write hints. The two
+fixes touch separate parts of the routine and apply independently.
 
-[...]
+Patch 7 fixes the other Alpha __clear_user(), which GENERIC kernels
+use on every CPU. The old code zeroes the byte count too early and
+leaves the trailing bytes unchanged. Even a one-byte read from
+/dev/zero can show the bug.
 
-> [ 49.478084][ T80] [main] 566215 iterations. [F:486394 S:79818 HI:143797]
-> [ 49.478096][ T80]
-> [ 49.509141][ T1] Mem-Info:
-> [ 49.511790][ T1] active_anon:2374 inactive_anon:19302 isolated_anon:0
-> [ 49.511790][ T1] active_file:0 inactive_file:0 isolated_file:0
-> [ 49.511790][ T1] unevictable:89077 dirty:0 writeback:0
-> [ 49.511790][ T1] slab_reclaimable:13200 slab_unreclaimable:4886
-> [ 49.511790][ T1] mapped:9132 shmem:5057 pagetables:273
-> [ 49.511790][ T1] sec_pagetables:0 bounce:0
-> [ 49.511790][ T1] kernel_misc_reclaimable:0
-> [ 49.511790][ T1] free:603082 free_pcp:0 free_cma:0
-> [ 49.511790][ T1] active_anon:2374 inactive_anon:19302 isolated_anon:0
-> [ 49.511790][ T1] active_file:0 inactive_file:0 isolated_file:0
-> [ 49.511790][ T1] unevictable:89077 dirty:0 writeback:0
-> [ 49.511790][ T1] slab_reclaimable:13200 slab_unreclaimable:4886
-> [ 49.511790][ T1] mapped:9132 shmem:5057 pagetables:273
-> [ 49.511790][ T1] sec_pagetables:0 bounce:0
-> [ 49.511790][ T1] kernel_misc_reclaimable:0
-> [ 49.511790][ T1] free:603082 free_pcp:0 free_cma:0
-> [ 49.511790][ T1] active_anon:2374 inactive_anon:19302 isolated_anon:0
-> [ 49.511790][ T1] active_file:0 inactive_file:0 isolated_file:0
-> [ 49.511790][ T1] unevictable:89077 dirty:0 writeback:0
-> [ 49.511790][ T1] slab_reclaimable:13200 slab_unreclaimable:4886
-> [ 49.511790][ T1] mapped:9132 shmem:5057 pagetables:273
-> [ 49.511790][ T1] sec_pagetables:0 bounce:0
-> [ 49.511790][ T1] kernel_misc_reclaimable:0
-> [ 49.511790][ T1] free:603082 free_pcp:0 free_cma:0
-> [ 49.540078][ T1] Node 0 active_anon:9496kB inactive_anon:77208kB active_file:0kB inactive_file:0kB unevictable:356308kB isolated(anon):0kB isolated(file):0kB mapped:36528kB dirty:0kB writeback:0kB shmem:20228kB kernel_stack:640kB pagetables:1092kB sec_pagetables:0kB all_unreclaimable? no Balloon:0kB gpu_active:0kB gpu_reclaim:0kB
-> [ 49.559797][ T1] Normal free:725372kB boost:0kB min:3456kB low:4320kB high:5184kB reserved_highatomic:0KB free_highatomic:0KB active_anon:0kB inactive_anon:0kB active_file:0kB inactive_file:0kB unevictable:8168kB writepending:0kB zspages:0kB present:904816kB managed:850976kB mlocked:0kB bounce:0kB free_pcp:0kB local_pcp:0kB free_cma:0kB
-> [ 49.578804][ T1] lowmem_reserve[]: 0 17503 17503
-> [ 49.583423][ T1] Normal: 174kB (UM) 58kB (UM) 516kB (UM) 432kB (M) 564kB (UME) 16128kB (UME) 13256kB (UME) 11512kB (UM) 131024kB (UM) 62048kB (UM) 168*4096kB (M) = 725372kB
-> [ 49.610167][ T1] 94107 total pagecache pages
-> [ 49.611470][ T1] 786302 pages RAM
-> [ 49.612475][ T1] 560098 pages HighMem/MovableOnly
-> [ 49.616779][ T1] 13460 pages reserved
-> [ 49.617982][ T1] ptm ptm2: ldisc open failed (-12), clearing slot 2
-> [ 49.626959][ T1] init: Failed to create pty - disabling logging for job
-> [ 49.629022][ T1] init: Temporary process spawn error: Cannot allocate memory
-> [ 49.646968][ T1] init: tty2 main process (1383) terminated with status 1
-> [ 49.649001][ T1] init: tty2 main process ended, respawning
-> [ 49.655606][ T1] init: tty6 main process (1386) terminated with status 1
-> [ 49.660402][ T1] init: tty6 main process ended, respawning
-> [ 50.484648][ T80] [main] 584268 iterations. [F:501901 S:82364 HI:148089]
+Patch 8 adds a KUnit test for clear_user(), again in lib/tests. It
+fails on EV6 kernels without patch 6 and on GENERIC kernels without
+patch 7. Kees, could you ack this one as well?
 
--- 
-Cheers,
-Harry / Hyeonggon
+Using the generic C helpers would leave less assembly to maintain.
+Commit 4cb5e246e65c ("alpha: Remove arch-specific strncpy()
+implementation") did that for strncpy() once it had no callers left.
+strncat() still has callers, and the choice depends on the CPU and
+the size of the append.
+
+For seven short strncat() calls modeled on UART and tg3 users, C was
+faster in six on the ES40 and in one on the AS4000. For a hot 64-byte
+append to a 16-byte prefix, C took 2.14 times as long as the fixed
+EV67 code and 3.30 times as long as the EV56 code. The other ten
+overrides also had cases where assembly was faster. This series
+keeps all 11.
+
+The timings come from user-space harnesses running the kernel routines
+on an AlphaServer ES40 (EV67) and an AlphaServer 4000 (EV56). The
+distribution of calls in real workloads is unknown.
+
+I booted both machines with all eight patches applied. All 44 tests
+in the memcpy, string, string_helpers and usercopy KUnit suites
+passed on each machine. The new clear_user() test exercised
+ev6-clear_user.S on the ES40 and clear_user.S on the AS4000.
+
+In earlier runs on both machines, a separate /dev/zero test failed
+before the fixes and passed afterwards. It checks the returned
+count, the cleared range, the surrounding bytes and partial reads
+across a page boundary.
+
+All 44 tests also passed under QEMU on DP264 EV6, DP264 EV67 and
+GENERIC. Each configuration was built UP and SMP and booted as both
+vmlinux and a compressed vmlinuz, for 12 boots in all. The new
+clear_user() test also passed on UML, i386 and x86_64.
+
+I used OpenAI Codex to compare the C and assembly implementations,
+diagnose the strncat() and __clear_user() bugs, prepare the patches,
+write this cover letter, run tests and analyze the measurements.
+
+Thanks,
+Magnus
+
+Magnus Lindholm (8):
+  alpha: fix strncat() termination at quadword boundaries on EV67
+  lib/string_kunit: check strncat() termination across word boundaries
+  alpha: copy differently aligned memmove() overlaps a quadword at a
+    time
+  alpha: issue write hints earlier in the EV6 fill loops
+  alpha: avoid hinting an already cleared line in __clear_user()
+  alpha: fix unaligned clears in EV6 __clear_user()
+  alpha: clear the trailing bytes in __clear_user()
+  kunit/usercopy: check that clear_user() clears the exact range
+
+ arch/alpha/lib/clear_user.S     |   2 +-
+ arch/alpha/lib/ev6-clear_user.S |  19 +++---
+ arch/alpha/lib/ev6-memset.S     |  32 +++++-----
+ arch/alpha/lib/ev67-strncat.S   |   2 +-
+ arch/alpha/lib/memmove.S        | 106 ++++++++++++++++++++++++++++++--
+ lib/tests/string_kunit.c        |  18 ++++++
+ lib/tests/usercopy_kunit.c      |  35 +++++++++++
+ 7 files changed, 178 insertions(+), 36 deletions(-)
+
+base-commit: c912c0c963de8cfd561de2f7711a06eb3a623f6c
