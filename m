@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798721185;
-	b=fVuckO4dFFhA+njQILJLpql/7aGpNgsmN8IKbLvOYk2O7EfgPEetLy7K+J8f5JXVuyTm
-	 lD23JzBIh9zIwnof/hodLnXR8bkmEQNX8GXZoCl6KXte2KjIN4KtL3qw51YbDH6EDCQjb
-	 vmxAPQKK7brl82RdKdZFeudhPGQIOVnDag6OT39pkjwRNBIVwb8gm2N572liBfZ2Y/C0c
-	 9ZnEAGbwqolKXCxvJ5Xe9tIpVXzZLczsDvqpvc3+ZUu5MpTKQ+KvyndPmnKURxTZ/VPhc
-	 JlPD2FwQiH79Zx4kVqPvokOu4KLRX3MeqN17aHe+CY35yA1E4EAB9jXyQZvHEhb/8PQ==
+	t=1798721186;
+	b=QRQ64ir7CUruaZBfnodI7NqZL6OYYj4V7eg/n+qm80Np3f2Gj75c6vIelOAE0EeEtb+K
+	 lMOy5AjRXxYi3DYzaSvNHHJDKSvDWxvfR3wsGJj0oP7AI6p71nJRJjrzCRpBDlJYn5L50
+	 8Pja3983l6DIjAiZwJl7JhtCK9wIfVC18dvEcMCei+WlWs/PAI5qFdRr06PKyh/Uu8ERt
+	 ytrsT1WFTYoev8Lbj3RrPtSaHTQfAW4LZTlOtog/hq4+cTdcP6AVPG30oqt/kCzc0risR
+	 iGmMXRL4ErzjnYT3JernX8b0aGyqcPi1QbBmyHm35F4CIrbF2htcF50Vjzpn6ZiAKTg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798721185;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798721186;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=xZ8zXiRTsakv5nF/l4a+Q2Ima9JX8Cdbds6TkLFhJDM=;
-	b=zRrrmg+A1bn5WxkwOMn4uQw6qMf0ejfnFN//dkUrRopjCwQnF8mVf3E7hcp0Fx+ARZjg
-	 ojykBrGb6inuo/PJECdm+yJFRcMOlPn8zR5lM27LeV4PoG+sqQPaOuxJKjs13Ja4dRkhI
-	 qoX+Gei4orbLTjUNtCszHicKppGlIXvqMDzPtMKooN2hBTzIG07wYDRcNh2pIsAd3L5/0
-	 HdHfixBiomQJICrj/KQUIUV1KH6Sj+iEzekM3noNME9VB35JSPijsQ6XQ7cAwS8rmOx+f
-	 rbXsmAZLDzjZJU0HVATKtBONsZYvCud+DJP+JwOUud3ipi+cn6WuIMJdCnvqsLS4tUg==
+	bh=lAMOaTqpBkMHWbtOiYPU14ll4BD3yxe1W0ZzgGhGXTA=;
+	b=cIiFYvcwgG/FI9+zCNYOVw7Mfm6Pk/fhYOSzyx2GemIzQVYLzQdaxjBJ36rVxXHsyGnW
+	 4Uz6LKdO8L9Ndu/iuobq9qjSdVh7jdSgd4X9URMOYhgNuxPOGMVvm3Y6FR+9a/fVd3yDG
+	 KlpbTAIH5VXekn/YW5iUVYFrpgY4ikACPeu1VTfV55GJTU6kVpvR+mv1PmwbY3HFcdnhA
+	 6brxjdEFZJt7fRrwNJ2U2SufcsV0OGcoXzsGlg7UJcVSz+AIceKDVzBBVJ0+Qz2+qlm7M
+	 6KTgtaG3tWJcq8YocsUk3KfuOj8o0RCu+JouBwtugcoijO1hMZg5ZNSOVYUTglY+sCQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=o52xEcox;
-	arc=none smtp.remote-ip=209.85.208.50
-Received: from mail-ed1-f50.google.com (mail-ed1-f50.google.com [209.85.208.50])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nQCzlAd3;
+	arc=none smtp.remote-ip=209.85.218.48
+Received: from mail-ej1-f48.google.com (mail-ej1-f48.google.com [209.85.218.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F34DD606A31F
-	for <linux-hardening@vger.kernel.org>; Thu, 31 Dec 2026 12:46:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F34DD606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29208606A696
+	for <linux-hardening@vger.kernel.org>; Thu, 31 Dec 2026 12:46:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 29208606A696
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=o52xEcox
-Received: by mail-ed1-f50.google.com with SMTP id 4fb4d7f45d1cf-6b87a92c17eso8688954a12.3
-        for <linux-hardening@vger.kernel.org>; Thu, 31 Dec 2026 04:46:24 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nQCzlAd3
+Received: by mail-ej1-f48.google.com with SMTP id a640c23a62f3a-c59a1620ef2so1293013266b.1
+        for <linux-hardening@vger.kernel.org>; Thu, 31 Dec 2026 04:46:25 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798721183; x=1799325983; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798721184; x=1799325984; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=xZ8zXiRTsakv5nF/l4a+Q2Ima9JX8Cdbds6TkLFhJDM=;
-        b=o52xEcoxJZ4PmpfVsIYWbeHhYwiDbeq7rL5DFvwsuMGmCkynkun/DQKrtKgcs0dXfo
-         iIT9uODYW8iKtHRxHsky2EPhSTCYrjHQ7qLa/0RL3p1p3A9qahKXyCiqEbky7VL1Mx5v
-         QoWM16iA+aI4sbER9gl2mwVY3PlbGVivi2psRueKozJ+8X90kfEJHAFW7PikBEeSYoM2
-         KtFPv9goEA8lH32SY+pVkyuRj9gHbdZhrjibE/9h1sTsOZyNlq6p54M5NlA1JC41g8p3
-         coqssFgsN7OWySsX82ywhkjZl9hft67UAZ7HuNEeOddQpmEKnnQveG/3Ppwb5/oe2d1E
-         5fMw==
+        bh=lAMOaTqpBkMHWbtOiYPU14ll4BD3yxe1W0ZzgGhGXTA=;
+        b=nQCzlAd3io+EhEcHJFOwlsHT5xD/2TMkl8duiBItRkYDK3qoeROneyu+Dx+Cl6hgBw
+         zxqbb+9ESfliUCyHihteiA+ZZdPpeCQrtDqUYsr8ZyTb4Or49gYZuopKP80uhm1BR0Ur
+         gJbXBWp+yHuBtp3CtU1TyQ5EPC4xRopO5Twu4WdE4rRPmuFa2lC5R5gtO67yZgD3EtnA
+         +GvdY3tlro9+ZM8WZtzFHubPztGQdq4+ZWxhJ61NyO9UNq/KN82tR/h9NNCZipMoagI6
+         18jchLPum0s+BSWGuUnPFd1DYhQF9EDP9D4pS+lmog0n25K2AjGOD2dArNDXvs6q18CY
+         7Q5Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798721183; x=1799325983;
+        d=1e100.net; s=20260707; t=1798721184; x=1799325984;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=xZ8zXiRTsakv5nF/l4a+Q2Ima9JX8Cdbds6TkLFhJDM=;
-        b=OrFGUv9Y5s6ZcMVQNnQYy91zGpx4lFba3qUyt6tEe8XjdbBXt46T6LTecswP9tDcPQ
-         MkgqM0TMA8iruhDaku61ZHO4Z6OEGrTcNOMsck+kCAuPxcG1rWX11jP/AI4BhIFCVGKN
-         Ebn4thdf4bYps1nwo9QmoniyQksPpIkWqUiCbd8ohyQY0ftOITRPnWhOWTxs6r0QcYqE
-         T8p7eHRsDThK0zfHliPVj7n4H39LXrAmG6DVnU9XKseWro8W1C0Yq6iz9t89TvjbDlVi
-         857eArFHd0pzx8RxEggR+yuZ0rqWg2GFv8Zf1MkM328qKyP5e4N/uD+aoCOQdJq0FlGl
-         0G7A==
-X-Forwarded-Encrypted: i=1; AL+hErGRONmIr+k08ob8ZveyrjabqwkQspJjrTMeCTbEK6pBrGhqUthUiUPY4zljxcjicZg9Ht5YxIxnXMgB7jNkP9Q=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEBnYsHJAMpwJt8azI9ixjPREmfljmvjMbCww9l1gyE9I3OCmHW
-	Sgbtbnhr74UH2yWRDHNZ5sauQXu2P0gDSqaHLuQQ+Mty4W3z59A9o5kh
-X-Gm-Gg: AZFdTZfZAEAlBi1FKWRBFrodltSrstlLLm+mBwW7W7YJuWRqr5Kdw3Jl3kToQ3Nu2xD
-	Cd+g5JoHY8vdZIpvq7uH4plrPZsFLGrtQfp3JN/l4TrO2bAaXL5BxGAb+GPXorU9V+NhI5uv+18
-	doguX/55AJIE0c0Q7xd4nQJZKnO61FJXGd+EbItKBn0Wp1+FVC1jTbdHAC4UiBAh9b8L/HMWvsy
-	HHk1IPOsO0BavcBVe4xINflTYh+tG4GH690KSonXsFW3PhrooZGIwIvGIBMro+4uxYUD+p5GZwv
-	XBhh/SKXpuVKJhDxIC1jEWHAo+0WRYS/hXT6OGU3uNqBElwX5FtKGiu8rNoNF4dclxtJEGc2iNP
-	I/5EsDOH9BHKjgsMBrseHOjfqjiSnAohF2ekpEStHHOqr6DovWylp389mxpWFDV/cT4xwacu1ZN
-	yYEaUSIf2bMjdwdhk4JDYqdz2hu/UazkgHwzF/D08IMT/eq0MpKof0AodH7fstCBKnThKjZw508
-	9BhC6INsb0PyUTpCSLt2Fn3yq51glHW80i7Z5LJOF19HMU32zzgP+7wXpHm5O2npObkO3Bb4Mwp
-	qtsOteeL6B4KxuzvevyZ2euIoFMlt6BFkq/n3kSIKyYuFyE75fFBJ62/+rGp0RT2Ez7QdhpUQhM
-	qudvrtskD6F5koaVjPCxk8llKEOd1MhsMpirYYQ==
-X-Received: by 2002:a17:907:d643:b0:c50:52b4:eb04 with SMTP id a640c23a62f3a-c59ea7f87bfmr1875668066b.16.1798721183235;
-        Thu, 31 Dec 2026 04:46:23 -0800 (PST)
+        bh=lAMOaTqpBkMHWbtOiYPU14ll4BD3yxe1W0ZzgGhGXTA=;
+        b=FlL1fu/hC0TRhlfQvt2hxptr3ZJ9l5kvjPDm5LD6OwNJDcgISMXqmH/IHj+iC7I3Sk
+         yqODN9R6DWQvpKFa5vjbHgdlk9R4oQ9Ls1IT694Mwt9lqv+UUJZUW/W3zPy7cWaGUCzG
+         +orNd2LIgzfUrIL1qioGgEzn58xALYafAxEmG7sR7VSPVnwXRUDmCuEqm84zTSu9P3SY
+         W5s2WAQi8BpoxMP68tkuBc7Ho/iX4T76tr2I/9v9sfPD99+u+plzrsHyF59gN6UfYVnb
+         dXcZ7IeTez4i5mI/t/c5X59AullMyZd+uOs3XEHU7y/PmhQ04wzWEOaqoSrI2CTrr09C
+         lTSw==
+X-Forwarded-Encrypted: i=1; AL+hErFFR8Z5+qHwKYxAOlKQC5xsaJisFV+SMe6BwP576cTsQw5Ca9dnUaC21rho9XIhcMeI3ik+CmmyeYoEGLYHjKs=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFxAeMOKt4gN34akO/dc9HMMEdPBXzJKr+Z8NUc55UfNCpxIb0A
+	0CTmk6bzPvuGj4c+n7Yrv0zsQQi+pXpFWxFt2K7O0eteIdsMRYZPwc48
+X-Gm-Gg: AZFdTZed3IxTENDcN7ts0woQ4fcUyt2ToyxewAsKwC4Nqtx/m4hdVA7DU/++zsFqP05
+	mnTXC5Tei4SNDpXmoDSxb8M4eWcUv2jPX5EQ3oKo/Fk24NqJrRjxHVSS2jAyFdkgc4W19N/liGq
+	k3Q+gqfaCQvNR03lqdLsNJ80Ue7Xr2L4ECotCCyxwpgzbqdJli1jjN+r2DtWaGoiXDEuMDAF/nk
+	CcmT1YhONS3H5+0dnOtHXPIgsTC2bffZ+vAtS6DP8y6Et5yQsPb9S0ioZ8I1FcMcjya9ReYN4+P
+	q/KbcvnlB7ENgMQvo7wCQR0se1vtOJK+WOG4zjdFHtRXQ0SM1MzBhYkx9xI8wGcm14ZGnVrCcV1
+	qd1ffvJjFuRO2zIOWYS+RFRevEYQe5EtkHZ13DjMraIgJcI6k5dve4OyDTx6mIigrsUEWyD2rpR
+	7X+Dq2SJp4B6gSLTQV2iEHNlNAb82+zAQm08Q0Bz3keZugtJJ7ivVUl2cQRouDowqy8BsCvpRur
+	i/kjnXDBX7bQpCDIGE4m5/jOH7Of7P3YCsLQ8TfANCZcOIDZ9WA7Gl89bi08zsjty2l8gRglQ66
+	qmuZpkKsPoHXZ2wh1VNCBA4Vm8skZRoU4zNylFaH6GsM2lMs3jsglLKjpWDcs7GSCnBVXAQd8Ql
+	g1/EQMnqBWj5/Qn7DTWh4w+2uJMIgeZoqZftaEA==
+X-Received: by 2002:a17:907:a287:b0:c55:410f:73a1 with SMTP id a640c23a62f3a-c59ea7bfd12mr1726527166b.14.1798721184234;
+        Thu, 31 Dec 2026 04:46:24 -0800 (PST)
 Received: from buildhost.darklands.se ([2001:9b1:ff:d701:51eb:176f:63d9:53f8])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a6374basm1076528966b.63.2026.12.31.04.46.22
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a6374basm1076528966b.63.2026.12.31.04.46.23
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 31 Dec 2026 04:46:22 -0800 (PST)
+        Thu, 31 Dec 2026 04:46:23 -0800 (PST)
 From: Magnus Lindholm <linmag7@gmail.com>
 To: richard.henderson@linaro.org,
 	mattst88@gmail.com,
@@ -86,11 +86,10 @@ To: richard.henderson@linaro.org,
 	linux-alpha@vger.kernel.org,
 	linux-hardening@vger.kernel.org
 Cc: linmag7@gmail.com,
-	kees@kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH 1/8] alpha: fix strncat() termination at quadword boundaries on EV67
-Date: Thu, 31 Dec 2026 13:45:23 +0100
-Message-ID: <20261231124614.1639465-2-linmag7@gmail.com>
+	kees@kernel.org
+Subject: [PATCH 2/8] lib/string_kunit: check strncat() termination across word boundaries
+Date: Thu, 31 Dec 2026 13:45:24 +0100
+Message-ID: <20261231124614.1639465-3-linmag7@gmail.com>
 X-Mailer: git-send-email 2.56.0
 In-Reply-To: <20261231124614.1639465-1-linmag7@gmail.com>
 References: <20261231124614.1639465-1-linmag7@gmail.com>
@@ -105,50 +104,55 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-When strncat() exhausts the count at the last byte of a quadword,
-it must clear the first byte of the next quadword.  __stxncpy returns
-an address in $16 that still has the low bits of the append pointer.
-Unlike stq_u, stb uses those bits, so storing at 8($16) can leave the
-result unterminated and clear a later byte instead.
+A zero-filled destination can hide a missing NUL when strncat()
+appends exactly count bytes. Seed the next two bytes with nonzero
+values and check both the terminator and the following byte.
 
-For example, appending one byte to "abc" at offset four in a
-quadword puts the appended byte at offset seven. The byte store
-then lands seven bytes past the intended terminator.
+Vary the starting offset so that the last character and the NUL
+land in different words in one iteration. On Alpha with
+CONFIG_ALPHA_EV67, offset four fails without the strncat() fix.
+The test also passes on UML, i386 and x86_64.
 
-Clear the low three address bits before the byte store. Use one of
-the existing nop slots, keeping the code size and the other paths
-unchanged.
+OpenAI Codex helped develop the test and ran it on Alpha under QEMU.
 
-The source need not be truncated.  Appending "d" with a count of one
-uses the whole count even though the source fits. I know of no
-production caller in the tree that triggers this on EV67.
-
-A new string_kunit test, added separately, fails without this fix and
-passes with it on a DP264 EV67 kernel under QEMU. On an AlphaServer
-ES40, a userspace harness running the kernel code went from 57,344
-mismatches to none in 788,480 strncat() checks.
-
-OpenAI Codex assisted with the diagnosis and testing.
-
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Cc: stable@vger.kernel.org
 Signed-off-by: Magnus Lindholm <linmag7@gmail.com>
 ---
- arch/alpha/lib/ev67-strncat.S | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ lib/tests/string_kunit.c | 18 ++++++++++++++++++
+ 1 file changed, 18 insertions(+)
 
-diff --git a/arch/alpha/lib/ev67-strncat.S b/arch/alpha/lib/ev67-strncat.S
-index 8f313233e3a7..6c52d2a66ab6 100644
---- a/arch/alpha/lib/ev67-strncat.S
-+++ b/arch/alpha/lib/ev67-strncat.S
-@@ -81,9 +81,9 @@ $found:	cttz	$2, $3		# U0 :
- 	ret			# L0 :
+diff --git a/lib/tests/string_kunit.c b/lib/tests/string_kunit.c
+index 0819ace5b027..9ecce617b843 100644
+--- a/lib/tests/string_kunit.c
++++ b/lib/tests/string_kunit.c
+@@ -595,6 +595,23 @@ static void string_test_strncat(struct kunit *test)
+ 	KUNIT_EXPECT_STREQ(test, dest, "fourAB");
+ }
  
- 1:	/* Here we must clear the first byte of the next DST word */
-+	andnot	$16, 7, $16	# E : __stxncpy can leave $16 unaligned
- 	stb	$31, 8($16)	# L :
- 	nop			# E :
--	nop			# E :
- 	ret			# L0 :
- 
- $zerocount:
++static void string_test_strncat_alignment(struct kunit *test)
++{
++	const char src[] __aligned(8) = "d";
++	char buf[16] __aligned(8);
++	int i;
++
++	/* The appended byte and its terminator can span two words. */
++	for (i = 0; i < 8; i++) {
++		char *dest = buf + i;
++
++		memcpy(dest, "abc\0!!", 6);
++		KUNIT_EXPECT_PTR_EQ(test, strncat(dest, src, 1 + unconst), dest);
++		KUNIT_EXPECT_MEMEQ_MSG(test, dest, "abcd\0!", 6,
++				       "destination offset %d", i);
++	}
++}
++
+ static void string_test_strlcat(struct kunit *test)
+ {
+ 	char dest[8] = "";
+@@ -902,6 +919,7 @@ static struct kunit_case string_test_cases[] = {
+ 	KUNIT_CASE(string_test_strscpy),
+ 	KUNIT_CASE(string_test_strcat),
+ 	KUNIT_CASE(string_test_strncat),
++	KUNIT_CASE(string_test_strncat_alignment),
+ 	KUNIT_CASE(string_test_strlcat),
+ 	KUNIT_CASE(string_test_strtomem),
+ 	KUNIT_CASE(string_test_memtostr),
