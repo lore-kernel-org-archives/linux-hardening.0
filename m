@@ -1,55 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.202.169.39
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798723637;
-	b=NXCUT/aHqGx+bCuvHLaDEy26BSqSiEdT8WAdpB9ZRZ/jmfgHFUpFrDxzG81PyCvd3gAm
-	 Ea8vxfDkohzIfADpeXvhhi8o542R1lG2MLjoCGs/v5iQZ5o4VmiPGkUK3Q3KOI5LndPjg
-	 GdyLkRJ7IVtM5zOm9oppEM3ApzjpezU5R+YkBcaLauJZbMTy4c0P93ygM044vNoT5srcZ
-	 rkUbinh9MgF4Mf4QkEM6HcWDcUCiRu1Fm1Is+Ptv8BoJ9o1UCZG1o5voRwqkDD+ka76dc
-	 Ud5NobdQZYB17DUtRcXd7KN023FiEaF/qCyous96VsGVHKlSLfi9emKEA+XqXoDO8YQ==
+	t=1798790417;
+	b=eNtwKxJJji/gyxbHqyoZgbE1eX34gcs1qMMzDGW03AbSnqI++Lge83MhG5Sz2GwbJn9r
+	 Vm3S5QEQOSA4h0No7KVALskWP3me0mizoR639FmI6jJOmfJ0wJ00c8uWhh95kor/Yn985
+	 KEgIEN4851Qan78OavEDybjHYqNL5vXp/YKScdLUpBG/+V6b3vfGNev2rCznO3a5Qc+pT
+	 02XNvMeofehe2HwdsheXpYCP4pqLiQTmRPgTxjhxtvdlaPHeasGx+4bFGEqrncBZGbr3S
+	 cw3ECxVQ6aOIm0oR8oDr8/qdAXjagI6dT9VSIO7/XCmFXYJIm8uZEBJeX2ctxb//jKg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798723637;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=xEcerDR4iEcU7p6T9s7NQOiM9ZqW9/X7SeDeH/jgLvc=;
-	b=P8ql14w2Sc5nalEzheTzADsUbW1uptVh22OY4BEX1U/pBI1AvPK4vcu7P4iH/ijb/Ntz
-	 bcDsEYAHrskEwlfBemIn7RHRL60iIE1AnqClqxKvVHZK3qkbVEWFMjFLHu6OVCRptcLUd
-	 bLTyT0MghGMVwvIUntp57encrB4EV1lmYdUFZUlf4ene5lpbnuMglb4oOnzgkAP9V14PZ
-	 YuJGQ+zLXLv0QxHu5og50hTTXfiphvgwJ/+9Dl+9q/wv4qIiUASXtVP34/3MlRwfMqDYS
-	 p00VNjPfislcXEQTym3l0oGEJv7vvybh4SLIY/0Tp03XBKAijwgr5/YFhLbPk5aLrVQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798790417;
+	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
+	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
+	 X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:
+	 X-Source:X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
+	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
+	bh=5e+DY6+RId3VGSd7BjJoFv9Uryz0heuDGm7LIrGNMw0=;
+	b=AC2nqckv37BZPNUnoYCeon/ksGwD5hrJ6qCfVIwCM1iadiQKKJG+hwXLtlRRtcNaRK8Y
+	 Rf2S/l4v4/NhOurbtUV1q0HNgMtjSnSozP1VS2MzhletVbkbi5Ine8hzG/2GF12DIiR6F
+	 SrsaCYW95SuvkHdk8jxi80kFSh364mFU7IaC9iThwcQRwPtx7l5tEd4WA4dZcbyDq9A1O
+	 ujJjRSk4z8cI+8bI+31t9tak6E1WdhgyUuAcVoDHm0Z3LoBm4r2/WVWNKzuI4dzI6o1RK
+	 oLjj1Czr/MxV8mLyPTV6bfX552sviHBnFTnAiHWo8IyXg4yBI35+7pD0w4c8dsXlNlA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dFM04QzD;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=none header.from=embeddedor.com;
+	spf=pass smtp.mailfrom=embeddedor.com;
+	dkim=pass header.d=embeddedor.com header.i=@embeddedor.com header.a=rsa-sha256 header.s=default header.b=tWdgczzn;
+	arc=none smtp.remote-ip=44.202.169.39
+Received: from omta040.useast.a.cloudfilter.net (omta040.useast.a.cloudfilter.net [44.202.169.39])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63C41606A31F;
-	Thu, 31 Dec 2026 13:27:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9CDA606A683
+	for <linux-hardening@vger.kernel.org>; Fri,  1 Jan 2027 08:00:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C9CDA606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=embeddedor.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=embeddedor.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dFM04QzD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 748F11F000DA;
-	Thu, 31 Dec 2026 13:27:15 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798723637;
-	bh=xEcerDR4iEcU7p6T9s7NQOiM9ZqW9/X7SeDeH/jgLvc=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=dFM04QzDOygsBYpehkBP7Iffk8NkA52jhkyFe+yQTwBmGx9A+EAixAK7Zcfo4MrsM
-	 1PhKqigoteSq/yTpEMYyAmaq+8f9H0ywZFndXk8w5fIV4lFnKaMU+8XsH+YnZ1wvrA
-	 YbN09RW415xLUpNFBAotsRZGVmSCtuWWRYorlra+CB3N/MRezs5rPx1940DAHt54kE
-	 LgSuDweL8tgQWgvEhZgMhf0rSrEcfLr1X9RBKKHbKTbeQBFPghP4j4yRK0uNzccpwb
-	 wBmR19VOpIf92dQnuarpDbhROr8cmIhXa2lumuel8jHJbQV59ljzvRNW+6RNYh4GCL
-	 /FX3jRVNx4Ovw==
-Date: Thu, 31 Dec 2026 14:27:13 +0100
-From: Alejandro Colomar <alx+linux-hardening@kernel.org>
-To: Magnus Lindholm <linmag7@gmail.com>
-Cc: richard.henderson@linaro.org, mattst88@gmail.com, 
-	linux-kernel@vger.kernel.org, linux-alpha@vger.kernel.org, linux-hardening@vger.kernel.org, 
-	kees@kernel.org
-Subject: Re: [PATCH 2/8] lib/string_kunit: check strncat() termination across
- word boundaries
-Message-ID: <azZXVgQxXntNzMxv@devuan>
-References: <20261231124614.1639465-1-linmag7@gmail.com>
- <20261231124614.1639465-3-linmag7@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=embeddedor.com header.i=@embeddedor.com header.a=rsa-sha256 header.s=default header.b=tWdgczzn
+Received: from eig-obgw-6005b.ext.cloudfilter.net ([10.0.30.162])
+	by cmsmtp with ESMTPS
+	id jNFmxPmzSL8PEjXYYxYZ5Q; Fri, 01 Jan 2027 08:00:10 +0000
+Received: from gator4166.hostgator.com ([108.167.190.91])
+	by cmsmtp with ESMTPS
+	id jXXYxVLLCVw3ljXXYxh1hi; Fri, 01 Jan 2027 07:59:08 +0000
+X-Authority-Analysis: v=2.4 cv=Y4/4sgeN c=1 sm=1 tr=0 ts=6b375ccc
+ a=vY9Mjuda9oMEc2E4Cx1x2A==:117 a=vY9Mjuda9oMEc2E4Cx1x2A==:17
+ a=IkcTkHD0fZMA:10 a=YY_-XKmoFe4A:10 a=7T7KSl7uo7wA:10 a=6gVrcd9FczAA:10
+ a=pGLkceISAAAA:8 a=VwQbUJbxAAAA:8 a=wEwx9QN23dk9q5LcE9gA:9 a=QEXdDO2ut3YA:10
+ a=2aFnImwKRvkU0tJ3nQRT:22 a=NWVoK91CQySWRX1oVYDe:22
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=embeddedor.com; s=default; h=Content-Transfer-Encoding:Content-Type:
+	In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender
+	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
+	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
+	List-Archive; bh=5e+DY6+RId3VGSd7BjJoFv9Uryz0heuDGm7LIrGNMw0=; b=tWdgczznUsis
+	BSB4tBcfmZ1QGLHVglklFI7xBwCxmsCo6LwzJ5Nc+63bKFhpCKpmK8hbL5d5DunUTcKzp8EKGZ0jz
+	jLzne+Jg8UiN8g5FdO1A1FW2lOmK92pAKuIziYhBe+Cw0x5YR+ekSC1lYefF/8TA0EgocGyYoTSMG
+	CTo7ATYmEASJf1YPJTQYdVh5Omt1cbXe9hdrhkHHcmyBH958hyg5Kfh1/OqKQNIOQab/vm5uPM4pz
+	k10ccfZNXbWrjG/GQJOjeRwi0RZbk+MoX7oOCbq65ummO7HZI7KqvhzGjSSgA+2qvX0lvc+g9SlVX
+	grZ5f6j11LnfFY+9Nm7yig==;
+Received: from [116.44.51.189] (port=49172 helo=[192.168.219.100])
+	by gator4166.hostgator.com with esmtpsa  (TLS1.3) tls TLS_AES_128_GCM_SHA256
+	(Exim 4.100.3)
+	(envelope-from <gustavo@embeddedor.com>)
+	id 1xjXXX-00000001iDk-42JP;
+	Fri, 01 Jan 2027 01:59:07 -0600
+Message-ID: <df82f3a5-f086-4ac2-a154-61c6a6fa9081@embeddedor.com>
+Date: Fri, 1 Jan 2027 16:58:49 +0900
 X-Mailing-List: linux-hardening@vger.kernel.org
 List-Id: <linux-hardening.vger.kernel.org>
 List-Post: <mailto:linux-hardening@vger.kernel.org>
@@ -59,117 +76,160 @@ List-Unsubscribe: <mailto:linux-hardening+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hardening+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="gun72uqatli64rgf"
-Content-Disposition: inline
-In-Reply-To: <20261231124614.1639465-3-linmag7@gmail.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH ath-next] wifi: ath: dfs_pattern_detector: count the
+ detectors of a channel
+To: Rosen Penev <rosenp@gmail.com>, linux-wireless@vger.kernel.org
+Cc: Jeff Johnson <jjohnson@kernel.org>, Kees Cook <kees@kernel.org>,
+ "Gustavo A. R. Silva" <gustavoars@kernel.org>,
+ linux-hardening@vger.kernel.org
+References: <20261227012046.1241497-1-rosenp@gmail.com>
+Content-Language: en-US
+From: "Gustavo A. R. Silva" <gustavo@embeddedor.com>
+In-Reply-To: <20261227012046.1241497-1-rosenp@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
+X-AntiAbuse: Primary Hostname - gator4166.hostgator.com
+X-AntiAbuse: Original Domain - vger.kernel.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - embeddedor.com
+X-BWhitelist: no
+X-Source-IP: 116.44.51.189
+X-Source-L: No
+X-Exim-ID: 1xjXXX-00000001iDk-42JP
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
+X-Source-Sender: ([192.168.219.100]) [116.44.51.189]:49172
+X-Source-Auth: gustavo@embeddedor.com
+X-Email-Count: 1
+X-Org: HG=hgshared;ORG=hostgator;
+X-Source-Cap: Z3V6aWRpbmU7Z3V6aWRpbmU7Z2F0b3I0MTY2Lmhvc3RnYXRvci5jb20=
+X-Local-Domain: yes
+X-CMAE-Envelope: MS4xfGLGjnXZJbAJINAD78K5BaTY8+qwtgRH1g703S6TPbRRknSW5Cac9U+lmlWTSTgX2tW8JYz9d47pnTIaOiWbYveq2EWpOO28My2VyuGNLpGqftp5ij3T
+ LgxiwhtSnERqzDDV8r2OgmjnwpCilPC6OcGY/C33KTJtFIFOHT5U+9czG2cCf/G1bpCGMlDO4+7dK3IQYpbISCHsQB2Sjasgp8Z6Kvctkc4jGVhDlUTocedO
 
 
---gun72uqatli64rgf
-Content-Type: text/plain; protected-headers=v1; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-From: Alejandro Colomar <alx+linux-hardening@kernel.org>
-To: Magnus Lindholm <linmag7@gmail.com>
-Cc: richard.henderson@linaro.org, mattst88@gmail.com, 
-	linux-kernel@vger.kernel.org, linux-alpha@vger.kernel.org, linux-hardening@vger.kernel.org, 
-	kees@kernel.org
-Subject: Re: [PATCH 2/8] lib/string_kunit: check strncat() termination across
- word boundaries
-Message-ID: <azZXVgQxXntNzMxv@devuan>
-References: <20261231124614.1639465-1-linmag7@gmail.com>
- <20261231124614.1639465-3-linmag7@gmail.com>
-MIME-Version: 1.0
-In-Reply-To: <20261231124614.1639465-3-linmag7@gmail.com>
 
-Hi Magnus,
+On 12/27/26 10:20, Rosen Penev wrote:
+> The number of entries in channel_detector.detectors[] is only kept in the
+> dfs_pattern_detector, so the array cannot be annotated with
+> __counted_by().
+> 
+> Store the count in struct channel_detector, where it fits in existing
+> padding, and annotate the array with it. This allows bounds checking with
+> CONFIG_UBSAN_BOUNDS and CONFIG_FORTIFY_SOURCE.
+> 
+> Use the new count wherever the array is walked. channel_detector_exit()
+> no longer needs the dfs_pattern_detector then, so drop the argument.
+> 
+> Signed-off-by: Rosen Penev <rosenp@gmail.com>
 
-> Date: 2026-12-31 13:45:24+0100
-> From: Magnus Lindholm <linmag7@gmail.com>
->
-> A zero-filled destination can hide a missing NUL when strncat()
-> appends exactly count bytes. Seed the next two bytes with nonzero
-> values and check both the terminator and the following byte.
->=20
-> Vary the starting offset so that the last character and the NUL
-> land in different words in one iteration. On Alpha with
-> CONFIG_ALPHA_EV67, offset four fails without the strncat() fix.
-> The test also passes on UML, i386 and x86_64.
->=20
-> OpenAI Codex helped develop the test and ran it on Alpha under QEMU.
->=20
-> Signed-off-by: Magnus Lindholm <linmag7@gmail.com>
+LGTM:
 
-Reviewed-by: Alejandro Colomar <alx@kernel.org>
+Reviewed-by: Gustavo A. R. Silva <gustavoars@kernel.org>
 
-
-Have a lovely day!
-Alex
+Thanks
+-Gustavo
 
 > ---
->  lib/tests/string_kunit.c | 18 ++++++++++++++++++
->  1 file changed, 18 insertions(+)
->=20
-> diff --git a/lib/tests/string_kunit.c b/lib/tests/string_kunit.c
-> index 0819ace5b027..9ecce617b843 100644
-> --- a/lib/tests/string_kunit.c
-> +++ b/lib/tests/string_kunit.c
-> @@ -595,6 +595,23 @@ static void string_test_strncat(struct kunit *test)
->  	KUNIT_EXPECT_STREQ(test, dest, "fourAB");
->  }
-> =20
-> +static void string_test_strncat_alignment(struct kunit *test)
-> +{
-> +	const char src[] __aligned(8) =3D "d";
-> +	char buf[16] __aligned(8);
-> +	int i;
-> +
-> +	/* The appended byte and its terminator can span two words. */
-> +	for (i =3D 0; i < 8; i++) {
-> +		char *dest =3D buf + i;
-> +
-> +		memcpy(dest, "abc\0!!", 6);
-> +		KUNIT_EXPECT_PTR_EQ(test, strncat(dest, src, 1 + unconst), dest);
-> +		KUNIT_EXPECT_MEMEQ_MSG(test, dest, "abcd\0!", 6,
-> +				       "destination offset %d", i);
-> +	}
-> +}
-> +
->  static void string_test_strlcat(struct kunit *test)
->  {
->  	char dest[8] =3D "";
-> @@ -902,6 +919,7 @@ static struct kunit_case string_test_cases[] =3D {
->  	KUNIT_CASE(string_test_strscpy),
->  	KUNIT_CASE(string_test_strcat),
->  	KUNIT_CASE(string_test_strncat),
-> +	KUNIT_CASE(string_test_strncat_alignment),
->  	KUNIT_CASE(string_test_strlcat),
->  	KUNIT_CASE(string_test_strtomem),
->  	KUNIT_CASE(string_test_memtostr),
->=20
+>   .../net/wireless/ath/dfs_pattern_detector.c   | 22 ++++++++++---------
+>   1 file changed, 12 insertions(+), 10 deletions(-)
+> 
+> diff --git a/drivers/net/wireless/ath/dfs_pattern_detector.c b/drivers/net/wireless/ath/dfs_pattern_detector.c
+> index ce5a6a39c0ad..cc8fe435c03b 100644
+> --- a/drivers/net/wireless/ath/dfs_pattern_detector.c
+> +++ b/drivers/net/wireless/ath/dfs_pattern_detector.c
+> @@ -152,6 +152,7 @@ get_dfs_domain_radar_types(enum nl80211_dfs_regions region)
+>    * struct channel_detector - detector elements for a DFS channel
+>    * @head: list_head
+>    * @freq: frequency for this channel detector in MHz
+> + * @num_detectors: number of elements in @detectors
+>    * @detectors: array of dynamically created detector elements for this freq
+>    *
+>    * Channel detectors are required to provide multi-channel DFS detection, e.g.
+> @@ -161,7 +162,8 @@ get_dfs_domain_radar_types(enum nl80211_dfs_regions region)
+>   struct channel_detector {
+>   	struct list_head head;
+>   	u16 freq;
+> -	struct pri_detector *detectors[];
+> +	u8 num_detectors;
+> +	struct pri_detector *detectors[] __counted_by(num_detectors);
+>   };
+>   
+>   /* channel_detector_reset() - reset detector lines for a given channel */
+> @@ -171,20 +173,19 @@ static void channel_detector_reset(struct dfs_pattern_detector *dpd,
+>   	u32 i;
+>   	if (cd == NULL)
+>   		return;
+> -	for (i = 0; i < dpd->num_radar_types; i++)
+> +	for (i = 0; i < cd->num_detectors; i++)
+>   		cd->detectors[i]->reset(cd->detectors[i], dpd->last_pulse_ts);
+>   }
+>   
+>   /* channel_detector_exit() - destructor */
+> -static void channel_detector_exit(struct dfs_pattern_detector *dpd,
+> -				  struct channel_detector *cd)
+> +static void channel_detector_exit(struct channel_detector *cd)
+>   {
+>   	u32 i;
+>   	if (cd == NULL)
+>   		return;
+>   	list_del(&cd->head);
+>   
+> -	for (i = 0; i < dpd->num_radar_types; i++) {
+> +	for (i = 0; i < cd->num_detectors; i++) {
+>   		struct pri_detector *de = cd->detectors[i];
+>   		if (de != NULL)
+>   			de->exit(de);
+> @@ -203,10 +204,11 @@ channel_detector_create(struct dfs_pattern_detector *dpd, u16 freq)
+>   	if (cd == NULL)
+>   		goto fail;
+>   
+> +	cd->num_detectors = dpd->num_radar_types;
+>   	INIT_LIST_HEAD(&cd->head);
+>   	cd->freq = freq;
+>   
+> -	for (i = 0; i < dpd->num_radar_types; i++) {
+> +	for (i = 0; i < cd->num_detectors; i++) {
+>   		const struct radar_detector_specs *rs = &dpd->radar_spec[i];
+>   		struct pri_detector *de = pri_detector_init(rs);
+>   		if (de == NULL)
+> @@ -219,7 +221,7 @@ channel_detector_create(struct dfs_pattern_detector *dpd, u16 freq)
+>   fail:
+>   	ath_dbg(dpd->common, DFS,
+>   		"failed to allocate channel_detector for freq=%d\n", freq);
+> -	channel_detector_exit(dpd, cd);
+> +	channel_detector_exit(cd);
+>   	return NULL;
+>   }
+>   
+> @@ -260,7 +262,7 @@ static void dpd_exit(struct dfs_pattern_detector *dpd)
+>   {
+>   	struct channel_detector *cd, *cd0;
+>   	list_for_each_entry_safe(cd, cd0, &dpd->channel_detectors, head)
+> -		channel_detector_exit(dpd, cd);
+> +		channel_detector_exit(cd);
+>   	kfree(dpd);
+>   }
+>   
+> @@ -288,7 +290,7 @@ dpd_add_pulse(struct dfs_pattern_detector *dpd, struct pulse_event *event,
+>   	dpd->last_pulse_ts = event->ts;
+>   
+>   	/* do type individual pattern matching */
+> -	for (i = 0; i < dpd->num_radar_types; i++) {
+> +	for (i = 0; i < cd->num_detectors; i++) {
+>   		struct pri_detector *pd = cd->detectors[i];
+>   		struct pri_sequence *ps = pd->add_pulse(pd, event);
+>   		if (ps != NULL) {
+> @@ -329,7 +331,7 @@ static bool dpd_set_domain(struct dfs_pattern_detector *dpd,
+>   
+>   	/* delete all channel detectors for previous DFS domain */
+>   	list_for_each_entry_safe(cd, cd0, &dpd->channel_detectors, head)
+> -		channel_detector_exit(dpd, cd);
+> +		channel_detector_exit(cd);
+>   	dpd->radar_spec = rt->radar_types;
+>   	dpd->num_radar_types = rt->num_radar_types;
+>   
 
---=20
-Alejandro Colomar
-PGP fingerprint: A9348594CE31283A826FBDD8D57633D441E25BB5
-
---gun72uqatli64rgf
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQIzBAABCgAdFiEES7Jt9u9GbmlWADAi64mZXMKQwqkFAms2WCUACgkQ64mZXMKQ
-wqkxAhAAtz5/8BYgW5+uTWoGKDRB7mhwDWPAHt7q4j/tmBlEtbTbGPA6mS8GGYB5
-uwfOxMOdHztPmKCzcNVlOduLrUgQdEbuwx4N3yLXmiPBlUP9OwpBNCV5r5N/uwPY
-gAteAteodPCJddfqP5jzGIsNe3xvlnWUzptSRg87pwDzIjW+RqtL6Yh3Unk0cqJ9
-RYDIqPgo5uPzKd20tC4NRZ5nI/VmIVznY83pMTXskk0Fp9yZ7Q68M55nr//GZ10p
-EO0x49/SlreTdBS8nRAPjvA35+5PmL2uypV0uuAxJAKkH3l/oBIeDJMkmyo/pqNf
-IECOtiG5nKt8uUNlWpC6pKxzeDTbG2LaoIOgAiPri14a1xopRw+xHuk+232wwf4W
-rCuKs0utHlr9lRXCniIDE5We3AM8It5xpVz7+NPM+s8dsHuc/aywRD2HNf0oiI7q
-8ipoo04Ju9Qt05Z0TZpNwC95xkomHPytYz7Al26ba2X6MQoxycY8XOb2nUa72kcm
-9j+Nf+tUFvE91LreENCQBegsHUb4G4+2JEIg+MlUHwX9A44xRTKEdbjnuRge+KJZ
-YgLOnScqwcndO3RSIhHmJLlLAuhaNvq90pykmnTCDJMH8HYU/QDiTcZvXUTXh/Bo
-Hq1tk22LJ9vVJ0GhD7nULNmpmTIRF3QltHBCmXQKKz4zTUxdL7o=
-=fozs
------END PGP SIGNATURE-----
-
---gun72uqatli64rgf--
