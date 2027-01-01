@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1798827595;
-	b=pcHLc2dswAZg4cKmtfCIBSrnrlvWRR9g+K3evqTznM6o+XsP2Z0Z6xXApa7fkq71gmGV
-	 llcvzPdkbbJBjtfxZtVy06FivGr4KdzpAuuupuFICsU0ldg84TKu0OHdSLVcT3FyEPPNr
-	 bVSom74C4C1B+LGW0QOooIXVYGKERz4aycM0MIRIYrkLGP0FB+ECyfBczmxp2wM8Cep6X
-	 437t2f8QsHHxS4aRANY67C0cgKxMliK8NFW5mLNxu14rgy3960H95dQdLtU6FOCggJnam
-	 KJZeqPBwY1fekhiUpOSXU2Lat1vbhte2C/clPSKuyQHhnReffG8XjwuX8nW+0kUDf4g==
+	b=4ihYm8jBeMDu1IsUM7BeIgD4QQP9tr70GnbtvAdl0i75gtJo9sfcD4rSI8yx8sTjR4Oz
+	 ublCB2rTKsYoixObMG1dV9Lvc4XCGYaMgO1AAi3c2dnk2vTrskyjwG+qsaPHPJvqDOP9w
+	 zjB0v0Zi9/uXQ0kD1+1l4FCJ65GiGn+fz4+lElC0EvWCpw1tXr/JYC9GmCKCpwqcOVjLW
+	 /fBOdtR9Zyc6FEFtGrgRltqYtKsgbKClLHfO8XwjGm0QRvRMOaAxuO182T5aAUCwiMZ2P
+	 adQyR9msBNLrYMX+mPx/XJkxti7bXHz01dHn15msZBJEXkKGYPX7LEX4dxxMC+sYguA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1798827595;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=9dNGnGSsMwdk4GyJnAZgmkj/MD8eSLJqOMxAihQEPaw=;
-	b=DQ4h9WvT1e/h+3JW9yhyuuXoeMxO3crMPuXYK8oifevOpG5qDYaSdyspD1dOhI+9nuHE
-	 beJ+gjD+KPe6LuqHoX8UNdqmLzi2Na3NxNOSvgG9qNb+xtyHSwRGhmrtfPHwGHfuoYEIP
-	 rBzW41197fK7JZKqw5PLwc2W9ij1g8dupB2pKFdyqRWkcJ5dtlWVD5EV21reh/NB3qRrS
-	 nBwV4ZjOablm/tnT23EZ4PlKted+tghA6kVOuJ/UNxB/ewqIDx62pm47o3x5G0rL34HRw
-	 AbnZTk+wDU+wjD7X0k0+yqvbVnwNgW9ckLkNJxSKLYJvleNEPXxn0Kg7nA3+tfWjOUQ==
+	bh=ZafXjoKkmPfTzXllpB71MHH5PDsZr3MOqXuAy9Fn7Y8=;
+	b=sOtI0JHJuA+BF0UZOxmOau0BIi2BFzRFKJbe8FZrT3rGAPqsaFJlMp9nBrILY7kwR3Gl
+	 F0OniQlPDxfzkg+ZcotePy5WIxtlT77rw5x0xJu4thMhadIFqxeHn+OUdjJ9lN9mpuC/G
+	 MeTByc521VQJULJIhReArpRWoYmaLJrXAdQtLrCIhzFivJ03YjDtDDKSNBG8AuVMfj9WB
+	 7iWMc/p0kXMLk7eq+7pCLKI1wOhtx/Od6269K1OSbMi86r30TjkT4N2bJHx7NbIOv8UNg
+	 qmThXmsI7/j3z0YsKjnBSQO4fwdB5rcWpYLahjEmOAYexXPIpVs6wbbZXjlu6ZNq0oA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OKLwRgpX;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="gP8lh/pg";
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 040BB60A261B;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F0FB606A6B8;
 	Fri,  1 Jan 2027 18:19:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OKLwRgpX
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gP8lh/pg
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798827594;
-	b=pPhSgge+gtl/Q2bATZCLoEHZM+vtEXk9flx6He7hqNr7ore3s6gOaQcA3JnKw/rWHpL/
-	 an9xXMHG4Qqt0U1kuoDu5XrXIynrSCCG1dv3nAWPaEODWSKzMQ18Q9guonJh6o0ZqrOP4
-	 W5kv6FkMwLPaC9lIcU3IwcmOYWtWQnKACNPNn7U/qGHHqj7NE4hSNKwh34ZYlqZhy80wG
-	 al6Z0nx8Q3zwYdV/A6rcYEb9afr7qu4AxX2T4L8aLBHSevtNoc3cIrG+O52r19j0mzQOE
-	 6J6gW3MxBdVu8leBle7rtQHvpOtsBnjQf7LvjkLBNw5fI2WbeAieDSuYSgdZbeTd5zQ==
+	t=1798827595;
+	b=Oi0OL5GmuxNglpaXnqY3qAhex7BgeSzQRyk9YzQqkSDjjPfUCvQgXKKCxulAaMceQxrf
+	 8o4BArSu0hCgpAQRzW7WaIFFiHJNXZWRxdrbdY66bQD5B1w3cABzuhw6LOB6qwKc0MCXO
+	 uDx187aF8vS2WW0UzN0c/y7WJ5JdAjtXl4ykV34L0xt5GBRO96nyUA39dAmdF2jahyASq
+	 cf9TmymumsC59SaJ5tYxoQb0uTNBbgmkBsn+VGoRNgsVPG+BdrOZEwCkOr5nrlT8N1jFa
+	 PxEM1CCkdyrg/9IrKm3uQMJ890DjWLBWJSh9vcrZ8fphXoaibfUq+9mSlvkWbdpFG3w==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798827594;
+	c=relaxed/relaxed; t=1798827595;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=9dNGnGSsMwdk4GyJnAZgmkj/MD8eSLJqOMxAihQEPaw=;
-	b=HFnPdnERY1pbYT4ZS/HdAf/zw9d/+5wa8SHAmi9aBkQWOUVR6+S76ktCjPVS/MQtRmZ1
-	 Iw62HkgzugdMXjxDEt05IzXIz1df8D8zUUTMt4K3Lj8aP++Gp18kW8siEroKNniolHnx4
-	 eNQc2ehdnBfpY520EjlSE9aSYkcSlKxmZ9Tv6ECI3dyzSz+5ZJcox3WyP4jqwtcZvxD6j
-	 Tp5C/j2wpN+GrqLdn/GABNlVN6DmaO6YCYfY0tuHNbhGXfI/b5A3hYS4gPFcUZugFCiDI
-	 lQOgaGkFulCaNeJoF/VxS0fSU4cKivOWgXiQCth6He+i+5bcKkw2ah3SMsO/Yf2y5iQ==
+	bh=ZafXjoKkmPfTzXllpB71MHH5PDsZr3MOqXuAy9Fn7Y8=;
+	b=O2eHa+KbvJL71bYY2AehGeF7eSfPCMmLqYGzZVlLxnteg4Nkb09aU1/knvLURjZNbGCh
+	 574D8SAmsfrgpK+UpxYDkZkGYrtgd4iX7UU0EXHx+VrdO+uDPRBeVgmGPxJycsm66EgYZ
+	 N211U480Za2OnxVAhFRmiUROgQICrgRIJmOOAyg6vbhqtsWvOl1MfDU0RQYenmI8ZKC4r
+	 Hts6BCMEHOiP9xH6bLi16oVM31n//gJPvyNWLWxl4hN2y/tmnmst/pkIzDTieh5hwTlFo
+	 MC71K6TCEloDzmR92355VWo3M/szNwSGahYB1JfZiSoYQocgWzZSKLkAaSpxC77YYHg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 45B501F000EC;
+	by smtp.kernel.org (Postfix) with ESMTPS id 8B4E01F000D0;
 	Fri,  1 Jan 2027 18:19:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798827594;
-	bh=9dNGnGSsMwdk4GyJnAZgmkj/MD8eSLJqOMxAihQEPaw=;
+	s=k20260515; t=1798827595;
+	bh=ZafXjoKkmPfTzXllpB71MHH5PDsZr3MOqXuAy9Fn7Y8=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=OKLwRgpXXJdoMqqBA2uW7iSvvSBBlubbNfmxdCVw7P+XKXchSwngkY/4Foszmyglj
-	 OTHmoH79D1BRNL+NeZ9SJja2GkNDN1QynzxsCfGGUzE6ZkHbM3cyeW0Q96doNO5dx1
-	 NHogAbtr9mnJilPyPwQ9mhs/Dnju97bojPLoQv0JyLuMK+gU9Oc6O+tI63QZZjfO33
-	 ICg+xtGMsmd+U87n/rMni2tb6LCg6WaWekva7Sas9NkDv+9wRnvCs981GukiqKPSTL
-	 tUwSi0uDvoLMT57R0NUoCQhTzERIy5pLjk2vauq9ASYYbF2Yrcik46Q7k4ZaZD7NoC
-	 oGQ9J4C+LdaNA==
+	b=gP8lh/pg++PIWucqebub5Ib4kyUiieovLo/kzGSyrYRe0mD/DQnQLBAEr5xQSWzhA
+	 FcmpxEqOP2hOZO/kJn22JqV3cqYJpc5t/XZVLfy4EQ+6j9lRPGGB0lAhPB5WnIrA9Q
+	 66QaYOLTroNVGMQLi4IsnEUjBzz1LzHcU8O5LrlQSPFUfqzTci0Qj7o/Vsghk29oBN
+	 FwqWCDemfi5a698BDt0yImU/Zr3hFHPNfDgWwrhK5bViRbU7Zl46GOnKU1NCdpbC+y
+	 Sf6kOeobSw2KyVnYAhKy62XRftKDv5qgZ6GfCu8lXMKk+iMLJYS9lnou51HMHUUBEV
+	 f7sCv+mENhNBg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id CF07A55138;
-	Fri,  1 Jan 2027 18:19:53 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 1FF835513B;
+	Fri,  1 Jan 2027 18:19:54 +0000 (UTC)
 From: Alex Ainscow via B4 Relay <devnull+aainscow.uk.ibm.com@kernel.org>
-Date: Fri, 01 Jan 2027 18:19:37 +0000
-Subject: [PATCH v4 10/30] libceph: treat enabling EC optimizations on a
- pool as a new interval
+Date: Fri, 01 Jan 2027 18:19:38 +0000
+Subject: [PATCH v4 11/30] libceph: decode the migration watermark of a
+ redirect reply
 X-Mailing-List: linux-hardening@vger.kernel.org
 List-Id: <linux-hardening.vger.kernel.org>
 List-Post: <mailto:linux-hardening@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:linux-hardening+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20270101-libceph-ec-direct-reads-pool-migration-v4-10-21712ffd582b@uk.ibm.com>
+Message-Id: <20270101-libceph-ec-direct-reads-pool-migration-v4-11-21712ffd582b@uk.ibm.com>
 References: <20270101-libceph-ec-direct-reads-pool-migration-v4-0-21712ffd582b@uk.ibm.com>
 In-Reply-To: <20270101-libceph-ec-direct-reads-pool-migration-v4-0-21712ffd582b@uk.ibm.com>
 To: Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>, 
@@ -96,11 +96,11 @@ Cc: Jeff Layton <jlayton@kernel.org>, Kees Cook <kees@kernel.org>,
  linux-kernel@vger.kernel.org, linux-hardening@vger.kernel.org, 
  Alex Ainscow <aainscow@uk.ibm.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798827587; l=4664;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798827587; l=2839;
  i=aainscow@uk.ibm.com; s=20261119; h=from:subject:message-id;
- bh=n7s0htHzBlxHFOvc1oIoB2MtNFIBFbTZM6CoCkmT3oU=;
- b=Pggemz3ISK31WBF6LX3hKU8Db+ICric8mxEgwEDacGhXWw5BaoqAOpvGXB8PpuprIXoQodJfs
- LLLdG6JlsLMDGOYWJPZgUkhHmJT7s49/6p4mo2UCKXAVzg1ELaZZdcr
+ bh=y6AgC0QMk9hTlujx5ImJTpPnYVxEWthyR6Qpy0tdmPQ=;
+ b=fqFaGvSb9qycB+aeGCKzG/DD7uXi4yKAN9imnQTi4iivRoBIglp7nH30+f8g8vm7jj5vPZ04+
+ xGdzS85fBb0ATZxibHMuyzcpDeqLI2BOx3/gxBv9/d4EeSfrzxuOCmk
 X-Developer-Key: i=aainscow@uk.ibm.com; a=ed25519;
  pk=VlrkYHn/ahAgYEx7wjI3JQeBO/6/uCw4k8oYcEnn6dE=
 X-Endpoint-Received: by B4 Relay for aainscow@uk.ibm.com/20261119 with
@@ -111,9 +111,11 @@ Content-Transfer-Encoding: 7bit
 
 From: Alex Ainscow <aainscow@uk.ibm.com>
 
-OSDs start a new interval for the PGs of a pool when EC optimizations
-are enabled on it, see PastIntervals::is_new_interval() in ceph.git.
-Resend requests then, as for the other new interval conditions.
+The source of a pool migration redirects an op on an object that has
+already migrated to the target pool, and passes along the PG's
+migration watermark in request_redirect_t v2: the current one, or with
+ceph PR 72783 the one without any advance whose delete has not committed
+yet.  Decode it for the next patch.
 
 Written with the help of Claude Code, an AI coding assistant.
 
@@ -121,103 +123,87 @@ Reviewed-by: Xiubo Li <xiubo.li@clyso.com>
 Tested-by: Xiubo Li <xiubo.li@clyso.com>
 Signed-off-by: Alex Ainscow <aainscow@uk.ibm.com>
 ---
- include/linux/ceph/osd_client.h | 1 +
- include/linux/ceph/osdmap.h     | 2 ++
- net/ceph/osd_client.c           | 6 ++++++
- net/ceph/osdmap.c               | 3 +++
- 4 files changed, 12 insertions(+)
+ include/linux/ceph/osd_client.h |  2 ++
+ net/ceph/osd_client.c           | 25 +++++++++++++++++++++++++
+ 2 files changed, 27 insertions(+)
 
 diff --git a/include/linux/ceph/osd_client.h b/include/linux/ceph/osd_client.h
-index 6c09c6efac77..f70989c6886d 100644
+index f70989c6886d..491d0e4e0d4e 100644
 --- a/include/linux/ceph/osd_client.h
 +++ b/include/linux/ceph/osd_client.h
-@@ -222,6 +222,7 @@ struct ceph_osd_request_target {
- 	int min_size;
- 	bool sort_bitwise;
- 	bool recovery_deletes;
-+	bool ec_optimizations;
- 	struct ceph_peering_crush peering_crush;
+@@ -19,6 +19,7 @@
  
- 	unsigned int flags;                /* CEPH_OSD_FLAG_* */
-diff --git a/include/linux/ceph/osdmap.h b/include/linux/ceph/osdmap.h
-index 20061559b1f0..78800994a383 100644
---- a/include/linux/ceph/osdmap.h
-+++ b/include/linux/ceph/osdmap.h
-@@ -323,6 +323,8 @@ bool ceph_is_new_interval(const struct ceph_osds *old_acting,
- 			  bool new_sort_bitwise,
- 			  bool old_recovery_deletes,
- 			  bool new_recovery_deletes,
-+			  bool old_ec_optimizations,
-+			  bool new_ec_optimizations,
- 			  const struct ceph_peering_crush *old_peering_crush,
- 			  const struct ceph_peering_crush *new_peering_crush,
- 			  const struct ceph_pg *pgid);
+ struct ceph_msg;
+ struct ceph_snap_context;
++struct ceph_hobject_id;
+ struct ceph_osd_request;
+ struct ceph_osd_client;
+ 
+@@ -288,6 +289,7 @@ struct ceph_osd_request {
+ 
+ struct ceph_request_redirect {
+ 	struct ceph_object_locator oloc;
++	struct ceph_hobject_id *migration_wm;
+ };
+ 
+ /*
 diff --git a/net/ceph/osd_client.c b/net/ceph/osd_client.c
-index 163f52242f69..accc30ef84ae 100644
+index accc30ef84ae..c5042365fa6d 100644
 --- a/net/ceph/osd_client.c
 +++ b/net/ceph/osd_client.c
-@@ -454,6 +454,7 @@ static void target_copy(struct ceph_osd_request_target *dest,
- 	dest->min_size = src->min_size;
- 	dest->sort_bitwise = src->sort_bitwise;
- 	dest->recovery_deletes = src->recovery_deletes;
-+	dest->ec_optimizations = src->ec_optimizations;
- 	dest->peering_crush = src->peering_crush; /* struct */
+@@ -3836,6 +3836,28 @@ static int ceph_redirect_decode(void **p, void *end,
+ 		goto e_inval;
+ 	}
  
- 	dest->flags = src->flags;
-@@ -1667,6 +1668,7 @@ static enum calc_target_result calc_target(struct ceph_osd_client *osdc,
- 	bool sort_bitwise = ceph_osdmap_flag(osdc, CEPH_OSDMAP_SORTBITWISE);
- 	bool recovery_deletes = ceph_osdmap_flag(osdc,
- 						 CEPH_OSDMAP_RECOVERY_DELETES);
-+	bool ec_optimizations;
- 	enum calc_target_result ct_res;
++	if (struct_v >= 2) {
++		u8 present;
++
++		/* legacy osd_instructions */
++		ceph_decode_32_safe(p, struct_end, len, e_inval);
++		ceph_decode_skip_n(p, struct_end, len, e_inval);
++
++		ceph_decode_8_safe(p, struct_end, present, e_inval);
++		if (present) {
++			redir->migration_wm =
++			    kzalloc_obj(*redir->migration_wm, GFP_NOIO);
++			if (!redir->migration_wm) {
++				ret = -ENOMEM;
++				goto out;
++			}
++
++			ret = decode_hoid(p, struct_end, redir->migration_wm);
++			if (ret)
++				goto out;
++		}
++	}
++
+ 	/* skip the rest */
+ 	*p = struct_end;
+ out:
+@@ -3952,6 +3974,7 @@ static void handle_reply(struct ceph_osd *osd, struct ceph_msg *msg)
  
- 	t->epoch = osdc->osdmap->epoch;
-@@ -1713,6 +1715,7 @@ static enum calc_target_result calc_target(struct ceph_osd_client *osdc,
- 	__ceph_object_locator_to_pg(pi, &t->target_oid, &t->target_oloc, &pgid);
- 	last_pgid.pool = pgid.pool;
- 	last_pgid.seed = ceph_stable_mod(pgid.seed, t->pg_num, t->pg_num_mask);
-+	ec_optimizations = pi->flags & CEPH_POOL_FLAG_EC_OPTIMIZATIONS;
+ 	dout("%s msg %p tid %llu\n", __func__, msg, tid);
  
- 	ceph_pg_to_up_acting_osds(osdc->osdmap, pi, &pgid, &up, &acting);
- 	/* an OSD drops a read that it got as a replica in an earlier interval */
-@@ -1731,6 +1734,8 @@ static enum calc_target_result calc_target(struct ceph_osd_client *osdc,
- 				 sort_bitwise,
- 				 t->recovery_deletes,
- 				 recovery_deletes,
-+				 t->ec_optimizations,
-+				 ec_optimizations,
- 				 &t->peering_crush,
- 				 &pi->peering_crush,
- 				 &last_pgid))
-@@ -1766,6 +1771,7 @@ static enum calc_target_result calc_target(struct ceph_osd_client *osdc,
- 		t->pg_num_mask = pi->pg_num_mask;
- 		t->sort_bitwise = sort_bitwise;
- 		t->recovery_deletes = recovery_deletes;
-+		t->ec_optimizations = ec_optimizations;
- 		t->peering_crush = pi->peering_crush; /* struct */
++	m.redirect.migration_wm = NULL;
+ 	down_read(&osdc->lock);
+ 	if (!osd_registered(osd)) {
+ 		dout("%s osd%d unknown\n", __func__, osd->o_osd);
+@@ -4062,6 +4085,7 @@ static void handle_reply(struct ceph_osd *osd, struct ceph_msg *msg)
+ 	up_read(&osdc->lock);
  
- 		if ((t->flags & (CEPH_OSD_FLAG_BALANCE_READS |
-diff --git a/net/ceph/osdmap.c b/net/ceph/osdmap.c
-index 05fb221f7144..05c633a6fbb7 100644
---- a/net/ceph/osdmap.c
-+++ b/net/ceph/osdmap.c
-@@ -2651,6 +2651,8 @@ bool ceph_is_new_interval(const struct ceph_osds *old_acting,
- 			  bool new_sort_bitwise,
- 			  bool old_recovery_deletes,
- 			  bool new_recovery_deletes,
-+			  bool old_ec_optimizations,
-+			  bool new_ec_optimizations,
- 			  const struct ceph_peering_crush *old_peering_crush,
- 			  const struct ceph_peering_crush *new_peering_crush,
- 			  const struct ceph_pg *pgid)
-@@ -2664,6 +2666,7 @@ bool ceph_is_new_interval(const struct ceph_osds *old_acting,
- 	       ceph_pg_is_merge_target(pgid, old_pg_num, new_pg_num) ||
- 	       old_sort_bitwise != new_sort_bitwise ||
- 	       old_recovery_deletes != new_recovery_deletes ||
-+	       old_ec_optimizations != new_ec_optimizations ||
- 	       memcmp(old_peering_crush, new_peering_crush,
- 		      sizeof(*old_peering_crush));
+ 	__complete_request(req);
++	free_hoid(m.redirect.migration_wm);
+ 	return;
+ 
+ fail_request:
+@@ -4070,6 +4094,7 @@ static void handle_reply(struct ceph_osd *osd, struct ceph_msg *msg)
+ 	mutex_unlock(&osd->lock);
+ out_unlock_osdc:
+ 	up_read(&osdc->lock);
++	free_hoid(m.redirect.migration_wm);
  }
+ 
+ static void set_pool_was_full(struct ceph_osd_client *osdc)
 
 -- 
 Git-155)
