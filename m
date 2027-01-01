@@ -1,85 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798827808;
-	b=d1aatDN6LgAuhUNG7IMRKcEtUccu3ZgQ4JDJOpH1iUKt2JVPxX8i1epui2GYmb6dfLRz
-	 WEcIj14NcHh1Yzw+QEKFp6M/3Rdfp3Xgf+WI5qOHRlFdnIgHcwUCTxfV2gWL9pYJHOXES
-	 2T3Kze0yVnq6BdlODXoafyvej+J4n8vwUB5tOODXdqnQXRQbvUSsIfg4Y0c8o4V9YtE0r
-	 SVXiAhzd9WN3gIeG7WAOf5eBe2KjZ1X2kGsvbj8GU/y1MoH/hsFp+W9bbPFXtINFm7b+d
-	 ZWoP7k23oecp5qvrLyppcNoHTQlCd42q66jyvl1HUFn4V13QWUVdhPALN6TwQY9ubvQ==
+	t=1798827809;
+	b=syHQe5jrGXeNaxR4SSM4KgxAn6akJezXOmiErB8fwLA6d2TQxy9qlJ2GiDbfqnZoSX00
+	 GX0t5LMMk4bLqJWEJSEArA0GXWd9o7n8AIjI83IkBAy/tX3YtTlzroJHkX1V6pxj1w1OA
+	 rx4v1Mv4IbStN4G3tXHnuidWkCcwZPwZB1HR0BLKe1BggUmsn3eFRQjJaMw0gqMILrs9E
+	 jwrLByWpRFoqEav5IhNpXo6qtXFLya0qkL4LSTzj9/z0RcbcFYYWu6igMhj8uB01J7yqf
+	 yQ9nBxf0GUL08JT7wy1Wz9Pizv0OBWCif1gMTUd0YlswBtoS1z5ZZ9aKHxQmvGV+AdQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798827808;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798827809;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=wPoISI5E6UapQd7WaXydBRVQ5dNvRtnVP7BscjA1iO8=;
-	b=Nd78dLc7/ngQWYLRdrbz8MIxQ+crawOHALb0Q9mtDm4eSDCcjoVYo/g9Rp8W+opxwUrF
-	 s7vtqVFqR/+6UbY/mKtRPvDek9GEXcJPAfxoRdlJEFSlHNfzBeAB7qF+A4J6UngLn5Ens
-	 9bXaJ7JAn9xkkxxWE2QLKInggw2IfBGVCe+i0koMguY07OojJQdEbuW5ZusCT5bb/CZ3C
-	 DQnt4ExE/H7jPfycKj4KIbtlAxNBRJvecyqM4SfVRNhBIG2rS8Tvsx3OhLBKgeq4E1Fed
-	 CLiiEEQrhNAhW7oMWLfz0Q+jhNWNM+fAYOnis8nk4vfeHXGKE89UMW2UWkjxe9iqXlQ==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=PuS+QyW2NE+4GektX0lIRUAgEjwQAdHVEv/w7jBv1IY=;
+	b=bWQo45+ISVS73Rng3wPET/83is0LYd7EuQlxRKEUrgGG+Dq2N14I1EJS5+Wip+PUQxvx
+	 GSNUr4dFomeLHLQq7fYetk46+1dwH7t7tz0OF6dEWXxBmTChxz4fuXwfFaHWdEs9XlIe4
+	 3DDM3QcbY4YdQau5uoW1DkO1RgzwYgqnvGeJO625LSUfWhpaC4p+Xu60FK2pAiIQ7ct0F
+	 tamuvJsB7AOLtxWPux40/Mgu20yEq8IuID8y2mfsbE3Zmp6ltqBOqqEK1ph08CV78qeig
+	 CgtN9P080JZzHCLOGmQiMdYJe0CAHTLqj6afI5NDA3+ujux64jzTCtyzU5B/ELjxr2A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qXTkMOTN;
-	arc=none smtp.remote-ip=74.125.82.179
-Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com [74.125.82.179])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jXHceUnW;
+	arc=none smtp.remote-ip=74.125.82.176
+Received: from mail-dy1-f176.google.com (mail-dy1-f176.google.com [74.125.82.176])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B92B5606A683
-	for <linux-hardening@vger.kernel.org>; Fri,  1 Jan 2027 18:23:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B92B5606A683
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA059606A68E
+	for <linux-hardening@vger.kernel.org>; Fri,  1 Jan 2027 18:23:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA059606A68E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qXTkMOTN
-Received: by mail-dy1-f179.google.com with SMTP id 5a478bee46e88-38adbe81e8dso10522496eec.1
-        for <linux-hardening@vger.kernel.org>; Fri, 01 Jan 2027 10:23:27 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jXHceUnW
+Received: by mail-dy1-f176.google.com with SMTP id 5a478bee46e88-38af265f23cso19792665eec.1
+        for <linux-hardening@vger.kernel.org>; Fri, 01 Jan 2027 10:23:28 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798827807; x=1799432607; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=wPoISI5E6UapQd7WaXydBRVQ5dNvRtnVP7BscjA1iO8=;
-        b=qXTkMOTNyUudb6pU66AnNGGyGEFhoRsJnvhBCdB5Ebiob/tJ29p/qv6z4GwvoxjVUj
-         UWs7AELLyWbt/LQQDd5gzp5kFB0uPNogbG+jFvwPcNMneqhIgJkzBaJrhccuR0tuYPDF
-         6L89XX4l5DpsMqyoY2A1A0BC63pZ6uVOFXxT9lOe0uYK10tYu5QIhojtcYaqDYMg0wcj
-         tdsGA99I+Hdh4p2FzJcntdJ7i2asg6wkfbEY7Xmx6uQybo3zQPNI+qRrBUyvHmaY2XjW
-         D0qIAVqxwJfKuwaAAEdAVhkX4SIxzheR+SZQHAR7LlO2jOL/1kXgj+A7sIuJCFacLIS4
-         +L/Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798827807; x=1799432607;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1798827808; x=1799432608; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=wPoISI5E6UapQd7WaXydBRVQ5dNvRtnVP7BscjA1iO8=;
-        b=juVLZSlUnCtS94yJuYYbY1Pp8GK1V3E/j/2xwkvAZ60U4K7zgU8AeBpr0uIh4hNmXk
-         iD3HCF1uBM2eGcYvdCkb09AeyFMZ3nIGooEc9hagFXjDujbqWi+Ov5+vaHQqqdhJGvL3
-         uAhVHQcNfjIHx77Cjh5qsXP+i4J/6DQtQ/t7l9IanWV2JC49RDZILEecnjMQ1fv83ek6
-         uMty35ptSJQA4xkxfdg49OJ/D5uVdsIJ95ReZLzQqkyC0ztSb26rPXW5JHvCBpi4LBLP
-         uvhdjpeXrkMQ+1jUatKgAdLHDxbxxUU5MMTUX0WYnvASP4f6j4ULlF2XyKTFFcsoCvya
-         UX2Q==
-X-Forwarded-Encrypted: i=1; AL+hErG5lZ1+yDTC0CKeH9oHPjEKdDut4xGQ0ayyC/PYYapcphYKgWIGkBcY35PQ5bNFNeirjgwErPAb/tABrLP5R9U=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFLXhVQ26E8p6N7dPHT3XsO4+sRjmAdwqkV+js36vVv1HMFmty/
-	o8YGwrSGry+/9UAvB/kbZjRKTCFMNQWUMl+N70g9qr1OqmfcmIY1y5ebmNksvEbv/Q4=
-X-Gm-Gg: AZFdTZeGSTvoCbS+/ipJhnWO/NllfD8jdvsP1cUgVcaj2Uh+qeTptDkGbBG8/0Zsk8T
-	Ga2Kmls7KN21cbnYIDyNr/n2qZi7/L2NuJmyDnURomVyXYAu4XAImRqUcFjyb0xL5Nz5S1Msspq
-	u7PNA7ZS555rqB13y+BSm4rPYFCYcdZskvP+emc7s3nR5FEhoOtmRhIn0zLr5OyDnnsLlxk7I16
-	zulRq+0OfnZG0y3M6mxm1CucNntikWBI2kR95n/eZw2arF6ZmkM/U8s2LkPiZujZxAv1Ajrvksi
-	PQVV6SnW2g/nY4h9beEXl12KYpHc8jds1snO2P6HssHcofwDTZg124u6toVC6SJT/VavhroWwsc
-	w2MzmDlPeVDKlIVofpPhs5thkSTTNDF/nIG6IiSzRbEpfhBXCMziNHGQT3Duw3BfGTxZQ04Tchk
-	qEMVgte2nXoOYzLId2/7dpAK1RgH5ShiIA89cM/6F8OtFR6/GJsAxw6Ftur5kbLy6Z+IPh7mwoI
-	oeyKCelNTMYMHv/9VKe5Vg6Zy/QMkEbmc5ltlnMlpBR5/GBMmpleq+o5Kd1VYcBFJybcjhJayXq
-	u0B0XhjAmo5Ef2cOCWKXWnRfeY832sZfNUp886CEOGryRvJvj/gR96OzgzIeQedTEkkfe0afX09
-	TdCtaSrsDcJCNoT6VX6blJjAGBkyfVHeGRRCaELzwVwdBiFGu+ziYzipSWwEMPvf4TPDlqhMKW3
-	E13i8mZXs8Z7FAaHbDHxYXKOcnhnSgBPE9XxC9zHmz0m65rG2Lw8Ks6vHhw/icdKNN+9uF2Dnzt
-	ugvljzNiqmO5yLuarw9mQ==
-X-Received: by 2002:a05:7300:3210:b0:386:1e2e:ce0a with SMTP id 5a478bee46e88-38b2787ba02mr48973157eec.27.1798827806686;
-        Fri, 01 Jan 2027 10:23:26 -0800 (PST)
+        bh=PuS+QyW2NE+4GektX0lIRUAgEjwQAdHVEv/w7jBv1IY=;
+        b=jXHceUnWg6DaiRQ+k5GmcEr4grnyowl104AbzwVSXMosSsZVtqwNYJCcywtWMnPX45
+         gFezLa73Mz9TwXl2Es78xsMNq5sViQMtvktHZW6ieatjDue8geXm5x2+l7TnBTo9WRr4
+         jmrZ2wS1EauNj1A+xdFVDqGyWu8I5wEo2FIXJFA/r3G7/yGRZN7f1OUscbruLxZ5Mqqs
+         zbv3MFY/mILrDZJGhdInV+3XOJeRFjXErhuPbZCuqHRAaKym2hZpK9igk9+3DWrLhCHU
+         y1yEi2hfFNFKRJ6U5OMZOXDwbKdZilWMN4Lr8GQJMjqVn6xwlVIMBWYIyVO+ptboepmm
+         oUvA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798827808; x=1799432608;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=PuS+QyW2NE+4GektX0lIRUAgEjwQAdHVEv/w7jBv1IY=;
+        b=IVPQhRtm6NWTm8WeW8Zdw04mEp5f1Ni0jROuui/YAPPAX3d+k6+APRoQQ2PmBy082q
+         79iDFdGjJyn4bVqN0R79zbkrtlHzlikg4lSwJsAIEKPYrPYThziTQ0wmU3B2GjRzOn/I
+         E+T/6BvBN0NyO4kdkwebGL2sO0leGvmaerWEM2OLcetwJAjvG+hFTPC/ggZmTigq/o7i
+         eLlaE8zmsU8/goPD1UnAEU8ZQB8Rbweb6RQ4QclOd3jiqNTIxFb5oiY2PusB25Xdr3bD
+         wF6g7dDkO9icHrLy2D8Otkl2mbxCL0ochewNK+7BKh6AgBVetbR6QtfE3G+f4aDfaGIQ
+         ezjQ==
+X-Forwarded-Encrypted: i=1; AL+hErHVbtAC63OB17CtpUtIFd+QuCYIXQ80SWAzTOBcYLMQAwXt3Rr+sVlB3zEJJJ8PXgIPjlvx0TsOwqwnysWOrEE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEoOMNbbg5DQHTzkByPJzy4DDOXf41NVdvLPV0OZP4VUZNMwTSn
+	N+Smxaq7CNS2M7AH0G/NLwAzSrbTHryf/Mjtp3Zka7Aj8zWBCVwzFQ64
+X-Gm-Gg: AZFdTZepdKXxjFd0A6q/4KFtq7YJK/5lAd+kZwP1fBU+NU4OXhEnjzfuCt6Nip0XiUD
+	4U6b3+mHa/kI4yjW83gy/VAbD7aEOFg7vu5h529X1IbpDPVTRRZiHGKhMCL3A6ALHAkb1fEGIso
+	3gufb5xOiUfuSTP0rabxt9UcxLBDfPgIyQZYqIB2BZ9Xy0ZSYjwJK4HpPvjpcOn1bqJG4sT3v1W
+	Xjz1LszSJHvZd5pELwro967QnmwKy/gARpnemlHP0y0gVUZjPr6kts1X4enZGuc5ulFDHRhNgvt
+	AY0Nx0z3ZWdX0P5M9OeIjeBBdsYk5pPY+gWDw3FqGBLbn4mnmtGr/fPq4uOVTwQjcwZMgrPt3az
+	+gWswAXVdnS0duWiJuWsKpKaergxNbJF8U+vbHoU6AN/LDno5W0+HzDV9/yqyWAXBtQV8aRxudA
+	TNItM29Z0B71FxdmNaeVeL+MAt8OhBnWH/wDYx773e5aMyqyTn5sOfzL2UtkZIVGq6fhQTncYnw
+	VUvaLj+qT5yr/vfhPxcIVrAKAQR4VBqWEHnjkVgGukmKR9fJDBbRlUdPDvnZmH9tc1yJgCiJFe1
+	DUwfWeSkEBJqXWRkpeUIVChr8jlBmNw8MLmaVCugaR6gGI5hNp8UIebI+eh/nAoaf4t55kXbuLv
+	EI8uhcdNshWA/lGTetdaVxxHZH/mrMqaS+DCxebDA8x/P3xM0GjVtnhV0PVHzIWGpBak4+alJwV
+	N4iXeWe98z42k832lPTRkM3dxdn9XJ83ssVFQ8xfFFkrQv+JgaKbSNz1GZI9YfnPDPp4yuXJgaq
+	R6VGgbl2bGlzSt9deEHsQ==
+X-Received: by 2002:a05:7300:6d08:b0:38d:13b:21d1 with SMTP id 5a478bee46e88-38d013b2501mr46750105eec.17.1798827807658;
+        Fri, 01 Jan 2027 10:23:27 -0800 (PST)
 Received: from JB-DELL ([70.9.97.251])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d243a58afsm81895974eec.27.2027.01.01.10.23.25
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d243a58afsm81895974eec.27.2027.01.01.10.23.26
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 01 Jan 2027 10:23:26 -0800 (PST)
+        Fri, 01 Jan 2027 10:23:27 -0800 (PST)
 From: Ievgen Bondarenko <sactransport2000@gmail.com>
 To: Kees Cook <kees@kernel.org>,
 	Marco Elver <elver@google.com>,
@@ -94,10 +95,12 @@ Cc: Will Deacon <will@kernel.org>,
 	linux-hardening@vger.kernel.org,
 	rcu@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH 0/3] list: Extend CONFIG_LIST_HARDENED to hlists
-Date: Fri,  1 Jan 2027 10:22:42 -0800
-Message-ID: <20270101182245.1976-1-sactransport2000@gmail.com>
+Subject: [PATCH 1/3] list: Check hlists with CONFIG_LIST_HARDENED
+Date: Fri,  1 Jan 2027 10:22:43 -0800
+Message-ID: <20270101182245.1976-2-sactransport2000@gmail.com>
 X-Mailer: git-send-email 2.51.2.windows.1
+In-Reply-To: <20270101182245.1976-1-sactransport2000@gmail.com>
+References: <20270101182245.1976-1-sactransport2000@gmail.com>
 X-Mailing-List: linux-hardening@vger.kernel.org
 List-Id: <linux-hardening.vger.kernel.org>
 List-Post: <mailto:linux-hardening@vger.kernel.org>
@@ -111,78 +114,278 @@ Content-Transfer-Encoding: 8bit
 
 From: Ievgen Bondarenko <hi@ibondarenko.com>
 
-CONFIG_LIST_HARDENED catches corrupted neighbours in list_add() and
-list_del(). But hlist_add_*() and hlist_del() have no checks, although a
-deletion from a corrupted hlist is an arbitrary write, too: it writes
-n->next to *n->pprev. This series adds the checks for hlist and
-hlist_nulls, and two LKDTM tests.
+CONFIG_LIST_HARDENED checks the neighbours of an entry before list_add()
+and list_del() write to them. But hlists are not covered, although most
+hash tables, the timer wheel and the lists of tasks in struct pid use them.
 
-Without patch 1, but with CONFIG_LIST_HARDENED=y, the new tests say:
+hlist_del() writes n->next to *n->pprev. So if an object is freed while it
+is still on a hlist, and its memory is reused, hlist_del() takes both the
+value and the address from the new content. An attacker who controls this
+content gets an arbitrary write.
 
-  lkdtm: hlist_add_head() corruption not detected!
-  lkdtm: hlist_del() corruption not detected!
+Objects which stay on a hlist or are deleted twice are a common bug. A
+recent example is commit 14acf9652e56 ("xfrm: defensively unhash xfrm_state
+lists in __xfrm_state_delete"), where KASAN found a use-after-free write in
+__hlist_del().
 
-With it:
+Add the same kind of checks for hlists. Before a node is removed, *pprev
+must point to it, and the next node must point back to it. Before a node is
+added, its two neighbours must point to each other, and it must not be one
+of them. All of this memory is written right after the checks, so they
+don't cause additional cache misses.
 
-  hlist_add corruption. next->pprev should be pprev (...), but was 0000000000000000. (next=...).
-  hlist_del corruption. *pprev should be ..., but was 0000000000000000. (pprev=...)
+As for struct list_head, the checks are inline and only the report is out
+of line. With CONFIG_DEBUG_LIST everything is out of line. For nodes from
+hlist_add_fake(), *pprev doesn't point to the node. They are still valid,
+but take the slow path. Functions which replace a node have no checks, as
+list_replace().
 
-Cost: instructions per operation, counted with QEMU on x86_64, median of 16
-runs with some thousand operations each:
+Checks for hlists were proposed in 2008 [1] and 2009 [2] for
+CONFIG_DEBUG_LIST, and in 2020 as part of a larger rework [3]. This was
+before CONFIG_LIST_HARDENED and its cheap inline checks were added.
 
-                               LIST_HARDENED=n     =y    =y with this series
-  TCP connect, accept, close             39592  39652                  39868
-  TCP ping-pong, 1 byte                  14624  14713                  14714
-  UDP socket, bind, close                 6471   6474                   6489
-  create and unlink on tmpfs              9458   9455                   9500
+Link: https://lkml.iu.edu/hypermail/linux/kernel/0805.0/0866.html [1]
+Link: https://lkml.iu.edu/hypermail/linux/kernel/0903.1/03494.html [2]
+Link: https://lore.kernel.org/all/20200324153643.15527-12-will@kernel.org/ [3]
+Signed-off-by: Ievgen Bondarenko <hi@ibondarenko.com>
+---
+ include/linux/list.h    | 88 +++++++++++++++++++++++++++++++++++++++++
+ include/linux/rculist.h | 12 ++++++
+ lib/list_debug.c        | 55 ++++++++++++++++++++++++++
+ 3 files changed, 155 insertions(+)
 
-For fork() and exit() the difference is below the noise. The text of this
-small kernel grows by 16 kB (0.3%), CONFIG_LIST_HARDENED alone costs 39 kB.
-
-False positives would be the biggest problem of such checks, since an entry
-is not added or removed then. So the code which changes ->first or ->pprev
-by hand was checked, and the patched kernel ran with an Ubuntu user space:
-
-  - network namespaces with veth, bridge, vxlan, wireguard, tc, xfrm states
-    and policies, nftables with NAT, and conntrack including a resize of
-    its hash table, with TCP and UDP traffic
-  - ext4, xfs and btrfs on loop devices, and overlayfs
-  - kprobes and ftrace
-  - 73 different stressors of stress-ng
-
-There was no report, also not with CONFIG_DEBUG_OBJECTS=y and
-CONFIG_LRU_GEN=y, which both use ->pprev directly. With KCSAN I only ran
-the network part, and it found no data race.
-
-I also tested CONFIG_DEBUG_LIST=y with CONFIG_BUG_ON_DATA_CORRUPTION=y, a
-build with clang, and arm64 including protected KVM. The KUnit tests for
-lists pass on x86_64 and arm64.
-
-hlist_bl, which the dentry cache uses, is not part of this series. I have a
-similar patch for it and can send it next, if this is the right way.
-
-Use of tools: I worked on this with Claude Code, an AI coding assistant
-(model Claude Opus 5.6). I asked it to look for useful hardening work in
-the kernel, and to test the result in QEMU. It found this gap, and wrote
-the code, the test programs and the first version of the texts. I read all
-patches before sending them.
-
-Ievgen Bondarenko (3):
-  list: Check hlists with CONFIG_LIST_HARDENED
-  list_nulls: Check hlist_nulls with CONFIG_LIST_HARDENED
-  lkdtm: Add tests for corrupted hlists
-
- drivers/misc/lkdtm/bugs.c               |  56 ++++++++++++
- include/linux/list.h                    |  88 +++++++++++++++++++
- include/linux/list_nulls.h              |  63 ++++++++++++++
- include/linux/rculist.h                 |  12 +++
- include/linux/rculist_nulls.h           |   6 ++
- lib/list_debug.c                        | 111 ++++++++++++++++++++++++
- tools/testing/selftests/lkdtm/tests.txt |   2 +
- 7 files changed, 338 insertions(+)
-
-
-base-commit: 4282ca8931bb8199f569bb2bb46752b22b6b31f4
+diff --git a/include/linux/list.h b/include/linux/list.h
+index 90954c94f..361b86abd 100644
+--- a/include/linux/list.h
++++ b/include/linux/list.h
+@@ -1042,11 +1042,89 @@ static inline int hlist_empty(const struct hlist_head *h)
+ 	return !READ_ONCE(h->first);
+ }
+ 
++#ifdef CONFIG_LIST_HARDENED
++/*
++ * Performs the full set of hlist corruption checks before a node is added.
++ * On corruption reports a warning, and returns false.
++ */
++bool __list_valid_slowpath __hlist_add_valid_or_report(struct hlist_node *new,
++						       struct hlist_node **pprev,
++						       struct hlist_node *next);
++
++/*
++ * Performs hlist corruption checks before @new is added between @pprev, which
++ * is the address of the pointer to @next, and @next. Returns false if a
++ * corruption is detected, true otherwise.
++ *
++ * With CONFIG_LIST_HARDENED only, the inline part leaves out the checks for
++ * NULL and for the poison values, since the dereference of these pointers
++ * results in a fault.
++ */
++static __always_inline bool __hlist_add_valid(struct hlist_node *new,
++					      struct hlist_node **pprev,
++					      struct hlist_node *next)
++{
++	bool ret = true;
++
++	if (!IS_ENABLED(CONFIG_DEBUG_LIST)) {
++		if (likely(*pprev == next && (!next || next->pprev == pprev) &&
++			   new != next && pprev != &new->next))
++			return true;
++		ret = false;
++	}
++
++	ret &= __hlist_add_valid_or_report(new, pprev, next);
++	return ret;
++}
++
++/*
++ * Performs the full set of hlist corruption checks before __hlist_del().
++ * On corruption reports a warning, and returns false.
++ */
++bool __list_valid_slowpath __hlist_del_valid_or_report(struct hlist_node *node);
++
++/*
++ * Performs hlist corruption checks before __hlist_del(). Returns false if a
++ * corruption is detected, true otherwise. Nodes from hlist_add_fake() are
++ * valid, but they always take the slow path.
++ */
++static __always_inline bool __hlist_del_valid(struct hlist_node *node)
++{
++	bool ret = true;
++
++	if (!IS_ENABLED(CONFIG_DEBUG_LIST)) {
++		struct hlist_node *next = node->next;
++
++		if (likely(*node->pprev == node &&
++			   (!next || next->pprev == &node->next)))
++			return true;
++		ret = false;
++	}
++
++	ret &= __hlist_del_valid_or_report(node);
++	return ret;
++}
++#else
++static inline bool __hlist_add_valid(struct hlist_node *new,
++				     struct hlist_node **pprev,
++				     struct hlist_node *next)
++{
++	return true;
++}
++static inline bool __hlist_del_valid(struct hlist_node *node)
++{
++	return true;
++}
++#endif
++
+ static inline void __hlist_del(struct hlist_node *n)
+ {
+ 	struct hlist_node *next = n->next;
+ 	struct hlist_node **pprev = n->pprev;
+ 
++	if (!__hlist_del_valid(n))
++		return;
++
+ 	WRITE_ONCE(*pprev, next);
+ 	if (next)
+ 		WRITE_ONCE(next->pprev, pprev);
+@@ -1091,6 +1169,10 @@ static inline void hlist_del_init(struct hlist_node *n)
+ static inline void hlist_add_head(struct hlist_node *n, struct hlist_head *h)
+ {
+ 	struct hlist_node *first = h->first;
++
++	if (!__hlist_add_valid(n, &h->first, first))
++		return;
++
+ 	WRITE_ONCE(n->next, first);
+ 	if (first)
+ 		WRITE_ONCE(first->pprev, &n->next);
+@@ -1106,6 +1188,9 @@ static inline void hlist_add_head(struct hlist_node *n, struct hlist_head *h)
+ static inline void hlist_add_before(struct hlist_node *n,
+ 				    struct hlist_node *next)
+ {
++	if (!__hlist_add_valid(n, next->pprev, next))
++		return;
++
+ 	WRITE_ONCE(n->pprev, next->pprev);
+ 	WRITE_ONCE(n->next, next);
+ 	WRITE_ONCE(next->pprev, &n->next);
+@@ -1120,6 +1205,9 @@ static inline void hlist_add_before(struct hlist_node *n,
+ static inline void hlist_add_behind(struct hlist_node *n,
+ 				    struct hlist_node *prev)
+ {
++	if (!__hlist_add_valid(n, &prev->next, prev->next))
++		return;
++
+ 	WRITE_ONCE(n->next, prev->next);
+ 	WRITE_ONCE(prev->next, n);
+ 	WRITE_ONCE(n->pprev, &prev->next);
+diff --git a/include/linux/rculist.h b/include/linux/rculist.h
+index b50175d07..60abc26f9 100644
+--- a/include/linux/rculist.h
++++ b/include/linux/rculist.h
+@@ -696,6 +696,9 @@ static inline void hlist_add_head_rcu(struct hlist_node *n,
+ {
+ 	struct hlist_node *first = h->first;
+ 
++	if (!__hlist_add_valid(n, &h->first, first))
++		return;
++
+ 	n->next = first;
+ 	WRITE_ONCE(n->pprev, &h->first);
+ 	rcu_assign_pointer(hlist_first_rcu(h), n);
+@@ -732,6 +735,9 @@ static inline void hlist_add_tail_rcu(struct hlist_node *n,
+ 		last = i;
+ 
+ 	if (last) {
++		if (!__hlist_add_valid(n, &last->next, last->next))
++			return;
++
+ 		n->next = last->next;
+ 		WRITE_ONCE(n->pprev, &last->next);
+ 		rcu_assign_pointer(hlist_next_rcu(last), n);
+@@ -761,6 +767,9 @@ static inline void hlist_add_tail_rcu(struct hlist_node *n,
+ static inline void hlist_add_before_rcu(struct hlist_node *n,
+ 					struct hlist_node *next)
+ {
++	if (!__hlist_add_valid(n, next->pprev, next))
++		return;
++
+ 	WRITE_ONCE(n->pprev, next->pprev);
+ 	n->next = next;
+ 	rcu_assign_pointer(hlist_pprev_rcu(n), n);
+@@ -788,6 +797,9 @@ static inline void hlist_add_before_rcu(struct hlist_node *n,
+ static inline void hlist_add_behind_rcu(struct hlist_node *n,
+ 					struct hlist_node *prev)
+ {
++	if (!__hlist_add_valid(n, &prev->next, prev->next))
++		return;
++
+ 	n->next = prev->next;
+ 	WRITE_ONCE(n->pprev, &prev->next);
+ 	rcu_assign_pointer(hlist_next_rcu(prev), n);
+diff --git a/lib/list_debug.c b/lib/list_debug.c
+index ee7eeeb8f..a137d23bc 100644
+--- a/lib/list_debug.c
++++ b/lib/list_debug.c
+@@ -70,3 +70,58 @@ bool __list_del_entry_valid_or_report(struct list_head *entry)
+ 	return true;
+ }
+ EXPORT_SYMBOL(__list_del_entry_valid_or_report);
++
++__list_valid_slowpath
++bool __hlist_add_valid_or_report(struct hlist_node *new,
++				 struct hlist_node **pprev,
++				 struct hlist_node *next)
++{
++	if (CHECK_DATA_CORRUPTION(pprev == NULL, NULL,
++			"hlist_add corruption. pprev is NULL.\n") ||
++	    CHECK_DATA_CORRUPTION(pprev == LIST_POISON2, NULL,
++			"hlist_add corruption. pprev is LIST_POISON2 (%px). (next=%px).\n",
++			LIST_POISON2, next) ||
++	    CHECK_DATA_CORRUPTION(*pprev != next, pprev,
++			"hlist_add corruption. *pprev should be next (%px), but was %px. (pprev=%px).\n",
++			next, *pprev, pprev) ||
++	    CHECK_DATA_CORRUPTION(next && next->pprev != pprev, next,
++			"hlist_add corruption. next->pprev should be pprev (%px), but was %px. (next=%px).\n",
++			pprev, next->pprev, next) ||
++	    CHECK_DATA_CORRUPTION(new == next || pprev == &new->next, NULL,
++			"hlist_add double add: new=%px, pprev=%px, next=%px.\n",
++			new, pprev, next))
++		return false;
++
++	return true;
++}
++EXPORT_SYMBOL(__hlist_add_valid_or_report);
++
++__list_valid_slowpath
++bool __hlist_del_valid_or_report(struct hlist_node *node)
++{
++	struct hlist_node *next = node->next;
++	struct hlist_node **pprev = node->pprev;
++
++	/* See hlist_add_fake(). */
++	if (pprev == &node->next && !next)
++		return true;
++
++	if (CHECK_DATA_CORRUPTION(pprev == NULL, NULL,
++			"hlist_del corruption, %px->pprev is NULL\n", node) ||
++	    CHECK_DATA_CORRUPTION(next == LIST_POISON1, next,
++			"hlist_del corruption, %px->next is LIST_POISON1 (%px)\n",
++			node, LIST_POISON1) ||
++	    CHECK_DATA_CORRUPTION(pprev == LIST_POISON2, pprev,
++			"hlist_del corruption, %px->pprev is LIST_POISON2 (%px)\n",
++			node, LIST_POISON2) ||
++	    CHECK_DATA_CORRUPTION(*pprev != node, pprev,
++			"hlist_del corruption. *pprev should be %px, but was %px. (pprev=%px)\n",
++			node, *pprev, pprev) ||
++	    CHECK_DATA_CORRUPTION(next && next->pprev != &node->next, next,
++			"hlist_del corruption. next->pprev should be %px, but was %px. (next=%px)\n",
++			&node->next, next->pprev, next))
++		return false;
++
++	return true;
++}
++EXPORT_SYMBOL(__hlist_del_valid_or_report);
 -- 
 2.43.0
 
