@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798898554;
-	b=rCqnz8iqdI5ZQPJonHG90/0fuPGQo6aFq3i5Qe8t3D8GDbf9afWL3A+r3+4lBIlu1cMb
-	 jFlvriQIOY8yA6VsI6cQOgOi3NLqL5p2xkhoajATF1BrftCi1/rf1wGxaNOCECu0Ohsd1
-	 X2aZUEtqatECbenNrUpqf/LcFxIzvQxYk2d5H1hEIlIigrecRXVkXE9YxbE3UkoE9iOvn
-	 DdtPQfK09sinKQExZXJNlVnahsjF5vlZ7wLmkdKbifMzrZ7kfkM1s5dM3qMe6ZW+47jT+
-	 4WEb4An8E5GBIMA2QDWGSu9wECGlGEyN3PkxCoNM20CylVbcCWHAt+xpxWdSrNKA1dA==
+	t=1798898559;
+	b=imbR6TP1uzbf7P81PQ9S0N6Gmq4ghoLWXCwoROpkypfpaDAJTlfEhMi5vZfO7ksm44DL
+	 emxdsV0EJXi3jI1GLO3pjDeqn8vVxU9GqWnvqfXNIdkDxyr1ul4uGyducHNO6nc9eQec4
+	 UXdKaPyOzu0xAgjTvi2/NjVx3k9jV2bYcVNI8Vqz5Q1Wg90T1U/PVo6QA8cftRwi9YnI9
+	 egfBRe5oJOQ+SE0tWoWr8MzJbhEiN4QUPXGNE5q22i7QKkyeyAgo7qpUNbt8XPYUK4GMa
+	 5bDqWfO4C3eyaPolBtLR4Cu/prewhE1L22F/gQt2Ns/73hC56SVVYRHO6ZGyfW3tvig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798898554;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798898559;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=QZBQ6gD5FzddezQ7B+Dlg7Ii5R0sJvihJdutRj9S37w=;
-	b=TLibQX5tfe8W2aG1gH2svSInyNnTgRdBYNHgip7s+rS/riX5FmHiKi5YmNJpvglmdv2F
-	 dm35n9VCbSSb343rX7l1pwd4Og13KOU3bAskq4LXQidEzqyzx/t+1MmjuORmAKyVQwwIM
-	 wM6BbdSNJTJlDDSPIQSnh+wukwyq67oTAN+dNS6HH8hwRMb1SUtk6wzWS1raZW2i7vi2i
-	 wwQGlpO5lM5CdtPfNFxTt2qbCSEdzFsNSgWUJ40JywYy501dq1RQkTa+ShenBLnU7QUd5
-	 iV6Y9sUt+wmLVRpmlkPR2WWXpWG9L7f7plylO7s7b8Vdp/oPGkT1NAPtySq3DGkyOaw==
+	bh=9xdayb0W33+IfVit5aqXpybr6JqQN4b/2Zn3fy2HydI=;
+	b=4CDc0PE+kMhD6jzUohj6CVdlaw91czyBJIhHeFx3IXKV8lWL0VNdkSFR1x9PgMCGXGTI
+	 zUHlQJxgD/1BY0tv3fLB3FgRS2k1S4ftreOFosvZ1bgco6MP7aCfPgEpOLGagxGA1dEQp
+	 BHHIMqBwGMU9/ChtAbj/j9ThJJvOOhV+UnMEA8UaB8jgTfBSsbTfjI2PHmu/fbgiuUrdo
+	 xwIVBnGwiBbuESKJ8mlW2MOKfalGZDi5pjDpwv7BTLClCiWYZ6P0+PZABVAXlouUWDmnU
+	 YJ/S3hHrRLzQJTlLDmcbPlDiSTgJ9XrVXnkOyHyoxc0SWWft3q7t5FbHsJUiHlf2tqg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="pjdHT/OR";
-	arc=none smtp.remote-ip=74.125.82.176
-Received: from mail-dy1-f176.google.com (mail-dy1-f176.google.com [74.125.82.176])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MCrq4LHQ;
+	arc=none smtp.remote-ip=74.125.82.175
+Received: from mail-dy1-f175.google.com (mail-dy1-f175.google.com [74.125.82.175])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14A13606A684
-	for <linux-hardening@vger.kernel.org>; Sat,  2 Jan 2027 14:02:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 14A13606A684
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDA88606A68A
+	for <linux-hardening@vger.kernel.org>; Sat,  2 Jan 2027 14:02:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CDA88606A68A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pjdHT/OR
-Received: by mail-dy1-f176.google.com with SMTP id 5a478bee46e88-38ab8092b33so14119263eec.1
-        for <linux-hardening@vger.kernel.org>; Sat, 02 Jan 2027 06:02:32 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MCrq4LHQ
+Received: by mail-dy1-f175.google.com with SMTP id 5a478bee46e88-38abd922fc3so15087790eec.0
+        for <linux-hardening@vger.kernel.org>; Sat, 02 Jan 2027 06:02:38 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798898552; x=1799503352; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798898558; x=1799503358; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=QZBQ6gD5FzddezQ7B+Dlg7Ii5R0sJvihJdutRj9S37w=;
-        b=pjdHT/ORF5r2rbpYKft/ro7WfUlu6EMYNKI79+inOUyYnNMgPm4wvFugMJNdEgFrMt
-         DadzlHoazsjDW4Ljeqm/qUqLrpRl/CLRNRc7cvjga4wSTaru8MYrNC14yfcP3kayAnre
-         a1fUCbCgcVlWBiEb3r/nTrr/PqtjiYmkzLfYHmEA61YQh6Ojol5HwlXUVPwuy5UnusEk
-         B9Je//FknxqjaX1EeGZwpDJIolW/N2u3TYy4uWL19LxmDHBL7ydIYHSExlgSMZ5tVWZj
-         wpBTM7nppk1o97rj3eXjhGob9bs8pXV6lJa6Bu+p3E3OwJyj6ZR+fu79q9+p0lJgTV/S
-         S8FA==
+        bh=9xdayb0W33+IfVit5aqXpybr6JqQN4b/2Zn3fy2HydI=;
+        b=MCrq4LHQljAqfZxxNDSzIlVtNvuAFiL5C1I29l6XrbnNvhcQ/pAXahae3yZHUuJhvo
+         DTH0uQyjQrE4JoUqDtTWrBBk1Q62N3xeMSu7f8X41oWeCd5Ef4KbYBKcKF+wTSvOticm
+         9Rkw62H4jkYB0al1TBm7nkqGQzTR4bzRtTrenZVX0MCtQgSA2v2+CE0yxlInyO37I8zf
+         ueS4DnnB4TLdRxBFihseTn9T790HIuV46Wkj7n6v4dBY9BLHLMxAraHqWH63NY+SZNjH
+         qEoW/o0LuHtLwkSgnxYBTPA3fIsfdkHLxkPz0o4R9rUdQwJ3R64ucyHwsWCfMaihxoas
+         0kbA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798898552; x=1799503352;
+        d=1e100.net; s=20260707; t=1798898558; x=1799503358;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=QZBQ6gD5FzddezQ7B+Dlg7Ii5R0sJvihJdutRj9S37w=;
-        b=X8f68ErqWRt5FvrYktCucEnaDMMISuAhQyhm0+C6vWR0j242+/xqY3TEQw+BKPvgHS
-         6XyE7KvLAzkfEDszzaICHukJhxtjp+1RVbaGr5ur8YeeTyRVVrv/APPDiOB/g48xeIKy
-         vj+Er9HYdw3yvE8iVKKekCxdieWOsktDL9TLGNrKKthDJBLfG5A/o45gyxqGI/vXL8IP
-         8SOfFd6kN8n32WHQPY1mpgmffBZeAE25h7iucmGjRjCeHZo1gl3iS961j7EqbjqtSDsn
-         +ol9+baP+2kV+zk4CCdWdizsUZKJV9ywR3GYFPwaJZ8k9KAykg/XBetXTncGJCOGTGGr
-         ApcQ==
-X-Forwarded-Encrypted: i=1; AL+hErHEQCPibJbUt/4+Hwb/BS5FTgauXg/dF8ccSSh+DtZVt37pww2KemzpVEGGHId3OF3CdXAq3YicvHwgYVIMD6E=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH9GacHS1Z61KSutK9AVH0u99FUqMLRBxu1rdwdElkP/RRfBwSY
-	yF3p2rfQbzbmeBBbOXyMHav+gOnck6CHrjUf6LB/gc6d8fQA0gPYNfdy
-X-Gm-Gg: AZFdTZdbJIaiGBwmso+p3WalZCUu1UtnIqTlU3HoH7ZQpVj1pEvl9AwKqKrB+8TQMT9
-	l3Svq9zSX8L4exdeJ2go42VjD/74kH405zl83nF8gEGmU0zb/SNMAYlQMiL7IoikWizo3VKzhTd
-	P9Lqp3A8Psqz6kl79+6Ho2F/6KcGZqpC2u371EeiqVije8s4NMmZ/cx1MtWU08zDt2DleC8RDR2
-	B7QQJTpUmViaT9HBUI7DihPMQJik0v2xWxAXnjox/VrRtH2mMfL9ogz0/O7qGTlVmAup4/bF4ag
-	gDVX2x8YBmju+TXFNlW8TRh2Ik0tPz6Rv7qjYvf70INj3jPm2CXpuA+w+NsYqKSb/CWcMsejAIv
-	eqhvYpVHMrItv/rU1wCsO6ocfMq6TFODcwDQQ4+ouEbPhK/iLBXQFp/gttqL+lO3LZoza1Y4w+0
-	G0tLLGG6Xe/k1BhhyTgEeVBUQC1SSYDUy7eVwpOI7AOVpCXinYKWyD8T7moTYNb29q8ChBV4aGV
-	iiNZwrQRKXnirISCf9dvOfYYeWk+JCLm+aMao7VRBlvX6qZhtauHhR6y61kGiRRYDr+FrAYE52u
-	ObVOix+ic8m6CHUxL4Ki09J4c7ZICsvQAEqy7pvaJIzQOPdLn5Cre4+E24aPpQ+sFbn4DCQDat2
-	KwZuPBoFsmUDpiF7x
-X-Received: by 2002:a05:7300:80d5:b0:376:19bd:2af9 with SMTP id 5a478bee46e88-38b2787ba68mr53223271eec.5.1798898552079;
-        Sat, 02 Jan 2027 06:02:32 -0800 (PST)
+        bh=9xdayb0W33+IfVit5aqXpybr6JqQN4b/2Zn3fy2HydI=;
+        b=BCNfXtLeWt27v26Edv3F8aDYstWdZ+e/lSWbul0Xsn5tulc7O7ZaTaVQROQJO4Uf9S
+         pxCxOSbFxAjoHa7Dxi3NSoc0hbT3q7F4e0R1fSuypHR3vVpWQyALWfNSZZ2tdsCe6R20
+         ioQZ1YVJLPERj1Fn17f+Wr0BDlKRys/6wf8jvkGUtapowH60a/wqqH5Jre0KlPyQAtaQ
+         8jg45On6OZb1HUf/38f4VfGtv+TIwD9720hoSiLBmTcnhY0F288O6SODsUGRBOfxzsqn
+         weJSKFX8ESa/PyAEg3698xYdxUA69P6BTK2XBwSP3jRKzMG6Ec7ZurhEYI80koZW4hWD
+         TWsg==
+X-Forwarded-Encrypted: i=1; AL+hErF43ufgPJ7C6RW8SY8u91pUcRSGDV70e743oYLcO6F+96c9nj8Rlr0A78uvU/QYJ0znCyeGkRx788KjbvNWd44=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGdt6LsBOzDMT46PtyoHsdOoOeG8aVZmgcNjvwPKOt/1gB0TRNc
+	zyGyQuTu7MGw+tGq6ZB8FMH/cdhPiXPP65FpWb4Q044i3h46OtwUgpNQ
+X-Gm-Gg: AZFdTZcOi8NTJ7qqCv1/To4ulDQsqod4eZ6NRo2bAwvSRcx0zNDotHTsxFmbusMsNeD
+	9FucpJFXQaUqQOHYsXxL7DN1f3jeN1FwlOyssyEQD1X9FqOVoPgrBnxEfsJeDZky4VJNkV2SdIg
+	zHi3k2xPba1nPrRtm8f4MV/JMwQhP1jmVOsf2D30up29qqdqw1AN7ed0u4jeJw875If8ZIvQ/eV
+	7eCM73JZNXMH9MabATdnlwTxXFU3wo7Q9l0pvxEwo9nMDMeEPVICT7N5JVB9cwkxAsWd/MQT8I4
+	8Pviy1gPlt6NZ8xi49ePFp07KMTUlsWcxz5AUIgikzyA/DuwWP5g4YBUub/EFVXcjde6FSfCuas
+	BWLqAzc7He22CCH1djffYhGMamW9W6lcd3IRZ30YjRxs01yKK+cxFQZe5qA0o0GjX+cc7N8yZev
+	idlCQ+28Godp3W3QwqdAji0t0ujNmg14N7Yb7xFPDoPmBfZzKeStjzEmeVt5XIXdqOKbyly7stS
+	ApvX80nGx7j8u1KJldRL0NWcdFpwnVDRZtM7rWjYEpy95rl4jfCIXfwejUo8bTIdcdqa1p3de1g
+	5sf1kduvhio0TwrzOLzfVU76SPh8opiHVqLbeKVpqroZBjZBVUGo6yS1geECGHyyW9zY6xTSa3b
+	7I8//fO6FP+nO0vbI
+X-Received: by 2002:a05:7300:238f:b0:386:b526:251e with SMTP id 5a478bee46e88-38b27845c59mr50055606eec.10.1798898557519;
+        Sat, 02 Jan 2027 06:02:37 -0800 (PST)
 Received: from distiller-vi0m.tail560161.ts.net ([2401:4900:8fee:ac15:5fae:ca3b:d022:dfb9])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d075e9350sm93678492eec.23.2027.01.02.06.02.27
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d075e9350sm93678492eec.23.2027.01.02.06.02.32
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 02 Jan 2027 06:02:31 -0800 (PST)
+        Sat, 02 Jan 2027 06:02:37 -0800 (PST)
 From: Utsav Balar <utsavbalar1231@gmail.com>
 To: Lee Jones <lee@kernel.org>,
 	Pavel Machek <pavel@kernel.org>
@@ -95,9 +95,9 @@ Cc: Chuanhong Guo <gch981213@gmail.com>,
 	devicetree@vger.kernel.org,
 	linux-hardening@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v5 2/4] dt-bindings: vendor-prefixes: Add Xinglight
-Date: Sat,  2 Jan 2027 19:32:11 +0530
-Message-ID: <20270102140204.17c4ebb369d935b9@lapis-mainline>
+Subject: [PATCH v5 3/4] dt-bindings: leds: Add worldsemi,ws2812b
+Date: Sat,  2 Jan 2027 19:32:12 +0530
+Message-ID: <20270102140204.0a79062ee9e3c00b@lapis-mainline>
 In-Reply-To: <20270102140204.027e74fabc082e1e@lapis-mainline>
 References: <20270102140204.027e74fabc082e1e@lapis-mainline>
 X-Mailing-List: linux-hardening@vger.kernel.org
@@ -111,29 +111,169 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Shenzhen Chengxing Electronic Technology Co., Ltd. sells LEDs under
-the Xinglight brand, including addressable RGB LEDs with a built-in
-controller.
+The WorldSemi WS2812B, also known as NeoPixel, is an RGB LED with a
+built-in controller. Parts are chained on a single data line, and a host
+can produce the pulses that this line needs on the MOSI output of an SPI
+controller, so describe a chain as an SPI peripheral with one multi-led
+node for each part, where reg is the position of the part in the chain.
 
-Link: https://www.xinglight.cn/index.php?c=category&id=88
+The order of the colours belongs to the part and follows from the
+compatible. The limits of spi-max-frequency keep a data bit of four clock
+cycles inside the high and low times that the current WS2812B datasheet
+gives.
+
+The Xinglight XL-3210RGBC-WS2812B takes the same bytes at the same clock
+and has its own compatible with worldsemi,ws2812b as fallback. Its
+datasheet asks for a one of at least 900 ns, but the parts of a PamirAI
+Lapis One (RK3576) were measured to decide between a zero and a one at
+about 450 ns, so a one of 625 ns is read correctly.
+
+This is based on the binding that Chuanhong Guo posted in 2022.
+
+Link: https://www.world-semi.com/web/userfiles/productfile/WS2812B_V5WDatasheet_V6.1_EN.pdf
+Link: https://www.xinglight.cn/uploadfile/202508/4726637b4f95172.pdf
+Link: https://lore.kernel.org/r/20221212045558.69602-3-gch981213@gmail.com
 Signed-off-by: Utsav Balar <utsavbalar1231@gmail.com>
 ---
- Documentation/devicetree/bindings/vendor-prefixes.yaml | 2 ++
- 1 file changed, 2 insertions(+)
+ .../bindings/leds/worldsemi,ws2812b.yaml      | 111 ++++++++++++++++++
+ MAINTAINERS                                   |   6 +
+ 2 files changed, 117 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/leds/worldsemi,ws2812b.yaml
 
-diff --git a/Documentation/devicetree/bindings/vendor-prefixes.yaml b/Documentation/devicetree/bindings/vendor-prefixes.yaml
-index 07a1fb35e1b4..a458854173a8 100644
---- a/Documentation/devicetree/bindings/vendor-prefixes.yaml
-+++ b/Documentation/devicetree/bindings/vendor-prefixes.yaml
-@@ -1985,6 +1985,8 @@ patternProperties:
-     description: Xillybus Ltd.
-   "^xingbangda,.*":
-     description: Shenzhen Xingbangda Display Technology Co., Ltd
-+  "^xinglight,.*":
-+    description: Shenzhen Chengxing Electronic Technology Co., Ltd.
-   "^xinpeng,.*":
-     description: Shenzhen Xinpeng Technology Co., Ltd
-   "^xiphera,.*":
+diff --git a/Documentation/devicetree/bindings/leds/worldsemi,ws2812b.yaml b/Documentation/devicetree/bindings/leds/worldsemi,ws2812b.yaml
+new file mode 100644
+index 000000000000..dcab64e4e051
+--- /dev/null
++++ b/Documentation/devicetree/bindings/leds/worldsemi,ws2812b.yaml
+@@ -0,0 +1,111 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/leds/worldsemi,ws2812b.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: WorldSemi WS2812B (NeoPixel) RGB LEDs on an SPI MOSI line
++
++maintainers:
++  - Utsav Balar <utsavbalar1231@gmail.com>
++
++description:
++  The WorldSemi WS2812B, also known as NeoPixel, is an RGB LED with an
++  integrated controller. The parts are chained on one data line. Each part takes
++  the first 24 bits it receives, eight each for green, red and blue, and passes
++  the rest on to the next one. The data input of the chain is connected to the
++  MOSI line of an SPI controller, directly or through a level shifter that the
++  chip select enables. The SPI clock line is not used, a data bit is sent as
++  four clock cycles, and the controller has to send all bytes of a transfer
++  without a pause.
++
++properties:
++  compatible:
++    oneOf:
++      - const: worldsemi,ws2812b
++      - items:
++          - const: xinglight,xl-3210rgbc-ws2812b
++          - const: worldsemi,ws2812b
++
++  reg:
++    maxItems: 1
++
++  spi-max-frequency:
++    minimum: 3000000
++    maximum: 3200000
++
++  "#address-cells":
++    const: 1
++
++  "#size-cells":
++    const: 0
++
++  vdd-supply: true
++
++patternProperties:
++  "^multi-led@[0-9a-f]+$":
++    type: object
++    $ref: leds-class-multicolor.yaml#
++    unevaluatedProperties: false
++
++    properties:
++      reg:
++        maximum: 1023
++        description:
++          Position of the part in the chain. The part connected to the SPI
++          controller is at position 0.
++
++      color:
++        const: 9  # LED_COLOR_ID_RGB
++
++      max-brightness:
++        maximum: 255
++
++    required:
++      - reg
++      - color
++      - function
++
++required:
++  - compatible
++  - reg
++  - spi-max-frequency
++  - "#address-cells"
++  - "#size-cells"
++
++allOf:
++  - $ref: /schemas/spi/spi-peripheral-props.yaml#
++
++unevaluatedProperties: false
++
++examples:
++  - |
++    #include <dt-bindings/leds/common.h>
++
++    spi {
++        #address-cells = <1>;
++        #size-cells = <0>;
++
++        led-controller@0 {
++            compatible = "worldsemi,ws2812b";
++            reg = <0>;
++            spi-max-frequency = <3200000>;
++            vdd-supply = <&vdd_led>;
++            #address-cells = <1>;
++            #size-cells = <0>;
++
++            multi-led@0 {
++                reg = <0>;
++                color = <LED_COLOR_ID_RGB>;
++                function = LED_FUNCTION_STATUS;
++                function-enumerator = <0>;
++            };
++
++            multi-led@1 {
++                reg = <1>;
++                color = <LED_COLOR_ID_RGB>;
++                function = LED_FUNCTION_STATUS;
++                function-enumerator = <1>;
++            };
++        };
++    };
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 0b3fecac6f3d..7cf298e2522d 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -31037,6 +31037,12 @@ F:	include/linux/workqueue.h
+ F:	kernel/workqueue.c
+ F:	kernel/workqueue_internal.h
+ 
++WORLDSEMI WS2812B LED DRIVER
++M:	Utsav Balar <utsavbalar1231@gmail.com>
++L:	linux-leds@vger.kernel.org
++S:	Maintained
++F:	Documentation/devicetree/bindings/leds/worldsemi,ws2812b.yaml
++
+ WWAN DRIVERS
+ M:	Loic Poulain <loic.poulain@oss.qualcomm.com>
+ M:	Sergey Ryazanov <ryazanov.s.a@gmail.com>
 -- 
 2.98.0
 
