@@ -1,106 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798827811;
-	b=Gpotb1gWLKsv22PLdJtXyC2OoQjQO4G/JcY/rrDKIwTaV5+EPzGmck2PoLPt7vcb/WkN
-	 1UNcDBDDGeHBR3U+6q7pBXNI4IzrUSFWkDcL4KwGAysbi10ygOIY/67UBq6GQT99pxc/R
-	 UMqezm3RexvPWttAFw02JUeHf/CuS8BnIsjy7ehrmH/LlXX23y3V+A7wZp/Myg4HLUDMQ
-	 SrWqg0dI/aG2Y6l6xEV20NY+ALKs+4ykOozIwqnzUiWkDRRiKltJ32DmqR6lV05eGux98
-	 QXggCQgAUsq4ZmIC+9IBVhiYQRWlrOBFuQQet19fk2MA8shQpEzIjwTg07HkUwgaOmA==
+	t=1798856239;
+	b=MV6UislTYOowD0UleBaJLeFmSwwghvpDGcwG8WGtJ44cleu2g5yG/7mZoSF0mpVFjulg
+	 fG/w28p4LFusix5T86NYHh0xL0BjH7pz0lPxWPxNdTnQ8eie21bERvr3z+2wGyvNvENAx
+	 SFTHlZlgPKBmDYjiFrASr/+TNBxppHEfPpijpqDnMWKo1KuQAqlaPG254alEBUPjSdxb7
+	 fgmLBlf9vOxzp93aOP08G1Km44iH5XxiWUG2JuIkjzryOrv4dEdrFRjbwDzD3JNwl1AI+
+	 M9lyUL0FhH3fsiPLRgSGP0N/Sb127dIC0S/yZlNH/UW9RJCB8IHa4PAUi5Xspq8k2iQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798827811;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798856239;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=aPhZwg0c/JiF3P1Q5aQXduCfgRh+ld5lVP9eVVOwTDE=;
-	b=aotRrH5Wtb3lFFUHToVOBKRzcz5uqSOQyOptmeij3w2hpfP1HGjy9ZdXukfjyQsDo8aR
-	 OQ4D+ObL281sGIjmdHlbHi0fJdqVbIBa2xb3P8jSsjn0LHiA7yVxpqZqbjeTo+XFlaX7p
-	 +HSWP8thYG9mbgnteXv2vO4G5Zj3d0MtlfwaD+TayffcMc2rZuwfg5lZL58LnRLGEeQlH
-	 FEdATf5vQKUW9SsunVLVSC2bFzOOD9ned3toEAfIOYfvDh6QftS2S8hraUq5qsg7eUHEG
-	 yVfb8BzBApPGbikbeAlXYC1RiinTMyasiTbbHGSmjBqTMwxic5wwSR59hB4T4Auz/5Q==
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=E9ILf8bJAsx6HOSDWqZZhS/cKLdyCM8fzzx3Goiur0w=;
+	b=BFO4dT7OMoSNQ9H3F4WlduYiPX6sS8I6wkfTn6NPJrjoT+KdLNc31wODoagqmrb06MxK
+	 srCGqw/4dd5/ogROPQg+Al1k6zQzWUe0f097AAbWq/3MTJUUhANsUINee9DLpPQXOBULC
+	 mv0D1liBGVQeVt2FrQzsBHsW79asFHx+GJVqwicLbYEp/fpjTuut5klNNul80oZaHVwvl
+	 sFHqCq/pQbTUfVdl3KWW9fD62tXw595gnTaE1EbNEXRsIxl79FAV9XpxBIRVn9cMI0vHc
+	 UMl0NnE0TfcVZQTcrnImIXym4N20icYIa9PLtjqDqNP7pu380PzhHE1xdAEhgqW1ytQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GGfNXLi+;
-	arc=none smtp.remote-ip=74.125.82.180
-Received: from mail-dy1-f180.google.com (mail-dy1-f180.google.com [74.125.82.180])
+	dmarc=pass header.from=clyso.com;
+	spf=pass smtp.mailfrom=clyso.com;
+	dkim=pass header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=p2ZWXkm4;
+	arc=none smtp.remote-ip=209.85.128.43
+Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF928606A69A
-	for <linux-hardening@vger.kernel.org>; Fri,  1 Jan 2027 18:23:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BF928606A69A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8453C606A31F
+	for <linux-hardening@vger.kernel.org>; Sat,  2 Jan 2027 02:17:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8453C606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=clyso.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=clyso.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GGfNXLi+
-Received: by mail-dy1-f180.google.com with SMTP id 5a478bee46e88-33bf40b0c8bso6748eec.0
-        for <linux-hardening@vger.kernel.org>; Fri, 01 Jan 2027 10:23:30 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=p2ZWXkm4
+Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bd92ae9808so63462925e9.0
+        for <linux-hardening@vger.kernel.org>; Fri, 01 Jan 2027 18:17:18 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798827810; x=1799432610; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=aPhZwg0c/JiF3P1Q5aQXduCfgRh+ld5lVP9eVVOwTDE=;
-        b=GGfNXLi+kqoTxvDiNK07unxSWw/B17ikoUpaE5zHJR91Eap1eEh5dTY+CkC4sRoJfd
-         WL1gZYuJ5jHdo2r22Ama7cyiXnl+gWkfw/Mzo6IAPcfRJCgrmliEKYny6rLyEQ1Ia2kb
-         1xSFpdoX8zNQqeS4iu3E9e+etkFx/L32a5oNW62L1l8J4z4DJcnWAKEts7G3kTg6K2QP
-         8DxphOB/wPwDyPmFOyBeLm1sB9otw3h/XNOdiIHRzxGFe0+9N3IlGstdqcquaPHj+Lja
-         QiWhWz/9AiQWj7iq+gcHe4yPy3mI64KHaxwscMomo0ZaKyxpwbvH4R4T+HnxcsevKnhz
-         3n8A==
+        d=clyso.com; s=google; t=1798856237; x=1799461037; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=E9ILf8bJAsx6HOSDWqZZhS/cKLdyCM8fzzx3Goiur0w=;
+        b=p2ZWXkm4ltUWmYmGCMCEDi/WmIp6OqJR3dnxHWSURHY9olHyuoND/hPo+jz2WTtrW0
+         hAzHvr9pDou+0bhyZSFs7w5FX4cyReMeZCoT4gSugMzd16si+ebjIh/Q3FJamR/eY+7R
+         V3tjWb0KVlwIOI/DMmN02tWTzXUW25KDhSydx1yp4W+lBwB8NMC5Ic1SUN1Nc6AazrPU
+         pKJ4QPj/4LqnzfVY0dBUdKaYb53glS8edJdegp9j7C/OZ3NVnjuKp37qQW1TRCguvJ3t
+         WQbSDIzrImYG/leTEPqO0915VJgHlQ6pcf5OBRuzUlMUF0SkzPD1dR42/mKHu42dUwOX
+         3QOg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798827810; x=1799432610;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=aPhZwg0c/JiF3P1Q5aQXduCfgRh+ld5lVP9eVVOwTDE=;
-        b=BhTP7ZG22PpzGRqEZliNVCXkEK6H4ZguUQX9XSBDu8zMTA6LA/pPo8XsIhWRDBGo24
-         BowWFBLbvnpPOL4bPkjPoFWQ9+WJ2S3covmhSca3Qq4w9+fokUGvEc95D2FpQlqsk/CJ
-         OGgeVPALvb8X3cZ2Kq2c581mHUT4+KiTT5HPkQLU2J07yapbeN6qfSDPe3hTNdsaooSK
-         TtVFRj50HcGL9gDV1sjr7FNSItyQocQReLHYIucKaY+iff+hT5WM73/tvxSCw/Z0MZW8
-         bLmCUr8tgZtrdSSDTzulgubQcPoVOxKs8bDN+22GHy8RG+/b3YngiEB4tyxi1UPAtkmI
-         1mxw==
-X-Forwarded-Encrypted: i=1; AL+hErE1eL0/+SLsPbt9qoeqysXTf/THIluuVjGvwcMqQIgefKCAp0NOOz5zPEOIXtZ7/EanS9KI5OgtYHC14pQress=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFnvFFxqeqQBuzRJRezBqkZNiNKxztGdOtF2Z4YIZ21VDMxivB4
-	5oGHBmgjCLHjXbUZ9kQxPjIt+lwLb5lIFpF/hGlQmlJ/16iuysBWSWVb
-X-Gm-Gg: AZFdTZeEtQP6AlcDiAXVsHRdQeqE2jk3GuyNZ9OZWDOBqxiRJyS46m5jiWKNAYij7fR
-	Sg1gxwSpZJ9FKpYGB5caXvI5YQQll5wASjuQ+a1uu4J1iWcoDkdSuPUZ/GQ6BP61XVu+0ma6L4t
-	ZnOCEPrLIKoQZQI2LH9UVDN1ouStbmsHEyj5jDRdREGd9xU2zwXvvFBL68vt6ultzjc0kz5eVP4
-	KW/PbrchveRpfEAE66ah+Euwk8W13G6ryHgCzrMw3uZ3GzO8ivYHCqIwF26wT3mykw2yknmorL/
-	d7SusV/oVaAwubTrE8RYLu2a4n6lrZVr1+e0OoKEZ1Ju6LAP9wJJN1hBnSDai6hgrfx+8MOivGq
-	x3Q8HqDDb2s2PZxNEnGyvz3UdVMUUsCqb0kGxVoh7YICJq2XOK5GzJGpwogmteR2aC1ZqiggUMw
-	bGGT6wiV92ALKy5ZcowpjIGJ3v5s48M3QccQMZbiGshLSQZGGKciEegwKZG8DDfifvyEeK3Kg61
-	RmCQ6/rEmO6Abzu5J+pxwcf4I18ghezjtZsapddD3Uniux8Dur/BKWZK9h1JqxVU7M3ksgBao2h
-	RahLvON8ut9sljPNT58GVdvTtpYSyjHL4mxVgtZkG75oAfCn4vP6g+wBJ6mMNCNi3Fo6ByE+6Ec
-	bm1kGyKVgs3uaIDPQ9DvBy0lj60Hu+zLmZ+gImtlhRwojIyKZ7pREm/IXKdMe1aiBwJ5oXTQcXl
-	9tUfYdE/rlhvjKVOAU+FcELW2jQa1EjcXp7shKgRxNUYPriDSsFowsKAXLbQLwQ3n+KuPVDWbY2
-	nSIhjuPm/jdbsmnGv92PGRKif71jZCO/uVPcK1aDxY=
-X-Received: by 2002:a05:7300:50a:b0:38a:65f0:2bc with SMTP id 5a478bee46e88-38b27918350mr49479862eec.30.1798827809647;
-        Fri, 01 Jan 2027 10:23:29 -0800 (PST)
-Received: from JB-DELL ([70.9.97.251])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d243a58afsm81895974eec.27.2027.01.01.10.23.28
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 01 Jan 2027 10:23:29 -0800 (PST)
-From: Ievgen Bondarenko <sactransport2000@gmail.com>
-To: Kees Cook <kees@kernel.org>,
-	Marco Elver <elver@google.com>,
-	Andrew Morton <akpm@linux-foundation.org>
-Cc: Will Deacon <will@kernel.org>,
-	"Paul E. McKenney" <paulmck@kernel.org>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	linux-hardening@vger.kernel.org,
-	rcu@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH 3/3] lkdtm: Add tests for corrupted hlists
-Date: Fri,  1 Jan 2027 10:22:45 -0800
-Message-ID: <20270101182245.1976-4-sactransport2000@gmail.com>
-X-Mailer: git-send-email 2.51.2.windows.1
-In-Reply-To: <20270101182245.1976-1-sactransport2000@gmail.com>
-References: <20270101182245.1976-1-sactransport2000@gmail.com>
+        d=1e100.net; s=20260707; t=1798856237; x=1799461037;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=E9ILf8bJAsx6HOSDWqZZhS/cKLdyCM8fzzx3Goiur0w=;
+        b=ZkdrLAFDs6lNIqtGeolbI4xfQNMpMAOTL1beQXbo+L9pDh8xh9t7StNoSfPcXWbnvd
+         5d3lHsEVv/9B07Rn3F479LkTxjcJ/fi4zRO5Vy6HS8UnIVcWzQb7ej4fpocnaCOyhhHD
+         oESXuQ2LLNVjTOGvHeaEARiDcJYG7CLe2A7ib4y++0qIQFY89o+J74qMPjNIHPVFd/ZF
+         qYz/CyDAihKpZFMzUX15/zAp/Dkoz4xDQaAoFjgqJmEdJPjyimO4TF9tnt2Uy2RWPY2y
+         77dVqqSp4+8kuWlx1slXq2N7m0j6YUUTL1W+s08kN8ypP6WErBJe/wztg9AGGqov8IHy
+         vqfA==
+X-Forwarded-Encrypted: i=1; AL+hErFov/oZoGP3/QSnE0GLzuGzJYJa5tJbYGJ9C9MOqZ7c2Kc/wYBa/8zJq2UkGte+zEESx7K4qI4+jDcQ6JmrcbQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHxUy27XeUKVZJIyOvBhtxmTFjs69sbi4Zzdax61j/W+KABhcxI
+	vUpxG/gsN6Nw7o7GcGg5H6HbuZ49qOfkJdk9fgEyJHcTMnVd09P4GNtR9c3KyglHSRc=
+X-Gm-Gg: AZFdTZeNcNpC5A9YHwTfWIJyQ5n0TeArV5e6sqWUEBEo/3t3QfUKdc12kPvvylV8J+w
+	TefSSgvN4ixZz9Tpa5ls6a8Kg5HOc/yFRFtEsKP7sc6n3W10Iae3/N/nJyKocT9P9zx8NBNsalq
+	H4K+vpJ/VDuTakVv1lpuykBXPACnbsYIhcv9spk2pNlKtWBY4I6Pk3rqLi/IOVZcxkKcRc30uJG
+	zYYtvra1UC/cHl+I1SfD9ny3DBMWQFp40UrtUfR6ePl6hms8k4CM6zsiQb9G7jSYDajGE7/izWg
+	uxVj32KgNf1xbqGuCmLxNf9vMcsZUcX4W5f6v4x2Mvms+DFAIUk1SzJNXE6DrGskPbJfY5MLTT0
+	wxmd7Azcddt42lQq0hhQFuO7f2mcOle+8xiZgpY7UvGu0zZ5SMvPDNU0V4StG22EdFKqDJhGqCG
+	2A0mQbtyEMXG7shZfid9SyGs6umkUnj5ix5bhTdLOSKrVuvndE3oPNJbc0I8dRtlceN/xwAGDbM
+	7waVUxfO6ezn0/XLHAg1zTZ61OtnJQL0tE1VQWCIqjzzmPTCcrk6L1eiuhGJ5v/AAOMPUVJeHqw
+	okP2YD1AkO4lN7TKCmRoe57KOyb1H+aZvOieAwAf8ywqzzzdWC00jCeh3jlc0YpgwizZ6aNDcnX
+	EGFb77w==
+X-Received: by 2002:a05:600c:800e:b0:4bc:3ac9:31f1 with SMTP id 5b1f17b1804b1-4bdcf8ecfb2mr450929785e9.33.1798856236804;
+        Fri, 01 Jan 2027 18:17:16 -0800 (PST)
+Received: from [0.0.0.0] ([2a01:4f8:c0c:e703::1])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb5f32b42sm686104695e9.1.2027.01.01.18.17.12
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 01 Jan 2027 18:17:16 -0800 (PST)
+Message-ID: <72626e63-5bcc-4a94-a053-cc8126091e48@clyso.com>
+Date: Sat, 2 Jan 2027 03:17:08 +0100
 X-Mailing-List: linux-hardening@vger.kernel.org
 List-Id: <linux-hardening.vger.kernel.org>
 List-Post: <mailto:linux-hardening@vger.kernel.org>
@@ -110,106 +93,71 @@ List-Unsubscribe: <mailto:linux-hardening+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hardening+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 01/30] libceph: check for a new interval for a read
+ sent to a replica
+To: aainscow@uk.ibm.com, Ilya Dryomov <idryomov@gmail.com>,
+ Alex Markuze <amarkuze@redhat.com>, Viacheslav Dubeyko <slava@dubeyko.com>
+Cc: Jeff Layton <jlayton@kernel.org>, Kees Cook <kees@kernel.org>,
+ "Gustavo A. R. Silva" <gustavoars@kernel.org>,
+ Alejandro Pacheco <ale@alepacheco.dev>,
+ Daolong Zhang <dlzhangak@isoftstone.com>, ceph-devel@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-hardening@vger.kernel.org
+References: <20270101-libceph-ec-direct-reads-pool-migration-v4-0-21712ffd582b@uk.ibm.com>
+ <20270101-libceph-ec-direct-reads-pool-migration-v4-1-21712ffd582b@uk.ibm.com>
+Content-Language: en-US
+From: Xiubo Li <xiubo.li@clyso.com>
+In-Reply-To: <20270101-libceph-ec-direct-reads-pool-migration-v4-1-21712ffd582b@uk.ibm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 
-From: Ievgen Bondarenko <hi@ibondarenko.com>
+Hi Alex,
 
-Add CORRUPT_HLIST_ADD and CORRUPT_HLIST_DEL, which do for hlists what
-CORRUPT_LIST_ADD and CORRUPT_LIST_DEL do for struct list_head.
+On 1/1/27 7:19 PM, Alex Ainscow via B4 Relay wrote:
+> From: Alex Ainscow <aainscow@uk.ibm.com>
+> 
+> An OSD drops a read that it got as a replica in an earlier interval, and
+> the client has to send it again.  calc_target() looked for a new
+> interval only for linger requests; any other request was resent when its
+> acting set changed.  A read in flight to a replica when, say, the pool's
+> min_size changed under the same acting set was never resent, and waited
+> for a reply that would not come.
+> 
+> Check for a new interval for every request that was sent to a replica.
+> 
+> Found and fixed with the help of Claude Code, an AI coding assistant.
+> 
+> Fixes: 117d96a04f00 ("libceph: support for balanced and localized reads")
+> Reviewed-by: Xiubo Li <xiubo.li@clyso.com>
+> Tested-by: Xiubo Li <xiubo.li@clyso.com>
+> Signed-off-by: Alex Ainscow <aainscow@uk.ibm.com>
+> ---
+>   net/ceph/osd_client.c | 3 ++-
+>   1 file changed, 2 insertions(+), 1 deletion(-)
+> 
+> diff --git a/net/ceph/osd_client.c b/net/ceph/osd_client.c
+> index 0170e5a08df3..fd587dbb6c0a 100644
+> --- a/net/ceph/osd_client.c
+> +++ b/net/ceph/osd_client.c
+> @@ -1692,7 +1692,8 @@ static enum calc_target_result calc_target(struct ceph_osd_client *osdc,
+>   	last_pgid.seed = ceph_stable_mod(pgid.seed, t->pg_num, t->pg_num_mask);
+>   
+>   	ceph_pg_to_up_acting_osds(osdc->osdmap, pi, &pgid, &up, &acting);
+> -	if (any_change &&
+> +	/* an OSD drops a read that it got as a replica in an earlier interval */
+> +	if ((any_change || t->used_replica) &&
+>   	    ceph_is_new_interval(&t->acting,
+>   				 &acting,
+>   				 &t->up,
+> 
 
-Signed-off-by: Ievgen Bondarenko <hi@ibondarenko.com>
----
- drivers/misc/lkdtm/bugs.c               | 56 +++++++++++++++++++++++++
- tools/testing/selftests/lkdtm/tests.txt |  2 +
- 2 files changed, 58 insertions(+)
+I just noticed that your patches 1/30 and 3/30 overlap with the ones in my 
+series: 
+https://lore.kernel.org/ceph-devel/20261219-b4-libceph-upmap-primary-v5-0-91a551b848f8@clyso.com/T/#t.
 
-diff --git a/drivers/misc/lkdtm/bugs.c b/drivers/misc/lkdtm/bugs.c
-index 7c799fef8..fd257c6c1 100644
---- a/drivers/misc/lkdtm/bugs.c
-+++ b/drivers/misc/lkdtm/bugs.c
-@@ -650,6 +650,60 @@ static void lkdtm_CORRUPT_LIST_DEL(void)
- 	}
- }
- 
-+static void lkdtm_CORRUPT_HLIST_ADD(void)
-+{
-+	HLIST_HEAD(test_head);
-+	struct hlist_node good, bad;
-+	void *target[2] = { };
-+	void *redirection = &target;
-+
-+	pr_info("attempting good hlist addition\n");
-+	hlist_add_head(&good, &test_head);
-+
-+	pr_info("attempting corrupted hlist addition\n");
-+	/*
-+	 * hlist_add_head() writes the address of bad.next to
-+	 * test_head.first->pprev, here target[1].
-+	 */
-+	test_head.first = redirection;
-+	hlist_add_head(&bad, &test_head);
-+
-+	if (target[0] == NULL && target[1] == NULL)
-+		pr_err("Overwrite did not happen, but no BUG?!\n");
-+	else {
-+		pr_err("hlist_add_head() corruption not detected!\n");
-+		pr_expected_config(CONFIG_LIST_HARDENED);
-+	}
-+}
-+
-+static void lkdtm_CORRUPT_HLIST_DEL(void)
-+{
-+	HLIST_HEAD(test_head);
-+	struct hlist_node first, second;
-+	void *target[2] = { };
-+	void *redirection = &target;
-+
-+	hlist_add_head(&second, &test_head);
-+	hlist_add_head(&first, &test_head);
-+
-+	pr_info("attempting good hlist removal\n");
-+	hlist_del(&first);
-+
-+	pr_info("attempting corrupted hlist removal\n");
-+	hlist_add_head(&first, &test_head);
-+
-+	/* hlist_del() writes the address of "second" to *first.pprev. */
-+	first.pprev = redirection;
-+	hlist_del(&first);
-+
-+	if (target[0] == NULL && target[1] == NULL)
-+		pr_err("Overwrite did not happen, but no BUG?!\n");
-+	else {
-+		pr_err("hlist_del() corruption not detected!\n");
-+		pr_expected_config(CONFIG_LIST_HARDENED);
-+	}
-+}
-+
- /* Test that VMAP_STACK is actually allocating with a leading guard page */
- static void lkdtm_STACK_GUARD_PAGE_LEADING(void)
- {
-@@ -904,6 +958,8 @@ static struct crashtype crashtypes[] = {
- 	CRASHTYPE(PTR_BOUNDS),
- 	CRASHTYPE(CORRUPT_LIST_ADD),
- 	CRASHTYPE(CORRUPT_LIST_DEL),
-+	CRASHTYPE(CORRUPT_HLIST_ADD),
-+	CRASHTYPE(CORRUPT_HLIST_DEL),
- 	CRASHTYPE(STACK_GUARD_PAGE_LEADING),
- 	CRASHTYPE(STACK_GUARD_PAGE_TRAILING),
- 	CRASHTYPE(UNSET_SMEP),
-diff --git a/tools/testing/selftests/lkdtm/tests.txt b/tools/testing/selftests/lkdtm/tests.txt
-index bec57a029..f86eb4346 100644
---- a/tools/testing/selftests/lkdtm/tests.txt
-+++ b/tools/testing/selftests/lkdtm/tests.txt
-@@ -15,6 +15,8 @@ FAM_BOUNDS call trace:|UBSAN: array-index-out-of-bounds
- PTR_BOUNDS call trace:|UBSAN: array-index-out-of-bounds
- CORRUPT_LIST_ADD list_add corruption
- CORRUPT_LIST_DEL list_del corruption
-+CORRUPT_HLIST_ADD hlist_add corruption
-+CORRUPT_HLIST_DEL hlist_del corruption
- STACK_GUARD_PAGE_LEADING
- STACK_GUARD_PAGE_TRAILING
- REPORT_STACK_CANARY repeat:2 ok: stack canaries differ
--- 
-2.43.0
+Even though mine were submitted earlier, I plan to drop them from my series. I 
+think the remaining three patches in my series could also benefit your 
+changes—could you please double check and help review them?
 
+Thanks!
+- Xiubo
