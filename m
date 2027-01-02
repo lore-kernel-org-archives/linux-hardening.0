@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798894266;
-	b=QZhlMday/hutCskC3xaRxGpRxmMOefQG2mLkLW7APstpbxXphqTiF5fTc1sO9Ys+RnIe
-	 l0mvcV7G+zbl7HZWoGJB5+cKRykZHPchO2zyooViFTFONWlj4TbPvGOTS8SYpfUvVckyn
-	 ZEUrZzE4ByfN+F+eJp71UfaLvxGZo2JB6spHyq6y7ey0NfLetFut+8SNA+PfX0gfoecvL
-	 AoVJTdiz57rdU94SkxCiL2UIZorSkLvLy14yyHSp4gs8ISL9Z2zipAN8rYcRHdS8HO0pr
-	 kAr3q2wGXXK1oglcM+jB6+ymansmoyAw5BH6iPWMcDDid3xJF/I/adK6IJHYIm55RtA==
+	t=1798894273;
+	b=PanJ/aAWKnGCXtNSoWzxq0gkSgDL/CVWePwwZLpekUH+uHTHXHtWSERNy9+V3hD2Dqpc
+	 qVCunRWACBBZUVRBplPF7F2uhlBtMbr9Ta46LFjsBPPT54Bp0LWjif2mipTpuBWh2jclz
+	 pfQYCZjaW8jDWwbCh0dNLhM7K12YTpIfGpN52YBMLVyaOOIF+PkZF6ifOGcyf0znOgBRY
+	 YESHcz15qlTU0acAB0xDGHE6wRqpPVpyYivEC+ITR7OlHmINFCoF28Pwvj/Ovkle6HfIl
+	 8E9UsKPqO+FYjs1DtKpp93MnZcunRACXUdKhOVsa3I59Szag+gRAQP9VwZsvdkTiO1A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798894266;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798894273;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=0rhY6Q7NLaIXZB+IUnk+REy3WmWTaI2qzdTmmi33ZLw=;
-	b=H7XNmVL8o+wEQeiAGFYjUdKRULOLnp/K3I3LO0/EU7QEd9DA7WHYfAfeIKAJVKwFE90c
-	 oRluHrVA9JL6FZC+B6FglYs65cywiL9scsT409fQNqQlWGFjdO7bw7V34zCy98gigr0Ki
-	 gBDRoznWlp/ZU5E/CB/lWEIeqBg9LzFAXSaL7OXkA4sz0Mha4oR0/ZIcFpzfB+F8CT1st
-	 Qz0OPR/WdVMBYOKhZI3fqfp/NP+gLGw3zYONM/vgeFaNHUHp0n3z6oAf/RaISxjvdQ08l
-	 rLDVxnQKT1eI31N0JqJNx2kF7vRnrJ1nwgD84NVrzQ/aQvHDrfQ6JVAYzEbYYpSJlxQ==
+	bh=kPNp9L+aXVouwIUZdv5JHum2x7l1M5dgvc/Dzk8/YfM=;
+	b=PEHKtSFtaD9OG0UvQCX3Zw+AGrI+PLVLFez/HQR93YzlbbCdubCjWuXxN25H77n7WCwH
+	 7Dxog/m/4h6gJFC2NBWXTKJUk8O1w9DlfY9XUSTlDRgl2VVfB1KVI8456hqnYKzHvhVOv
+	 5W4FHyzjUVwvt6ITgKPkFFNtQcLzLEcTh8ZpLQ3C6O41I9ENMkgKe5E7PVjfQj5EEd2OQ
+	 BjGgV80PGo6AEJR7NI59A//u0mlCOz54YJC+3OqnIaOghybocW1c2QcXbB9eBfPFr4SoN
+	 UWQ1Bn5oDSZqdcrYWn5h38er7Ft+SGVzB70cuSVxn7rj2vKFt1aeeTXSsF5Rv0wtBsw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B0gzMSv3;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Kk1ZwWi7;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 1F083606A684;
-	Sat,  2 Jan 2027 12:51:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 9E76A606A683;
+	Sat,  2 Jan 2027 12:51:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B0gzMSv3
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 379EC1F000CA;
-	Sat,  2 Jan 2027 12:51:05 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Kk1ZwWi7
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id F1C771F000D1;
+	Sat,  2 Jan 2027 12:51:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798894265;
-	bh=0rhY6Q7NLaIXZB+IUnk+REy3WmWTaI2qzdTmmi33ZLw=;
+	s=k20260515; t=1798894273;
+	bh=kPNp9L+aXVouwIUZdv5JHum2x7l1M5dgvc/Dzk8/YfM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=B0gzMSv3Qp2hdGoLfxl2OgPN9OfEZgf+OtaVZ5efMM6Ad9YC1BvT2/nuDbNLw95DB
-	 2IgJnBHeqiaw3BAw8j1T1ld6G55iTWkW0vUygmUY2u+yrW10ptIv3FNeUJid+9Gk2+
-	 MnQzhV77LdjrJ/XzuauloFYaMkn75ZnDYuFnvDYRKjolmMhiyV9bUQlepriHJP6U/Z
-	 jIg4gSB3SA9bTsAartTkhf7mN+9uIPuyWHJAOF0+xg0bB2SM59EF3ICFwy3i7w7nIp
-	 fqW0H94FxY52B5QRQD38db+mkoEYu4KULKXP5GMOk/FE5xT03XG45fdUcjYFX1iKbr
-	 1toOn3Ie4UfUg==
+	b=Kk1ZwWi7s5pf/jB7s9X+tAqz6MkfTnKWYiwmV+GPfM3gpAaMm+JmmTenmikxv298G
+	 ulInpemfCMRpJUqZB6P6JRwa0k5HWwBvRCtzams6asUmr838nngN/wBZ2PLlf93h46
+	 R6chsKp+C/TZRu8rbkExSAz910bO0wqjCNjpMEkr0eeqz5AVcYUHtegrNy2Z6yAoLt
+	 twYzaK99ypplZpE5ikUbq2cPXYv05dsTVA0rlsvxRzURRC0f/TqardZgoes1vkmW0s
+	 wiVJQ/ouEwPi9fSS0yQJmrd8LRt3xrTfRxFKVO7Jq+Cth+2kUtKr8zuiHRfClMD8ia
+	 BKcvbPgAsSFQA==
 From: Jarkko Sakkinen <jarkko@kernel.org>
 To: linux-integrity@vger.kernel.org
 Cc: Jarkko Sakkinen <jarkko@kernel.org>,
@@ -59,9 +59,9 @@ Cc: Jarkko Sakkinen <jarkko@kernel.org>,
 	Paul Moore <paul@paul-moore.com>,
 	"Serge E. Hallyn" <serge@hallyn.com>,
 	Stefan Berger <stefanb@linux.ibm.com>
-Subject: [PATCH v6 07/10] tpm: vtpm_proxy: Wait for the response in vtpm_proxy_tpm_op_send()
-Date: Sat,  2 Jan 2027 14:50:24 +0200
-Message-ID: <20270102125027.2306243-8-jarkko@kernel.org>
+Subject: [PATCH RFC v6 09/10] x86/efi: Reserve the pages allocated by efi_vtpm_proxy_load()
+Date: Sat,  2 Jan 2027 14:50:26 +0200
+Message-ID: <20270102125027.2306243-10-jarkko@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20270102125027.2306243-1-jarkko@kernel.org>
 References: <20270102125027.2306243-1-jarkko@kernel.org>
@@ -76,240 +76,218 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-A response can sit in proxy_dev->buffer until the next status poll:
+The kernel can reuse EFI_LOADER_DATA pages before vtpm_module_init()
+runs. These pages hold the TPM 2.0 emulator, a statically linked 64-bit
+ELF executable.
 
-1. tpm_try_transmit() finds no response and calls
-   tpm_msleep(TPM_TIMEOUT_POLL).
-2. vtpm_proxy_fops_write() sets proxy_dev->resp_len and wakes waiters
-   on proxy_dev->wq. The task in tpm_msleep() is not one of them.
-3. Only after waking up does tpm_try_transmit() check the status again.
+Reserve the pages containing struct linux_efi_vtpm_proxy and its data in
+two steps:
 
-Set TPM_CHIP_FLAG_SYNC and wait in vtpm_proxy_tpm_op_send() instead:
+1. validate_vtpm_proxy() checks the table in efi_init(), as efi_init()
+   unmaps the EFI memory map when runtime services are disabled.
+2. efi_vtpm_proxy_reserve() calls memblock_reserve_kern() right after
+   e820__memblock_setup(). By then the E820 table has been trimmed, e.g.
+   by mtrr_trim_uncached_memory(), and .brk has been reserved, so pages
+   outside the direct map and overlaps with .brk are refused.
 
-1. Wait on proxy_dev->wq for a nonzero proxy_dev->resp_len or a
-   cleared STATE_OPENED_FLAG. Use tpm_calc_ordinal_duration() as the
-   timeout.
-2. Use wait_event_idle_timeout() to sleep in TASK_IDLE. The timeout
-   for TPM2_CC_CREATE_PRIMARY is 300 seconds, so khungtaskd could
-   otherwise report the sender as hung before the command times out.
-3. Use wake_up() on write and wake_up_all() on close since
-   wake_up_interruptible() does not wake a task in TASK_IDLE.
-4. Copy the response into buf under proxy_dev->buf_lock and return
-   its length instead of requiring a separate ->recv() call.
+Refuse a table below 1 MiB. reserve_real_mode() reserves that range
+permanently, but the driver would release the pages to the page allocator.
+
+Refuse the table when SME is active. The EFI stub writes it before memory
+encryption is enabled, so the kernel would read garbage through its
+encrypted mappings.
 
 Signed-off-by: Jarkko Sakkinen <jarkko@kernel.org>
 ---
- drivers/char/tpm/tpm_vtpm_proxy.c | 122 ++++++++----------------------
- 1 file changed, 32 insertions(+), 90 deletions(-)
+ arch/x86/include/asm/efi.h  |  6 +++
+ arch/x86/kernel/setup.c     |  1 +
+ arch/x86/platform/efi/efi.c | 96 +++++++++++++++++++++++++++++++++++++
+ include/linux/efi.h         |  7 +++
+ 4 files changed, 110 insertions(+)
 
-diff --git a/drivers/char/tpm/tpm_vtpm_proxy.c b/drivers/char/tpm/tpm_vtpm_proxy.c
-index 86e2f2d7ae5e..fddc79e917fb 100644
---- a/drivers/char/tpm/tpm_vtpm_proxy.c
-+++ b/drivers/char/tpm/tpm_vtpm_proxy.c
-@@ -24,8 +24,6 @@
- 
- #include "tpm.h"
- 
--#define VTPM_PROXY_REQ_COMPLETE_FLAG  BIT(0)
--
- enum {
- 	STATE_OPENED_FLAG,
- 	STATE_WAIT_RESPONSE_FLAG,
-@@ -166,11 +164,11 @@ static ssize_t vtpm_proxy_fops_write(struct file *filp, const char __user *buf,
- 
- 	clear_bit(STATE_WAIT_RESPONSE_FLAG, &proxy_dev->state);
- 	WRITE_ONCE(proxy_dev->req_len, 0);
--	proxy_dev->resp_len = count;
-+	WRITE_ONCE(proxy_dev->resp_len, count);
- 
- 	mutex_unlock(&proxy_dev->buf_lock);
- 
--	wake_up_interruptible(&proxy_dev->wq);
-+	wake_up(&proxy_dev->wq);
- 
- 	return count;
+diff --git a/arch/x86/include/asm/efi.h b/arch/x86/include/asm/efi.h
+index be58b7f5c806..8d595050b51b 100644
+--- a/arch/x86/include/asm/efi.h
++++ b/arch/x86/include/asm/efi.h
+@@ -393,6 +393,12 @@ static inline void efi_reserve_boot_services(void)
  }
-@@ -229,7 +227,7 @@ static void vtpm_proxy_fops_undo_open(struct proxy_dev *proxy_dev)
- 	mutex_unlock(&proxy_dev->buf_lock);
+ #endif /* CONFIG_EFI */
  
- 	/* no more TPM responses -- wake up anyone waiting for them */
--	wake_up_interruptible(&proxy_dev->wq);
-+	wake_up_all(&proxy_dev->wq);
- }
++#ifdef CONFIG_TCG_VTPM_PROXY_EFI
++void efi_vtpm_proxy_reserve(void);
++#else
++static inline void efi_vtpm_proxy_reserve(void) {}
++#endif
++
+ extern int __init efi_memmap_alloc(unsigned int num_entries,
+ 				   struct efi_memory_map_data *data);
  
- /*
-@@ -264,46 +262,6 @@ static const struct file_operations vtpm_proxy_fops = {
-  * 'server side' and receive responses from there.
-  */
+diff --git a/arch/x86/kernel/setup.c b/arch/x86/kernel/setup.c
+index 268887ed06e6..099064cfa348 100644
+--- a/arch/x86/kernel/setup.c
++++ b/arch/x86/kernel/setup.c
+@@ -1079,6 +1079,7 @@ void __init setup_arch(char **cmdline_p)
+ 	cleanup_highmap();
  
--/*
-- * Called when core TPM driver reads TPM responses from 'server side'
-- *
-- * @chip: tpm chip to use
-- * @buf: receive buffer
-- * @count: bytes to read
-- * Return:
-- *      Number of TPM response bytes read, negative error value otherwise
-- */
--static int vtpm_proxy_tpm_op_recv(struct tpm_chip *chip, u8 *buf, size_t count)
--{
--	struct proxy_dev *proxy_dev = dev_get_drvdata(&chip->dev);
--	size_t len;
--
--	/* process gone ? */
--	mutex_lock(&proxy_dev->buf_lock);
--
--	if (!test_bit(STATE_OPENED_FLAG, &proxy_dev->state)) {
--		mutex_unlock(&proxy_dev->buf_lock);
--		return -EPIPE;
--	}
--
--	len = proxy_dev->resp_len;
--	if (count < len) {
--		dev_err(&chip->dev,
--			"Invalid size in recv: count=%zd, resp_len=%zd\n",
--			count, len);
--		len = -EIO;
--		goto out;
--	}
--
--	memcpy(buf, proxy_dev->buffer, len);
--	proxy_dev->resp_len = 0;
--
--out:
--	mutex_unlock(&proxy_dev->buf_lock);
--
--	return len;
--}
--
- static int vtpm_proxy_is_driver_command(struct tpm_chip *chip,
- 					u8 *buf, size_t count)
- {
-@@ -330,17 +288,20 @@ static int vtpm_proxy_is_driver_command(struct tpm_chip *chip,
-  * Called when core TPM driver forwards TPM requests to 'server side'.
-  *
-  * @chip: tpm chip to use
-- * @buf: send buffer
-+ * @buf: command and response buffer
-  * @bufsiz: size of the buffer
-  * @count: bytes to send
-  *
-  * Return:
-- *      0 in case of success, negative error value otherwise.
-+ *      Number of response bytes or a negative error code.
-  */
- static int vtpm_proxy_tpm_op_send(struct tpm_chip *chip, u8 *buf, size_t bufsiz,
- 				  size_t count)
- {
- 	struct proxy_dev *proxy_dev = dev_get_drvdata(&chip->dev);
-+	const struct tpm_header *header = (const void *)buf;
-+	unsigned long duration;
+ 	e820__memblock_setup();
++	efi_vtpm_proxy_reserve();
+ 
+ 	/*
+ 	 * Needs to run after memblock setup because it needs the physical
+diff --git a/arch/x86/platform/efi/efi.c b/arch/x86/platform/efi/efi.c
+index fd4a5b35d249..d159697c4c03 100644
+--- a/arch/x86/platform/efi/efi.c
++++ b/arch/x86/platform/efi/efi.c
+@@ -32,6 +32,7 @@
+ #define pr_fmt(fmt) KBUILD_MODNAME ": " fmt
+ 
+ #include <linux/kernel.h>
++#include <linux/cc_platform.h>
+ #include <linux/init.h>
+ #include <linux/efi.h>
+ #include <linux/efi-bgrt.h>
+@@ -58,7 +59,89 @@ static unsigned long efi_runtime, efi_nr_tables;
+ 
+ unsigned long efi_fw_vendor, efi_config_table;
+ 
++#ifdef CONFIG_TCG_VTPM_PROXY_EFI
++static unsigned long vtpm_proxy_phys __initdata = EFI_INVALID_TABLE_ADDR;
++static bool vtpm_proxy_requested __initdata;
++struct efi_vtpm_proxy_image efi_vtpm_proxy __initdata;
++
++static int __init parse_vtpm_proxy(char *arg)
++{
++	vtpm_proxy_requested = arg && *arg;
++	return 0;
++}
++early_param("vtpm_proxy_elf", parse_vtpm_proxy);
++
++static size_t __init vtpm_proxy_table_len(size_t size)
++{
++	return PAGE_ALIGN(struct_size_t(struct linux_efi_vtpm_proxy, data,
++					size));
++}
++
++static int __init validate_vtpm_proxy(void)
++{
++	struct linux_efi_vtpm_proxy *table;
++	efi_memory_desc_t md;
++	size_t size;
++
++	/*
++	 * The EFI stub runs before SME is enabled. The kernel would read the
++	 * table through encrypted mappings and see garbage.
++	 */
++	if (cc_platform_has(CC_ATTR_HOST_MEM_ENCRYPT))
++		return -EOPNOTSUPP;
++
++	/* reserve_real_mode() keeps the first 1 MiB reserved for good. */
++	if (boot_params.secure_boot != efi_secureboot_mode_disabled ||
++	    vtpm_proxy_phys < SZ_1M || !PAGE_ALIGNED(vtpm_proxy_phys) ||
++	    efi_mem_desc_lookup(vtpm_proxy_phys, &md) ||
++	    md.type != EFI_LOADER_DATA)
++		return -EINVAL;
++
++	table = early_memremap(vtpm_proxy_phys, sizeof(*table));
++	if (!table)
++		return -ENOMEM;
++	size = table->size;
++	early_memunmap(table, sizeof(*table));
++	if (!size || size > EFI_VTPM_PROXY_MAX_SIZE ||
++	    vtpm_proxy_table_len(size) > efi_mem_desc_end(&md) - vtpm_proxy_phys)
++		return -EINVAL;
++
++	efi_vtpm_proxy.base = vtpm_proxy_phys;
++	efi_vtpm_proxy.size = size;
++	return 0;
++}
++
++/*
++ * Memblock has to reflect the trimmed E820 table and the .brk reservation by
++ * now. The pages are still intact, as memblock only allocates below 1 MiB
++ * until init_mem_mapping().
++ */
++void __init efi_vtpm_proxy_reserve(void)
++{
++	phys_addr_t base = efi_vtpm_proxy.base;
 +	size_t len;
++	int rc;
++
++	if (!efi_vtpm_proxy.size)
++		return;
++
++	len = vtpm_proxy_table_len(efi_vtpm_proxy.size);
++	if (!memblock_is_region_memory(base, len) ||
++	    memblock_is_region_reserved(base, len))
++		rc = -EINVAL;
++	else
++		rc = memblock_reserve_kern(base, len);
++	if (rc) {
++		pr_err("Cannot reserve vTPM proxy emulator: %d\n", rc);
++		efi_vtpm_proxy.size = 0;
++	}
++}
++#endif
++
+ static const efi_config_table_type_t arch_tables[] __initconst = {
++#ifdef CONFIG_TCG_VTPM_PROXY_EFI
++	{LINUX_EFI_VTPM_PROXY_GUID,	&vtpm_proxy_phys,	"vTPMProxy"	},
++#endif
+ #ifdef CONFIG_X86_UV
+ 	{UV_SYSTEM_TABLE_GUID,		&uv_systab_phys,	"UVsystab"	},
+ #endif
+@@ -448,6 +531,9 @@ static int __init efi_systab_init(unsigned long phys)
+  *   data, which is released to the page allocator once the kernel is up and
+  *   running, and so the table is stale by the time kexec boots the next kernel.
+  *
++ * - The vTPM proxy table holds the executable itself. The driver frees the
++ *   pages after copying it to ramfs.
++ *
+  * - The TPM event log table is installed by the EFI stub too. It is allocated
+  *   from EFI loader data rather than ACPI reclaim memory, as the latter would
+  *   create an E820 entry that may move around between boots, which breaks
+@@ -469,6 +555,7 @@ bool __init x86_efi_config_table_is_usable(const efi_guid_t *guid,
  
- 	if (count > sizeof(proxy_dev->buffer)) {
- 		dev_err(&chip->dev,
-@@ -353,25 +314,34 @@ static int vtpm_proxy_tpm_op_send(struct tpm_chip *chip, u8 *buf, size_t bufsiz,
- 	    vtpm_proxy_is_driver_command(chip, buf, count))
- 		return -EFAULT;
- 
--	mutex_lock(&proxy_dev->buf_lock);
-+	duration = tpm_calc_ordinal_duration(chip, be32_to_cpu(header->ordinal));
-+	scoped_guard(mutex, &proxy_dev->buf_lock) {
-+		if (!test_bit(STATE_OPENED_FLAG, &proxy_dev->state))
-+			return -EPIPE;
- 
--	if (!test_bit(STATE_OPENED_FLAG, &proxy_dev->state)) {
--		mutex_unlock(&proxy_dev->buf_lock);
--		return -EPIPE;
-+		WRITE_ONCE(proxy_dev->resp_len, 0);
-+		memcpy(proxy_dev->buffer, buf, count);
-+		WRITE_ONCE(proxy_dev->req_len, count);
-+		clear_bit(STATE_WAIT_RESPONSE_FLAG, &proxy_dev->state);
- 	}
-+	wake_up_interruptible(&proxy_dev->wq);
- 
--	proxy_dev->resp_len = 0;
--
--	memcpy(proxy_dev->buffer, buf, count);
--	WRITE_ONCE(proxy_dev->req_len, count);
--
--	clear_bit(STATE_WAIT_RESPONSE_FLAG, &proxy_dev->state);
--
--	mutex_unlock(&proxy_dev->buf_lock);
-+	if (!wait_event_idle_timeout(proxy_dev->wq,
-+				     READ_ONCE(proxy_dev->resp_len) ||
-+				     !test_bit(STATE_OPENED_FLAG, &proxy_dev->state),
-+				     duration))
-+		return -ETIME;
- 
--	wake_up_interruptible(&proxy_dev->wq);
-+	guard(mutex)(&proxy_dev->buf_lock);
-+	len = proxy_dev->resp_len;
-+	if (!test_bit(STATE_OPENED_FLAG, &proxy_dev->state))
-+		return len ? -EPIPE : -ECANCELED;
-+	if (len > bufsiz)
-+		return -EIO;
- 
--	return 0;
-+	memcpy(buf, proxy_dev->buffer, len);
-+	WRITE_ONCE(proxy_dev->resp_len, 0);
-+	return len;
+ 	return efi_guidcmp(*guid, LINUX_EFI_INITRD_MEDIA_GUID) &&
+ 	       efi_guidcmp(*guid, LINUX_EFI_TPM_EVENT_LOG_GUID) &&
++	       efi_guidcmp(*guid, LINUX_EFI_VTPM_PROXY_GUID) &&
+ 	       efi_guidcmp(*guid, EFI_MEMORY_ATTRIBUTES_TABLE_GUID);
  }
  
- static void vtpm_proxy_tpm_op_cancel(struct tpm_chip *chip)
-@@ -379,30 +349,6 @@ static void vtpm_proxy_tpm_op_cancel(struct tpm_chip *chip)
- 	/* not supported */
- }
+@@ -522,6 +609,15 @@ void __init efi_init(void)
+ 	if (efi_config_init(arch_tables))
+ 		return;
  
--static u8 vtpm_proxy_tpm_op_status(struct tpm_chip *chip)
--{
--	struct proxy_dev *proxy_dev = dev_get_drvdata(&chip->dev);
--
--	if (proxy_dev->resp_len)
--		return VTPM_PROXY_REQ_COMPLETE_FLAG;
--
--	return 0;
--}
--
--static bool vtpm_proxy_tpm_req_canceled(struct tpm_chip  *chip, u8 status)
--{
--	struct proxy_dev *proxy_dev = dev_get_drvdata(&chip->dev);
--	bool ret;
--
--	mutex_lock(&proxy_dev->buf_lock);
--
--	ret = !test_bit(STATE_OPENED_FLAG, &proxy_dev->state);
--
--	mutex_unlock(&proxy_dev->buf_lock);
--
--	return ret;
--}
--
- static int vtpm_proxy_request_locality(struct tpm_chip *chip, int locality)
- {
- 	int rc;
-@@ -440,13 +386,8 @@ static int vtpm_proxy_request_locality(struct tpm_chip *chip, int locality)
- 
- static const struct tpm_class_ops vtpm_proxy_tpm_ops = {
- 	.flags = TPM_OPS_AUTO_STARTUP,
--	.recv = vtpm_proxy_tpm_op_recv,
- 	.send = vtpm_proxy_tpm_op_send,
- 	.cancel = vtpm_proxy_tpm_op_cancel,
--	.status = vtpm_proxy_tpm_op_status,
--	.req_complete_mask = VTPM_PROXY_REQ_COMPLETE_FLAG,
--	.req_complete_val = VTPM_PROXY_REQ_COMPLETE_FLAG,
--	.req_canceled = vtpm_proxy_tpm_req_canceled,
- 	.request_locality = vtpm_proxy_request_locality,
++#ifdef CONFIG_TCG_VTPM_PROXY_EFI
++	if (vtpm_proxy_requested) {
++		int rc = validate_vtpm_proxy();
++
++		if (rc)
++			pr_err("Invalid vTPM proxy emulator table: %d\n", rc);
++	}
++#endif
++
+ 	/*
+ 	 * Note: We currently don't support runtime services on an EFI
+ 	 * that doesn't match the kernel 32/64-bit mode.
+diff --git a/include/linux/efi.h b/include/linux/efi.h
+index 01617830f0e3..81aa2416c922 100644
+--- a/include/linux/efi.h
++++ b/include/linux/efi.h
+@@ -1368,6 +1368,13 @@ struct linux_efi_vtpm_proxy {
+ 	u64 size;
+ 	u8 data[] __counted_by(size);
  };
++
++struct efi_vtpm_proxy_image {
++	phys_addr_t base;
++	size_t size;
++};
++
++extern struct efi_vtpm_proxy_image efi_vtpm_proxy;
+ #endif
  
-@@ -490,6 +431,7 @@ static struct proxy_dev *vtpm_proxy_create_proxy_dev(void)
- 		err = PTR_ERR(chip);
- 		goto err_proxy_dev_free;
- 	}
-+	chip->flags |= TPM_CHIP_FLAG_SYNC;
- 	dev_set_drvdata(&chip->dev, proxy_dev);
- 
- 	proxy_dev->chip = chip;
+ /* Header of a populated EFI secret area */
 -- 
 2.47.3
 
