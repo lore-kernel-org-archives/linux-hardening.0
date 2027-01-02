@@ -1,100 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.225.75
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798891749;
-	b=xDWLeJGRSY+lRQ3w/AM+qIi4JGc0EnKWK8991SIaPwstwyN5aAchhbZKCAIjIG9dsnkT
-	 uYee4JbBQsDhM8qJGL0qtvlK+i9p6LUb9HYeJ8XaRqm5CL7kfSSQrLzrp94mM41FdkZJk
-	 7rshaboqBkn891M9gCqZHi/S8JKP3st1e7D6oRHEgg9HG1k0bcCPaxOAfj+PTLu4zDkzj
-	 JgYgoWCL0E1tsydxu3as0WLdmR+eTDs72radQjNC1nFpZYHRvYYJlYfSAF5W2+1YAnO0b
-	 uBQE9SU2vmJVf3klbJ5RkcVRLK15QVVYHJVKe5kgHaRDHW879CV+O9UQCd9qMAUCNAQ==
+	t=1798893479;
+	b=Mi3zW3yWBA0nvFranOTXBkGkPThKSBwMOUk56rBtgw4qQ9+Rb98TopFQWnr4DH6ch5Ez
+	 +PIcb2Aq38NgNtGxCr8djpcZIAfeDxbfs+GpG2LIZN6BJw2rGuEqSoBwzlCq9F4Lqv931
+	 5bcDED3KCROH30O7VP3jFjlGuukQeU5dNq09W7SSwVsmhbTktJ11tYnq/NphF2XemTDlC
+	 O/4kKXV3urtb7tqqGiHoBOS2qAbIKMsxqjMQne4J1uk6ApIsk3xefSqHbevKyUMiuZkMb
+	 DNLgxdHuFchE95ketjq41hyJ5cJbl12bzQGhc+wMjDMiOIPK8t9AqmeG33UTaW3x9Zg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798891749;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798893479;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=PlpYT3Vl+HjAf52bKijdBL4LV0tQKsgc9k/BBlV7/UA=;
-	b=kiTNv9ls8VfRjhhMAa+g4SKnPCN0XrLLxa8JyyFwnE9w4fs8pJzaLecj0zjVO9Zdr1qk
-	 Gq87YJVFV1OU8R9n1NOo/eU/m3TpoFodn//pRRASy8AJirUJszfGapXhAoAg08t6WrXtn
-	 UvQLD3rr+ySZoNzdNFdAlT+ozDGNe0PYNnZA4x012ExheLZMZaurOXnTlymRQHvnOxL+d
-	 dLfx6Gd9yt1Rj2eHKvbfE7kKMcVzrJeRBnPKnpbob14Wyqx6bZxTIHNWlba3cd54Iu2Qi
-	 ny0P3p1cuGq+kQK1uWXpYP3WlYkcNuMBxA/ofIZSY9Yk1RDe+zeC7fczEIpEGGyQ0cg==
+	 From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version;
+	bh=chigdwGFWhLuw28ifwuI318IppocR+HnSLMJ94g6brM=;
+	b=xTtzuTDg9OXDZet2GU3y6Uj1fDgLgGkKFAPEzTt0QKdEHYLSii92Tm0GYxtqFCbSq/aN
+	 VOsgjKPi1+I50MM9ouCRtdzyn2FX5by0uYdPsTD1A4eai5YMBQ1cEWkfIgFRgYwA4FvrY
+	 5IFPMVbIzZYOrUuqPvSssZMAQgxF3o1KQeYV59aOp7FSOIxl4W0/wzfFLjBJfEPQzwTfP
+	 JSe0L3s5zkSNqKlqKeCF+75y5+9woyrTdfJoAyRiqHpzk+duNfrd0XgCYzjK7X0msIycK
+	 DrkjLo7H57kFzHd5l24EgT2HIreIUHHBB7UXUE5bn2XXN1bPm4uA7YiYr7CP7b67s+A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=n2pwdVWp;
-	arc=none smtp.remote-ip=74.125.225.75
-Received: from mail-wr2-f11.google.com (mail-wr2-f11.google.com [74.125.225.75])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hntfa28e;
+	arc=none smtp.remote-ip=209.85.128.43
+Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B77A606A683
-	for <linux-hardening@vger.kernel.org>; Sat,  2 Jan 2027 12:09:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1B77A606A683
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A8B3606A683
+	for <linux-hardening@vger.kernel.org>; Sat,  2 Jan 2027 12:37:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6A8B3606A683
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=n2pwdVWp
-Received: by mail-wr2-f11.google.com with SMTP id ffacd0b85a97d-4ef70e93884so1575357f8f.1
-        for <linux-hardening@vger.kernel.org>; Sat, 02 Jan 2027 04:09:08 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hntfa28e
+Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bf4d6d11e4so6311465e9.2
+        for <linux-hardening@vger.kernel.org>; Sat, 02 Jan 2027 04:37:59 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798891747; x=1799496547; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=PlpYT3Vl+HjAf52bKijdBL4LV0tQKsgc9k/BBlV7/UA=;
-        b=n2pwdVWpp9s96zon5fEGD7Jqcxr7BxWLP3YoVjmHv4KL9sueuPuLZOmWceUjQwGgNG
-         0M3rPoF3NGJpMZ2rmgwKOFU8C+kWHn9D0F5EML9EMuN+UaPIkq+lOUeX3V1+VdRBrYGP
-         M3MeP65Ea/AXxF8/TUbxwVKTs/qPpFUNd6i0OPjvxAO1XszHfbGS4GChm5STpYaPItBv
-         Odxf2Ybfoib30qJHGcjYd5FCSnrHNrJkGBOQ51hAaEqMUwRQHiYnxyv3oTKtbLPkDldD
-         MsSntZWy+AJSLk2l+DYHpb+vE775p7o9LGoPi3Mo2xGg4gfYurn94beCBSiT6Au0AQla
-         SRDg==
+        d=gmail.com; s=20260707; t=1798893478; x=1799498278; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:content-type:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=chigdwGFWhLuw28ifwuI318IppocR+HnSLMJ94g6brM=;
+        b=hntfa28e935QN10+WBdsNH8f1Qbvp7CgGrSddH99I0hXjJZrVGDL5HSxrYX7lSYW0u
+         8gOqGtFXAIe4F+QCpLuvu71z60Ztm2X4h/ttpBQURLoB6DTdtgxVQEv5h2ink40WLGdh
+         xdXD5Wfd2Ay5Nu8teiTqlRS7T07k5WmY9p+IkoTz+njQZJtYC5FbadptChGwC3ZnFMLM
+         DuF6LRzPabJQs2X+Se4IFjVw2FB8ui5euDnF6jo7Dr33Iiw6CACMkGoWTZP5TYux1nFI
+         DlBYRVfSSaHdbk2hnFdBOulQgv+j+s3QBdhHrgaQ/3CF9xp58DcBaT2gej1vdC6JnSHl
+         OQUw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798891747; x=1799496547;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=PlpYT3Vl+HjAf52bKijdBL4LV0tQKsgc9k/BBlV7/UA=;
-        b=TZiDNWLiQfo3gjJzLnPLVdZHIqDxTu6bdLfekzb/BJuuKwrRAkfVDu/m2I7gu7yIca
-         UZoFHSROV3xAZUyv56d0O+OmlyQ8la7JcXLgtxsWrWtYf1F72vKB8/kqzPvwn5lL6rhm
-         PVMUU+EujYRu57XwxuGrmtSBzww3NbBRU4PlsPbaAG64VMBSxupGf0Cw77CL5wIGUngG
-         uFb0GaBwGKlcmzEDXLTICeRidWp2vFnHrRhkEaGJcfO3NgqqRAcNvcmHvg/2VkR1jEVl
-         X/0zvqw0aSTJpiVul7KDhpBsRn4FskzrmDCwUeQ+CrOgvTrdAX9dPq9eDjgvO6kHzzpz
-         wUng==
-X-Forwarded-Encrypted: i=1; AL+hErFMPVebQ1ODpLA2uWYM3RPHy/VqZndjLsskKTrKELH3uKvBDAfs4OTHdLXs14gM/kw8QSBW7iYb3edVyroXD6M=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGRJFyNr+uviUh9KL9dKWeVVKfHJDxUmVtqvY3/Fxk9HP9joYEM
-	nSZxvPMzhMuTx7/n3jXp8JHMykRdQ9/7TQU4kkAQtopRffjVfzgAmJZZ
-X-Gm-Gg: AZFdTZf/k1Rxhc8HDRXuYW9FROxJ4FmSuOwUTxR8Rqs17ngGA1m18wVzTsSG1D86BhH
-	01kjJ3yUE2Usus+Xx3a3Tw/pxrzTXBLdUsMv6h+ELd7rH4VR9rvBU+T3j9vWED73E5zSKECz0na
-	mGfv0dbar8kKaHTHKcbqebeu/EqCRbA7lrtiPvAyekaCqyX1CClasIV3RYHh/VQoskFTE+eQqK4
-	vB9LQIlAJp1FdN/tn2idHslof1KjbWAEXuCuiPjWp+AUwDIgfi5cFq45qMmgla2v6lAy0AyTTcK
-	S+enZWthfNjeouQG/InFfnAFUF/zFFIJRip//3Labj+ZXQ0Kq4IvdJa8g35GpJUjE3wYyzXf+6J
-	QuBlJi/wYhAdqLTNFErgUaZTnyjTTpy97c51L84z+9AreQSuCCiV9P/Zn8mA6svcszNzI+Zhu7N
-	ofYB1AGZGDiYhc6L3pbl2Xpo3rtsqVRwbjYTs4Ob7fod0ZYjD1lP/NQIjzf4AXz1cuC4aAN6wg+
-	OsA8tr3ch6g/noNs7zmCDrlaj05eKs04gfYMd1gOypPDG9Cd14tvgDiNVpsVXXrBH8IaODjZKmv
-	wEe010/eMcAfyraeFSAQ/C6EZu953I2uauHlawGUTMYolRl5fyICor+4maqOQJgNRES8aOii/Hm
-	7ps4c0+siipPGSFjmxAW2HWTzA/s=
-X-Received: by 2002:a05:6000:613:b0:4f1:5df0:3f2e with SMTP id ffacd0b85a97d-4f15df040b0mr30741082f8f.57.1798891747226;
-        Sat, 02 Jan 2027 04:09:07 -0800 (PST)
-Received: from DESKTOP-6M0DCTC.localdomain ([154.192.130.144])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4effa7a9f11sm65672634f8f.15.2027.01.02.04.09.03
+        d=1e100.net; s=20260707; t=1798893478; x=1799498278;
+        h=mime-version:content-transfer-encoding:content-type:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=chigdwGFWhLuw28ifwuI318IppocR+HnSLMJ94g6brM=;
+        b=yPHrqowcO7sf7RoV1Xv40VrcTO+EaQ6mAzWi7SyDYjmvL8RjIPpNPpKs9vYGUV67I3
+         BGnBhfYBQV5tUxqW4kCHskz86vDojCLh8h/dNZ6jy7IhmAKnXlYECkipwv9wpYvR12Mn
+         24/ZQ49jagzMnwx8SumgsXARqd9M/nj1OieGea1mIj1QzFwCgY/lxq52yJQDIIp7yPjF
+         lm4XTonYWGb5ngCYIAgpOB8EkFB25qqBdkY1ZFe72YFiEe4XM+J1QK66p8bsI+2kJcWg
+         cMRvw/PrFY3N9tkQI7vmNDS8rA/Y5zpkrYComyOPlSfSzTHpMKeMeAaomz/VcZqhckr+
+         D1CQ==
+X-Forwarded-Encrypted: i=1; AL+hErFYwl5WhjV1Yj3AIaWD11Lc/hjfv06ePyxncC9xPg/D3LqK9PZvDSAscpD4lxKOAvRL3XgDK7ikE62lwqBx6kI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFUvbtYYYWWIIX31eA/0+9NtluLJSlf9+QJilGPDLO5DdFTk+7i
+	PdCMhGz4wSkyoDcBOc5SJwKORoGgeZM6zIvnXSEIBsKjd8cjP5O1hNQN
+X-Gm-Gg: AZFdTZe0XMs1ZiGSn4CC4OWd6Nwv5F80f9PI2HCdx39C7jdeSs456ZEGATyh7gV2Eqi
+	t9CoTuhGdDLMgeNH8V+v1S9OLtZdSHbbTUUhYlhwyYUzndC2ELrSxXSBzqXJaPnXb/tZZVf+bGw
+	1V0I+0VV0I0NIoilzJ7mIMQknkD2QyHHa8M4rogxvxKAZ8UxGjO+Mi9JfGrZfgW3V7Jrl5g1mLY
+	H9Pu4i/KhFidVYxuUpZwJAC46WmsGh+HMM5rT8m2M8uiarjDQ1WtEfiKK0fKTTfsChwJEcsRieT
+	16pqkhGkKsf9xl6cvSiyej2Fn0X2CJ6+eLPszxxALqqQgrYrBG6YEjyk+rlUiWJP5yLoJ4ecJDu
+	GX+vOc//oVUXMgbEgwx+eVZQgAVYWgE6bswY2naacQ+WwKIYNifRtedhaMUTosolGE/Qm9NSAc4
+	1cedCbB3c6zcpJOc0z7bO+xzaF+x3n9MX0iJG8Ck3V/PEBkLdCwmYypDEqdCqjIxdfDG1fV1q1i
+	qd4DQCh3KJovngcrDHOqbuuNtwq5CeYZiyQfT4mOGpbrsievU44++IFhZ/JP38dMnAczU0PAc5F
+	VcnpFSVzzBI7Ue0eFI7OH3/iHGmPNdF0kmy7xxZyvJLD0275ZZVriVBuR91AHT0LdBCBEtcwOlF
+	asPBnE0JfiFITuFN0JKaO4Hsfbzq4YuUfDMC27vUGDbQO2lqNZR9EDGt0sv3nWH0Esg==
+X-Received: by 2002:a05:600d:8492:b0:4bd:831c:e8d1 with SMTP id 5b1f17b1804b1-4bdcf8b7aa5mr380114345e9.26.1798893477747;
+        Sat, 02 Jan 2027 04:37:57 -0800 (PST)
+Received: from [127.0.1.1] ([130.61.113.139])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bf43731596sm174181825e9.3.2027.01.02.04.37.57
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 02 Jan 2027 04:09:06 -0800 (PST)
-From: Muhammad Abdullah Maaz <krnlbash@gmail.com>
-To: "Rafael J . Wysocki" <rafael@kernel.org>
-Cc: Tony Luck <tony.luck@intel.com>,
-	Borislav Petkov <bp@alien8.de>,
-	Hanjun Guo <guohanjun@huawei.com>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Shuai Xue <xueshuai@linux.alibaba.com>,
-	Len Brown <lenb@kernel.org>,
-	Kees Cook <kees@kernel.org>,
-	"Gustavo A . R . Silva" <gustavoars@kernel.org>,
-	linux-acpi@vger.kernel.org,
-	linux-hardening@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] ACPI: APEI: EINJ: Set component_arr_count before filling the array
-Date: Sat,  2 Jan 2027 17:08:14 +0500
-Message-ID: <20270102120814.28206-1-krnlbash@gmail.com>
-X-Mailer: git-send-email 2.53.0
+        Sat, 02 Jan 2027 04:37:57 -0800 (PST)
+From: Ahmed Mohamed Sabri <ahmedsabri85@gmail.com>
+To: sashiko-reviews@lists.linux.dev, Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>
+Cc: Mark Rutland <mark.rutland@arm.com>, Kees Cook <kees@kernel.org>, Anshuman Khandual <anshuman.khandual@arm.com>, David Hildenbrand <david@kernel.org>, "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, Daniel Micay <danielmicay@gmail.com>, linux-arm-kernel@lists.infradead.org, linux-hardening@vger.kernel.org, linux-mm@kvack.org, linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] arm64: let stack randomization follow vm.mmap_rnd_bits
+Date: Sat, 02 Jan 2027 12:37:57 -0000
+Message-ID: <179889347702.3847910.17073204027531256879@gmail.com>
+In-Reply-To: <sashiko-outbox-295342@kernel.org>
+References: <20270101110511.2901389-1-ahmedsabri85@gmail.com> <sashiko-outbox-295342@kernel.org>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: linux-hardening@vger.kernel.org
 List-Id: <linux-hardening.vger.kernel.org>
 List-Post: <mailto:linux-hardening@vger.kernel.org>
@@ -104,46 +99,18 @@ List-Unsubscribe: <mailto:linux-hardening+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-hardening+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-component_arr[] is marked with __counted_by(component_arr_count),
-but __einj_error_inject() fills the array before setting the
-count. Until the loop finishes, the count still has the old
-value copied from firmware memory.
+Thanks. Both points are correct.
 
-With CONFIG_UBSAN_BOUNDS and a compiler that supports
-counted_by (GCC 15.1+ or Clang 22.1+), an old count that is
-too small makes valid writes get reported as out of bounds.
+v2 will read the sysctl with READ_ONCE().
 
-Set component_arr_count to max_nr_components before the loop.
-This matches the size the buffer was allocated for. The final
-count remains the same.
+The double read is the case described under "Not addressed" in the patch.
+Only root can write this sysctl. If it is raised during an exec, the stack
+of that one program can start below the gap reserved for it, so it may have
+less room to grow. It does not overlap another mapping.
 
-I wrote the fix, built it with GCC 15.3, GCC 16.2 and Clang
-23.1.7, and tested it with a small userspace copy of the loop.
-All three show the false reports without the fix and none with
-it. I have not tested this on real hardware.
+Catalin, Will: is READ_ONCE() plus a comment enough for v2, or do you
+prefer that arm64 saves the value once per exec in mm_context_t? That is a
+small change inside arch/arm64.
 
-Claude, an AI assistant, found the problem and guided the work.
-
-Fixes: b47610296d17 ("ACPI: APEI: EINJ: Enable EINJv2 error injections")
-Signed-off-by: Muhammad Abdullah Maaz <krnlbash@gmail.com>
----
- drivers/acpi/apei/einj-core.c | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/drivers/acpi/apei/einj-core.c b/drivers/acpi/apei/einj-core.c
-index 947f32812..d1c8c2a16 100644
---- a/drivers/acpi/apei/einj-core.c
-+++ b/drivers/acpi/apei/einj-core.c
-@@ -594,6 +594,7 @@ static int __einj_error_inject(u32 type, u32 flags, u64 param1, u64 param2,
- 			v5param->memory_address_range = param2;
- 
- 			if (is_v2) {
-+				v5param->einjv2_struct.component_arr_count = max_nr_components;
- 				for (i = 0; i < max_nr_components; i++) {
- 					if (is_end_of_list(syndrome_data[i].comp_id.acpi_id))
- 						break;
--- 
-2.53.0
-
+An AI assistant (Claude) helped to write this reply.
